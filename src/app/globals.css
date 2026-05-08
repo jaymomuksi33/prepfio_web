@@ -1,26 +1,399 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================
+   NurseAce — Original navy/cyan, refined
+   Dark-default (matches the source). Deep navy field,
+   cyan glow primary, gradient cyan accents.
+   Inter (body) + JetBrains Mono (labels). No serif.
+   ========================================================== */
+
+:root,
+.dark {
+  --spacing: 0.25rem;
+
+  /* Type scale */
+  --text-xs: 0.75rem;     --text-xs--line-height: 1.1rem;
+  --text-sm: 0.875rem;    --text-sm--line-height: 1.4rem;
+  --text-base: 1rem;      --text-base--line-height: 1.6rem;
+  --text-lg: 1.125rem;    --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;     --text-xl--line-height: 1.85rem;
+  --text-2xl: 1.5rem;     --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;   --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem;    --text-4xl--line-height: 2.5rem;
+  --text-5xl: 3rem;       --text-5xl--line-height: 1.05;
+  --text-6xl: 3.75rem;    --text-6xl--line-height: 1.02;
+  --text-7xl: 4.75rem;    --text-7xl--line-height: 0.98;
+
+  --tracking-tighter: -0.045em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
+  --tracking-widest: 0.16em;
+
+  --font-display: var(--font-sans);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  --radius: 0.875rem;        /* 14px — matches source's --radius */
+  --radius-lg: 1.25rem;      /* 20px — matches source's --radius-lg */
+}
+
+/* ----------------------------------------------------
+   DARK (default) — Deep navy field, cyan glow accent
+   Mirrors the original source's --bg, --bg-2, --bg-3,
+   --text, --accent palette in OKLCH.
+   ---------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: oklch(0.165 0.025 250);              /* #07101c — deep navy */
+  --foreground: oklch(0.94 0.012 245);               /* #e6eef8 — cool bone */
+
+  --card: oklch(0.205 0.028 250);                    /* #0b1624 — elevated surface */
+  --card-foreground: oklch(0.94 0.012 245);
+
+  --popover: oklch(0.225 0.03 250);                  /* #0f1c2e */
+  --popover-foreground: oklch(0.94 0.012 245);
+
+  --primary: oklch(0.78 0.13 200);                   /* #22d3ee — bright cyan */
+  --primary-foreground: oklch(0.165 0.025 250);
+
+  --secondary: oklch(0.245 0.03 250);                /* #111e2f */
+  --secondary-foreground: oklch(0.94 0.012 245);
+
+  --muted: oklch(0.235 0.028 250);
+  --muted-foreground: oklch(0.55 0.04 245);          /* #6e7f98 — tertiary */
+
+  --accent: oklch(0.78 0.13 200);                    /* same cyan — used on chips, glows */
+  --accent-foreground: oklch(0.165 0.025 250);
+
+  --accent-soft: oklch(0.32 0.07 220);               /* desaturated cyan wash */
+  --accent-soft-foreground: oklch(0.84 0.13 200);
+
+  --destructive: oklch(0.7 0.18 25);                 /* #f87171 */
+  --destructive-foreground: oklch(0.165 0.025 250);
+
+  --success: oklch(0.7 0.13 165);                    /* #34d399 */
+  --warning: oklch(0.82 0.16 85);                    /* #fbbf24 */
+
+  --border: oklch(0.94 0.012 245 / 0.08);            /* white at 8% — matches source */
+  --input: oklch(0.94 0.012 245 / 0.1);
+  --ring: oklch(0.78 0.13 200);
+
+  --chart-1: oklch(0.78 0.13 200);
+  --chart-2: oklch(0.68 0.13 210);
+  --chart-3: oklch(0.7 0.13 165);
+  --chart-4: oklch(0.82 0.16 85);
+  --chart-5: oklch(0.5 0.1 220);
+
+  --ink: oklch(0.94 0.012 245);
+  --ink-soft: oklch(0.74 0.025 245);                 /* #a8b6cc — secondary text */
+  --bg-tint: oklch(0.205 0.028 250);                 /* alt section bg = card */
+  --bg-deep: oklch(0.225 0.03 250);                  /* deeper alt */
+
+  /* Cyan-glow shadows — distinctive accent on dark fields */
+  --shadow-2xs: 0 1px rgb(0 0 0 / 0.2);
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --shadow: 0 6px 12px -2px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 14px 22px -4px rgb(0 0 0 / 0.45), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 28px 40px -8px rgb(0 0 0 / 0.5), 0 8px 12px -8px rgb(0 0 0 / 0.35);
+  --shadow-xl: 0 35px 65px -16px rgb(0 0 0 / 0.55);
+  --shadow-2xl: 0 60px 110px -24px rgb(0 0 0 / 0.65);
+  --shadow-glow: 0 0 0 1px color-mix(in oklch, var(--accent) 30%, transparent),
+                 0 8px 32px -8px color-mix(in oklch, var(--accent) 50%, transparent);
+}
+
+/* ----------------------------------------------------
+   LIGHT (toggle) — Cool ivory, navy ink, deeper cyan
+   Functional inverse of the dark theme.
+   ---------------------------------------------------- */
+.light {
+  --background: oklch(0.985 0.005 240);              /* near-white, cool */
+  --foreground: oklch(0.18 0.025 250);               /* deep navy ink */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.025 250);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.025 250);
+
+  --primary: oklch(0.5 0.13 220);                    /* deeper cyan for AA on white */
+  --primary-foreground: oklch(0.985 0.005 240);
+
+  --secondary: oklch(0.96 0.012 240);
+  --secondary-foreground: oklch(0.22 0.04 250);
+
+  --muted: oklch(0.95 0.012 240);
+  --muted-foreground: oklch(0.5 0.025 250);
+
+  --accent: oklch(0.62 0.14 200);
+  --accent-foreground: oklch(0.985 0.005 240);
+
+  --accent-soft: oklch(0.94 0.04 200);
+  --accent-soft-foreground: oklch(0.32 0.1 220);
+
+  --destructive: oklch(0.585 0.205 28);
+  --destructive-foreground: oklch(0.985 0.005 240);
+
+  --success: oklch(0.55 0.14 165);
+  --warning: oklch(0.74 0.16 75);
+
+  --border: oklch(0.18 0.025 250 / 0.08);
+  --input: oklch(0.92 0.014 240);
+  --ring: oklch(0.5 0.13 220);
+
+  --ink: oklch(0.18 0.025 250);
+  --ink-soft: oklch(0.4 0.04 250);
+  --bg-tint: oklch(0.97 0.012 240);
+  --bg-deep: oklch(0.94 0.022 240);
+
+  --shadow-2xs: 0 1px rgb(13 25 56 / 0.04);
+  --shadow-xs: 0 1px 2px 0 rgb(13 25 56 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(13 25 56 / 0.06), 0 1px 2px -1px rgb(13 25 56 / 0.05);
+  --shadow: 0 4px 8px -2px rgb(13 25 56 / 0.06), 0 2px 4px -2px rgb(13 25 56 / 0.05);
+  --shadow-md: 0 12px 18px -4px rgb(13 25 56 / 0.08), 0 4px 6px -4px rgb(13 25 56 / 0.05);
+  --shadow-lg: 0 24px 36px -8px rgb(13 25 56 / 0.1), 0 8px 12px -8px rgb(13 25 56 / 0.05);
+  --shadow-xl: 0 30px 60px -16px rgb(13 25 56 / 0.16);
+  --shadow-2xl: 0 50px 100px -24px rgb(13 25 56 / 0.24);
+  --shadow-glow: 0 0 0 1px color-mix(in oklch, var(--accent) 25%, transparent),
+                 0 6px 24px -6px color-mix(in oklch, var(--accent) 35%, transparent);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-bg-tint: var(--bg-tint);
+  --color-bg-deep: var(--bg-deep);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .container {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .container { padding-inline: 2rem; }
+  }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11", "tnum";
+    line-height: 1.55;
+    background-image:
+      radial-gradient(60% 50% at 0% 0%, color-mix(in oklch, var(--accent) 8%, transparent), transparent 60%),
+      radial-gradient(40% 40% at 100% 100%, color-mix(in oklch, var(--primary) 10%, transparent), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  .light body {
+    background-image:
+      radial-gradient(60% 40% at 0% 0%, color-mix(in oklch, var(--accent) 8%, transparent), transparent 60%),
+      radial-gradient(50% 40% at 100% 100%, color-mix(in oklch, var(--primary) 6%, transparent), transparent 65%);
+  }
+
+  /* Subtle starfield grain — fits the dark navy field */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklch, var(--foreground) 12%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 32px 32px;
+  }
+
+  .light body::before {
+    opacity: 0.5;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklch, var(--ink) 8%, transparent) 1px,
+      transparent 0
+    );
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .skip-to-content {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: top 0.18s ease;
+  }
+  .skip-to-content:focus {
+    top: 1rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--accent);
+    background: color-mix(in oklch, var(--accent) 10%, transparent);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklch, var(--accent) 28%, transparent);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 50%, transparent);
+    animation: pulse-dot 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .display-h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+
+  .display-h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  /* Source-style: gradient cyan text, no italic */
+  .display-accent {
+    background: linear-gradient(135deg, var(--primary), color-mix(in oklch, var(--primary) 70%, white));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 64ch;
+  }
+
+  .section {
+    position: relative;
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .section-tint {
+    background: var(--bg-tint);
+  }
+
+  .section-deep {
+    background: var(--bg-deep);
+  }
+
+  .rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    border: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 50%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklch, var(--accent) 0%, transparent);
+  }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }

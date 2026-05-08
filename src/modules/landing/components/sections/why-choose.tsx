@@ -1,0 +1,104 @@
+import { Check } from 'lucide-react';
+
+interface ComparisonRow {
+  label: string;
+  us: true;
+  uworld: true | 'No' | 'Partial' | 'Mixed' | 'Some' | 'Limited' | 'Unknown' | 'Text only';
+  kaplan: true | 'No' | 'Partial' | 'Mixed' | 'Some' | 'Limited' | 'Unknown' | 'Text only';
+}
+
+const ROWS: readonly ComparisonRow[] = [
+  { label: 'NGN item types (bowtie, matrix, trend)', us: true, uworld: 'Partial', kaplan: 'No' },
+  { label: 'Adaptive CAT simulator', us: true, uworld: true, kaplan: 'No' },
+  { label: 'Pass prediction with confidence band', us: true, uworld: 'No', kaplan: 'No' },
+  { label: 'Written by practicing US RNs/NPs', us: true, uworld: 'Mixed', kaplan: 'Unknown' },
+  { label: 'Video rationales for every question', us: true, uworld: 'Some', kaplan: 'Text only' },
+  { label: 'Pass-or-money-back guarantee', us: true, uworld: 'No', kaplan: 'No' },
+  { label: 'Free diagnostic before you pay', us: true, uworld: 'No', kaplan: 'Limited' },
+  { label: 'Works on phone, tablet & desktop', us: true, uworld: true, kaplan: true },
+];
+
+function Cell({ value }: { value: ComparisonRow['us'] | ComparisonRow['uworld'] }) {
+  if (value === true) {
+    return (
+      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-success/15 text-success">
+        <Check size={15} strokeWidth={2.5} />
+      </span>
+    );
+  }
+  if (value === 'No') {
+    return <span className="font-mono text-sm text-muted-foreground">—</span>;
+  }
+  return (
+    <span className="inline-block rounded-full bg-warning/15 px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-wide text-warning">
+      {value}
+    </span>
+  );
+}
+
+export function WhyChoose() {
+  return (
+    <section className="section section-tint" id="why">
+      <div className="container space-y-10">
+        <div className="space-y-3 text-center">
+          <span className="eyebrow">Why NurseAce</span>
+          <h2 className="display-h2 mx-auto max-w-3xl">
+            The only prep built <span className="display-accent">for the new NGN.</span>
+          </h2>
+          <p className="lead mx-auto text-center">
+            We rebuilt from scratch in 2023 when the NCLEX changed. Most competitors are still
+            patching 10-year-old question banks.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto rounded-3xl border border-border bg-card shadow-sm">
+          <table className="w-full min-w-[640px] text-left">
+            <thead>
+              <tr className="border-b border-border bg-secondary/40">
+                <th className="px-6 py-5 font-mono text-[0.7rem] font-medium uppercase tracking-widest text-muted-foreground">
+                  Feature
+                </th>
+                <th className="px-6 py-5 text-center font-display text-lg tracking-tight text-foreground">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-accent" />
+                    NurseAce
+                  </span>
+                </th>
+                <th className="px-6 py-5 text-center font-display text-lg tracking-tight text-muted-foreground">
+                  UWorld
+                </th>
+                <th className="px-6 py-5 text-center font-display text-lg tracking-tight text-muted-foreground">
+                  Kaplan
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map((r, i) => (
+                <tr
+                  key={r.label}
+                  className={i % 2 === 0 ? 'bg-card' : 'bg-secondary/20'}
+                >
+                  <td className="px-6 py-4 text-sm text-foreground">{r.label}</td>
+                  <td className="px-6 py-4 text-center">
+                    <Cell value={r.us} />
+                  </td>
+                  <td className="px-6 py-4 text-center">
+                    <Cell value={r.uworld} />
+                  </td>
+                  <td className="px-6 py-4 text-center">
+                    <Cell value={r.kaplan} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="text-center text-xs text-muted-foreground">
+          Comparison based on publicly-available feature pages as of 2025. Competitor names are
+          trademarks of their respective owners.
+        </p>
+      </div>
+    </section>
+  );
+}

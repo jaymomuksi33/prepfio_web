@@ -1,7 +1,63 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  serverExternalPackages: [],
+
+  compiler: {
+    removeConsole:
+      process.env.NODE_ENV === 'production'
+        ? { exclude: ['error', 'warn'] }
+        : false,
+  },
+
+  productionBrowserSourceMaps: false,
+  compress: true,
+
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: 'cdn.nurseace.com' },
+      { protocol: 'https', hostname: 'cms.nurseace.com' },
+      { protocol: 'http', hostname: 'nurse-ace-cms-app.test' },
+      { protocol: 'https', hostname: 'nurse-ace-cms-app.test' },
+    ],
+    deviceSizes: [320, 480, 640, 768, 1024, 1280, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 192, 256, 320, 384, 512],
+    formats: ['image/avif', 'image/webp'],
+    qualities: [75, 80, 90],
+    minimumCacheTTL: 31536000,
+  },
+
+  cacheComponents: true,
+
+  experimental: {
+    serverActions: { bodySizeLimit: '10mb' },
+    inlineCss: true,
+    webVitalsAttribution: ['FCP', 'LCP', 'CLS', 'TTFB', 'INP'],
+  },
+
+  allowedDevOrigins: ['http://localhost:4062', 'http://nurse-ace-web.test'],
+
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-DNS-Prefetch-Control', value: 'on' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
+      {
+        source: '/_next/image/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/_next/static/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

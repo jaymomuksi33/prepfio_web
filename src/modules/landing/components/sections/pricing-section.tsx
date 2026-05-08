@@ -1,0 +1,123 @@
+'use client';
+
+import { Check } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Button } from '@/modules/core/components/ui/button';
+import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
+import { cn } from '@/modules/core/lib/cn';
+import type { PricingPlan, PricingTerm } from '@/modules/pricing/types';
+
+interface PricingSectionProps {
+  plans: readonly PricingPlan[];
+}
+
+export function PricingSection({ plans }: PricingSectionProps) {
+  const [term, setTerm] = useState<PricingTerm>('30');
+  const visible = useMemo(() => plans.filter((p) => p.term === term), [plans, term]);
+
+  return (
+    <section id="pricing" className="section">
+      <div className="container space-y-10">
+        <header className="space-y-3 text-center">
+          <span className="eyebrow">Simple pricing · Cancel anytime</span>
+          <h2 className="display-h2 mx-auto max-w-3xl">
+            Less than a textbook. <span className="display-accent">Worth more than your time.</span>
+          </h2>
+          <p className="lead mx-auto text-center">
+            Every plan includes a 30-day money-back guarantee. If it doesn&apos;t help you pass,
+            you don&apos;t pay.
+          </p>
+        </header>
+
+        <div className="flex justify-center">
+          <div className="inline-flex items-center gap-1 rounded-full border border-border bg-card p-1">
+            <button
+              type="button"
+              onClick={() => setTerm('30')}
+              className={cn(
+                'rounded-full px-4 py-2 text-sm font-medium transition-colors',
+                term === '30'
+                  ? 'bg-foreground text-background shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground',
+              )}
+            >
+              30-day
+            </button>
+            <button
+              type="button"
+              onClick={() => setTerm('90')}
+              className={cn(
+                'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors',
+                term === '90'
+                  ? 'bg-foreground text-background shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground',
+              )}
+            >
+              90-day
+              <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[0.6rem] font-semibold uppercase tracking-widest text-accent-foreground">
+                Save 45%
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {visible.map((p) => (
+            <li
+              key={p.id}
+              className={cn(
+                'relative flex flex-col gap-5 rounded-3xl border bg-card p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md',
+                p.popular ? 'border-accent ring-2 ring-accent/30' : 'border-border',
+              )}
+            >
+              {p.highlight ? (
+                <span className="absolute -top-3 left-7 rounded-full bg-accent px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-accent-foreground shadow-sm">
+                  {p.highlight}
+                </span>
+              ) : null}
+              <div>
+                <p className="font-display text-xl tracking-tight">{p.name}</p>
+                <p className="mt-1 text-sm text-ink-soft">{p.description}</p>
+              </div>
+              <div className="flex items-baseline gap-1">
+                <span className="font-display text-5xl leading-none tracking-tight">
+                  ${p.price}
+                </span>
+                <span className="font-mono text-xs text-muted-foreground">/plan</span>
+              </div>
+              <ul className="space-y-2.5 text-sm">
+                {p.features.map((f, i) => (
+                  <li
+                    key={f}
+                    className={cn(
+                      'flex items-start gap-2.5',
+                      i === 0 && 'font-medium text-foreground',
+                    )}
+                  >
+                    <Check
+                      size={14}
+                      strokeWidth={2.5}
+                      className="mt-0.5 shrink-0 text-accent"
+                    />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-2">
+                {p.popular ? (
+                  <SignupTrigger variant="accent" className="w-full">
+                    Get {p.name}
+                  </SignupTrigger>
+                ) : (
+                  <Button variant="ghost" className="w-full" asChild>
+                    <a href="#">Get {p.name}</a>
+                  </Button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

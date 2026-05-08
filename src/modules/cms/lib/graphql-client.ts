@@ -1,0 +1,118 @@
+import type { TypedDocumentNode } from '@graphql-typed-document-node/core';
+import { print } from 'graphql';
+import { ENV, STATAMIC_SERVER } from '@/modules/core/lib/env';
+
+const STATAMIC_BASE = STATAMIC_SERVER;
+const STATAMIC_API_TOKEN = ENV.STATAMIC_API_TOKEN;
+
+const GRAPHQL_ENDPOINT = STATAMIC_BASE ? `${STATAMIC_BASE}/graphql` : '';
+
+const MAX_RETRIES = 5;
+const BASE_RETRY_DELAY_MS = 2_000;
+
+interface GraphQLErrorShape {
+  readonly message: string;
+  readonly locations?: ReadonlyArray<{ line: number; column: number }>;
+  readonly path?: ReadonlyArray<string | number>;
+  readonly extensions?: Record<string, unknown>;
+}
+
+interface GraphQLResponse<TData> {
+  readonly data?: TData;
+  readonly errors?: ReadonlyArray<GraphQLErrorShape>;
+}
+
+export class GraphQLRequestError extends Error {
+  constructor(
+    message: string,
+    readonly errors: ReadonlyArray<GraphQLErrorShape>,
+    readonly query: string,
+    readonly variables: unknown,
+  ) {
+    super(message);
+    this.name = 'GraphQLRequestError';
+  }
+}
+
+async function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * Execute a typed GraphQL query against Statamic.
+ *
+ * Caching lives at the api-client level via the `'use cache'` directive
+ * (Next.js 16 Cache Components). This function performs an uncached fetch;
+ * callers wrap their invocation in a `'use cache'` function with
+ * `cacheTag(...)` and `cacheLife(...)`, and the entire result is cached
+ * by Next at the function boundary.
+ *
+ * Throws if STATAMIC_BASE / STATAMIC_API_TOKEN are missing — callers in
+ * mock mode must short-circuit before reaching this function.
+ */
+export async function executeGraphQLQuery<TResult, TVariables = Record<string, unknown>>(
+  query: TypedDocumentNode<TResult, TVariables> | string,
+  variables?: TVariables,
+): Promise<TResult> {
+  if (!STATAMIC_BASE || !STATAMIC_API_TOKEN) {
+    throw new Error(
+      'Missing STATAMIC_BASE or STATAMIC_API_TOKEN. Set them in .env.local, or have the caller short-circuit on IS_CMS_MOCK.',
+    );
+  }
+
+  const queryString = typeof query === 'string' ? query : print(query);
+
+  let lastError: unknown = null;
+
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      const response = await fetch(GRAPHQL_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-API-Key': STATAMIC_API_TOKEN,
+        },
+        body: JSON.stringify({ query: queryString, variables: variables ?? {} }),
+        cache: 'no-store',
+      });
+
+      if (!response.ok) {
+        const body = await response.text().catch(() => '');
+        throw new Error(`HTTP ${response.status}: ${body.slice(0, 200)}`);
+      }
+
+      const json = (await response.json()) as GraphQLResponse<TResult>;
+
+      if (json.errors && json.errors.length > 0) {
+        throw new GraphQLRequestError(
+          json.errors.map((e) => e.message).join('; '),
+          json.errors,
+          queryString,
+          variables,
+        );
+      }
+
+      if (!json.data) {
+        throw new Error('GraphQL response had no data and no errors.');
+      }
+
+      return json.data;
+    } catch (error) {
+      lastError = error;
+
+      if (error instanceof GraphQLRequestError) {
+        throw error;
+      }
+
+      if (attempt < MAX_RETRIES) {
+        const exp = BASE_RETRY_DELAY_MS * Math.pow(2, attempt);
+        const jittered = Math.floor(Math.random() * exp) + BASE_RETRY_DELAY_MS;
+        await delay(jittered);
+      }
+    }
+  }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error('GraphQL request failed after retries.');
+}
