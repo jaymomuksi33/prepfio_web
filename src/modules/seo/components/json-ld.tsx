@@ -1,5 +1,6 @@
 import type { Faq } from '@/modules/faqs/types';
 import type { SiteGlobals } from '@/modules/globals/types';
+import type { Course } from '@/modules/courses/types';
 import { SITE_URL } from '@/modules/core/lib/env';
 
 function JsonLdScript({ schema }: { schema: object }) {
@@ -66,6 +67,91 @@ export function ArticleJsonLd({
     author: { '@type': 'Person', name: authorName },
     image,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  };
+  return <JsonLdScript schema={schema} />;
+}
+
+export function CourseJsonLd({ course, path }: { course: Course; path: string }) {
+  const allPrices = course.pricingTiers
+    .flatMap((t) => Object.values(t.prices).map((p) => p?.sale))
+    .filter((p): p is number => typeof p === 'number');
+
+  const lowPrice = allPrices.length > 0 ? Math.min(...allPrices) : undefined;
+  const highPrice = allPrices.length > 0 ? Math.max(...allPrices) : undefined;
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: course.title,
+    description: course.metaDescription,
+    url: `${SITE_URL}${path}`,
+    provider: {
+      '@type': 'Organization',
+      name: 'NurseAce',
+      url: SITE_URL,
+    },
+    educationalLevel: 'Professional certification preparation',
+    teaches: course.hero.h1,
+    ...(lowPrice !== undefined && highPrice !== undefined
+      ? {
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'USD',
+            lowPrice,
+            highPrice,
+            offerCount: course.pricingTiers.length,
+            availability: 'https://schema.org/InStock',
+          },
+        }
+      : {}),
+    hasCourseInstance: course.pricingTiers.map((t) => ({
+      '@type': 'CourseInstance',
+      name: t.name,
+      courseMode: 'online',
+      description: t.description,
+    })),
+  };
+  return <JsonLdScript schema={schema} />;
+}
+
+export function BreadcrumbJsonLd({
+  items,
+}: {
+  items: readonly { name: string; path: string }[];
+}) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: `${SITE_URL}${it.path}`,
+    })),
+  };
+  return <JsonLdScript schema={schema} />;
+}
+
+/**
+ * Variant of FaqJsonLd that accepts course-shaped FAQs (question/answer fields
+ * are the same as the existing Faq type, just kept under a different module).
+ */
+export function CourseFaqJsonLd({
+  items,
+}: {
+  items: readonly { question: string; answer: string }[];
+}) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
   };
   return <JsonLdScript schema={schema} />;
 }

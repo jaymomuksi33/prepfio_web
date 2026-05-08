@@ -13,7 +13,20 @@ export type Collection =
   | 'features'
   | 'stats'
   | 'posts'
-  | 'globals';
+  | 'globals'
+  | 'courses';
+
+/**
+ * Course slug → on-disk route. Top-level courses live at `/<slug>` while
+ * sub-product children live nested under their parent.
+ */
+const COURSE_PARENT_OF: Record<string, string> = {
+  'teas-7': 'pre-nursing',
+  'hesi-a2': 'pre-nursing',
+  fnp: 'nurse-practitioner',
+  agnp: 'nurse-practitioner',
+  pmhnp: 'nurse-practitioner',
+};
 
 export interface InvalidationInput {
   collection: Collection;
@@ -34,7 +47,14 @@ const PATHS_PER_COLLECTION: Record<Collection, readonly string[]> = {
   stats: ['/'],
   posts: ['/blog'],
   globals: ['/'],
+  courses: ['/', '/courses'],
 };
+
+function coursePathsFor(slug: string): readonly string[] {
+  const parent = COURSE_PARENT_OF[slug];
+  if (parent) return [`/${parent}/${slug}`, `/${parent}`];
+  return [`/${slug}`];
+}
 
 export function computeInvalidations({
   collection,
@@ -45,6 +65,9 @@ export function computeInvalidations({
 
   const paths = [...PATHS_PER_COLLECTION[collection]];
   if (collection === 'posts' && slug) paths.push(`/blog/${slug}`);
+  if (collection === 'courses' && slug) {
+    for (const p of coursePathsFor(slug)) paths.push(p);
+  }
 
   return { tags, paths };
 }

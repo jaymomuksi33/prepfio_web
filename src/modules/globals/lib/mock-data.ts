@@ -34,14 +34,30 @@ export const MOCK_GLOBALS: SiteGlobals = {
       'The study partner built for US nursing students preparing for TEAS, HESI, NCLEX, exit exams, and NP boards.',
     columns: [
       {
-        title: 'Exams',
+        title: 'Courses',
         links: [
-          { label: 'NCLEX-RN & PN', href: '/exams/nclex' },
-          { label: 'ATI TEAS 7', href: '/exams/teas' },
-          { label: 'HESI A2', href: '/exams/hesi' },
-          { label: 'Nursing Test Banks', href: '/exams/test-banks' },
-          { label: 'Exit Exams', href: '/exams/exit-exams' },
-          { label: 'FNP Boards', href: '/exams/fnp' },
+          { label: 'NCLEX-RN', href: '/nclex-rn' },
+          { label: 'NCLEX-PN', href: '/nclex-pn' },
+          { label: 'Nursing School', href: '/nursing-school' },
+          { label: 'CCRN', href: '/ccrn' },
+          { label: 'All courses', href: '/courses' },
+        ],
+      },
+      {
+        title: 'Pre-Nursing',
+        links: [
+          { label: 'Pre-Nursing hub', href: '/pre-nursing' },
+          { label: 'TEAS 7', href: '/pre-nursing/teas-7' },
+          { label: 'HESI A2', href: '/pre-nursing/hesi-a2' },
+        ],
+      },
+      {
+        title: 'Nurse Practitioner',
+        links: [
+          { label: 'NP hub', href: '/nurse-practitioner' },
+          { label: 'FNP', href: '/nurse-practitioner/fnp' },
+          { label: 'AGNP', href: '/nurse-practitioner/agnp' },
+          { label: 'PMHNP', href: '/nurse-practitioner/pmhnp' },
         ],
       },
       {
@@ -49,20 +65,10 @@ export const MOCK_GLOBALS: SiteGlobals = {
         links: [
           { label: 'About', href: '/about' },
           { label: 'Pricing', href: '/pricing' },
-          { label: 'Refund policy', href: '/refund' },
-          { label: 'Affiliates', href: '/affiliates' },
           { label: 'For schools', href: '/for-schools' },
+          { label: 'Affiliates', href: '/affiliates' },
+          { label: 'Refund policy', href: '/refund' },
           { label: 'Blog', href: '/blog' },
-        ],
-      },
-      {
-        title: 'Help',
-        links: [
-          { label: 'Support', href: '/support' },
-          { label: 'Contact', href: '/contact' },
-          { label: 'Student login', href: '/login' },
-          { label: 'Privacy', href: '/privacy' },
-          { label: 'Terms', href: '/terms' },
         ],
       },
     ],

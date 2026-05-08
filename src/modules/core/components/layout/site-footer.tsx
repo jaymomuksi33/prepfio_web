@@ -9,7 +9,7 @@ export async function SiteFooter() {
   return (
     <footer className="relative mt-12 border-t border-border bg-bg-tint">
       <div className="container py-16">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
           <div className="space-y-4">
             <BrandMark name={globals.brand.name} mark={globals.brand.mark} />
             <p className="max-w-xs text-sm text-ink-soft leading-relaxed">

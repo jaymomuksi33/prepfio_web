@@ -1,0 +1,73 @@
+import { ShieldCheck } from 'lucide-react';
+import { cn } from '@/modules/core/lib/cn';
+import type { CourseGuarantee } from '@/modules/courses/types';
+
+interface CourseGuaranteeBadgeProps {
+  guarantee: CourseGuarantee;
+  placement?: 'hero' | 'pricing';
+  className?: string;
+}
+
+export function CourseGuaranteeBadge({
+  guarantee,
+  placement = 'pricing',
+  className,
+}: CourseGuaranteeBadgeProps) {
+  if (placement === 'hero') {
+    return (
+      <div
+        className={cn(
+          'inline-flex items-center gap-2 rounded-full border border-success/40 bg-success/10 px-3 py-1.5 text-xs font-medium text-success',
+          className,
+        )}
+      >
+        <ShieldCheck size={14} aria-hidden="true" />
+        <span>{guarantee.badgeText}</span>
+      </div>
+    );
+  }
+
+  return (
+    <section
+      aria-labelledby="guarantee-headline"
+      className={cn(
+        'relative overflow-hidden rounded-3xl border border-success/30 bg-success/5 p-7 sm:p-9',
+        className,
+      )}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-success/15 blur-3xl"
+      />
+      <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
+        <div className="flex shrink-0 items-center gap-3">
+          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-success/20 text-success">
+            <ShieldCheck size={28} aria-hidden="true" />
+          </span>
+          <span className="font-mono text-xs uppercase tracking-widest text-success">
+            {guarantee.badgeText}
+          </span>
+        </div>
+        <div className="flex-1 space-y-4">
+          <h3 id="guarantee-headline" className="font-display text-2xl leading-tight tracking-tight">
+            {guarantee.headline}
+          </h3>
+          <ul className="grid gap-2 text-sm text-foreground sm:grid-cols-3">
+            {guarantee.bullets.map((b) => (
+              <li
+                key={b}
+                className="flex items-start gap-2 rounded-xl border border-success/20 bg-card/60 px-3 py-2.5"
+              >
+                <span
+                  aria-hidden
+                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-success"
+                />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
