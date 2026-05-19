@@ -1020,8 +1020,6 @@ const NCLEX_RN: Course = {
       "99% Sure PASS first-time pass rate. 3,400+ NGN-aligned questions. The only program with a triple guarantee.",
     primaryCta: { label: 'Start free practice test', action: 'signup-modal' },
     secondaryCta: { label: 'See pricing', action: 'href', href: '#pricing' },
-    heroVideoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-    heroVideoPoster: '/images/students/student-1.jpg',
   },
   statsStrip: [
     { value: '99%', label: 'Sure PASS pass rate', emphasis: true },

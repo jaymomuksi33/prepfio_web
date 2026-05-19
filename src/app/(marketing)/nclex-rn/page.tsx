@@ -13,6 +13,8 @@ import { CourseInstructorProfiles } from '@/modules/courses/components/sections/
 import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/sections/course-before-after-case-studies';
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
+import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed';
+import { SampleQuestion } from '@/modules/exams/components/sections/sample-question';
 
 const SLUG = 'nclex-rn' as const;
 const PATH = '/nclex-rn';
@@ -35,6 +37,14 @@ export default async function NclexRnPage() {
     <>
       <CourseHero hero={course.hero} statsStrip={course.statsStrip} guarantee={course.guarantee} />
       <CourseSocialProofBar proof={course.socialProof} />
+      <ExamPassFeed
+        events={[
+          { name: 'Amina', city: 'Houston, TX', outcome: 'passed NCLEX-RN in 75 questions', time: '2 min ago' },
+          { name: 'Marcus', city: 'Phoenix, AZ', outcome: 'passed NCLEX-RN first try', time: '9 min ago' },
+          { name: 'Grace', city: 'Atlanta, GA', outcome: 'passed NCLEX-RN in 82 questions', time: '17 min ago' },
+          { name: 'Priya', city: 'Boston, MA', outcome: 'passed NCLEX-RN first try', time: '24 min ago' },
+        ]}
+      />
       {course.hero.heroVideoUrl && course.hero.heroVideoPoster ? (
         <CourseVideoEmbed
           url={course.hero.heroVideoUrl}
@@ -55,6 +65,22 @@ export default async function NclexRnPage() {
       ) : null}
       <CoursePricingTiers tiers={course.pricingTiers} guarantee={course.guarantee} />
       <CourseComparisonTable tiers={course.pricingTiers} rows={course.comparisonRows} />
+      <SampleQuestion
+        examCode="NCLEX-RN"
+        category="Reduction of Risk Potential"
+        itemType="Extended Multiple Response (NGN)"
+        headline="Try a real NGN item."
+        subline="One of 750+ NGN-format items in the NurseAce bank. Same item style, same rationale depth."
+        stem="The nurse is monitoring a client 6 hours after cardiac catheterization via the right femoral artery. Which findings require immediate intervention? Select all that apply."
+        options={[
+          { text: 'Cool, pale right foot with weak pedal pulse', correct: true },
+          { text: 'Heart rate 78, regular', correct: false },
+          { text: '3 cm expanding hematoma at insertion site', correct: true },
+          { text: 'BP 110/72 mmHg', correct: false },
+          { text: 'Numbness in the right leg with decreased capillary refill', correct: true },
+        ]}
+        rationale="After femoral catheterization, the priority is detecting bleeding and vascular compromise. A cool, pale foot with weak pulse points to acute limb ischemia. An expanding hematoma signals active bleeding at the access site. Numbness with decreased capillary refill confirms perfusion is impaired. HR 78 and BP 110/72 fall within normal ranges and do not require immediate intervention."
+      />
       <CourseInstructorProfiles instructors={course.instructors} />
       <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
       <CourseFaq items={course.faq} />
