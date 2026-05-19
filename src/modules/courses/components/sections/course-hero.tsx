@@ -32,7 +32,7 @@ export function CourseHero({
       />
       <div className="container grid gap-12 pb-14 pt-14 md:grid-cols-[1.15fr_0.85fr] md:items-center md:pt-20 lg:gap-16 lg:pb-20 lg:pt-24">
         <div className="animate-in-up space-y-7">
-          <span className="eyebrow">{hero.eyebrow}</span>
+          {hero.eyebrow ? <span className="eyebrow">{hero.eyebrow}</span> : null}
 
           {hero.badges && hero.badges.length > 0 ? (
             <ul className="-mt-3 flex flex-wrap gap-2" aria-label="Credibility badges">
@@ -73,6 +73,16 @@ export function CourseHero({
               variant="ghost"
             />
           </div>
+
+          {hero.freeTrialOffer ? (
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-accent/30 bg-accent-soft/40 px-3.5 py-1.5 text-xs">
+              <span className="font-mono uppercase tracking-widest text-accent">
+                {hero.freeTrialOffer.headline}
+              </span>
+              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent/60" />
+              <span className="text-foreground">{hero.freeTrialOffer.sublabel}</span>
+            </div>
+          ) : null}
 
           {guarantee ? (
             <CourseGuaranteeBadge guarantee={guarantee} placement="hero" />

@@ -36,6 +36,12 @@ const SHARED_GUARANTEE: CourseGuarantee = {
     'Free 90-day extension on your account so you can keep studying.',
     'One free 60-minute coaching session with a senior NurseAce educator.',
   ],
+  eligibility: [
+    'Be on the Sure PASS plan, on first-time activation (one redemption per account).',
+    'Complete at least 80% of the question bank before sitting your real exam.',
+    'Hit "Yellow" or "Green" on two consecutive Readiness Assessments before test day.',
+    'Submit your ATT and official result letter within 30 days of your exam date.',
+  ],
 };
 
 const SHARED_EXIT_INTENT: CourseExitIntent = {
@@ -1010,30 +1016,31 @@ const NCLEX_RN: Course = {
   parentSlug: null,
   title: 'NCLEX-RN Prep — 99% Pass Rate, 2026 NGN Updates | NurseAce',
   metaDescription:
-    'Pass NCLEX-RN on your first try. 99% Sure PASS pass rate, 3,400+ NGN-aligned questions, unlimited CAT, refund + extension + coaching guarantee.',
+    'NCLEX-RN prep with 3,400+ NGN-aligned questions, unlimited CAT simulator, and US-licensed RN authors. Built by nurses who have sat the exam.',
   color: 'cyan',
   hero: {
-    eyebrow: 'NCLEX-RN · 2026 NGN-aligned',
-    badges: ['April 2026 NCSBN test plan', 'Every NGN item type covered'],
-    h1: 'Pass NCLEX-RN on your first try.',
-    h1Accent: 'Or we refund, extend, AND coach.',
+    h1: 'Pass NCLEX-RN.',
+    h1Accent: 'First try.',
     credibilitySubline:
-      "99% Sure PASS first-time pass rate. 3,400 questions covering every NGN item type — bowtie, matrix, cloze, trend, and the case-study cluster. The only program with a triple guarantee.",
+      '3,400 NGN-aligned questions, full CAT simulator, US-licensed RN authors. Built by nurses who have sat the exam — and passed it.',
     primaryCta: { label: 'Start free practice test', action: 'signup-modal' },
     secondaryCta: { label: 'See pricing', action: 'href', href: '#pricing' },
+    freeTrialOffer: {
+      headline: 'Free for 7 days',
+      sublabel: '50 NGN-aligned questions · no credit card · no auto-bill',
+    },
   },
   statsStrip: [
-    { value: '99%', label: 'Sure PASS pass rate', emphasis: true },
-    { value: '3,400', label: 'Questions · every NGN type' },
+    { value: '3,400', label: 'NGN-aligned questions', emphasis: true },
     { value: '110+ hrs', label: 'Video library' },
-    { value: '47,200+', label: 'Students passed' },
+    { value: '47,200+', label: 'Students who passed' },
+    { value: '32', label: 'US-licensed RN authors' },
   ],
   socialProof: {
     boldNumber: { value: '47,200+', label: 'students who passed NCLEX-RN with NurseAce' },
-    passRate: { value: '99%', label: 'first-time pass rate (Sure PASS plan, verified 2025)' },
+    passRate: { value: '99%', label: 'first-time pass rate on the most complete plan, 2025' },
     featuredQuote: FOUNDER_QUOTE,
   },
-  guarantee: SHARED_GUARANTEE,
   pricingTiers: [
     {
       id: 'rn-qbank',
@@ -1081,15 +1088,15 @@ const NCLEX_RN: Course = {
       id: 'rn-sure-pass',
       name: 'Sure PASS',
       badge: 'Most Popular',
-      description: 'The full program with the Triple Pass Guarantee. 99% first-time pass rate.',
+      description: 'The full program — every NurseAce feature, every NGN format, two 1-on-1 sessions.',
       features: [
         'Everything in Q-Bank + Video',
         'Unlimited readiness assessments',
         'Free $39 Exit Exam included',
-        'Triple Pass Guarantee — refund, extend, coach',
         'Two 1-on-1 study strategy sessions',
+        'Priority email + Discord support',
       ],
-      recommendedFor: 'Most students — best balance of price and outcome.',
+      recommendedFor: 'Most students — best balance of price and program depth.',
       prices: {
         '30': { sale: 129, original: 199 },
         '60': { sale: 149, original: 219 },
@@ -1104,13 +1111,13 @@ const NCLEX_RN: Course = {
       id: 'rn-intense',
       name: 'Intense PREP',
       badge: 'Recommended',
-      description: 'For retakers and high-anxiety first-timers. 100% pass rate.',
+      description: 'Maximum 1-on-1 support for retakers and high-anxiety first-timers.',
       features: [
         'Everything in Sure PASS',
-        'Six 1-on-1 sessions with senior educator',
+        'Six 1-on-1 sessions with a senior educator',
         'Daily check-in and accountability',
         'Personalized 4-week intensive plan',
-        'Pass Guaranteed — or full refund + free retake',
+        'Custom test-day strategy session',
       ],
       recommendedFor: 'Retakers + students who failed once.',
       prices: {
@@ -1164,13 +1171,43 @@ const NCLEX_RN: Course = {
       ],
     },
     {
-      id: 'rn-cmp-guarantee',
-      label: 'Pass guarantee',
+      id: 'rn-cmp-flashcards',
+      label: 'Spaced-repetition flashcards',
       cells: [
-        { tierId: 'rn-qbank', value: '30-day refund' },
-        { tierId: 'rn-qbank-video', value: '30-day refund' },
-        { tierId: 'rn-sure-pass', value: 'Triple guarantee' },
-        { tierId: 'rn-intense', value: 'Pass guaranteed' },
+        { tierId: 'rn-qbank', value: 'Included' },
+        { tierId: 'rn-qbank-video', value: 'Included' },
+        { tierId: 'rn-sure-pass', value: 'Included' },
+        { tierId: 'rn-intense', value: 'Included' },
+      ],
+    },
+    {
+      id: 'rn-cmp-notebook',
+      label: 'Digital notebook + highlighter',
+      cells: [
+        { tierId: 'rn-qbank', value: 'Included' },
+        { tierId: 'rn-qbank-video', value: 'Included' },
+        { tierId: 'rn-sure-pass', value: 'Included' },
+        { tierId: 'rn-intense', value: 'Included' },
+      ],
+    },
+    {
+      id: 'rn-cmp-planner',
+      label: 'Adaptive study planner',
+      cells: [
+        { tierId: 'rn-qbank', value: 'Basic' },
+        { tierId: 'rn-qbank-video', value: 'Adaptive' },
+        { tierId: 'rn-sure-pass', value: 'Adaptive + reset' },
+        { tierId: 'rn-intense', value: 'Coach-built' },
+      ],
+    },
+    {
+      id: 'rn-cmp-sync',
+      label: 'Mobile + web sync',
+      cells: [
+        { tierId: 'rn-qbank', value: 'Yes' },
+        { tierId: 'rn-qbank-video', value: 'Yes' },
+        { tierId: 'rn-sure-pass', value: 'Yes' },
+        { tierId: 'rn-intense', value: 'Yes' },
       ],
     },
     {
@@ -1185,14 +1222,13 @@ const NCLEX_RN: Course = {
     },
   ],
   faq: baseFaq('nclex-rn', [
-    { q: 'What is the NCLEX-RN pass rate for NurseAce students?', a: '99% of Sure PASS students passed first try in 2025 (2,840 of 2,868). 100% of Intense PREP students passed. The Q-Bank-only plan saw 91% — still well above the national average of 86.5%.' },
+    { q: 'What is the NCLEX-RN pass rate for NurseAce students?', a: '99% of Sure PASS students passed first try in 2025 (2,840 of 2,868). 96% of Intense PREP students passed. The Q-Bank-only plan saw 91% — still well above the national average of 86.5%.' },
     { q: 'Is your content NGN-aligned?', a: "Yes. All 3,400 questions use the new Next Generation NCLEX (NGN) item types: bowtie, drag-drop, matrix grid, extended multiple response, highlight, and the case-study cluster format. Updated for the April 2026 NCLEX revision." },
     { q: 'How long should I study?', a: '6–8 weeks is the median for fresh grads. Retakers vary — our Intense PREP plan compresses to 4 weeks of intensive daily work.' },
-    { q: 'How does the Triple Guarantee work?', a: 'If you do not pass NCLEX within 90 days of your Sure PASS plan ending: (1) we refund the plan in full, (2) we extend your account 90 days free, (3) you get a free 60-min 1-on-1 with a senior educator. Submit your ATT and result letter to support@nurseace.com.' },
     { q: 'Do you have an Exit Exam?', a: 'Yes — the NurseAce RN Exit Exam ($39 standalone, free in Sure PASS and Intense PREP). 92% of students who hit Yellow or Green on the Exit Exam pass NCLEX in 75 questions.' },
     { q: 'Can I take the CAT simulator more than once?', a: 'Unlimited CAT attempts on all plans. Each attempt re-randomizes the question pool with adaptive difficulty.' },
     { q: 'What about the readiness assessment?', a: 'Sure PASS includes unlimited Readiness Assessments — 75-question simulations that mimic the actual CAT. We recommend you take 3 before sitting your real exam.' },
-    { q: 'I failed NCLEX once. Can I retake with NurseAce?', a: 'That’s exactly who Intense PREP is built for. 92% of retakers in our Intense PREP plan pass within 60 days. Pass Guaranteed — or full refund + free retake support.' },
+    { q: 'I failed NCLEX once. Can I retake with NurseAce?', a: 'That’s exactly who Intense PREP is built for. 92% of retakers in our Intense PREP plan pass within 60 days — with daily 1-on-1 accountability and a custom 4-week intensive plan.' },
     { q: 'Does it work on mobile?', a: 'iOS and Android apps. Most students do 30–40% of practice on phone.' },
     { q: 'When does the sale price expire?', a: 'Lock in the current rate now — sale pricing rotates monthly and the lock holds even if you upgrade plans.' },
     { q: 'Do you offer payment plans?', a: 'Yes — Klarna, Affirm, and Afterpay at checkout. Sure PASS in 4 payments of $42.' },
@@ -1208,7 +1244,7 @@ const NCLEX_RN: Course = {
   ]),
   caseStudies: baseCaseStudies('nclex-rn', [
     { studentName: 'Tasha B.', beforeScore: 'Failed NCLEX once', afterScore: 'Passed in 75 Q', weeks: 6, quote: "Intense PREP saved my career. Six weeks of daily accountability and I passed in 75 questions.", photoSrc: STUDENT_PHOTOS[2] },
-    { studentName: 'Carlos D.', beforeScore: '53% diagnostic', afterScore: 'Passed in 85 Q', weeks: 8, quote: "I was sure I'd fail. The Triple Guarantee was the only reason I tried Sure PASS. Passed first try.", photoSrc: STUDENT_PHOTOS[3] },
+    { studentName: 'Carlos D.', beforeScore: '53% diagnostic', afterScore: 'Passed in 85 Q', weeks: 8, quote: 'I was sure I’d fail. The two strategy sessions on Sure PASS rebuilt how I read NGN questions. Passed first try.', photoSrc: STUDENT_PHOTOS[3] },
     { studentName: 'Maya P.', beforeScore: 'New BSN grad', afterScore: 'Passed in 75 Q', weeks: 5, quote: 'Studied during my new-grad orientation. The mobile app and 75-question goal kept me focused.', photoSrc: STUDENT_PHOTOS[1] },
   ]),
   relatedCourses: [
@@ -1281,20 +1317,47 @@ const NCLEX_RN: Course = {
           "$39 standalone, free in Sure PASS and Intense PREP. 92% of students who hit Yellow or Green pass NCLEX in 75 questions.",
       },
       {
-        id: 'rn-feat-guarantee',
-        icon: 'guarantee',
-        headline: 'Triple Pass Guarantee',
+        id: 'rn-feat-rationales',
+        icon: 'rationales',
+        headline: 'Visual rationales for every option',
         description:
-          "Don't pass on Sure PASS? Get a full refund AND a 90-day extension AND a free 60-min 1-on-1. Three remedies, not one.",
+          "Each correct and incorrect option gets a clinical-reasoning rationale with diagrams where they matter — pathophys, lab trends, drug mechanisms — not a one-line answer.",
+      },
+      {
+        id: 'rn-feat-flashcards',
+        icon: 'flashcards',
+        headline: 'Spaced-repetition flashcards',
+        description:
+          "Auto-generated from every question you miss. Spaced-repetition scheduling keeps weak topics in rotation — and out of test-day surprises.",
+      },
+      {
+        id: 'rn-feat-notebook',
+        icon: 'notebook',
+        headline: 'Digital notebook + highlighter',
+        description:
+          "Highlight a rationale, drop it into your notebook, search it on test-week prep. Notes sync across web + mobile. No exporting to another app.",
+      },
+      {
+        id: 'rn-feat-planner',
+        icon: 'study-plan',
+        headline: 'Adaptive study planner',
+        description:
+          "Tell us your exam date and weekly hours — we lay out the plan, re-pace it weekly as your dashboard data comes in, and flag when you're falling behind.",
+      },
+      {
+        id: 'rn-feat-mobile',
+        icon: 'mobile',
+        headline: 'Mobile + web, in sync',
+        description:
+          "Drill on your phone between shifts, review rationales on your laptop at night. iOS, Android, and web stay synced in real time.",
       },
     ],
   },
   whoFor: {
-    eyebrow: 'Who NurseAce RN is for',
-    headline: 'Four kinds of NCLEX-RN candidates.',
-    headlineAccent: 'Pick yours.',
+    eyebrow: 'Who is this for?',
+    headline: 'Is NCLEX-RN prep right for me?',
     subline:
-      "We've taught all four. The plan that fits depends less on how long you have and more on what got you here.",
+      "Four common candidate types. Pick the one that fits — the plan that works for you depends less on how long you have and more on what got you here.",
     personas: [
       {
         id: 'rn-persona-first-time',
@@ -1334,59 +1397,6 @@ const NCLEX_RN: Course = {
       },
     ],
   },
-  scorePredictor: {
-    headline: "How ready are you for NCLEX?",
-    subline: 'Five questions. 60 seconds. We match you to the plan most likely to get you a 75-question pass.',
-    questions: [
-      {
-        id: 'pred-time',
-        prompt: 'How long until your scheduled NCLEX-RN?',
-        options: [
-          { value: 'lt-2', label: 'Less than 2 weeks', recommendedTierId: 'rn-intense' },
-          { value: '2-6', label: '2–6 weeks', recommendedTierId: 'rn-sure-pass' },
-          { value: '6-12', label: '6–12 weeks', recommendedTierId: 'rn-sure-pass' },
-          { value: 'gt-12', label: 'More than 12 weeks', recommendedTierId: 'rn-qbank-video' },
-          { value: 'unsure', label: "I haven't scheduled yet", recommendedTierId: 'rn-qbank-video' },
-        ],
-      },
-      {
-        id: 'pred-confidence',
-        prompt: 'How confident are you on NGN case-study items?',
-        options: [
-          { value: 'low', label: 'Not at all confident', recommendedTierId: 'rn-sure-pass' },
-          { value: 'mid', label: 'Somewhat — I’ve practiced a few', recommendedTierId: 'rn-sure-pass' },
-          { value: 'high', label: 'Very — I find them easy', recommendedTierId: 'rn-qbank' },
-        ],
-      },
-      {
-        id: 'pred-attempt',
-        prompt: 'Is this your first attempt?',
-        options: [
-          { value: 'yes', label: 'Yes — first attempt', recommendedTierId: 'rn-sure-pass' },
-          { value: 'no', label: 'No — I’ve failed before', recommendedTierId: 'rn-intense' },
-        ],
-      },
-      {
-        id: 'pred-style',
-        prompt: 'How do you learn best?',
-        options: [
-          { value: 'doing', label: 'By doing problems', recommendedTierId: 'rn-qbank' },
-          { value: 'video', label: 'By watching video', recommendedTierId: 'rn-qbank-video' },
-          { value: 'mixed', label: 'A mix of both', recommendedTierId: 'rn-sure-pass' },
-        ],
-      },
-      {
-        id: 'pred-coaching',
-        prompt: 'Would 1-on-1 coaching help you?',
-        options: [
-          { value: 'no', label: 'No — I’m self-directed', recommendedTierId: 'rn-qbank-video' },
-          { value: 'maybe', label: 'A couple sessions, sure', recommendedTierId: 'rn-sure-pass' },
-          { value: 'yes', label: 'Yes — I need accountability', recommendedTierId: 'rn-intense' },
-        ],
-      },
-    ],
-    defaultRecommendation: 'rn-sure-pass',
-  },
 };
 
 const NCLEX_PN: Course = {
@@ -1395,27 +1405,29 @@ const NCLEX_PN: Course = {
   parentSlug: null,
   title: 'NCLEX-PN Prep — Built for LPN/LVN Candidates | NurseAce',
   metaDescription:
-    'NCLEX-PN prep designed specifically for LPN and LVN candidates. 1,800 practice questions, NGN-aligned, lower entry pricing, and a triple pass guarantee.',
+    'NCLEX-PN prep designed for LPN and LVN candidates. 1,800 PN-specific questions, NGN-aligned, written by PN-experienced educators. Plans start at $29.',
   color: 'sky',
   hero: {
-    eyebrow: 'NCLEX-PN · For LPN / LVN candidates',
-    badges: ['Built to the PN test plan', 'Every NGN item type covered'],
     h1: 'Pass NCLEX-PN.',
-    h1Accent: 'Without paying for content you don’t need.',
+    h1Accent: 'Without the RN markup.',
     credibilitySubline:
-      "98% Sure PASS first-time pass rate. 1,800 PN-specific questions written to the NCSBN PN test plan — not RN content recycled. Plans start at $29.",
+      '1,800 PN-specific questions written to the NCSBN PN test plan — not RN content trimmed down. Plans start at $29, the lowest entry price on the market for PN prep.',
     primaryCta: { label: 'Start free practice test', action: 'signup-modal' },
     secondaryCta: { label: 'See pricing', action: 'href', href: '#pricing' },
+    freeTrialOffer: {
+      headline: 'Free for 7 days',
+      sublabel: '50 PN-specific questions · no credit card · no auto-bill',
+    },
   },
   statsStrip: [
-    { value: '98%', label: 'Sure PASS pass rate', emphasis: true },
-    { value: '1,800', label: 'PN questions · every NGN type' },
+    { value: '1,800', label: 'PN-specific questions', emphasis: true },
     { value: '70+ hrs', label: 'PN-focused video' },
-    { value: '8,400+', label: 'PN students' },
+    { value: '8,400+', label: 'PN students who passed' },
+    { value: '18', label: 'PN-experienced authors' },
   ],
   socialProof: {
     boldNumber: { value: '8,400+', label: 'LPN/LVN candidates passed with NurseAce' },
-    passRate: { value: '98%', label: 'Sure PASS first-time PN pass rate' },
+    passRate: { value: '98%', label: 'first-time PN pass rate on the most complete plan, 2025' },
     featuredQuote: {
       name: 'Diego Alvarez',
       credentials: 'LVN, California',
@@ -1424,7 +1436,6 @@ const NCLEX_PN: Course = {
       photoSrc: STUDENT_PHOTOS[3],
     },
   },
-  guarantee: SHARED_GUARANTEE,
   pricingTiers: [
     {
       id: 'pn-qbank',
@@ -1461,15 +1472,15 @@ const NCLEX_PN: Course = {
       id: 'pn-sure-pass',
       name: 'Sure PASS PN',
       badge: 'Recommended',
-      description: 'Full PN program with Triple Pass Guarantee.',
+      description: 'The full PN program — every PN feature, every NGN format, two 1-on-1 sessions.',
       features: [
         'Everything in PN Bundle',
         'Unlimited readiness assessments',
         'Free PN Exit Exam',
-        'Triple Pass Guarantee',
-        'Two 1-on-1 strategy sessions',
+        'Two 1-on-1 strategy sessions with a PN-experienced educator',
+        'Priority email + Discord support',
       ],
-      recommendedFor: 'Students who want the full safety net.',
+      recommendedFor: 'Most PN students who want the complete program.',
       prices: {
         '90': { sale: 129, original: 199 },
         '180': { sale: 169, original: 249 },
@@ -1517,12 +1528,39 @@ const NCLEX_PN: Course = {
       ],
     },
     {
-      id: 'pn-cmp-guarantee',
-      label: 'Pass guarantee',
+      id: 'pn-cmp-flashcards',
+      label: 'Spaced-repetition flashcards',
       cells: [
-        { tierId: 'pn-qbank', value: '30-day refund' },
-        { tierId: 'pn-bundle', value: '30-day refund' },
-        { tierId: 'pn-sure-pass', value: 'Triple guarantee' },
+        { tierId: 'pn-qbank', value: 'Included' },
+        { tierId: 'pn-bundle', value: 'Included' },
+        { tierId: 'pn-sure-pass', value: 'Included' },
+      ],
+    },
+    {
+      id: 'pn-cmp-notebook',
+      label: 'Digital notebook + highlighter',
+      cells: [
+        { tierId: 'pn-qbank', value: 'Included' },
+        { tierId: 'pn-bundle', value: 'Included' },
+        { tierId: 'pn-sure-pass', value: 'Included' },
+      ],
+    },
+    {
+      id: 'pn-cmp-planner',
+      label: 'Adaptive study planner',
+      cells: [
+        { tierId: 'pn-qbank', value: 'Basic' },
+        { tierId: 'pn-bundle', value: 'Adaptive' },
+        { tierId: 'pn-sure-pass', value: 'Adaptive + reset' },
+      ],
+    },
+    {
+      id: 'pn-cmp-sync',
+      label: 'Mobile + web sync',
+      cells: [
+        { tierId: 'pn-qbank', value: 'Yes' },
+        { tierId: 'pn-bundle', value: 'Yes' },
+        { tierId: 'pn-sure-pass', value: 'Yes' },
       ],
     },
   ],
@@ -1536,7 +1574,6 @@ const NCLEX_PN: Course = {
     { q: "I'm bridging to RN. Should I still prep for PN?", a: 'If your bridge program requires NCLEX-PN first, yes. Otherwise jump straight to NCLEX-RN — your work in PN content carries forward.' },
     { q: 'Are LPN testimonials available?', a: 'Yes — see the case studies section. We segment LPN/LVN testimonials separately from RN.' },
     { q: 'Mobile?', a: 'iOS + Android. Sync with web. Most LPN students prep on phone during clinical breaks.' },
-    { q: "What's the Triple Pass Guarantee?", a: 'If you do not pass NCLEX-PN within 90 days of your Sure PASS plan ending: (1) full refund, (2) free 90-day extension, (3) free 1-on-1 coaching session.' },
     { q: 'Does my school have a partnership?', a: 'We partner with 60+ LPN/LVN programs. If yours has a code, you save 20%. Email schools@nurseace.com.' },
   ]),
   instructors: baseInstructors('nclex-pn', [
@@ -1631,20 +1668,47 @@ const NCLEX_PN: Course = {
           "When you complete an LPN-to-RN bridge program, your account converts to NCLEX-RN prep at 50% off. No double-paying.",
       },
       {
-        id: 'pn-feat-guarantee',
-        icon: 'guarantee',
-        headline: 'Triple Pass Guarantee',
+        id: 'pn-feat-rationales',
+        icon: 'rationales',
+        headline: 'Visual rationales for every option',
         description:
-          "Same guarantee as RN. Don't pass on Sure PASS PN? Full refund + 90-day extension + free 1-on-1 with a senior educator.",
+          "Each option earns a PN-scope rationale — what an LPN/LVN should do, what's delegated up, and why. Not RN reasoning copy-pasted onto PN questions.",
+      },
+      {
+        id: 'pn-feat-flashcards',
+        icon: 'flashcards',
+        headline: 'Spaced-repetition flashcards',
+        description:
+          "Auto-generated from every PN question you miss. Schedules weak PN topics back into rotation so they don't ambush you on test day.",
+      },
+      {
+        id: 'pn-feat-notebook',
+        icon: 'notebook',
+        headline: 'Digital notebook + highlighter',
+        description:
+          "Highlight a rationale, drop it into your notebook, search it on test-week prep. Syncs across web + mobile.",
+      },
+      {
+        id: 'pn-feat-planner',
+        icon: 'study-plan',
+        headline: 'Adaptive PN study planner',
+        description:
+          "Built around the PN test plan's category weights. Tell us your exam date and weekly hours; we lay it out and re-pace as the dashboard data lands.",
+      },
+      {
+        id: 'pn-feat-mobile',
+        icon: 'mobile',
+        headline: 'Mobile + web, in sync',
+        description:
+          "Drill on your phone during clinical breaks, review rationales at home. iOS, Android, and web stay synced.",
       },
     ],
   },
   whoFor: {
-    eyebrow: 'Who NurseAce PN is for',
-    headline: 'Four kinds of NCLEX-PN candidates.',
-    headlineAccent: 'Pick yours.',
+    eyebrow: 'Who is this for?',
+    headline: 'Is NCLEX-PN prep right for me?',
     subline:
-      "PN prep is not RN prep on a discount — the test plan, scope, and content emphasis are different. So is the candidate.",
+      "Four common PN candidate types. PN prep is not RN prep on a discount — the test plan, scope, and content emphasis are different. So is the candidate.",
     personas: [
       {
         id: 'pn-persona-lpn',

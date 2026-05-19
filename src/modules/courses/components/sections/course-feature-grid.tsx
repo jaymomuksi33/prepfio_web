@@ -11,6 +11,9 @@ import {
   Smartphone,
   CalendarClock,
   FileCheck2,
+  Library,
+  NotebookPen,
+  ScanEye,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type {
@@ -31,6 +34,9 @@ const ICONS: Record<CourseFeatureIcon, LucideIcon> = {
   mobile: Smartphone,
   'study-plan': CalendarClock,
   'exit-exam': FileCheck2,
+  flashcards: Library,
+  notebook: NotebookPen,
+  rationales: ScanEye,
 };
 
 interface CourseFeatureGridProps {

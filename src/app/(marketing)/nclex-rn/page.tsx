@@ -3,20 +3,24 @@ import type { Metadata } from 'next';
 import { fetchCourseBySlug } from '@/modules/courses/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { CourseHero } from '@/modules/courses/components/sections/course-hero';
+import { CourseHeroPortrait } from '@/modules/courses/components/sections/course-hero-portrait';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
 import { CourseVideoEmbed } from '@/modules/courses/components/sections/course-video-embed';
-import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
-import { CourseScorePredictor } from '@/modules/courses/components/sections/course-score-predictor';
 import { CourseWhoFor } from '@/modules/courses/components/sections/course-who-for';
 import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-feature-grid';
+import { CourseWhyChoose } from '@/modules/courses/components/sections/course-why-choose';
+import { CourseHowItWorks } from '@/modules/courses/components/sections/course-how-it-works';
+import { CourseSelfPacedAdvantage } from '@/modules/courses/components/sections/course-self-paced-advantage';
+import { CourseAuthorship } from '@/modules/courses/components/sections/course-authorship';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
 import { CourseInstructorProfiles } from '@/modules/courses/components/sections/course-instructor-profiles';
 import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/sections/course-before-after-case-studies';
+import { CourseTestimonials } from '@/modules/courses/components/sections/course-testimonials';
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
 import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed';
-import { SampleQuestion } from '@/modules/exams/components/sections/sample-question';
+import { FinalCta } from '@/modules/landing/components/sections/final-cta';
 
 const SLUG = 'nclex-rn' as const;
 const PATH = '/nclex-rn';
@@ -37,7 +41,18 @@ export default async function NclexRnPage() {
 
   return (
     <>
-      <CourseHero hero={course.hero} statsStrip={course.statsStrip} guarantee={course.guarantee} />
+      <CourseHero
+        hero={course.hero}
+        statsStrip={course.statsStrip}
+        visualSlot={
+          <CourseHeroPortrait
+            src="/images/exams/teas.png"
+            alt="A NurseAce student practicing on the NCLEX-RN question bank"
+            stat={{ value: '3,400', label: 'NGN-aligned questions' }}
+            badge="2026 NGN"
+          />
+        }
+      />
       <CourseSocialProofBar proof={course.socialProof} />
       <ExamPassFeed
         events={[
@@ -54,36 +69,88 @@ export default async function NclexRnPage() {
           title={course.title}
         />
       ) : null}
-      <section className="section">
-        <div className="container max-w-5xl">
-          <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
-        </div>
-      </section>
+      <CourseWhyChoose
+        headline={
+          <>
+            Why prepare for <span className="display-accent">NCLEX-RN</span>{' '}
+            with us?
+          </>
+        }
+        subline="Four reasons our top-scoring students said mattered most — outcomes, not features."
+        benefits={[
+          {
+            id: 'rn-why-pass',
+            icon: 'target',
+            outcome: 'Walk in test day knowing what’s coming',
+            explainer:
+              "Practice on NGN items written by US-licensed RNs to the April 2026 NCSBN test plan. No surprise item types, no unfamiliar interface.",
+          },
+          {
+            id: 'rn-why-time',
+            icon: 'clock',
+            outcome: 'Cut prep time from 10 weeks to 6',
+            explainer:
+              "The adaptive planner pulls you toward your weakest categories first. Most students sit NCLEX confident in 6 focused weeks.",
+          },
+          {
+            id: 'rn-why-authors',
+            icon: 'shield',
+            outcome: 'Written by nurses who have sat the exam',
+            explainer:
+              '32 US-licensed RN + NP authors, every question reviewed by a second clinician and an educator. No content farm, no AI generator, no test-prep generalists.',
+          },
+          {
+            id: 'rn-why-confidence',
+            icon: 'brain',
+            outcome: 'Stop guessing, see your pass probability',
+            explainer:
+              "Every readiness assessment outputs a Low → Very High score. 92% of Yellow or Green scorers pass first try.",
+          },
+        ]}
+      />
+      <CourseHowItWorks
+        headline={
+          <>
+            Get started in <span className="display-accent">3 steps</span>
+          </>
+        }
+        subline="From signup to your first practice question in under 60 seconds — no gated onboarding, no scheduling calls."
+        steps={[
+          {
+            id: 'rn-step-1',
+            title: 'Take the free practice test',
+            description:
+              'Email + exam date. 50 real NGN-aligned questions. We score you against the actual NCLEX-RN test plan in minutes.',
+            meta: 'Takes 60 seconds · no credit card',
+          },
+          {
+            id: 'rn-step-2',
+            title: 'Get matched to a plan',
+            description:
+              'Your diagnostic score routes you to the plan most likely to get you a 75-question pass. Upgrade only if you want to.',
+            meta: 'Personalised match in seconds',
+          },
+          {
+            id: 'rn-step-3',
+            title: 'Drill the right questions, daily',
+            description:
+              'Adaptive planner picks the next 30 questions based on your weak categories. Spaced-repetition flashcards seal what you miss.',
+            meta: 'Median student passes in 6 weeks',
+          },
+        ]}
+      />
       {course.whoFor ? <CourseWhoFor whoFor={course.whoFor} /> : null}
       {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
-      {course.scorePredictor ? (
-        <CourseScorePredictor
-          config={course.scorePredictor}
-          tiers={course.pricingTiers}
-        />
-      ) : null}
-      <CoursePricingTiers tiers={course.pricingTiers} guarantee={course.guarantee} />
+      <CourseSelfPacedAdvantage />
+      <CoursePricingTiers tiers={course.pricingTiers} />
       <CourseComparisonTable tiers={course.pricingTiers} rows={course.comparisonRows} />
-      <SampleQuestion
-        examCode="NCLEX-RN"
-        category="Reduction of Risk Potential"
-        itemType="Extended Multiple Response (NGN)"
-        headline="Try a real NGN item."
-        subline="One of 750+ NGN-format items in the NurseAce bank. Same item style, same rationale depth."
-        stem="The nurse is monitoring a client 6 hours after cardiac catheterization via the right femoral artery. Which findings require immediate intervention? Select all that apply."
-        options={[
-          { text: 'Cool, pale right foot with weak pedal pulse', correct: true },
-          { text: 'Heart rate 78, regular', correct: false },
-          { text: '3 cm expanding hematoma at insertion site', correct: true },
-          { text: 'BP 110/72 mmHg', correct: false },
-          { text: 'Numbness in the right leg with decreased capillary refill', correct: true },
+      <CourseAuthorship
+        stats={[
+          { value: '32', label: 'US-licensed RN + NP authors' },
+          { value: '4-step', label: 'review on every question' },
+          { value: '100%', label: 'aligned to April 2026 NCSBN plan' },
+          { value: 'Quarterly', label: 'refresh — no stale items' },
         ]}
-        rationale="After femoral catheterization, the priority is detecting bleeding and vascular compromise. A cool, pale foot with weak pulse points to acute limb ischemia. An expanding hematoma signals active bleeding at the access site. Numbness with decreased capillary refill confirms perfusion is impaired. HR 78 and BP 110/72 fall within normal ranges and do not require immediate intervention."
       />
       <CourseInstructorProfiles
         instructors={course.instructors}
@@ -92,19 +159,83 @@ export default async function NclexRnPage() {
       />
       <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
 
+      <CourseTestimonials
+        eyebrow="Reviews · 4.9 ★ across 3,200+ ratings"
+        headline={
+          <>
+            What our <span className="display-accent">students</span> say
+          </>
+        }
+        subline="Real NurseAce students. Real outcomes. Don’t take our word for it — take theirs."
+        testimonials={[
+          {
+            id: 'rn-tst-1',
+            name: 'Amina O.',
+            role: 'RN, Houston, TX',
+            outcome: 'Passed NCLEX-RN in 75 questions',
+            rating: 5,
+            quote:
+              "Three weeks of daily 30-question drills and the readiness assessment told me I was Green. Walked into Pearson and passed in 75 — exactly what the Predictor said.",
+          },
+          {
+            id: 'rn-tst-2',
+            name: 'Marcus L.',
+            role: 'BSN, Phoenix, AZ',
+            outcome: 'Passed first try, new-grad job intact',
+            rating: 5,
+            quote:
+              "I had a contingent offer at a Level-1 trauma center. The Sure PASS coaching session changed how I read NGN cases. Now I'm orienting in the ER.",
+          },
+          {
+            id: 'rn-tst-3',
+            name: 'Priya K.',
+            role: 'IEN — RN, Boston, MA',
+            outcome: 'NCLEX-RN passed on first US attempt',
+            rating: 5,
+            quote:
+              "I trained in Mumbai and the delegation and HIPAA scope was a total shift for me. The rationales spelled out the why every single time. That alone got me past first try.",
+          },
+          {
+            id: 'rn-tst-4',
+            name: 'Grace W.',
+            role: 'RN, Atlanta, GA',
+            outcome: 'Passed in 82 questions, 5-week prep',
+            rating: 5,
+            quote:
+              "I worked two retail shifts a week through prep and the mobile app saved me. I drilled on my phone during breaks. The flashcards put the hard-to-remember labs on rotation automatically.",
+          },
+          {
+            id: 'rn-tst-5',
+            name: 'Tasha B.',
+            role: 'RN, Cleveland, OH',
+            outcome: 'Retaker — passed in 75 on second try',
+            rating: 5,
+            quote:
+              "I failed once with another provider. Switched to Intense PREP, did the daily check-ins for six weeks, passed in 75. The coach diagnosis was: I was overthinking SATA items. They fixed that.",
+          },
+          {
+            id: 'rn-tst-6',
+            name: 'Carlos D.',
+            role: 'BSN, Miami, FL',
+            outcome: 'Sure PASS — passed in 85',
+            rating: 5,
+            quote:
+              'The two 1-on-1 sessions on Sure PASS rebuilt how I read NGN questions. I went from second-guessing every SATA item to picking the right options on the first read.',
+          },
+        ]}
+      />
+
       <section className="section section-tint">
         <div className="container max-w-5xl">
           <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-center">
             <div className="space-y-4">
-              <span className="eyebrow">Pass-first ROI</span>
-              <h2 className="display-h2">
-                Pass first try.{' '}
-                <span className="display-accent">Save $5,800 and 90 days.</span>
-              </h2>
+              <span className="eyebrow">Cost of failing</span>
+              <h2 className="display-h2">What does a retake cost?</h2>
               <p className="lead">
-                Failing NCLEX-RN doesn&apos;t just cost the retake fee. It costs months of
-                lost wages, a possible rescinded job offer, and the emotional tax of
-                doing this twice. The math compounds.
+                About $5,800 and 90 days. Failing NCLEX-RN doesn&apos;t just cost
+                the retake fee — it costs months of lost wages, a possible
+                rescinded job offer, and the emotional tax of doing this
+                twice. The math compounds.
               </p>
             </div>
             <ul className="space-y-2.5 rounded-3xl border border-border bg-card p-7 shadow-sm text-sm">
@@ -112,13 +243,14 @@ export default async function NclexRnPage() {
               <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">45–90 days</strong> — mandatory wait before you can re-sit</span></li>
               <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">~$5,400/mo</strong> — RN wages forfeited during the wait</span></li>
               <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">Job-offer revocation risk</strong> — some hires are contingent on passing</span></li>
-              <li className="flex items-start gap-2.5 pt-2 border-t border-border/60"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-success" /><span><strong className="text-foreground">Triple Pass Guarantee</strong> if you don&apos;t pass on Sure PASS</span></li>
+              <li className="flex items-start gap-2.5 pt-2 border-t border-border/60"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-success" /><span><strong className="text-foreground">Pass first try</strong> and skip every line above</span></li>
             </ul>
           </div>
         </div>
       </section>
 
       <CourseFaq items={course.faq} />
+      <FinalCta />
       <CoursePageEphemera
         course={course}
         path={PATH}

@@ -1,9 +1,13 @@
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Check } from 'lucide-react';
 import { cn } from '@/modules/core/lib/cn';
 import type { CourseGuarantee } from '@/modules/courses/types';
 
 interface CourseGuaranteeBadgeProps {
-  guarantee: CourseGuarantee;
+  /**
+   * Optional guarantee data. When omitted (e.g. courses with no
+   * pass/refund commitments) the badge renders nothing.
+   */
+  guarantee?: CourseGuarantee;
   placement?: 'hero' | 'pricing';
   className?: string;
 }
@@ -13,6 +17,7 @@ export function CourseGuaranteeBadge({
   placement = 'pricing',
   className,
 }: CourseGuaranteeBadgeProps) {
+  if (!guarantee) return null;
   if (placement === 'hero') {
     return (
       <div
@@ -66,6 +71,31 @@ export function CourseGuaranteeBadge({
               </li>
             ))}
           </ul>
+          {guarantee.eligibility && guarantee.eligibility.length > 0 ? (
+            <details className="group rounded-2xl border border-success/20 bg-card/60 open:bg-card/80">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 font-mono text-[0.65rem] uppercase tracking-widest text-success">
+                <span>How to qualify · 4 conditions</span>
+                <span
+                  aria-hidden
+                  className="text-success/70 transition-transform group-open:rotate-180"
+                >
+                  ▾
+                </span>
+              </summary>
+              <ul className="space-y-2 px-4 pb-4 text-sm text-foreground">
+                {guarantee.eligibility.map((e) => (
+                  <li key={e} className="flex items-start gap-2">
+                    <Check
+                      size={14}
+                      className="mt-0.5 shrink-0 text-success"
+                      aria-hidden="true"
+                    />
+                    <span>{e}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
         </div>
       </div>
     </section>

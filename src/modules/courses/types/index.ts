@@ -52,8 +52,18 @@ export interface CourseStat {
   readonly emphasis?: boolean;
 }
 
+export interface CourseHeroFreeTrialOffer {
+  readonly headline: string;
+  readonly sublabel: string;
+}
+
 export interface CourseHero {
-  readonly eyebrow: string;
+  /**
+   * Optional small label rendered above the H1. Omit when the H1 is strong
+   * enough on its own — eyebrows that just repeat the exam name waste prime
+   * above-the-fold space.
+   */
+  readonly eyebrow?: string;
   readonly h1: string;
   readonly h1Accent?: string;
   readonly credibilitySubline: string;
@@ -67,6 +77,12 @@ export interface CourseHero {
    * duplicating it (e.g. "April 2026 NCSBN test plan", "Every NGN item type").
    */
   readonly badges?: readonly string[];
+  /**
+   * Quantified free-trial offer rendered directly under the primary CTA — the
+   * conversion-blueprint mandate that the "free" promise be specific (how many
+   * questions, how many days, what's required). When absent, no chip renders.
+   */
+  readonly freeTrialOffer?: CourseHeroFreeTrialOffer;
 }
 
 export interface CourseSocialProofQuote {
@@ -87,6 +103,14 @@ export interface CourseGuarantee {
   readonly badgeText: string;
   readonly headline: string;
   readonly bullets: readonly string[];
+  /**
+   * Optional plain-English qualifying conditions that, when met, redeem the
+   * guarantee. Specificity is the trust signal — vague guarantees ("if you
+   * fail, contact us") perform worse than tight, falsifiable conditions.
+   * Rendered as a separate "How to qualify" checklist below the guarantee
+   * headline on pricing-placement renders.
+   */
+  readonly eligibility?: readonly string[];
 }
 
 export interface CoursePriceCell {
@@ -256,25 +280,6 @@ export interface CourseCareerRoi {
   readonly bullets: readonly string[];
 }
 
-export interface CourseScorePredictorOption {
-  readonly value: string;
-  readonly label: string;
-  readonly recommendedTierId?: string;
-}
-
-export interface CourseScorePredictorQuestion {
-  readonly id: string;
-  readonly prompt: string;
-  readonly options: readonly CourseScorePredictorOption[];
-}
-
-export interface CourseScorePredictorConfig {
-  readonly headline: string;
-  readonly subline: string;
-  readonly questions: readonly CourseScorePredictorQuestion[];
-  readonly defaultRecommendation: string;
-}
-
 export type CourseWhoForIcon =
   | 'graduate'
   | 'repeat'
@@ -314,7 +319,10 @@ export type CourseFeatureIcon =
   | 'predictor'
   | 'mobile'
   | 'study-plan'
-  | 'exit-exam';
+  | 'exit-exam'
+  | 'flashcards'
+  | 'notebook'
+  | 'rationales';
 
 export interface CourseFeature {
   readonly id: string;
@@ -345,7 +353,13 @@ export interface Course {
   readonly hero: CourseHero;
   readonly statsStrip: readonly CourseStat[];
   readonly socialProof: CourseSocialProof;
-  readonly guarantee: CourseGuarantee;
+  /**
+   * Optional refund / pass-guarantee terms. When set, the page may render the
+   * `CourseGuaranteeBadge` and pass it to `CoursePricingTiers`. When omitted,
+   * those sections render nothing — used by courses that don't make
+   * pass-guarantee commitments.
+   */
+  readonly guarantee?: CourseGuarantee;
   readonly pricingTiers: readonly CoursePricingTier[];
   readonly comparisonRows: readonly CourseComparisonRow[];
   readonly faq: readonly CourseFaqItem[];
@@ -363,7 +377,6 @@ export interface Course {
   readonly boardComparator?: CourseBoardComparator;
   readonly employerReimbursement?: CourseEmployerReimbursement;
   readonly careerRoi?: CourseCareerRoi;
-  readonly scorePredictor?: CourseScorePredictorConfig;
   readonly whoFor?: CourseWhoFor;
   readonly featureGrid?: CourseFeatureGrid;
 }

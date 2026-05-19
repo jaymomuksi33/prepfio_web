@@ -59,7 +59,9 @@ export default async function CoursesIndexPage() {
                     className="group flex h-full flex-col gap-5 rounded-3xl border border-border bg-card p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md"
                   >
                     <div className="flex items-center gap-2">
-                      <CourseBadge variant="neutral">{c.hero.eyebrow.split(' · ')[0]}</CourseBadge>
+                      <CourseBadge variant="neutral">
+                        {c.hero.eyebrow ? c.hero.eyebrow.split(' · ')[0] : c.title.split(' ')[0]}
+                      </CourseBadge>
                       {c.statsStrip[0]?.emphasis ? (
                         <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
                           {c.statsStrip[0].value} {c.statsStrip[0].label}
