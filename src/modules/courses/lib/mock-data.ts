@@ -1014,16 +1014,17 @@ const NCLEX_RN: Course = {
   color: 'cyan',
   hero: {
     eyebrow: 'NCLEX-RN · 2026 NGN-aligned',
+    badges: ['April 2026 NCSBN test plan', 'Every NGN item type covered'],
     h1: 'Pass NCLEX-RN on your first try.',
     h1Accent: 'Or we refund, extend, AND coach.',
     credibilitySubline:
-      "99% Sure PASS first-time pass rate. 3,400+ NGN-aligned questions. The only program with a triple guarantee.",
+      "99% Sure PASS first-time pass rate. 3,400 questions covering every NGN item type — bowtie, matrix, cloze, trend, and the case-study cluster. The only program with a triple guarantee.",
     primaryCta: { label: 'Start free practice test', action: 'signup-modal' },
     secondaryCta: { label: 'See pricing', action: 'href', href: '#pricing' },
   },
   statsStrip: [
     { value: '99%', label: 'Sure PASS pass rate', emphasis: true },
-    { value: '3,400+', label: 'NGN-aligned questions' },
+    { value: '3,400', label: 'Questions · every NGN type' },
     { value: '110+ hrs', label: 'Video library' },
     { value: '47,200+', label: 'Students passed' },
   ],
@@ -1326,16 +1327,17 @@ const NCLEX_PN: Course = {
   color: 'sky',
   hero: {
     eyebrow: 'NCLEX-PN · For LPN / LVN candidates',
+    badges: ['Built to the PN test plan', 'Every NGN item type covered'],
     h1: 'Pass NCLEX-PN.',
     h1Accent: 'Without paying for content you don’t need.',
     credibilitySubline:
-      "98% Sure PASS first-time pass rate. 1,800 PN-specific questions — not RN content recycled. Plans start at $29.",
+      "98% Sure PASS first-time pass rate. 1,800 PN-specific questions written to the NCSBN PN test plan — not RN content recycled. Plans start at $29.",
     primaryCta: { label: 'Start free practice test', action: 'signup-modal' },
     secondaryCta: { label: 'See pricing', action: 'href', href: '#pricing' },
   },
   statsStrip: [
     { value: '98%', label: 'Sure PASS pass rate', emphasis: true },
-    { value: '1,800', label: 'PN-specific questions' },
+    { value: '1,800', label: 'PN questions · every NGN type' },
     { value: '70+ hrs', label: 'PN-focused video' },
     { value: '8,400+', label: 'PN students' },
   ],

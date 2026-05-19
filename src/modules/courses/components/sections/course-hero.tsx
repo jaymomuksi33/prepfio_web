@@ -34,6 +34,20 @@ export function CourseHero({
         <div className="animate-in-up space-y-7">
           <span className="eyebrow">{hero.eyebrow}</span>
 
+          {hero.badges && hero.badges.length > 0 ? (
+            <ul className="-mt-3 flex flex-wrap gap-2" aria-label="Credibility badges">
+              {hero.badges.map((b) => (
+                <li
+                  key={b}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft/40 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-accent"
+                >
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
           <h1 className="display-h1 max-w-[18ch]">
             {hero.h1}
             {hero.h1Accent ? (

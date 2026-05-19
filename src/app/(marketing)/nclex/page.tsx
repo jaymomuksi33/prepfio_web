@@ -79,6 +79,20 @@ export default async function NclexHubPage() {
       <section className="section section-deep">
         <div className="container max-w-5xl space-y-7 text-center">
           <span className="eyebrow">NCLEX-RN · NCLEX-PN</span>
+          <ul
+            className="flex flex-wrap justify-center gap-2"
+            aria-label="Credibility badges"
+          >
+            {['April 2026 NCSBN test plan', 'Every NGN item type covered', 'Triple Pass Guarantee'].map((b) => (
+              <li
+                key={b}
+                className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft/40 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-accent"
+              >
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                {b}
+              </li>
+            ))}
+          </ul>
           <h1 className="display-h1 mx-auto max-w-3xl">
             Pick your NCLEX prep.{' '}
             <span className="display-accent">RN or PN — same Triple Pass Guarantee.</span>

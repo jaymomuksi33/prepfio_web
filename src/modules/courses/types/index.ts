@@ -61,6 +61,12 @@ export interface CourseHero {
   readonly secondaryCta: CourseCta;
   readonly heroVideoUrl?: string;
   readonly heroVideoPoster?: string;
+  /**
+   * Optional chip-style credibility badges rendered between the eyebrow and
+   * the H1. Use 1–3 short factual claims that strengthen the eyebrow without
+   * duplicating it (e.g. "April 2026 NCSBN test plan", "Every NGN item type").
+   */
+  readonly badges?: readonly string[];
 }
 
 export interface CourseSocialProofQuote {

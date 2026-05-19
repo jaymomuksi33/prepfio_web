@@ -72,7 +72,11 @@ export default async function NclexPnPage() {
         ]}
         rationale="Active pulmonary TB requires airborne precautions: negative-pressure single room, door closed, and N95 respirator for any staff or visitor entering. A regular surgical mask is NOT adequate against airborne pathogens — visitors also require an N95 or fit-tested equivalent. Isoniazid + rifampin (part of the RIPE protocol) is standard first-line treatment."
       />
-      <CourseInstructorProfiles instructors={course.instructors} />
+      <CourseInstructorProfiles
+        instructors={course.instructors}
+        headline="Taught by PN-experienced nurses."
+        subline="Long-term, sub-acute, and supervised-care clinicians — the scope the PN test plan actually emphasizes. Every author is US-licensed."
+      />
       <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
       <CourseFaq items={course.faq} />
       <CoursePageEphemera

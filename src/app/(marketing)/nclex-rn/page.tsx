@@ -83,7 +83,11 @@ export default async function NclexRnPage() {
         ]}
         rationale="After femoral catheterization, the priority is detecting bleeding and vascular compromise. A cool, pale foot with weak pulse points to acute limb ischemia. An expanding hematoma signals active bleeding at the access site. Numbness with decreased capillary refill confirms perfusion is impaired. HR 78 and BP 110/72 fall within normal ranges and do not require immediate intervention."
       />
-      <CourseInstructorProfiles instructors={course.instructors} />
+      <CourseInstructorProfiles
+        instructors={course.instructors}
+        headline="Taught by US-licensed RNs, NPs, and DNP-credentialed educators."
+        subline="Every question and rationale is authored by a board-certified clinician who has sat (and passed) NCLEX-RN — not a test-prep generalist."
+      />
       <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
       <CourseFaq items={course.faq} />
       <CoursePageEphemera
