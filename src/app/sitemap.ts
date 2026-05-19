@@ -12,24 +12,21 @@ const STATIC_PATHS = [
   '/blog',
   '/privacy',
   '/terms',
-  '/nursing-school',
 ] as const;
 
-const EXAM_PATHS = [
-  '/exams',
-  '/exams/nclex',
-  '/exams/nclex/rn',
-  '/exams/nclex/pn',
-  '/exams/teas',
-  '/exams/hesi',
-  '/exams/hesi/a2',
-  '/exams/hesi/exit',
-  '/exams/fnp',
-  '/exams/fnp/aanp',
-  '/exams/fnp/ancc',
-  '/exams/agnp',
-  '/exams/pmhnp',
-  '/exams/ccrn',
+const COURSE_PATHS = [
+  '/courses',
+  '/pre-nursing',
+  '/pre-nursing/teas-7',
+  '/pre-nursing/hesi-a2',
+  '/nursing-school',
+  '/nclex-rn',
+  '/nclex-pn',
+  '/nurse-practitioner',
+  '/nurse-practitioner/fnp',
+  '/nurse-practitioner/agnp',
+  '/nurse-practitioner/pmhnp',
+  '/ccrn',
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -43,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: path === '/' ? 1 : 0.7,
     })),
-    ...EXAM_PATHS.map((path) => ({
+    ...COURSE_PATHS.map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,

@@ -13,11 +13,10 @@ import {
 } from '@/modules/core/components/ui/navigation-menu';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
-import { ExamsMegaPanel } from './exams-mega-panel';
+import { CoursesMegaPanel } from './courses-mega-panel';
 import { cn } from '@/modules/core/lib/cn';
 
 const FLAT_LINKS: readonly { label: string; href: string }[] = [
-  { label: 'Nursing School', href: '/nursing-school' },
   { label: 'For schools', href: '/for-schools' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
@@ -51,9 +50,9 @@ export function HeaderNav() {
       <NavigationMenu className="hidden md:flex">
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Exams</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Courses</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ExamsMegaPanel variant="desktop" />
+              <CoursesMegaPanel variant="desktop" />
             </NavigationMenuContent>
           </NavigationMenuItem>
           {FLAT_LINKS.map((l) => (
@@ -105,14 +104,11 @@ export function HeaderNav() {
             </button>
           </div>
           <div className="flex-1 overflow-y-auto py-4">
-            <p className="px-6 pb-2 font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-              Exams
-            </p>
-            <ExamsMegaPanel
+            <CoursesMegaPanel
               variant="mobile"
               onLinkClick={() => setMobileOpen(false)}
             />
-            <div className="mt-4 border-t border-border px-4 pt-5">
+            <div className="mt-2 border-t border-border px-4 pt-5">
               <p className="px-2 pb-2 font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
                 More
               </p>

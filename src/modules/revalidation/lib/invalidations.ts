@@ -47,7 +47,7 @@ const PATHS_PER_COLLECTION: Record<Collection, readonly string[]> = {
   stats: ['/'],
   posts: ['/blog'],
   globals: ['/'],
-  courses: ['/', '/exams'],
+  courses: ['/', '/courses'],
 };
 
 function coursePathsFor(slug: string): readonly string[] {

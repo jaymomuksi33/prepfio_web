@@ -2,10 +2,10 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { fetchCourseBySlug } from '@/modules/courses/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
-import { ExamHero } from '@/modules/exams/components/sections/exam-hero';
-import { ExamFacts } from '@/modules/exams/components/sections/exam-facts';
+import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
 import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
+import { CourseAanpVsAncc } from '@/modules/courses/components/sections/course-aanp-vs-ancc';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
 import { CourseInstructorProfiles } from '@/modules/courses/components/sections/course-instructor-profiles';
@@ -13,42 +13,35 @@ import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/secti
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
 
-const COURSE_SLUG = 'fnp' as const;
-const PATH = '/exams/fnp/aanp';
+const SLUG = 'agnp' as const;
+const PATH = '/nurse-practitioner/agnp';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'AANP FNP-C — Family Nurse Practitioner Boards',
-  description:
-    'AANP FNP-C explained: 100% clinical scenarios, format, blueprint, and prep.',
-  path: PATH,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const course = await fetchCourseBySlug(SLUG);
+  if (!course) return {};
+  return buildMetadata({
+    title: course.title,
+    description: course.metaDescription,
+    path: PATH,
+  });
+}
 
-export default async function FnpAanpExamPage() {
-  const course = await fetchCourseBySlug(COURSE_SLUG);
+export default async function AgnpPage() {
+  const course = await fetchCourseBySlug(SLUG);
   if (!course) notFound();
 
   return (
     <>
-      <ExamHero
-        eyebrow="AANP · FNP-C"
-        h1="100% clinical."
-        h1Accent="Zero theory."
-        lead="The AANP FNP-C is the all-clinical board for Family Nurse Practitioners. No theory questions, no policy, no research methods — every item is a clinical scenario. If you think in patients, AANP is yours."
-      />
-      <ExamFacts
-        facts={[
-          { label: 'Items', value: '150 (135 scored)' },
-          { label: 'Time', value: '3 hours' },
-          { label: 'Focus', value: '100% clinical' },
-          { label: 'Pass rate', value: '~85% recent cycle' },
-        ]}
-      />
+      <CourseHero hero={course.hero} statsStrip={course.statsStrip} guarantee={course.guarantee} />
       <CourseSocialProofBar proof={course.socialProof} />
       <section className="section">
         <div className="container max-w-5xl">
           <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
         </div>
       </section>
+      {course.boardComparator ? (
+        <CourseAanpVsAncc comparator={course.boardComparator} />
+      ) : null}
       <CoursePricingTiers tiers={course.pricingTiers} guarantee={course.guarantee} />
       <CourseComparisonTable tiers={course.pricingTiers} rows={course.comparisonRows} />
       <CourseInstructorProfiles instructors={course.instructors} />
@@ -58,9 +51,9 @@ export default async function FnpAanpExamPage() {
         course={course}
         path={PATH}
         breadcrumbs={[
-          { name: 'Exams', path: '/exams' },
-          { name: 'FNP', path: '/exams/fnp' },
-          { name: 'AANP', path: PATH },
+          { name: 'Courses', path: '/courses' },
+          { name: 'Nurse Practitioner', path: '/nurse-practitioner' },
+          { name: 'AGNP', path: PATH },
         ]}
       />
     </>

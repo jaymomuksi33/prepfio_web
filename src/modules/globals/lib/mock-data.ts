@@ -8,7 +8,7 @@ export const MOCK_GLOBALS: SiteGlobals = {
     contactEmail: 'hello@nurseace.com',
   },
   nav: [
-    { label: 'Exams', href: '/exams' },
+    { label: 'Courses', href: '/courses' },
     { label: 'Nursing School', href: '/nursing-school' },
     { label: 'For schools', href: '/for-schools' },
     { label: 'Pricing', href: '/pricing' },
@@ -35,25 +35,23 @@ export const MOCK_GLOBALS: SiteGlobals = {
       'The study partner built for US nursing students preparing for TEAS, HESI, NCLEX, exit exams, and NP boards.',
     columns: [
       {
-        title: 'Exams',
+        title: 'Courses',
         links: [
-          { label: 'NCLEX-RN', href: '/exams/nclex/rn' },
-          { label: 'NCLEX-PN', href: '/exams/nclex/pn' },
-          { label: 'TEAS 7', href: '/exams/teas' },
-          { label: 'HESI A2', href: '/exams/hesi/a2' },
-          { label: 'HESI Exit', href: '/exams/hesi/exit' },
-          { label: 'CCRN', href: '/exams/ccrn' },
-          { label: 'All exams', href: '/exams' },
+          { label: 'NCLEX-RN', href: '/nclex-rn' },
+          { label: 'NCLEX-PN', href: '/nclex-pn' },
+          { label: 'TEAS 7', href: '/pre-nursing/teas-7' },
+          { label: 'HESI A2', href: '/pre-nursing/hesi-a2' },
+          { label: 'CCRN', href: '/ccrn' },
+          { label: 'All courses', href: '/courses' },
         ],
       },
       {
-        title: 'NP Boards',
+        title: 'Nurse Practitioner',
         links: [
-          { label: 'FNP — AANP', href: '/exams/fnp/aanp' },
-          { label: 'FNP — ANCC', href: '/exams/fnp/ancc' },
-          { label: 'AGNP', href: '/exams/agnp' },
-          { label: 'PMHNP', href: '/exams/pmhnp' },
-          { label: 'FNP hub', href: '/exams/fnp' },
+          { label: 'NP hub', href: '/nurse-practitioner' },
+          { label: 'FNP', href: '/nurse-practitioner/fnp' },
+          { label: 'AGNP', href: '/nurse-practitioner/agnp' },
+          { label: 'PMHNP', href: '/nurse-practitioner/pmhnp' },
         ],
       },
       {

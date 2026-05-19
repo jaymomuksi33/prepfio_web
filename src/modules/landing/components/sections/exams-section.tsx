@@ -46,6 +46,14 @@ const GOVERNING_BODY: Record<string, string> = {
   CCRN: 'AACN · Critical Care',
 };
 
+const COURSE_HREF_BY_SLUG: Record<string, string> = {
+  nclex: '/nclex-rn',
+  teas: '/pre-nursing/teas-7',
+  hesi: '/pre-nursing/hesi-a2',
+  fnp: '/nurse-practitioner/fnp',
+  ccrn: '/ccrn',
+};
+
 export function ExamsSection({ exams }: ExamsSectionProps) {
   return (
     <section id="exams" className="section">
@@ -98,7 +106,7 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
                       <ArrowRight size={14} />
                     </SignupTrigger>
                     <Button size="sm" variant="link" asChild>
-                      <Link href={`/exams/${ex.slug}`}>See full curriculum →</Link>
+                      <Link href={COURSE_HREF_BY_SLUG[ex.slug] ?? '/courses'}>See full curriculum →</Link>
                     </Button>
                   </div>
                 </div>

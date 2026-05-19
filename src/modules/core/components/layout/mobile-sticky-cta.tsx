@@ -6,20 +6,23 @@ import { Button } from '@/modules/core/components/ui/button';
 import { useSignupModal } from '@/modules/landing/components/signup-modal/signup-modal-context';
 
 /**
- * Routes that render their own responsive sticky CTA bar
- * (`course-sticky-cta-bar.tsx`) suppress the global mobile CTA
- * to avoid double-stacking. Leaf exam pages with ported pricing
- * tiers + guarantee fall into this category once their content is
- * rich enough to bring its own CTA.
+ * Course routes render their own responsive sticky CTA bar
+ * (`course-sticky-cta-bar.tsx`), so suppress the global mobile CTA
+ * on those routes to avoid double-stacking.
  */
-const RICH_CTA_ROUTE_PREFIXES = [
-  '/exams',
+const COURSE_ROUTE_PREFIXES = [
+  '/courses',
+  '/pre-nursing',
   '/nursing-school',
+  '/nclex-rn',
+  '/nclex-pn',
+  '/nurse-practitioner',
+  '/ccrn',
 ] as const;
 
-function hasRichCta(pathname: string | null): boolean {
+function isCourseRoute(pathname: string | null): boolean {
   if (!pathname) return false;
-  return RICH_CTA_ROUTE_PREFIXES.some(
+  return COURSE_ROUTE_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
   );
 }
@@ -28,7 +31,7 @@ export function MobileStickyCTA() {
   const { openModal } = useSignupModal();
   const pathname = usePathname();
 
-  if (hasRichCta(pathname)) return null;
+  if (isCourseRoute(pathname)) return null;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center p-3 md:hidden">

@@ -58,6 +58,25 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+
+  async redirects() {
+    return [
+      { source: '/exams', destination: '/courses', permanent: true },
+      { source: '/exams/nclex', destination: '/nclex-rn', permanent: true },
+      { source: '/exams/nclex/rn', destination: '/nclex-rn', permanent: true },
+      { source: '/exams/nclex/pn', destination: '/nclex-pn', permanent: true },
+      { source: '/exams/teas', destination: '/pre-nursing/teas-7', permanent: true },
+      { source: '/exams/hesi', destination: '/pre-nursing', permanent: true },
+      { source: '/exams/hesi/a2', destination: '/pre-nursing/hesi-a2', permanent: true },
+      { source: '/exams/hesi/exit', destination: '/nursing-school', permanent: true },
+      { source: '/exams/ccrn', destination: '/ccrn', permanent: true },
+      { source: '/exams/fnp', destination: '/nurse-practitioner/fnp', permanent: true },
+      { source: '/exams/fnp/aanp', destination: '/nurse-practitioner/fnp', permanent: true },
+      { source: '/exams/fnp/ancc', destination: '/nurse-practitioner/fnp', permanent: true },
+      { source: '/exams/agnp', destination: '/nurse-practitioner/agnp', permanent: true },
+      { source: '/exams/pmhnp', destination: '/nurse-practitioner/pmhnp', permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
