@@ -8,6 +8,7 @@ import { CourseVideoEmbed } from '@/modules/courses/components/sections/course-v
 import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseScorePredictor } from '@/modules/courses/components/sections/course-score-predictor';
 import { CourseWhoFor } from '@/modules/courses/components/sections/course-who-for';
+import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-feature-grid';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
 import { CourseInstructorProfiles } from '@/modules/courses/components/sections/course-instructor-profiles';
@@ -59,6 +60,7 @@ export default async function NclexRnPage() {
         </div>
       </section>
       {course.whoFor ? <CourseWhoFor whoFor={course.whoFor} /> : null}
+      {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
       {course.scorePredictor ? (
         <CourseScorePredictor
           config={course.scorePredictor}
@@ -89,6 +91,33 @@ export default async function NclexRnPage() {
         subline="Every question and rationale is authored by a board-certified clinician who has sat (and passed) NCLEX-RN — not a test-prep generalist."
       />
       <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
+
+      <section className="section section-tint">
+        <div className="container max-w-5xl">
+          <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-center">
+            <div className="space-y-4">
+              <span className="eyebrow">Pass-first ROI</span>
+              <h2 className="display-h2">
+                Pass first try.{' '}
+                <span className="display-accent">Save $5,800 and 90 days.</span>
+              </h2>
+              <p className="lead">
+                Failing NCLEX-RN doesn&apos;t just cost the retake fee. It costs months of
+                lost wages, a possible rescinded job offer, and the emotional tax of
+                doing this twice. The math compounds.
+              </p>
+            </div>
+            <ul className="space-y-2.5 rounded-3xl border border-border bg-card p-7 shadow-sm text-sm">
+              <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">$400</strong> — NCSBN retake fee per attempt</span></li>
+              <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">45–90 days</strong> — mandatory wait before you can re-sit</span></li>
+              <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">~$5,400/mo</strong> — RN wages forfeited during the wait</span></li>
+              <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">Job-offer revocation risk</strong> — some hires are contingent on passing</span></li>
+              <li className="flex items-start gap-2.5 pt-2 border-t border-border/60"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-success" /><span><strong className="text-foreground">Triple Pass Guarantee</strong> if you don&apos;t pass on Sure PASS</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <CourseFaq items={course.faq} />
       <CoursePageEphemera
         course={course}

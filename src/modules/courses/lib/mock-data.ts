@@ -1217,6 +1217,78 @@ const NCLEX_RN: Course = {
     { slug: 'nurse-practitioner', title: 'Nurse Practitioner', blurb: "When you're ready for the next step." },
   ],
   exitIntent: SHARED_EXIT_INTENT,
+  featureGrid: {
+    eyebrow: "What's included",
+    headline: 'Everything you need to pass NCLEX-RN.',
+    headlineAccent: 'In one platform.',
+    subline:
+      "Each capability below ships on every paid plan unless noted. Tier choice determines depth of coaching and live support, not access to the core platform.",
+    features: [
+      {
+        id: 'rn-feat-qbank',
+        icon: 'qbank',
+        headline: '3,400 NGN-aligned questions',
+        description:
+          "Every NGN item type — bowtie, matrix, cloze, trend, drag-drop, and the full case-study cluster — written to the April 2026 NCSBN test plan.",
+      },
+      {
+        id: 'rn-feat-cat',
+        icon: 'simulator',
+        headline: 'Unlimited CAT simulator',
+        description:
+          "Practice exams that mirror the actual NCSBN computer-adaptive algorithm — adaptive difficulty, identical interface, every attempt re-randomized.",
+      },
+      {
+        id: 'rn-feat-readiness',
+        icon: 'assessment',
+        headline: 'Readiness assessments',
+        description:
+          "75-question simulations that produce a Low → Very High pass-probability score. Three is the recommended dosage before sitting your real exam.",
+      },
+      {
+        id: 'rn-feat-video',
+        icon: 'video',
+        headline: '110+ hours of HD video',
+        description:
+          "Topic-by-topic review by board-certified educators. Pharmacology, med-surg, maternal health, mental health, and full NGN walkthroughs.",
+      },
+      {
+        id: 'rn-feat-dashboard',
+        icon: 'dashboard',
+        headline: 'Performance dashboard',
+        description:
+          "Real-time strength/weakness tracking by NCSBN category. See where you're hemorrhaging time before it costs you on test day.",
+      },
+      {
+        id: 'rn-feat-predictor',
+        icon: 'predictor',
+        headline: 'Score predictor quiz',
+        description:
+          "Five-question diagnostic that matches you to the plan most likely to get you a 75-question pass. Built into the page above.",
+      },
+      {
+        id: 'rn-feat-coaching',
+        icon: 'coaching',
+        headline: '1-on-1 coaching sessions',
+        description:
+          "Two strategy sessions on Sure PASS, six on Intense PREP. Direct line to a senior educator — not a chatbot, not a forum.",
+      },
+      {
+        id: 'rn-feat-exit',
+        icon: 'exit-exam',
+        headline: 'NurseAce RN Exit Exam',
+        description:
+          "$39 standalone, free in Sure PASS and Intense PREP. 92% of students who hit Yellow or Green pass NCLEX in 75 questions.",
+      },
+      {
+        id: 'rn-feat-guarantee',
+        icon: 'guarantee',
+        headline: 'Triple Pass Guarantee',
+        description:
+          "Don't pass on Sure PASS? Get a full refund AND a 90-day extension AND a free 60-min 1-on-1. Three remedies, not one.",
+      },
+    ],
+  },
   whoFor: {
     eyebrow: 'Who NurseAce RN is for',
     headline: 'Four kinds of NCLEX-RN candidates.',
@@ -1493,6 +1565,78 @@ const NCLEX_PN: Course = {
       { attribute: 'Median time', examA: '~3 hours', examB: '~3 hours' },
       { attribute: 'Pass rate (national)', examA: '79%', examB: '86.5%' },
       { attribute: 'Recommended NurseAce plan', examA: 'Sure PASS PN', examB: 'Sure PASS RN' },
+    ],
+  },
+  featureGrid: {
+    eyebrow: "What's included",
+    headline: 'Everything you need to pass NCLEX-PN.',
+    headlineAccent: 'PN-specific. Not RN-recycled.',
+    subline:
+      "Built ground-up for the LPN/LVN scope of practice. Tier choice determines depth of coaching, not access to the core platform.",
+    features: [
+      {
+        id: 'pn-feat-qbank',
+        icon: 'qbank',
+        headline: '1,800 PN-specific questions',
+        description:
+          "Written to the NCSBN PN test plan — Coordinated Care, Safety/Infection Control, Basic Care + Comfort. Every NGN item type covered.",
+      },
+      {
+        id: 'pn-feat-cat',
+        icon: 'simulator',
+        headline: 'Unlimited PN CAT simulator',
+        description:
+          "Mirrors the actual NCSBN-PN computer-adaptive algorithm. 85–205 item range, same interface, instant pass/fail readout.",
+      },
+      {
+        id: 'pn-feat-readiness',
+        icon: 'assessment',
+        headline: 'PN readiness assessments',
+        description:
+          "85-question simulations with Low → Very High pass-probability scoring on the PN test plan, not the RN one.",
+      },
+      {
+        id: 'pn-feat-video',
+        icon: 'video',
+        headline: '70+ hours of PN video',
+        description:
+          "PN-scope clinical scenarios — long-term care, sub-acute, supervised care, and the pharmacology actually delegated to LPN/LVN.",
+      },
+      {
+        id: 'pn-feat-dashboard',
+        icon: 'dashboard',
+        headline: 'Performance dashboard',
+        description:
+          "PN-test-plan-category breakdown of strengths and weaknesses. See where you're losing time before test day.",
+      },
+      {
+        id: 'pn-feat-coaching',
+        icon: 'coaching',
+        headline: '1-on-1 coaching sessions',
+        description:
+          "Two strategy sessions included on Sure PASS PN. Direct line to a senior PN-experienced educator.",
+      },
+      {
+        id: 'pn-feat-exit',
+        icon: 'exit-exam',
+        headline: 'NurseAce PN Exit Exam',
+        description:
+          "Free in Sure PASS PN. Yellow or Green readiness score correlates with first-attempt NCLEX-PN passing in our data.",
+      },
+      {
+        id: 'pn-feat-bridge',
+        icon: 'study-plan',
+        headline: 'LPN-to-RN bridge discount',
+        description:
+          "When you complete an LPN-to-RN bridge program, your account converts to NCLEX-RN prep at 50% off. No double-paying.",
+      },
+      {
+        id: 'pn-feat-guarantee',
+        icon: 'guarantee',
+        headline: 'Triple Pass Guarantee',
+        description:
+          "Same guarantee as RN. Don't pass on Sure PASS PN? Full refund + 90-day extension + free 1-on-1 with a senior educator.",
+      },
     ],
   },
   whoFor: {

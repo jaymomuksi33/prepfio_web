@@ -6,6 +6,7 @@ import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
 import { CourseRnVsPnExplainer } from '@/modules/courses/components/sections/course-rn-vs-pn-explainer';
 import { CourseWhoFor } from '@/modules/courses/components/sections/course-who-for';
+import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-feature-grid';
 import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
@@ -46,6 +47,7 @@ export default async function NclexPnPage() {
         ]}
       />
       {course.whoFor ? <CourseWhoFor whoFor={course.whoFor} /> : null}
+      {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
       {course.examDifferentiator ? (
         <CourseRnVsPnExplainer differentiator={course.examDifferentiator} />
       ) : null}
@@ -78,6 +80,33 @@ export default async function NclexPnPage() {
         subline="Long-term, sub-acute, and supervised-care clinicians — the scope the PN test plan actually emphasizes. Every author is US-licensed."
       />
       <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
+
+      <section className="section section-tint">
+        <div className="container max-w-5xl">
+          <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-center">
+            <div className="space-y-4">
+              <span className="eyebrow">Pass-first ROI</span>
+              <h2 className="display-h2">
+                Pass first try.{' '}
+                <span className="display-accent">Save $3,200 and 90 days.</span>
+              </h2>
+              <p className="lead">
+                Failing NCLEX-PN costs the retake fee plus months of forfeited LPN/LVN
+                wages while you wait for your re-sit window. Most retakes happen because
+                of test-plan confusion, not knowledge gaps.
+              </p>
+            </div>
+            <ul className="space-y-2.5 rounded-3xl border border-border bg-card p-7 shadow-sm text-sm">
+              <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">$400</strong> — NCSBN retake fee per attempt</span></li>
+              <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">45–90 days</strong> — mandatory wait before re-sit</span></li>
+              <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">~$3,000/mo</strong> — LPN/LVN wages forfeited during the wait</span></li>
+              <li className="flex items-start gap-2.5"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span><strong className="text-foreground">RN-bridge timeline</strong> — failed PN delays your bridge eligibility</span></li>
+              <li className="flex items-start gap-2.5 pt-2 border-t border-border/60"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-success" /><span><strong className="text-foreground">Triple Pass Guarantee</strong> if you don&apos;t pass on Sure PASS PN</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <CourseFaq items={course.faq} />
       <CoursePageEphemera
         course={course}

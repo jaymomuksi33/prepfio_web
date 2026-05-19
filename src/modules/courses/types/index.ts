@@ -302,6 +302,35 @@ export interface CourseWhoFor {
   readonly personas: readonly CourseWhoForPersona[];
 }
 
+export type CourseFeatureIcon =
+  | 'qbank'
+  | 'simulator'
+  | 'assessment'
+  | 'video'
+  | 'dashboard'
+  | 'guarantee'
+  | 'coaching'
+  | 'community'
+  | 'predictor'
+  | 'mobile'
+  | 'study-plan'
+  | 'exit-exam';
+
+export interface CourseFeature {
+  readonly id: string;
+  readonly icon: CourseFeatureIcon;
+  readonly headline: string;
+  readonly description: string;
+}
+
+export interface CourseFeatureGrid {
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  readonly subline?: string;
+  readonly features: readonly CourseFeature[];
+}
+
 /* ------------------------------------------------------------------
  * Top-level Course
  * ------------------------------------------------------------------ */
@@ -336,4 +365,5 @@ export interface Course {
   readonly careerRoi?: CourseCareerRoi;
   readonly scorePredictor?: CourseScorePredictorConfig;
   readonly whoFor?: CourseWhoFor;
+  readonly featureGrid?: CourseFeatureGrid;
 }
