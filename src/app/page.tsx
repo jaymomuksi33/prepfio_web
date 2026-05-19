@@ -6,20 +6,20 @@ import { fetchAllStats } from '@/modules/stats/lib/api-client';
 import { fetchAllTestimonials } from '@/modules/testimonials/lib/api-client';
 import { fetchSiteGlobals } from '@/modules/globals/lib/api-client';
 import { Hero } from '@/modules/landing/components/sections/hero';
-import { LiveTicker } from '@/modules/landing/components/sections/live-ticker';
-import { LogosStrip } from '@/modules/landing/components/sections/logos-strip';
-import { WhyChoose } from '@/modules/landing/components/sections/why-choose';
-import { ExamsSection } from '@/modules/landing/components/sections/exams-section';
+import { CredentialStrip } from '@/modules/landing/components/sections/credential-strip';
+import { ProblemStatement } from '@/modules/landing/components/sections/problem-statement';
+import { OutcomeBenefits } from '@/modules/landing/components/sections/outcome-benefits';
 import { StepsSection } from '@/modules/landing/components/sections/steps-section';
-import { StatsSection } from '@/modules/landing/components/sections/stats-section';
+import { ExamsSection } from '@/modules/landing/components/sections/exams-section';
+import { WhyChoose } from '@/modules/landing/components/sections/why-choose';
 import { FeaturesSection } from '@/modules/landing/components/sections/features-section';
-import { PassPrediction } from '@/modules/landing/components/sections/pass-prediction';
 import { NgnShowcase } from '@/modules/landing/components/sections/ngn-showcase';
+import { PassPrediction } from '@/modules/landing/components/sections/pass-prediction';
+import { StatsSection } from '@/modules/landing/components/sections/stats-section';
 import { StudyPlanGenerator } from '@/modules/landing/components/sections/study-plan-generator';
 import { TestimonialsSection } from '@/modules/landing/components/sections/testimonials-section';
 import { PricingSection } from '@/modules/landing/components/sections/pricing-section';
 import { FaqSection } from '@/modules/landing/components/sections/faq-section';
-import { RatedStrip } from '@/modules/landing/components/sections/rated-strip';
 import { FinalCta } from '@/modules/landing/components/sections/final-cta';
 import { FaqJsonLd, OrganizationJsonLd } from '@/modules/seo/components/json-ld';
 
@@ -39,21 +39,40 @@ export default async function HomePage() {
       <OrganizationJsonLd brand={globals.brand} />
       <FaqJsonLd faqs={faqs} />
 
+      {/* Block 1 — Hero */}
       <Hero hero={globals.hero} />
-      <LiveTicker />
-      <LogosStrip />
-      <WhyChoose />
-      <ExamsSection exams={exams} />
+
+      {/* Block 2 — Consolidated trust strip (replaces LiveTicker + LogosStrip + RatedStrip) */}
+      <CredentialStrip />
+
+      {/* Block 3 — Problem statement */}
+      <ProblemStatement />
+
+      {/* Block 4 — Outcome-led benefits */}
+      <OutcomeBenefits />
+
+      {/* Block 5 — How it works */}
       <StepsSection />
-      <StatsSection stats={stats} />
+
+      {/* Block 6+7 — Exams & product depth */}
+      <ExamsSection exams={exams} />
+      <WhyChoose />
       <FeaturesSection features={features} />
-      <PassPrediction />
       <NgnShowcase />
+      <PassPrediction />
+      <StatsSection stats={stats} />
       <StudyPlanGenerator />
+
+      {/* Block 8 — Social proof */}
       <TestimonialsSection testimonials={testimonials} />
+
+      {/* Block 9 — Pricing / risk reversal */}
       <PricingSection plans={plans} />
+
+      {/* Block 10 — FAQ */}
       <FaqSection faqs={faqs} />
-      <RatedStrip />
+
+      {/* Block 11 — Final CTA */}
       <FinalCta />
     </>
   );

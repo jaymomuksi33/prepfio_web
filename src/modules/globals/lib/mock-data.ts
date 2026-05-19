@@ -8,11 +8,12 @@ export const MOCK_GLOBALS: SiteGlobals = {
     contactEmail: 'hello@nurseace.com',
   },
   nav: [
-    { label: 'Exams', href: '#exams' },
-    { label: 'Features', href: '#features' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'Results', href: '#testimonials' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'Exams', href: '/exams' },
+    { label: 'Nursing School', href: '/nursing-school' },
+    { label: 'For schools', href: '/for-schools' },
+    { label: 'Pricing', href: '/pricing' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'About', href: '/about' },
   ],
   hero: {
     eyebrow: 'Built by nurses who passed — for nurses who will',
@@ -34,40 +35,41 @@ export const MOCK_GLOBALS: SiteGlobals = {
       'The study partner built for US nursing students preparing for TEAS, HESI, NCLEX, exit exams, and NP boards.',
     columns: [
       {
-        title: 'Courses',
+        title: 'Exams',
         links: [
-          { label: 'NCLEX-RN', href: '/nclex-rn' },
-          { label: 'NCLEX-PN', href: '/nclex-pn' },
+          { label: 'NCLEX-RN', href: '/exams/nclex/rn' },
+          { label: 'NCLEX-PN', href: '/exams/nclex/pn' },
+          { label: 'TEAS 7', href: '/exams/teas' },
+          { label: 'HESI A2', href: '/exams/hesi/a2' },
+          { label: 'HESI Exit', href: '/exams/hesi/exit' },
+          { label: 'CCRN', href: '/exams/ccrn' },
+          { label: 'All exams', href: '/exams' },
+        ],
+      },
+      {
+        title: 'NP Boards',
+        links: [
+          { label: 'FNP — AANP', href: '/exams/fnp/aanp' },
+          { label: 'FNP — ANCC', href: '/exams/fnp/ancc' },
+          { label: 'AGNP', href: '/exams/agnp' },
+          { label: 'PMHNP', href: '/exams/pmhnp' },
+          { label: 'FNP hub', href: '/exams/fnp' },
+        ],
+      },
+      {
+        title: 'For students',
+        links: [
           { label: 'Nursing School', href: '/nursing-school' },
-          { label: 'CCRN', href: '/ccrn' },
-          { label: 'All courses', href: '/courses' },
-        ],
-      },
-      {
-        title: 'Pre-Nursing',
-        links: [
-          { label: 'Pre-Nursing hub', href: '/pre-nursing' },
-          { label: 'TEAS 7', href: '/pre-nursing/teas-7' },
-          { label: 'HESI A2', href: '/pre-nursing/hesi-a2' },
-        ],
-      },
-      {
-        title: 'Nurse Practitioner',
-        links: [
-          { label: 'NP hub', href: '/nurse-practitioner' },
-          { label: 'FNP', href: '/nurse-practitioner/fnp' },
-          { label: 'AGNP', href: '/nurse-practitioner/agnp' },
-          { label: 'PMHNP', href: '/nurse-practitioner/pmhnp' },
+          { label: 'Pricing', href: '/pricing' },
+          { label: 'Refund policy', href: '/refund' },
         ],
       },
       {
         title: 'Company',
         links: [
           { label: 'About', href: '/about' },
-          { label: 'Pricing', href: '/pricing' },
           { label: 'For schools', href: '/for-schools' },
           { label: 'Affiliates', href: '/affiliates' },
-          { label: 'Refund policy', href: '/refund' },
           { label: 'Blog', href: '/blog' },
         ],
       },

@@ -1,4 +1,4 @@
-import { Slot } from '@radix-ui/react-slot';
+import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '@/modules/core/lib/cn';
@@ -33,19 +33,29 @@ const buttonVariants = cva(
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
+  /**
+   * Render Button's styles onto its single child element instead of a native
+   * <button>. Backed by Base UI's useRender — composes props, merges refs,
+   * preserves the child's own children.
+   */
   asChild?: boolean;
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : 'button';
-    return (
-      <Comp
-        ref={ref}
-        className={cn(buttonVariants({ variant, size, className }))}
-        {...props}
-      />
-    );
+  ({ className, variant, size, asChild = false, children, ...props }, ref) => {
+    const render =
+      asChild && React.isValidElement(children) ? (children as React.ReactElement) : undefined;
+
+    return useRender({
+      ref,
+      render,
+      defaultTagName: 'button',
+      props: {
+        className: cn(buttonVariants({ variant, size, className })),
+        ...props,
+        ...(render ? {} : { children }),
+      },
+    });
   },
 );
 Button.displayName = 'Button';

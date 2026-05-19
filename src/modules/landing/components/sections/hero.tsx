@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Shield, Star, Users } from 'lucide-react';
+import { ArrowRight, ChevronRight, Shield, Star, Users } from 'lucide-react';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
+import { cn } from '@/modules/core/lib/cn';
 import type { HeroContent } from '@/modules/globals/types';
 
 const TRUST_ICONS = {
@@ -10,6 +10,64 @@ const TRUST_ICONS = {
   star: Star,
   users: Users,
 } as const;
+
+/**
+ * Career-track entry points. Mirrors the marketing route segments so each
+ * card deep-links into a real landing page. NCLEX-RN is the flagship and
+ * intentionally breaks the stack rhythm: centered, larger, cyan-glow.
+ */
+const TRACKS: ReadonlyArray<{
+  code: string;
+  title: string;
+  meta: string;
+  href: string;
+  tilt: string;
+  featured?: boolean;
+}> = [
+  {
+    code: 'PRE-NURSING',
+    title: 'Pre-nursing',
+    meta: 'TEAS 7 · HESI A2',
+    href: '/exams',
+    tilt: 'md:translate-x-6 md:-rotate-[1.5deg]',
+  },
+  {
+    code: 'NURSING SCHOOL',
+    title: 'Nursing school',
+    meta: 'ATI · Exit · Banks',
+    href: '/nursing-school',
+    tilt: 'md:-translate-x-4 md:rotate-[1deg]',
+  },
+  {
+    code: 'NCLEX-RN',
+    title: 'NCLEX-RN®',
+    meta: 'NGN · CAT simulator',
+    href: '/exams/nclex/rn',
+    tilt: '',
+    featured: true,
+  },
+  {
+    code: 'NCLEX-PN',
+    title: 'NCLEX-PN®',
+    meta: 'Practical exam prep',
+    href: '/exams/nclex/pn',
+    tilt: 'md:translate-x-7 md:-rotate-[1deg]',
+  },
+  {
+    code: 'NURSE PRACTITIONER',
+    title: 'Nurse Practitioner',
+    meta: 'FNP · AGNP · PMHNP',
+    href: '/exams',
+    tilt: 'md:-translate-x-2 md:rotate-[2deg]',
+  },
+  {
+    code: 'CCRN',
+    title: 'CCRN®',
+    meta: 'Critical care boards',
+    href: '/exams/ccrn',
+    tilt: 'md:translate-x-4 md:-rotate-[1deg]',
+  },
+];
 
 interface HeroProps {
   hero: HeroContent;
@@ -66,60 +124,82 @@ export function Hero({ hero }: HeroProps) {
           </ul>
         </div>
 
-        <HeroVisual />
+        <HeroCourseStack />
       </div>
     </section>
   );
 }
 
-function HeroVisual() {
+/**
+ * Stair-step deck of career-track entry points. Each card is tilted/offset
+ * at md+ to feel dealt rather than gridded. The featured card (NCLEX-RN)
+ * sits straight to anchor the rhythm. Hover snaps the card to neutral and
+ * adds a cyan glow.
+ */
+function HeroCourseStack() {
   return (
     <div className="relative animate-in-up [animation-delay:120ms]">
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-bg-deep shadow-xl">
-        <Image
-          src="/images/students/student-1.jpg"
-          alt="Nursing student studying at a table with a laptop and coffee."
-          fill
-          priority
-          sizes="(min-width: 1024px) 540px, 90vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/35 via-transparent to-transparent" />
+      {/* Cyan halo behind the stack */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -inset-8 -z-10"
+        style={{
+          background:
+            'radial-gradient(50% 50% at 50% 50%, color-mix(in oklch, var(--accent) 12%, transparent), transparent 65%)',
+        }}
+      />
+
+      {/* Eyebrow above the stack — small instrument label */}
+      <div className="mb-4 flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">
+        <span className="relative inline-flex h-1.5 w-1.5">
+          <span className="absolute inset-0 animate-ping rounded-full bg-accent/60" />
+          <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-accent" />
+        </span>
+        Choose your track
       </div>
 
-      {/* Floating question card */}
-      <div className="absolute -left-4 bottom-10 w-[78%] max-w-sm rounded-2xl border border-border bg-card p-4 shadow-lg sm:-left-6 sm:bottom-12">
-        <div className="mb-2 flex items-center justify-between font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-          <span>NCLEX · Pharmacology</span>
-          <span className="text-accent">01:24</span>
-        </div>
-        <p className="mb-3 text-sm font-medium leading-snug">
-          A client with heart failure is prescribed furosemide. Which lab value requires immediate
-          nursing intervention?
-        </p>
-        <ul className="space-y-1.5 text-xs">
-          <li className="rounded-md border border-border px-2.5 py-1.5">Sodium 138 mEq/L</li>
-          <li className="rounded-md border border-success/40 bg-success/10 px-2.5 py-1.5 font-medium text-success">
-            Potassium 2.9 mEq/L
+      <ul className="relative space-y-3">
+        {TRACKS.map((track) => (
+          <li key={track.code} className={cn('relative', track.tilt)}>
+            <Link
+              href={track.href}
+              className={cn(
+                'group relative flex items-center gap-4 rounded-2xl border border-border bg-card/80 px-5 py-4 backdrop-blur-sm transition-all duration-300',
+                'hover:-translate-y-1 hover:rotate-0 hover:border-accent/45 hover:bg-card hover:shadow-glow',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                track.featured &&
+                  'border-accent/45 bg-card shadow-glow md:scale-[1.04] md:py-5',
+              )}
+            >
+              <span
+                className={cn(
+                  'font-mono text-[0.65rem] font-semibold uppercase tracking-[0.18em]',
+                  track.featured ? 'text-accent' : 'text-muted-foreground group-hover:text-accent',
+                )}
+              >
+                {track.code}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div
+                  className={cn(
+                    'font-display leading-tight tracking-tight',
+                    track.featured ? 'text-xl md:text-2xl' : 'text-lg',
+                  )}
+                >
+                  {track.title}
+                </div>
+                <div className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                  {track.meta}
+                </div>
+              </div>
+              <ChevronRight
+                size={18}
+                className="shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-accent"
+              />
+            </Link>
           </li>
-          <li className="rounded-md border border-border px-2.5 py-1.5">BUN 18 mg/dL</li>
-        </ul>
-      </div>
-
-      {/* Floating prediction badge */}
-      <div className="absolute -right-3 top-10 rounded-2xl border border-border bg-card px-4 py-3 shadow-md sm:-right-5 sm:top-14">
-        <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-accent-foreground font-mono text-sm font-bold">
-            ✓
-          </span>
-          <div>
-            <div className="font-display text-2xl leading-none tracking-tight">94%</div>
-            <div className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-              Pass probability
-            </div>
-          </div>
-        </div>
-      </div>
+        ))}
+      </ul>
     </div>
   );
 }

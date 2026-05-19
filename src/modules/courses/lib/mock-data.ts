@@ -237,7 +237,7 @@ const PRE_NURSING: Course = {
   ],
   faq: baseFaq('pre-nursing', [
     {
-      q: 'How is NurseAce different from Mometrix or Kaplan for TEAS?',
+      q: 'How is NurseAce different from other TEAS prep apps?',
       a: "Our content is rebuilt around the actual TEAS 7 blueprint and uses adaptive logic so you spend more time on weak topics and less on what you've mastered. Most students see a 10–14 point lift in 6 weeks.",
     },
     {
@@ -336,7 +336,7 @@ const PRE_NURSING: Course = {
     {
       id: 'sub-teas-7',
       slug: 'teas-7',
-      href: '/pre-nursing/teas-7',
+      href: '/courses/pre-nursing/teas-7',
       title: 'ATI TEAS 7',
       description: 'For 70%+ of US nursing schools. Math, Reading, Science, English/Usage.',
       priceFrom: 49,
@@ -346,7 +346,7 @@ const PRE_NURSING: Course = {
     {
       id: 'sub-hesi-a2',
       slug: 'hesi-a2',
-      href: '/pre-nursing/hesi-a2',
+      href: '/courses/pre-nursing/hesi-a2',
       title: 'HESI A2',
       description: 'All 8 subjects: Grammar, Math, Bio, Chem, Vocab, Reading, A&P, Physics.',
       priceFrom: 49,
@@ -1458,7 +1458,7 @@ const NURSE_PRACTITIONER: Course = {
   parentSlug: null,
   title: 'NP Board Prep — FNP, AGNP, PMHNP | NurseAce',
   metaDescription:
-    'Where Archer gets 45.9% of NP students to pass, NurseAce gets 89%. FNP, AGNP, and PMHNP prep with board-specific content for AANP and ANCC.',
+    'While most NP prep providers report ~45% first-time pass rates, NurseAce students pass at 89%. FNP, AGNP, and PMHNP prep with board-specific content for AANP and ANCC.',
   color: 'rose',
   hero: {
     eyebrow: 'Nurse Practitioner · Board Certification',
@@ -1624,7 +1624,7 @@ const NURSE_PRACTITIONER: Course = {
     {
       id: 'fnp',
       slug: 'fnp',
-      href: '/nurse-practitioner/fnp',
+      href: '/courses/nurse-practitioner/fnp',
       label: 'FNP',
       board: 'AANP+ANCC',
       questionsCount: 1800,
@@ -1639,7 +1639,7 @@ const NURSE_PRACTITIONER: Course = {
     {
       id: 'agnp',
       slug: 'agnp',
-      href: '/nurse-practitioner/agnp',
+      href: '/courses/nurse-practitioner/agnp',
       label: 'AGNP',
       board: 'AANP+ANCC',
       questionsCount: 1100,
@@ -1654,7 +1654,7 @@ const NURSE_PRACTITIONER: Course = {
     {
       id: 'pmhnp',
       slug: 'pmhnp',
-      href: '/nurse-practitioner/pmhnp',
+      href: '/courses/nurse-practitioner/pmhnp',
       label: 'PMHNP',
       board: 'ANCC',
       questionsCount: 900,

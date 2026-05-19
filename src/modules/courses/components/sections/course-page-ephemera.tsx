@@ -10,7 +10,7 @@ import type { Course } from '@/modules/courses/types';
 
 interface CoursePageEphemeraProps {
   course: Course;
-  /** Path of the current page, e.g. `/nclex-rn` or `/nurse-practitioner/fnp`. */
+  /** Path of the current page, e.g. `/exams/nclex/rn` or `/exams/fnp`. */
   path: string;
   /** Breadcrumb chain shown to crawlers — Home is automatically prepended. */
   breadcrumbs: readonly { name: string; path: string }[];

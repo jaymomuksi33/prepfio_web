@@ -45,7 +45,7 @@ export const MOCK_FAQS: readonly Faq[] = [
   },
   {
     id: 'faq-8',
-    question: 'What makes NurseAce different from Kaplan, UWorld, or Naxlex?',
+    question: 'What makes NurseAce different from other NCLEX prep apps?',
     answer:
       'Three things: highest real-exam fidelity (we rewrite questions as soon as the test changes), an honest pass prediction (no inflated scores), and warm human support — you can email us and a real nurse-educator responds within a day.',
   },

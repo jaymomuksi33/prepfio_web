@@ -1,28 +1,33 @@
 'use client';
 
-import * as TooltipPrimitive from '@radix-ui/react-tooltip';
+import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
 import * as React from 'react';
 import { cn } from '@/modules/core/lib/cn';
 
-export const TooltipProvider = TooltipPrimitive.Provider;
-export const Tooltip = TooltipPrimitive.Root;
-export const TooltipTrigger = TooltipPrimitive.Trigger;
+export const TooltipProvider = BaseTooltip.Provider;
+export const Tooltip = BaseTooltip.Root;
+export const TooltipTrigger = BaseTooltip.Trigger;
 
-export const TooltipContent = React.forwardRef<
-  React.ElementRef<typeof TooltipPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
->(({ className, sideOffset = 6, ...props }, ref) => (
-  <TooltipPrimitive.Portal>
-    <TooltipPrimitive.Content
-      ref={ref}
-      sideOffset={sideOffset}
-      className={cn(
-        'z-50 max-w-xs rounded-lg border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md',
-        'data-[state=delayed-open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=delayed-open]:fade-in-0',
-        className,
-      )}
-      {...props}
-    />
-  </TooltipPrimitive.Portal>
-));
-TooltipContent.displayName = TooltipPrimitive.Content.displayName;
+type TooltipContentProps = React.ComponentPropsWithoutRef<typeof BaseTooltip.Popup> & {
+  sideOffset?: React.ComponentProps<typeof BaseTooltip.Positioner>['sideOffset'];
+  side?: React.ComponentProps<typeof BaseTooltip.Positioner>['side'];
+};
+
+export const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentProps>(
+  ({ className, sideOffset = 6, side, ...props }, ref) => (
+    <BaseTooltip.Portal>
+      <BaseTooltip.Positioner sideOffset={sideOffset} side={side}>
+        <BaseTooltip.Popup
+          ref={ref}
+          className={cn(
+            'z-50 max-w-xs rounded-lg border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md',
+            'data-[open]:animate-in data-[closed]:animate-out data-[closed]:fade-out-0 data-[open]:fade-in-0',
+            className,
+          )}
+          {...props}
+        />
+      </BaseTooltip.Positioner>
+    </BaseTooltip.Portal>
+  ),
+);
+TooltipContent.displayName = 'TooltipContent';

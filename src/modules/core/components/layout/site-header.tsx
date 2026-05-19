@@ -29,7 +29,7 @@ export async function SiteHeader() {
             Log in
           </Link>
           <SignupTrigger size="sm" variant="primary">
-            Start free test
+            Start free practice test
             <ArrowRight size={14} />
           </SignupTrigger>
         </div>

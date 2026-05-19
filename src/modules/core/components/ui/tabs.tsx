@@ -1,16 +1,16 @@
 'use client';
 
-import * as TabsPrimitive from '@radix-ui/react-tabs';
+import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import * as React from 'react';
 import { cn } from '@/modules/core/lib/cn';
 
-export const Tabs = TabsPrimitive.Root;
+export const Tabs = BaseTabs.Root;
 
 export const TabsList = React.forwardRef<
-  React.ElementRef<typeof TabsPrimitive.List>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<typeof BaseTabs.List>
 >(({ className, ...props }, ref) => (
-  <TabsPrimitive.List
+  <BaseTabs.List
     ref={ref}
     className={cn(
       'inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-border bg-card p-1.5',
@@ -22,13 +22,13 @@ export const TabsList = React.forwardRef<
 TabsList.displayName = 'TabsList';
 
 export const TabsTrigger = React.forwardRef<
-  React.ElementRef<typeof TabsPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
+  HTMLButtonElement,
+  React.ComponentPropsWithoutRef<typeof BaseTabs.Tab>
 >(({ className, ...props }, ref) => (
-  <TabsPrimitive.Trigger
+  <BaseTabs.Tab
     ref={ref}
     className={cn(
-      'inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm hover:text-foreground',
+      'inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none data-[active]:bg-foreground data-[active]:text-background data-[active]:shadow-sm hover:text-foreground',
       className,
     )}
     {...props}
@@ -37,10 +37,10 @@ export const TabsTrigger = React.forwardRef<
 TabsTrigger.displayName = 'TabsTrigger';
 
 export const TabsContent = React.forwardRef<
-  React.ElementRef<typeof TabsPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<typeof BaseTabs.Panel>
 >(({ className, ...props }, ref) => (
-  <TabsPrimitive.Content
+  <BaseTabs.Panel
     ref={ref}
     className={cn(
       'mt-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md',

@@ -45,9 +45,12 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                     t.initial
                   )}
                 </span>
-                <div>
-                  <p className="text-sm font-medium">{t.name}</p>
-                  <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">{t.name}</p>
+                  {t.role ? (
+                    <p className="truncate text-xs text-ink-soft">{t.role}</p>
+                  ) : null}
+                  <p className="truncate font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
                     {t.exam}
                   </p>
                 </div>

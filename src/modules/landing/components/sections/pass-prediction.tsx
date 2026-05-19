@@ -67,7 +67,7 @@ export function PassPrediction() {
             ))}
           </ul>
           <SignupTrigger variant="primary" size="md">
-            Get your prediction free
+            Start free practice test
             <ArrowRight size={16} />
           </SignupTrigger>
         </div>

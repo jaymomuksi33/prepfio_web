@@ -24,9 +24,7 @@ export function FaqSection({ faqs }: FaqSectionProps) {
         </header>
 
         <Accordion
-          type="single"
-          collapsible
-          defaultValue={faqs[0]?.id}
+          defaultValue={faqs[0]?.id ? [faqs[0].id] : []}
           className="rounded-3xl border border-border bg-card px-6 shadow-sm md:px-10"
         >
           {faqs.map((f) => (

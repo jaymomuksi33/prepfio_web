@@ -1,11 +1,26 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 import { cn } from '@/modules/core/lib/cn';
-import type { Exam } from '@/modules/exams/types';
-import { ExamMockup } from './exam-mockup';
+import type { Exam, ExamColor } from '@/modules/exams/types';
 
-const ACCENT_BG: Record<Exam['color'], string> = {
+/**
+ * Per-exam hero photos (nurse + result card). Drop in `/public/images/exams/<code>.png`
+ * with a transparent background, keyed by exam.code (NCLEX, TEAS, HESI, BANKS, EXIT, FNP).
+ * Exams without a photo fall back to the editorial credential card below.
+ *
+ * Temporarily disabled — re-enable any row by uncommenting (or adding) its entry:
+ *   TEAS: { src: '/images/exams/teas.png', alt: '...result card showing 99% overall...' },
+ */
+const EXAM_IMAGES: Partial<Record<string, { src: string; alt: string }>> = {};
+
+interface ExamsSectionProps {
+  exams: readonly Exam[];
+}
+
+const ACCENT_BG: Record<ExamColor, string> = {
   cyan: 'bg-[oklch(0.95_0.04_200)] dark:bg-[oklch(0.32_0.06_200)]',
   violet: 'bg-[oklch(0.94_0.04_310)] dark:bg-[oklch(0.32_0.06_310)]',
   emerald: 'bg-[oklch(0.94_0.04_160)] dark:bg-[oklch(0.32_0.06_160)]',
@@ -14,9 +29,22 @@ const ACCENT_BG: Record<Exam['color'], string> = {
   sky: 'bg-[oklch(0.95_0.03_220)] dark:bg-[oklch(0.32_0.06_220)]',
 };
 
-interface ExamsSectionProps {
-  exams: readonly Exam[];
-}
+const ACCENT_HUE: Record<ExamColor, string> = {
+  cyan: '200',
+  violet: '310',
+  emerald: '160',
+  amber: '75',
+  rose: '15',
+  sky: '220',
+};
+
+const GOVERNING_BODY: Record<string, string> = {
+  NCLEX: 'NCSBN · National Council',
+  TEAS: 'ATI Testing',
+  HESI: 'Elsevier · HESI',
+  FNP: 'AANP & ANCC · Boards',
+  CCRN: 'AACN · Critical Care',
+};
 
 export function ExamsSection({ exams }: ExamsSectionProps) {
   return (
@@ -25,7 +53,8 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
         <header className="space-y-3 text-center">
           <span className="eyebrow">One platform · Every nursing exam</span>
           <h2 className="display-h2 mx-auto max-w-3xl">
-            Pick your exam. <span className="display-accent">See what you&apos;ll practice.</span>
+            Pick your exam.{' '}
+            <span className="display-accent">See what you&apos;ll practice.</span>
           </h2>
           <p className="lead mx-auto text-center">
             Every question is written and reviewed by practicing US RNs and NPs — so when you sit
@@ -39,9 +68,7 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
             return (
               <article
                 key={ex.id}
-                className={cn(
-                  'grid items-center gap-10 md:grid-cols-2 md:gap-14',
-                )}
+                className="grid items-center gap-10 md:grid-cols-2 md:gap-14"
               >
                 <div className={cn('space-y-5', reverse && 'md:order-2')}>
                   <div className="flex flex-wrap items-center gap-2">
@@ -67,22 +94,17 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
                   </ul>
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <SignupTrigger size="sm" variant="primary">
-                      Start free test
+                      Start free practice test
                       <ArrowRight size={14} />
                     </SignupTrigger>
                     <Button size="sm" variant="link" asChild>
-                      <span>See sample questions →</span>
+                      <Link href={`/exams/${ex.slug}`}>See full curriculum →</Link>
                     </Button>
                   </div>
                 </div>
-                <div
-                  className={cn(
-                    'rounded-3xl p-6 md:p-8',
-                    ACCENT_BG[ex.color],
-                    reverse && 'md:order-1',
-                  )}
-                >
-                  <ExamMockup variant={ex.mockup} />
+
+                <div className={cn(reverse && 'md:order-1')}>
+                  <ExamProfileCard exam={ex} priority={i === 0} />
                 </div>
               </article>
             );
@@ -90,5 +112,141 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * Per-exam profile card. When a nurse-photo asset exists in EXAM_IMAGES,
+ * the photo (already carries the proof, e.g. "TEAS 99%" result card) is the
+ * hero. Otherwise we fall back to an editorial credential plate so the
+ * section renders cohesively while remaining photos are commissioned.
+ */
+function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: boolean }) {
+  const hue = ACCENT_HUE[exam.color];
+  const image = EXAM_IMAGES[exam.code];
+  const governingBody = GOVERNING_BODY[exam.code] ?? exam.meta;
+
+  if (image) {
+    return (
+      <div
+        className={cn(
+          'relative aspect-[4/5] overflow-hidden rounded-3xl border border-border shadow-md',
+          ACCENT_BG[exam.color],
+        )}
+        style={{
+          backgroundImage: `radial-gradient(120% 80% at 0% 0%, oklch(0.72 0.14 ${hue} / 0.28), transparent 60%), radial-gradient(80% 60% at 100% 100%, oklch(0.72 0.14 ${hue} / 0.18), transparent 65%)`,
+        }}
+      >
+        {/* Decorative grid — clinical underlay behind the nurse */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.07] text-foreground"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+        />
+
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          priority={priority}
+          sizes="(min-width: 1024px) 540px, 90vw"
+          className="relative z-10 object-contain object-bottom"
+        />
+
+        {/* Governing body credential chip — top-left */}
+        <div className="absolute left-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-foreground backdrop-blur-sm">
+          <span
+            className="inline-block h-1.5 w-1.5 rounded-full"
+            style={{ background: `oklch(0.72 0.14 ${hue})` }}
+          />
+          {governingBody}
+        </div>
+      </div>
+    );
+  }
+
+  // Fallback — editorial credential card for exams without a photo yet
+  return (
+    <div
+      className={cn(
+        'relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-md md:p-10',
+        ACCENT_BG[exam.color],
+      )}
+      style={{
+        backgroundImage: `radial-gradient(120% 80% at 0% 0%, oklch(0.72 0.14 ${hue} / 0.18), transparent 60%), radial-gradient(80% 60% at 100% 100%, oklch(0.72 0.14 ${hue} / 0.12), transparent 65%)`,
+      }}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.07] text-foreground"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+        }}
+      />
+
+      <div className="relative space-y-6">
+        <div className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">
+          <span
+            className="inline-block h-1.5 w-1.5 rounded-full"
+            style={{ background: `oklch(0.72 0.14 ${hue})` }}
+          />
+          {governingBody}
+        </div>
+
+        <div className="space-y-2">
+          <div
+            className="font-display font-bold leading-[0.95] tracking-[-0.045em]"
+            style={{
+              fontSize: 'clamp(2.75rem, 6vw, 4.5rem)',
+              backgroundImage: `linear-gradient(135deg, oklch(0.72 0.14 ${hue}), color-mix(in oklch, oklch(0.72 0.14 ${hue}) 60%, white))`,
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              color: 'transparent',
+            }}
+          >
+            {exam.code}
+          </div>
+          <div className="font-display text-xl leading-tight tracking-tight text-ink">
+            {exam.title}
+          </div>
+        </div>
+
+        <dl className="grid grid-cols-2 gap-4 border-t border-border/70 pt-5">
+          <div className="space-y-1">
+            <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
+              Format
+            </dt>
+            <dd className="text-sm font-medium leading-snug text-foreground">
+              {exam.meta.split(' · ')[1] ?? 'Multiple choice'}
+            </dd>
+          </div>
+          <div className="space-y-1">
+            <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
+              Library
+            </dt>
+            <dd className="text-sm font-medium leading-snug text-foreground">
+              {exam.meta.split(' · ')[0] ?? 'Full coverage'}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="flex flex-wrap gap-1.5">
+          {exam.features.map((f) => (
+            <span
+              key={f}
+              className="rounded-full border border-border/70 bg-background/40 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground"
+            >
+              {f}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

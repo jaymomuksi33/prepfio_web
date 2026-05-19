@@ -59,7 +59,7 @@ export default async function NursingSchoolPage() {
         course={course}
         path={PATH}
         breadcrumbs={[
-          { name: 'Courses', path: '/courses' },
+          { name: 'Home', path: '/' },
           { name: 'Nursing School', path: PATH },
         ]}
       />

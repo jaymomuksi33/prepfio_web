@@ -24,6 +24,7 @@ export function ExamMockup({ variant }: { variant: ExamMockupVariant }) {
   if (variant === 'banks') return <BanksMock />;
   if (variant === 'exit') return <ExitMock />;
   if (variant === 'fnp') return <FnpMock />;
+  if (variant === 'ccrn') return <CcrnMock />;
   return null;
 }
 
@@ -236,6 +237,43 @@ function ExitMock() {
             </li>
           ))}
         </ul>
+      </div>
+    </div>
+  );
+}
+
+function CcrnMock() {
+  const systems = [
+    { label: 'Cardiovascular', value: 92 },
+    { label: 'Pulmonary', value: 88 },
+    { label: 'Multisystem', value: 95 },
+    { label: 'Neurology', value: 84 },
+  ];
+  return (
+    <div className={wrapper}>
+      <Chrome url="CCRN · Practice exam · Adult" />
+      <div className="space-y-4 p-5">
+        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-accent-soft-foreground">
+          AACN body-system focus
+        </span>
+        <ul className="space-y-2">
+          {systems.map((s) => (
+            <li key={s.label} className="flex items-center gap-3 text-xs">
+              <span className="w-28 shrink-0 text-muted-foreground">{s.label}</span>
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary">
+                <span
+                  className="block h-full bg-accent"
+                  style={{ width: `${s.value}%` }}
+                />
+              </span>
+              <span className="w-9 text-right font-mono">{s.value}%</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-center justify-between border-t border-border pt-3 text-xs">
+          <span className="text-muted-foreground">CE credits this attempt</span>
+          <span className="font-mono font-medium text-success">+ 0.5 / 13.75</span>
+        </div>
       </div>
     </div>
   );

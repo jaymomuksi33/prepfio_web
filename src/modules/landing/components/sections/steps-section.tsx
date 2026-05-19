@@ -1,3 +1,6 @@
+import { ArrowRight } from 'lucide-react';
+import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
+
 const STEPS = [
   {
     n: '01',
@@ -54,6 +57,16 @@ export function StepsSection() {
             </li>
           ))}
         </ol>
+
+        <div className="flex flex-col items-center gap-2 pt-2">
+          <SignupTrigger size="lg" variant="primary">
+            Start free practice test
+            <ArrowRight size={18} />
+          </SignupTrigger>
+          <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+            Free · No credit card · 60 seconds
+          </p>
+        </div>
       </div>
     </section>
   );

@@ -1,11 +1,22 @@
 'use client';
 
-import { Check } from 'lucide-react';
+import { Check, Quote } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 import { cn } from '@/modules/core/lib/cn';
 import type { PricingPlan, PricingTerm } from '@/modules/pricing/types';
+
+/**
+ * PLACEHOLDER micro-testimonial near the price ask. Per blueprint §4 — social
+ * proof adjacent to the conversion ask is one of the three highest-leverage
+ * spots for testimonials. Will be replaced via CMS.
+ */
+const PRICING_MICRO_QUOTE = {
+  text: 'Less than what I paid for one review book. I passed in 85 questions.',
+  name: 'Ashley M.',
+  outcome: 'NCLEX-RN · first-try pass',
+};
 
 interface PricingSectionProps {
   plans: readonly PricingPlan[];
@@ -60,6 +71,18 @@ export function PricingSection({ plans }: PricingSectionProps) {
             </button>
           </div>
         </div>
+
+        <figure className="mx-auto flex max-w-2xl items-start gap-3 rounded-2xl border border-border bg-card px-5 py-4 shadow-sm">
+          <Quote size={16} className="mt-1 shrink-0 text-accent" />
+          <div className="flex-1 text-sm leading-snug">
+            <blockquote className="italic text-foreground">
+              &ldquo;{PRICING_MICRO_QUOTE.text}&rdquo;
+            </blockquote>
+            <figcaption className="mt-1 font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+              {PRICING_MICRO_QUOTE.name} · {PRICING_MICRO_QUOTE.outcome}
+            </figcaption>
+          </div>
+        </figure>
 
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {visible.map((p) => (

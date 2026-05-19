@@ -109,7 +109,9 @@ export function StudyPlanGenerator() {
                 max={16}
                 step={1}
                 value={[weeks]}
-                onValueChange={(v) => setWeeks(v[0] ?? 8)}
+                onValueChange={(v) =>
+                  setWeeks(Array.isArray(v) ? v[0] ?? 8 : v)
+                }
               />
             </div>
 
@@ -122,7 +124,9 @@ export function StudyPlanGenerator() {
                 max={30}
                 step={1}
                 value={[hours]}
-                onValueChange={(v) => setHours(v[0] ?? 12)}
+                onValueChange={(v) =>
+                  setHours(Array.isArray(v) ? v[0] ?? 12 : v)
+                }
               />
             </div>
 

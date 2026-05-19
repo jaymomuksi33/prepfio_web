@@ -1,14 +1,18 @@
 'use client';
 
-import * as LabelPrimitive from '@radix-ui/react-label';
 import * as React from 'react';
 import { cn } from '@/modules/core/lib/cn';
 
+/**
+ * Standalone styled <label>. Base UI's labelled-control patterns
+ * (Field.Label / Slider.Label etc.) are used directly where a Field
+ * context is present.
+ */
 export const Label = React.forwardRef<
-  React.ElementRef<typeof LabelPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>
+  HTMLLabelElement,
+  React.LabelHTMLAttributes<HTMLLabelElement>
 >(({ className, ...props }, ref) => (
-  <LabelPrimitive.Root
+  <label
     ref={ref}
     className={cn(
       'font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70',

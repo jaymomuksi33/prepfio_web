@@ -1,6 +1,6 @@
 export type ExamColor = 'cyan' | 'violet' | 'emerald' | 'amber' | 'rose' | 'sky';
 
-export type ExamMockupVariant = 'nclex' | 'teas' | 'hesi' | 'banks' | 'exit' | 'fnp';
+export type ExamMockupVariant = 'nclex' | 'teas' | 'hesi' | 'banks' | 'exit' | 'fnp' | 'ccrn';
 
 export interface Exam {
   readonly id: string;
