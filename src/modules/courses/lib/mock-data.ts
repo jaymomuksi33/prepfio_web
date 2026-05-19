@@ -1216,6 +1216,51 @@ const NCLEX_RN: Course = {
     { slug: 'nurse-practitioner', title: 'Nurse Practitioner', blurb: "When you're ready for the next step." },
   ],
   exitIntent: SHARED_EXIT_INTENT,
+  whoFor: {
+    eyebrow: 'Who NurseAce RN is for',
+    headline: 'Four kinds of NCLEX-RN candidates.',
+    headlineAccent: 'Pick yours.',
+    subline:
+      "We've taught all four. The plan that fits depends less on how long you have and more on what got you here.",
+    personas: [
+      {
+        id: 'rn-persona-first-time',
+        icon: 'graduate',
+        headline: 'First-time test taker',
+        description:
+          "Fresh ADN or BSN grad, NCLEX scheduled in the next 2–8 weeks. You want structured content and confidence — not a five-month study marathon.",
+        recommendedTierId: 'rn-sure-pass',
+        recommendedLabel: 'Best fit: Sure PASS',
+      },
+      {
+        id: 'rn-persona-repeater',
+        icon: 'repeat',
+        headline: 'Repeat test taker',
+        description:
+          "Failed once (or more). You don't need more questions — you need a diagnosis of what went wrong and daily accountability to fix it.",
+        recommendedTierId: 'rn-intense',
+        recommendedLabel: 'Best fit: Intense PREP',
+      },
+      {
+        id: 'rn-persona-international',
+        icon: 'globe',
+        headline: 'International nurse (IEN)',
+        description:
+          "Trained outside the US, now sitting NCLEX-RN for state licensure. The exam tests US-scope priorities — delegation, HIPAA, falls — that don't map 1:1 to where you trained.",
+        recommendedTierId: 'rn-qbank-video',
+        recommendedLabel: 'Best fit: Q-Bank + Video',
+      },
+      {
+        id: 'rn-persona-new-grad-job',
+        icon: 'briefcase',
+        headline: 'New grad with a job offer',
+        description:
+          "Hired contingent on passing NCLEX, orientation looming. You need to pass once, on schedule, while juggling a new-hire onboarding calendar.",
+        recommendedTierId: 'rn-sure-pass',
+        recommendedLabel: 'Best fit: Sure PASS',
+      },
+    ],
+  },
   scorePredictor: {
     headline: "How ready are you for NCLEX?",
     subline: 'Five questions. 60 seconds. We match you to the plan most likely to get you a 75-question pass.',
@@ -1446,6 +1491,51 @@ const NCLEX_PN: Course = {
       { attribute: 'Median time', examA: '~3 hours', examB: '~3 hours' },
       { attribute: 'Pass rate (national)', examA: '79%', examB: '86.5%' },
       { attribute: 'Recommended NurseAce plan', examA: 'Sure PASS PN', examB: 'Sure PASS RN' },
+    ],
+  },
+  whoFor: {
+    eyebrow: 'Who NurseAce PN is for',
+    headline: 'Four kinds of NCLEX-PN candidates.',
+    headlineAccent: 'Pick yours.',
+    subline:
+      "PN prep is not RN prep on a discount — the test plan, scope, and content emphasis are different. So is the candidate.",
+    personas: [
+      {
+        id: 'pn-persona-lpn',
+        icon: 'graduate',
+        headline: 'LPN program graduate',
+        description:
+          "Just finished a 12-month LPN program. NCLEX-PN scheduled in the next 4–8 weeks. You want PN-specific content, not RN material trimmed down.",
+        recommendedTierId: 'pn-sure-pass',
+        recommendedLabel: 'Best fit: Sure PASS PN',
+      },
+      {
+        id: 'pn-persona-lvn',
+        icon: 'sparkles',
+        headline: 'LVN candidate (CA / TX)',
+        description:
+          "Same exam, different state title. California and Texas license as LVN — content and test plan are identical to LPN.",
+        recommendedTierId: 'pn-sure-pass',
+        recommendedLabel: 'Best fit: Sure PASS PN',
+      },
+      {
+        id: 'pn-persona-repeater',
+        icon: 'repeat',
+        headline: 'PN repeat test taker',
+        description:
+          "Failed once. You don't need a bigger question bank — you need targeted remediation on the PN test plan and accountability.",
+        recommendedTierId: 'pn-sure-pass',
+        recommendedLabel: 'Best fit: Sure PASS PN',
+      },
+      {
+        id: 'pn-persona-bridge',
+        icon: 'clock',
+        headline: 'Bridging to RN later',
+        description:
+          "LPN now, ADN/BSN bridge planned in 1–2 years. Get your license efficiently, save for what's next. Account converts to RN at 50% off when you bridge.",
+        recommendedTierId: 'pn-bundle',
+        recommendedLabel: 'Best fit: PN Bundle',
+      },
     ],
   },
 };

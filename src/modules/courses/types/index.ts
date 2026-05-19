@@ -269,6 +269,33 @@ export interface CourseScorePredictorConfig {
   readonly defaultRecommendation: string;
 }
 
+export type CourseWhoForIcon =
+  | 'graduate'
+  | 'repeat'
+  | 'globe'
+  | 'clock'
+  | 'briefcase'
+  | 'heart'
+  | 'shield'
+  | 'sparkles';
+
+export interface CourseWhoForPersona {
+  readonly id: string;
+  readonly icon: CourseWhoForIcon;
+  readonly headline: string;
+  readonly description: string;
+  readonly recommendedTierId: string;
+  readonly recommendedLabel: string;
+}
+
+export interface CourseWhoFor {
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  readonly subline?: string;
+  readonly personas: readonly CourseWhoForPersona[];
+}
+
 /* ------------------------------------------------------------------
  * Top-level Course
  * ------------------------------------------------------------------ */
@@ -302,4 +329,5 @@ export interface Course {
   readonly employerReimbursement?: CourseEmployerReimbursement;
   readonly careerRoi?: CourseCareerRoi;
   readonly scorePredictor?: CourseScorePredictorConfig;
+  readonly whoFor?: CourseWhoFor;
 }

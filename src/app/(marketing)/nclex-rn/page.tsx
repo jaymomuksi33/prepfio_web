@@ -7,6 +7,7 @@ import { CourseSocialProofBar } from '@/modules/courses/components/sections/cour
 import { CourseVideoEmbed } from '@/modules/courses/components/sections/course-video-embed';
 import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseScorePredictor } from '@/modules/courses/components/sections/course-score-predictor';
+import { CourseWhoFor } from '@/modules/courses/components/sections/course-who-for';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
 import { CourseInstructorProfiles } from '@/modules/courses/components/sections/course-instructor-profiles';
@@ -57,6 +58,7 @@ export default async function NclexRnPage() {
           <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
         </div>
       </section>
+      {course.whoFor ? <CourseWhoFor whoFor={course.whoFor} /> : null}
       {course.scorePredictor ? (
         <CourseScorePredictor
           config={course.scorePredictor}

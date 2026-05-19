@@ -5,6 +5,7 @@ import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
 import { CourseRnVsPnExplainer } from '@/modules/courses/components/sections/course-rn-vs-pn-explainer';
+import { CourseWhoFor } from '@/modules/courses/components/sections/course-who-for';
 import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
@@ -44,6 +45,7 @@ export default async function NclexPnPage() {
           { name: 'Sara', city: 'Denver, CO', outcome: 'LPN license in hand — bridging to RN next', time: '32 min ago' },
         ]}
       />
+      {course.whoFor ? <CourseWhoFor whoFor={course.whoFor} /> : null}
       {course.examDifferentiator ? (
         <CourseRnVsPnExplainer differentiator={course.examDifferentiator} />
       ) : null}
