@@ -38,9 +38,11 @@ const COURSE_GROUPS: readonly CourseGroup[] = [
   {
     label: 'NCLEX',
     icon: Activity,
+    hubHref: '/nclex',
     links: [
       { label: 'NCLEX-RN', href: '/nclex-rn', meta: '99% Sure PASS rate' },
       { label: 'NCLEX-PN', href: '/nclex-pn', meta: 'For LPN / LVN' },
+      { label: 'NCLEX hub', href: '/nclex' },
     ],
   },
   {

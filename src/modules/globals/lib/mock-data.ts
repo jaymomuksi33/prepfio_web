@@ -37,6 +37,7 @@ export const MOCK_GLOBALS: SiteGlobals = {
       {
         title: 'Courses',
         links: [
+          { label: 'NCLEX hub', href: '/nclex' },
           { label: 'NCLEX-RN', href: '/nclex-rn' },
           { label: 'NCLEX-PN', href: '/nclex-pn' },
           { label: 'TEAS 7', href: '/pre-nursing/teas-7' },

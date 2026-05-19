@@ -62,7 +62,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/exams', destination: '/courses', permanent: true },
-      { source: '/exams/nclex', destination: '/nclex-rn', permanent: true },
+      { source: '/exams/nclex', destination: '/nclex', permanent: true },
       { source: '/exams/nclex/rn', destination: '/nclex-rn', permanent: true },
       { source: '/exams/nclex/pn', destination: '/nclex-pn', permanent: true },
       { source: '/exams/teas', destination: '/pre-nursing/teas-7', permanent: true },

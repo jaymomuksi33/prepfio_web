@@ -20,6 +20,7 @@ const COURSE_PATHS = [
   '/pre-nursing/teas-7',
   '/pre-nursing/hesi-a2',
   '/nursing-school',
+  '/nclex',
   '/nclex-rn',
   '/nclex-pn',
   '/nurse-practitioner',
