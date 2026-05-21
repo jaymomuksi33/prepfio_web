@@ -9,7 +9,7 @@ interface CourseProactiveChatTriggerProps {
   courseTitle: string;
 }
 
-const CHAT_DISMISSED_KEY = 'nurseace.chat-dismissed';
+const CHAT_DISMISSED_KEY = 'testavia.chat-dismissed';
 const DISMISS_TTL_MS = 1000 * 60 * 60 * 24; // 24h
 
 export function CourseProactiveChatTrigger({
@@ -50,7 +50,7 @@ export function CourseProactiveChatTrigger({
   return (
     <div
       role="dialog"
-      aria-label="Chat with a NurseAce educator"
+      aria-label="Chat with a Testavia educator"
       className="fixed bottom-24 right-4 z-30 w-[calc(100vw-2rem)] max-w-xs animate-in-up rounded-3xl border border-border bg-popover p-4 shadow-2xl md:bottom-20 md:right-6"
     >
       <button
@@ -70,7 +70,7 @@ export function CourseProactiveChatTrigger({
             Still deciding on a {courseTitle} plan?
           </p>
           <p className="text-xs text-ink-soft">
-            A NurseAce educator can help you pick in 2 minutes.
+            A Testavia educator can help you pick in 2 minutes.
           </p>
           <Button size="sm" variant="accent" className="mt-2 w-full" onClick={openModal}>
             Chat with us

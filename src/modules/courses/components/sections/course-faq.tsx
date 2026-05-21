@@ -15,7 +15,7 @@ interface CourseFaqProps {
 export function CourseFaq({
   items,
   headline = "Everything you'd ask before paying.",
-  subline = "Don't see your question? Email support@nurseace.com — we respond within 4 hours.",
+  subline = "Don't see your question? Email support@testavia.com — we respond within 4 hours.",
 }: CourseFaqProps) {
   if (items.length === 0) return null;
   return (

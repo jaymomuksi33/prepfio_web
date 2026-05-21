@@ -26,7 +26,7 @@ export function PrepOfferTeaser({
     <section className="section">
       <div className="container space-y-10">
         <header className="space-y-3 text-center">
-          <span className="eyebrow">How NurseAce preps you</span>
+          <span className="eyebrow">How Testavia preps you</span>
           <h2 className="display-h2 mx-auto max-w-3xl">
             Start free. <span className="display-accent">Upgrade when you&apos;re ready.</span>
           </h2>

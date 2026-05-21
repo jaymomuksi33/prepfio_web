@@ -5,7 +5,7 @@ export const MOCK_FAQS: readonly Faq[] = [
     id: 'faq-1',
     question: 'How similar are your questions to the real exam?',
     answer:
-      "Our item writers are practicing RNs and NPs who've taken or written versions of these exams. Students consistently report that 85–95% of real-exam questions feel identical to ones they practiced on NurseAce. That's not marketing — it's what the testimonials you're reading actually say.",
+      "Our item writers are practicing RNs and NPs who've taken or written versions of these exams. Students consistently report that 85–95% of real-exam questions feel identical to ones they practiced on Testavia. That's not marketing — it's what the testimonials you're reading actually say.",
   },
   {
     id: 'faq-2',
@@ -45,7 +45,7 @@ export const MOCK_FAQS: readonly Faq[] = [
   },
   {
     id: 'faq-8',
-    question: 'What makes NurseAce different from other NCLEX prep apps?',
+    question: 'What makes Testavia different from other NCLEX prep apps?',
     answer:
       'Three things: highest real-exam fidelity (we rewrite questions as soon as the test changes), an honest pass prediction (no inflated scores), and warm human support — you can email us and a real nurse-educator responds within a day.',
   },

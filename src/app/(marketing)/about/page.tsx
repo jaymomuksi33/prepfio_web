@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'About NurseAce',
+  title: 'About Testavia',
   description:
-    'NurseAce is built by practicing US RNs and NPs for the next generation of nurses preparing for the NCLEX, TEAS, HESI, and beyond.',
+    'Testavia is built by practicing US RNs and NPs for the next generation of nurses preparing for the NCLEX, TEAS, HESI, and beyond.',
   path: '/about',
 });
 
@@ -17,7 +17,7 @@ export default function AboutPage() {
           Built by nurses <span className="display-accent">who passed.</span>
         </h1>
         <p className="lead">
-          NurseAce was founded in 2023 — when the NCLEX changed and most prep platforms didn&apos;t.
+          Testavia was founded in 2023 — when the NCLEX changed and most prep platforms didn&apos;t.
           We rebuilt every question, every rationale, every simulation from scratch, alongside
           practicing US RNs and NPs.
         </p>

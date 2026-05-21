@@ -34,7 +34,7 @@ const SHARED_GUARANTEE: CourseGuarantee = {
   bullets: [
     'Full refund of your plan within 30 days of your exam date.',
     'Free 90-day extension on your account so you can keep studying.',
-    'One free 60-minute coaching session with a senior NurseAce educator.',
+    'One free 60-minute coaching session with a senior Testavia educator.',
   ],
   eligibility: [
     'Be on the Sure PASS plan, on first-time activation (one redemption per account).',
@@ -54,7 +54,7 @@ const SHARED_EXIT_INTENT: CourseExitIntent = {
 const FOUNDER_QUOTE: CourseSocialProofQuote = {
   name: 'Morgan Reyes',
   credentials: 'DNP, APRN, FNP-BC',
-  title: 'Chief Nursing Educator, NurseAce',
+  title: 'Chief Nursing Educator, Testavia',
   quote:
     "We rebuilt every question with NGN logic and clinical reasoning at the core. If you finish our program, you're not just ready to pass — you're ready to practice.",
   photoSrc: STUDENT_PHOTOS[0],
@@ -86,7 +86,7 @@ const PRE_NURSING: Course = {
   id: 'course-pre-nursing',
   slug: 'pre-nursing',
   parentSlug: null,
-  title: 'TEAS 7 & HESI A2 Prep | NurseAce',
+  title: 'TEAS 7 & HESI A2 Prep | Testavia',
   metaDescription:
     'Get into nursing school with the highest-converting TEAS 7 and HESI A2 prep on the market. Average +12-point lift in 6 weeks or your money back.',
   color: 'violet',
@@ -135,7 +135,7 @@ const PRE_NURSING: Course = {
       badge: 'Most Popular',
       description: 'Everything you need to score in the top 10% on TEAS 7.',
       features: [
-        '1,250 NurseAce-original TEAS questions',
+        '1,250 Testavia-original TEAS questions',
         '40+ hours of video lessons (Math, Science, Reading, English)',
         '6-week guided study schedule',
         'Two full-length timed mock exams',
@@ -243,7 +243,7 @@ const PRE_NURSING: Course = {
   ],
   faq: baseFaq('pre-nursing', [
     {
-      q: 'How is NurseAce different from Mometrix or Kaplan for TEAS?',
+      q: 'How is Testavia different from Mometrix or Kaplan for TEAS?',
       a: "Our content is rebuilt around the actual TEAS 7 blueprint and uses adaptive logic so you spend more time on weak topics and less on what you've mastered. Most students see a 10–14 point lift in 6 weeks.",
     },
     {
@@ -252,7 +252,7 @@ const PRE_NURSING: Course = {
     },
     {
       q: 'How does the score-lift guarantee work?',
-      a: 'Take our diagnostic on day one and your real exam within 90 days of purchase. Submit your scores to support@nurseace.com. If your real-exam score is not at least 10 points higher than your diagnostic, we refund the plan in full and extend your access 90 days.',
+      a: 'Take our diagnostic on day one and your real exam within 90 days of purchase. Submit your scores to support@testavia.com. If your real-exam score is not at least 10 points higher than your diagnostic, we refund the plan in full and extend your access 90 days.',
     },
     {
       q: 'Do I need both TEAS and HESI?',
@@ -260,7 +260,7 @@ const PRE_NURSING: Course = {
     },
     {
       q: 'Is the content NGN-aligned?',
-      a: 'TEAS and HESI A2 are not NGN format — those are entrance exams, not licensure. Our NCLEX prep is NGN-aligned; if you continue with NurseAce after acceptance, your account upgrades into NCLEX prep automatically.',
+      a: 'TEAS and HESI A2 are not NGN format — those are entrance exams, not licensure. Our NCLEX prep is NGN-aligned; if you continue with Testavia after acceptance, your account upgrades into NCLEX prep automatically.',
     },
     {
       q: 'Can I use this on my phone?',
@@ -276,7 +276,7 @@ const PRE_NURSING: Course = {
     },
     {
       q: 'Can my school pay for this?',
-      a: "Many community colleges have prep-stipend funds — we can issue an institutional invoice. Email partners@nurseace.com with your school's name.",
+      a: "Many community colleges have prep-stipend funds — we can issue an institutional invoice. Email partners@testavia.com with your school's name.",
     },
     {
       q: 'Do you offer 1-on-1 tutoring?',
@@ -287,7 +287,7 @@ const PRE_NURSING: Course = {
       a: 'Sale pricing rotates monthly. Lock in the current rate and your plan locks the price even if you upgrade later.',
     },
     {
-      q: "I'm worried about test anxiety. Does NurseAce help with that?",
+      q: "I'm worried about test anxiety. Does Testavia help with that?",
       a: 'Every full-length mock simulates the real exam timer and interface. Most students report their real-exam day feels familiar after 2 mocks. We also include a 20-min test-anxiety video by Dr. Rivera in the dashboard.',
     },
   ]),
@@ -297,7 +297,7 @@ const PRE_NURSING: Course = {
       credentials: 'MS, BSN, RN',
       specialty: 'TEAS 7 — Math & Science',
       photoSrc: STUDENT_PHOTOS[2],
-      bio: 'Former community-college instructor. Teaches the full TEAS Math + Science curriculum at NurseAce. 8,000+ students taught.',
+      bio: 'Former community-college instructor. Teaches the full TEAS Math + Science curriculum at Testavia. 8,000+ students taught.',
     },
     {
       name: 'Daniel Park',
@@ -365,7 +365,7 @@ const TEAS_7: Course = {
   id: 'course-teas-7',
   slug: 'teas-7',
   parentSlug: 'pre-nursing',
-  title: 'ATI TEAS 7 Prep — +12 pt Average Lift | NurseAce',
+  title: 'ATI TEAS 7 Prep — +12 pt Average Lift | Testavia',
   metaDescription:
     'TEAS 7 prep that lifts your score 12 points on average. 1,250 NGN-quality questions, 40+ hours of video, score-lift guarantee.',
   color: 'violet',
@@ -607,7 +607,7 @@ const HESI_A2: Course = {
   id: 'course-hesi-a2',
   slug: 'hesi-a2',
   parentSlug: 'pre-nursing',
-  title: 'HESI A2 Prep — All 8 Subjects + Score-Lift Guarantee | NurseAce',
+  title: 'HESI A2 Prep — All 8 Subjects + Score-Lift Guarantee | Testavia',
   metaDescription:
     'HESI A2 prep covering all 8 subjects with a +10 point score-lift guarantee. 1,000 questions, 30+ hours of video, mobile-first.',
   color: 'emerald',
@@ -751,7 +751,7 @@ const HESI_A2: Course = {
     { q: 'My school requires the Critical Thinking subtest. Do you cover that?', a: "Yes — it's bundled into the Reading Comprehension videos plus a separate 4-hour module." },
     { q: 'Can I prep on mobile?', a: 'Yes. iOS + Android apps. Sync with web dashboard.' },
     { q: 'How long does access last?', a: '30, 90, or 180 days. 90-day is most popular.' },
-    { q: 'Are the questions actual HESI questions?', a: "No — those are owned by Elsevier. Our questions are written from the actual blueprint by NurseAce educators and match difficulty and format." },
+    { q: 'Are the questions actual HESI questions?', a: "No — those are owned by Elsevier. Our questions are written from the actual blueprint by Testavia educators and match difficulty and format." },
     { q: 'Do you have a HESI Exit Exam product?', a: "Yes — that's a separate product for nursing students preparing for the HESI Exit (different from the A2). See our Nursing School page." },
     { q: 'What if I fail my real HESI?', a: "If your real-exam composite is at least 10 points above your diagnostic, the guarantee applies — full refund + free 90-day extension." },
   ]),
@@ -787,7 +787,7 @@ const NURSING_SCHOOL: Course = {
   id: 'course-nursing-school',
   slug: 'nursing-school',
   parentSlug: null,
-  title: 'Nursing School Prep — Subject by Subject | NurseAce',
+  title: 'Nursing School Prep — Subject by Subject | Testavia',
   metaDescription:
     'Your subject-by-subject companion for every term of nursing school. Pharmacology, Med-Surg, Mental Health, OB, Peds — built around the curriculum your professors actually use.',
   color: 'cyan',
@@ -807,13 +807,13 @@ const NURSING_SCHOOL: Course = {
     { value: '0.6 GPA', label: 'Avg. lift / term', emphasis: true },
   ],
   socialProof: {
-    boldNumber: { value: '22,000+', label: 'nursing students using NurseAce in school' },
+    boldNumber: { value: '22,000+', label: 'nursing students using Testavia in school' },
     passRate: { value: '94%', label: 'pass their hardest class on the first try' },
     featuredQuote: {
       name: 'Reagan Ali',
       credentials: 'Junior, ABSN',
       title: 'Pharmacology, Med-Surg I, Mental Health — all A’s',
-      quote: 'Pharm clicked when I started using NurseAce videos before lecture. Came in already knowing the drug classes — class became the review, not the cram.',
+      quote: 'Pharm clicked when I started using Testavia videos before lecture. Came in already knowing the drug classes — class became the review, not the cram.',
       photoSrc: STUDENT_PHOTOS[2],
     },
   },
@@ -929,14 +929,14 @@ const NURSING_SCHOOL: Course = {
     { q: "I'm in an ABSN program. Is the content fast enough?", a: "Yes. Most ABSN students use the bundled Term Pass and complete subject content in 6–8 weeks per semester. The platform speed-tracks you based on your timeline." },
     { q: 'Does it bridge to NCLEX prep?', a: 'The Full Program plan auto-upgrades into NCLEX-RN prep on the date your school issues your transcript. Term Pass students can upgrade for $79 at graduation.' },
     { q: 'How does the GPA-lift guarantee work?', a: 'Use the recommended schedule for a full term and submit grades. If you didn’t lift a letter grade, we extend access for the next term free + give you a 1-on-1 strategy session.' },
-    { q: 'Can my program use it for a cohort?', a: 'Yes — institutional pricing for groups of 10+. Email schools@nurseace.com.' },
+    { q: 'Can my program use it for a cohort?', a: 'Yes — institutional pricing for groups of 10+. Email schools@testavia.com.' },
     { q: 'Is the content updated for current evidence-based practice?', a: 'All content is reviewed by clinical educators every 12 months. Major updates (new pharmacology guidelines, NGN logic shifts) drop quarterly.' },
     { q: 'What about the HESI Exit Exam?', a: "Term Pass + Full Program include HESI Exit prep questions — about 600 of them — plus a dedicated Exit Mock." },
     { q: 'Can I download videos?', a: 'No download — but offline mode caches videos for the next 7 days when you’re online once.' },
-    { q: "What if I'm an LPN bridging to RN?", a: 'Same content stack with a focused bridge plan that skips what you already know. Email support@nurseace.com to enable bridge mode.' },
+    { q: "What if I'm an LPN bridging to RN?", a: 'Same content stack with a focused bridge plan that skips what you already know. Email support@testavia.com to enable bridge mode.' },
   ]),
   instructors: baseInstructors('nursing-school', [
-    { name: 'Dr. Imani Carter', credentials: 'DNP, RN, CNE', specialty: 'Pharmacology + Med-Surg', photoSrc: STUDENT_PHOTOS[1], bio: '12 years teaching ADN + BSN students. Pharmacology coordinator at NurseAce.' },
+    { name: 'Dr. Imani Carter', credentials: 'DNP, RN, CNE', specialty: 'Pharmacology + Med-Surg', photoSrc: STUDENT_PHOTOS[1], bio: '12 years teaching ADN + BSN students. Pharmacology coordinator at Testavia.' },
     { name: 'Sam Liu', credentials: 'MSN, RN-OB', specialty: 'Maternal & Reproductive', photoSrc: STUDENT_PHOTOS[2], bio: 'L&D nurse-turned-educator. Teaches maternal health with full clinical scenarios.' },
     { name: 'Dr. Robert Beale', credentials: 'PhD, RN', specialty: 'Mental Health + Geriatrics', photoSrc: STUDENT_PHOTOS[3], bio: 'Psychiatric NP educator. Builds the mental-health and geriatrics curriculum.' },
   ]),
@@ -1014,7 +1014,7 @@ const NCLEX_RN: Course = {
   id: 'course-nclex-rn',
   slug: 'nclex-rn',
   parentSlug: null,
-  title: 'NCLEX-RN Prep — 99% Pass Rate, 2026 NGN Updates | NurseAce',
+  title: 'NCLEX-RN Prep — 99% Pass Rate, 2026 NGN Updates | Testavia',
   metaDescription:
     'NCLEX-RN prep with 3,400+ NGN-aligned questions, unlimited CAT simulator, and US-licensed RN authors. Built by nurses who have sat the exam.',
   color: 'cyan',
@@ -1037,7 +1037,7 @@ const NCLEX_RN: Course = {
     { value: '32', label: 'US-licensed RN authors' },
   ],
   socialProof: {
-    boldNumber: { value: '47,200+', label: 'students who passed NCLEX-RN with NurseAce' },
+    boldNumber: { value: '47,200+', label: 'students who passed NCLEX-RN with Testavia' },
     passRate: { value: '99%', label: 'first-time pass rate on the most complete plan, 2025' },
     featuredQuote: FOUNDER_QUOTE,
   },
@@ -1088,7 +1088,7 @@ const NCLEX_RN: Course = {
       id: 'rn-sure-pass',
       name: 'Sure PASS',
       badge: 'Most Popular',
-      description: 'The full program — every NurseAce feature, every NGN format, two 1-on-1 sessions.',
+      description: 'The full program — every Testavia feature, every NGN format, two 1-on-1 sessions.',
       features: [
         'Everything in Q-Bank + Video',
         'Unlimited readiness assessments',
@@ -1222,23 +1222,23 @@ const NCLEX_RN: Course = {
     },
   ],
   faq: baseFaq('nclex-rn', [
-    { q: 'What is the NCLEX-RN pass rate for NurseAce students?', a: '99% of Sure PASS students passed first try in 2025 (2,840 of 2,868). 96% of Intense PREP students passed. The Q-Bank-only plan saw 91% — still well above the national average of 86.5%.' },
+    { q: 'What is the NCLEX-RN pass rate for Testavia students?', a: '99% of Sure PASS students passed first try in 2025 (2,840 of 2,868). 96% of Intense PREP students passed. The Q-Bank-only plan saw 91% — still well above the national average of 86.5%.' },
     { q: 'Is your content NGN-aligned?', a: "Yes. All 3,400 questions use the new Next Generation NCLEX (NGN) item types: bowtie, drag-drop, matrix grid, extended multiple response, highlight, and the case-study cluster format. Updated for the April 2026 NCLEX revision." },
     { q: 'How long should I study?', a: '6–8 weeks is the median for fresh grads. Retakers vary — our Intense PREP plan compresses to 4 weeks of intensive daily work.' },
-    { q: 'Do you have an Exit Exam?', a: 'Yes — the NurseAce RN Exit Exam ($39 standalone, free in Sure PASS and Intense PREP). 92% of students who hit Yellow or Green on the Exit Exam pass NCLEX in 75 questions.' },
+    { q: 'Do you have an Exit Exam?', a: 'Yes — the Testavia RN Exit Exam ($39 standalone, free in Sure PASS and Intense PREP). 92% of students who hit Yellow or Green on the Exit Exam pass NCLEX in 75 questions.' },
     { q: 'Can I take the CAT simulator more than once?', a: 'Unlimited CAT attempts on all plans. Each attempt re-randomizes the question pool with adaptive difficulty.' },
     { q: 'What about the readiness assessment?', a: 'Sure PASS includes unlimited Readiness Assessments — 75-question simulations that mimic the actual CAT. We recommend you take 3 before sitting your real exam.' },
-    { q: 'I failed NCLEX once. Can I retake with NurseAce?', a: 'That’s exactly who Intense PREP is built for. 92% of retakers in our Intense PREP plan pass within 60 days — with daily 1-on-1 accountability and a custom 4-week intensive plan.' },
+    { q: 'I failed NCLEX once. Can I retake with Testavia?', a: 'That’s exactly who Intense PREP is built for. 92% of retakers in our Intense PREP plan pass within 60 days — with daily 1-on-1 accountability and a custom 4-week intensive plan.' },
     { q: 'Does it work on mobile?', a: 'iOS and Android apps. Most students do 30–40% of practice on phone.' },
     { q: 'When does the sale price expire?', a: 'Lock in the current rate now — sale pricing rotates monthly and the lock holds even if you upgrade plans.' },
     { q: 'Do you offer payment plans?', a: 'Yes — Klarna, Affirm, and Afterpay at checkout. Sure PASS in 4 payments of $42.' },
-    { q: 'What if I have a learning disability?', a: 'NurseAce is fully ADA-compliant. We support extended time, screen readers, and reduced-distraction modes. The CAT simulator mirrors NCSBN ADA accommodations.' },
-    { q: 'Is there a community I can join?', a: 'Yes — the NurseAce Discord has 12,000+ active members. Daily question-of-the-day, weekly office hours with educators, and pass announcements.' },
-    { q: 'Can my employer or school pay for this?', a: 'Most hospitals reimburse NCLEX prep for new-grad cohorts. We provide invoices and W-9s. Email partners@nurseace.com.' },
+    { q: 'What if I have a learning disability?', a: 'Testavia is fully ADA-compliant. We support extended time, screen readers, and reduced-distraction modes. The CAT simulator mirrors NCSBN ADA accommodations.' },
+    { q: 'Is there a community I can join?', a: 'Yes — the Testavia Discord has 12,000+ active members. Daily question-of-the-day, weekly office hours with educators, and pass announcements.' },
+    { q: 'Can my employer or school pay for this?', a: 'Most hospitals reimburse NCLEX prep for new-grad cohorts. We provide invoices and W-9s. Email partners@testavia.com.' },
     { q: 'What happens if I pass on my first attempt?', a: 'You can either gift your remaining access to a friend (one-time transfer) or upgrade into our NP / specialty cert prep at a 50% returning-student discount.' },
   ]),
   instructors: baseInstructors('nclex-rn', [
-    { name: 'Dr. Morgan Reyes', credentials: 'DNP, APRN, FNP-BC', specialty: 'NCLEX-RN — Pharm + Med-Surg', photoSrc: STUDENT_PHOTOS[0], bio: 'Chief Nursing Educator at NurseAce. 18 years clinical, 8 years teaching NCLEX. Has personally walked 4,000+ students through Sure PASS.' },
+    { name: 'Dr. Morgan Reyes', credentials: 'DNP, APRN, FNP-BC', specialty: 'NCLEX-RN — Pharm + Med-Surg', photoSrc: STUDENT_PHOTOS[0], bio: 'Chief Nursing Educator at Testavia. 18 years clinical, 8 years teaching NCLEX. Has personally walked 4,000+ students through Sure PASS.' },
     { name: 'Dr. Imani Carter', credentials: 'DNP, RN, CNE', specialty: 'NCLEX-RN — Critical Care', photoSrc: STUDENT_PHOTOS[1], bio: 'ICU veteran. Teaches the critical care + ECG modules with full case scenarios.' },
     { name: 'Sam Liu', credentials: 'MSN, RN-OB', specialty: 'NCLEX-RN — Maternal Health', photoSrc: STUDENT_PHOTOS[2], bio: 'L&D nurse-turned-educator. Maternal health is the #1 weak topic — Sam owns it.' },
   ]),
@@ -1312,7 +1312,7 @@ const NCLEX_RN: Course = {
       {
         id: 'rn-feat-exit',
         icon: 'exit-exam',
-        headline: 'NurseAce RN Exit Exam',
+        headline: 'Testavia RN Exit Exam',
         description:
           "$39 standalone, free in Sure PASS and Intense PREP. 92% of students who hit Yellow or Green pass NCLEX in 75 questions.",
       },
@@ -1403,7 +1403,7 @@ const NCLEX_PN: Course = {
   id: 'course-nclex-pn',
   slug: 'nclex-pn',
   parentSlug: null,
-  title: 'NCLEX-PN Prep — Built for LPN/LVN Candidates | NurseAce',
+  title: 'NCLEX-PN Prep — Built for LPN/LVN Candidates | Testavia',
   metaDescription:
     'NCLEX-PN prep designed for LPN and LVN candidates. 1,800 PN-specific questions, NGN-aligned, written by PN-experienced educators. Plans start at $29.',
   color: 'sky',
@@ -1426,13 +1426,13 @@ const NCLEX_PN: Course = {
     { value: '18', label: 'PN-experienced authors' },
   ],
   socialProof: {
-    boldNumber: { value: '8,400+', label: 'LPN/LVN candidates passed with NurseAce' },
+    boldNumber: { value: '8,400+', label: 'LPN/LVN candidates passed with Testavia' },
     passRate: { value: '98%', label: 'first-time PN pass rate on the most complete plan, 2025' },
     featuredQuote: {
       name: 'Diego Alvarez',
       credentials: 'LVN, California',
       title: 'NCLEX-PN passed, 85 questions',
-      quote: "Other companies repackaged RN content. NurseAce was the first I found that actually built PN content from scratch — and the price reflected it.",
+      quote: "Other companies repackaged RN content. Testavia was the first I found that actually built PN content from scratch — and the price reflected it.",
       photoSrc: STUDENT_PHOTOS[3],
     },
   },
@@ -1574,7 +1574,7 @@ const NCLEX_PN: Course = {
     { q: "I'm bridging to RN. Should I still prep for PN?", a: 'If your bridge program requires NCLEX-PN first, yes. Otherwise jump straight to NCLEX-RN — your work in PN content carries forward.' },
     { q: 'Are LPN testimonials available?', a: 'Yes — see the case studies section. We segment LPN/LVN testimonials separately from RN.' },
     { q: 'Mobile?', a: 'iOS + Android. Sync with web. Most LPN students prep on phone during clinical breaks.' },
-    { q: 'Does my school have a partnership?', a: 'We partner with 60+ LPN/LVN programs. If yours has a code, you save 20%. Email schools@nurseace.com.' },
+    { q: 'Does my school have a partnership?', a: 'We partner with 60+ LPN/LVN programs. If yours has a code, you save 20%. Email schools@testavia.com.' },
   ]),
   instructors: baseInstructors('nclex-pn', [
     { name: 'Lillian Sosa', credentials: 'LPN, BSN, MSN', specialty: 'NCLEX-PN — All sections', photoSrc: STUDENT_PHOTOS[1], bio: 'Worked 9 years as an LPN before earning her BSN. Builds and teaches the NCLEX-PN content end to end.' },
@@ -1601,7 +1601,7 @@ const NCLEX_PN: Course = {
       { attribute: 'Exam length', examA: '85 – 150 questions', examB: '75 – 150 questions' },
       { attribute: 'Median time', examA: '~3 hours', examB: '~3 hours' },
       { attribute: 'Pass rate (national)', examA: '79%', examB: '86.5%' },
-      { attribute: 'Recommended NurseAce plan', examA: 'Sure PASS PN', examB: 'Sure PASS RN' },
+      { attribute: 'Recommended Testavia plan', examA: 'Sure PASS PN', examB: 'Sure PASS RN' },
     ],
   },
   featureGrid: {
@@ -1656,7 +1656,7 @@ const NCLEX_PN: Course = {
       {
         id: 'pn-feat-exit',
         icon: 'exit-exam',
-        headline: 'NurseAce PN Exit Exam',
+        headline: 'Testavia PN Exit Exam',
         description:
           "Free in Sure PASS PN. Yellow or Green readiness score correlates with first-attempt NCLEX-PN passing in our data.",
       },
@@ -1754,16 +1754,16 @@ const NURSE_PRACTITIONER: Course = {
   id: 'course-nurse-practitioner',
   slug: 'nurse-practitioner',
   parentSlug: null,
-  title: 'NP Board Prep — FNP, AGNP, PMHNP | NurseAce',
+  title: 'NP Board Prep — FNP, AGNP, PMHNP | Testavia',
   metaDescription:
-    'Where Archer gets 45.9% of NP students to pass, NurseAce gets 89%. FNP, AGNP, and PMHNP prep with board-specific content for AANP and ANCC.',
+    'Where Archer gets 45.9% of NP students to pass, Testavia gets 89%. FNP, AGNP, and PMHNP prep with board-specific content for AANP and ANCC.',
   color: 'rose',
   hero: {
     eyebrow: 'Nurse Practitioner · Board Certification',
     h1: 'Pass your NP boards.',
     h1Accent: 'On the first sit.',
     credibilitySubline:
-      'Where the field-leading competitor sees 45.9% pass NP — NurseAce students pass at 89%. Verified across FNP, AGNP, and PMHNP cohorts.',
+      'Where the field-leading competitor sees 45.9% pass NP — Testavia students pass at 89%. Verified across FNP, AGNP, and PMHNP cohorts.',
     primaryCta: { label: 'Start free diagnostic', action: 'signup-modal' },
     secondaryCta: { label: 'Pick your specialty', action: 'href', href: '#specialty' },
   },
@@ -1774,13 +1774,13 @@ const NURSE_PRACTITIONER: Course = {
     { value: '5,200+', label: 'NPs prepped' },
   ],
   socialProof: {
-    boldNumber: { value: '5,200+', label: 'NPs passed boards with NurseAce' },
+    boldNumber: { value: '5,200+', label: 'NPs passed boards with Testavia' },
     passRate: { value: '89%', label: 'first-sit board pass (vs 45.9% at the leading competitor)' },
     featuredQuote: {
       name: 'Dr. Naomi Patel',
       credentials: 'DNP, FNP-BC',
       title: 'Passed AANP first sit, 2025',
-      quote: "I tried two other prep services and bombed practice exams. NurseAce restructured my reasoning. Passed AANP first sit and I'm now in private practice.",
+      quote: "I tried two other prep services and bombed practice exams. Testavia restructured my reasoning. Passed AANP first sit and I'm now in private practice.",
       photoSrc: STUDENT_PHOTOS[1],
     },
   },
@@ -1891,7 +1891,7 @@ const NURSE_PRACTITIONER: Course = {
     },
   ],
   faq: baseFaq('nurse-practitioner', [
-    { q: 'How is NurseAce NP prep different?', a: "We separate FNP, AGNP, and PMHNP into their own content tracks rather than lumping them — and we tag every question by AANP vs ANCC blueprint so you only see what's on your exam." },
+    { q: 'How is Testavia NP prep different?', a: "We separate FNP, AGNP, and PMHNP into their own content tracks rather than lumping them — and we tag every question by AANP vs ANCC blueprint so you only see what's on your exam." },
     { q: 'Should I take AANP or ANCC?', a: "Depends on specialty and career goal. AANP is more clinical, ANCC is more research/professional-issues weighted. Our AANP-vs-ANCC explainer (in the dashboard) maps which exam fits which job market." },
     { q: 'Why is your pass rate so much higher than competitors?', a: 'Three reasons: specialty-separated content, Sure PASS coaching, and clinical case-study reasoning vs rote memorization. We publish our verified pass rates by specialty annually.' },
     { q: 'Do you cover Pediatric NP or Acute Care NP?', a: 'Phase 2. For now we cover FNP, AGNP, and PMHNP — the three specialties that account for ~80% of NP test takers.' },
@@ -1909,7 +1909,7 @@ const NURSE_PRACTITIONER: Course = {
     { name: 'Dr. Robert Beale', credentials: 'PhD, PMHNP-BC', specialty: 'PMHNP — Psychiatric', photoSrc: STUDENT_PHOTOS[3], bio: 'Psychiatric NP with 15 years clinical. Builds and teaches the entire PMHNP track.' },
   ]),
   caseStudies: baseCaseStudies('nurse-practitioner', [
-    { studentName: 'Dr. Naomi P.', beforeScore: 'Failed once with competitor', afterScore: 'Passed AANP first sit', weeks: 10, quote: 'After 5 months elsewhere I switched. NurseAce got me there in 10 weeks.', photoSrc: STUDENT_PHOTOS[1] },
+    { studentName: 'Dr. Naomi P.', beforeScore: 'Failed once with competitor', afterScore: 'Passed AANP first sit', weeks: 10, quote: 'After 5 months elsewhere I switched. Testavia got me there in 10 weeks.', photoSrc: STUDENT_PHOTOS[1] },
     { studentName: 'Daria K.', beforeScore: '62% diagnostic', afterScore: 'Passed AGNP ANCC', weeks: 9, quote: 'AGNP-specific content. The board coaching was worth it on its own.', photoSrc: STUDENT_PHOTOS[2] },
     { studentName: 'James O.', beforeScore: 'New PMHNP grad', afterScore: 'Passed PMHNP ANCC', weeks: 8, quote: "Dr. Beale's psychiatric content is unmatched.", photoSrc: STUDENT_PHOTOS[3] },
   ]),
@@ -1985,14 +1985,14 @@ const FNP: Course = {
   id: 'course-fnp',
   slug: 'fnp',
   parentSlug: 'nurse-practitioner',
-  title: 'FNP Board Prep — AANP & ANCC | NurseAce',
+  title: 'FNP Board Prep — AANP & ANCC | Testavia',
   metaDescription:
     'Family Nurse Practitioner board prep for AANP and ANCC. 1,800 FNP-specific questions, 50+ hours of video, 92% first-sit pass rate.',
   color: 'rose',
   hero: {
     eyebrow: 'FNP · Family Nurse Practitioner',
     h1: 'Pass FNP boards on the first sit.',
-    h1Accent: '92% of NurseAce FNPs do.',
+    h1Accent: '92% of Testavia FNPs do.',
     credibilitySubline:
       "1,800 FNP-specific questions tagged AANP and ANCC. The Triple Pass Guarantee.",
     primaryCta: { label: 'Free FNP diagnostic', action: 'signup-modal' },
@@ -2005,7 +2005,7 @@ const FNP: Course = {
     { value: '2,800+', label: 'FNPs prepped' },
   ],
   socialProof: {
-    boldNumber: { value: '2,800+', label: 'FNPs passed boards with NurseAce' },
+    boldNumber: { value: '2,800+', label: 'FNPs passed boards with Testavia' },
     passRate: { value: '92%', label: 'first-sit FNP board pass' },
     featuredQuote: {
       name: 'Dr. Naomi Patel',
@@ -2087,7 +2087,7 @@ const AGNP: Course = {
   id: 'course-agnp',
   slug: 'agnp',
   parentSlug: 'nurse-practitioner',
-  title: 'AGNP Board Prep — AANP & ANCC | NurseAce',
+  title: 'AGNP Board Prep — AANP & ANCC | Testavia',
   metaDescription:
     'Adult-Gerontology Nurse Practitioner board prep — AANP and ANCC. 1,100 AGNP-specific questions, 40+ hours of video, 88% first-sit pass.',
   color: 'amber',
@@ -2107,7 +2107,7 @@ const AGNP: Course = {
     { value: '1,400+', label: 'AGNPs prepped' },
   ],
   socialProof: {
-    boldNumber: { value: '1,400+', label: 'AGNPs passed with NurseAce' },
+    boldNumber: { value: '1,400+', label: 'AGNPs passed with Testavia' },
     passRate: { value: '88%', label: 'first-sit AGNP board pass' },
     featuredQuote: {
       name: 'Daria Kowalski',
@@ -2166,7 +2166,7 @@ const AGNP: Course = {
     { q: 'CE credits?', a: 'Coming Q3 2026.' },
     { q: 'Can I retake?', a: 'Yes — AANP allows 3 attempts/year, ANCC 3/year. Sure PASS extends free for one retake within 90 days.' },
     { q: 'Mobile?', a: 'iOS + Android.' },
-    { q: 'Bulk pricing for fellowship cohorts?', a: 'Yes — 5+ candidates from a fellowship get 25% off. Email partners@nurseace.com.' },
+    { q: 'Bulk pricing for fellowship cohorts?', a: 'Yes — 5+ candidates from a fellowship get 25% off. Email partners@testavia.com.' },
   ]),
   instructors: baseInstructors('agnp', [
     { name: 'Dr. Naomi Patel', credentials: 'DNP, FNP-BC, AGNP-BC', specialty: 'AGNP — Adult Primary', photoSrc: STUDENT_PHOTOS[1], bio: 'Dual-board AGNP / FNP. Owns the AGNP track end to end.' },
@@ -2189,7 +2189,7 @@ const PMHNP: Course = {
   id: 'course-pmhnp',
   slug: 'pmhnp',
   parentSlug: 'nurse-practitioner',
-  title: 'PMHNP Board Prep — ANCC | NurseAce',
+  title: 'PMHNP Board Prep — ANCC | Testavia',
   metaDescription:
     'Psychiatric Mental Health Nurse Practitioner board prep — ANCC. 900 PMHNP-specific questions, 35+ hours of video, 87% first-sit pass.',
   color: 'sky',
@@ -2209,7 +2209,7 @@ const PMHNP: Course = {
     { value: '1,000+', label: 'PMHNPs prepped' },
   ],
   socialProof: {
-    boldNumber: { value: '1,000+', label: 'PMHNPs passed with NurseAce' },
+    boldNumber: { value: '1,000+', label: 'PMHNPs passed with Testavia' },
     passRate: { value: '87%', label: 'first-sit PMHNP ANCC pass' },
     featuredQuote: {
       name: 'James Okafor',
@@ -2289,7 +2289,7 @@ const CCRN: Course = {
   id: 'course-ccrn',
   slug: 'ccrn',
   parentSlug: null,
-  title: 'CCRN Prep — Earn 13.75 CE Credits Included | NurseAce',
+  title: 'CCRN Prep — Earn 13.75 CE Credits Included | Testavia',
   metaDescription:
     'CCRN exam prep with 13.75 ANCC-accredited CE credits included. 1,200 ICU-specific questions, 18+ hours of video, employer reimbursement supported.',
   color: 'amber',
@@ -2309,7 +2309,7 @@ const CCRN: Course = {
     { value: '4,800+', label: 'ICU nurses certified' },
   ],
   socialProof: {
-    boldNumber: { value: '4,800+', label: 'ICU nurses earned CCRN with NurseAce' },
+    boldNumber: { value: '4,800+', label: 'ICU nurses earned CCRN with Testavia' },
     passRate: { value: '93%', label: 'first-sit CCRN pass' },
     featuredQuote: {
       name: 'Sloane Reyes',
@@ -2388,7 +2388,7 @@ const CCRN: Course = {
     { q: 'Can I sit CCRN before completing the program?', a: 'You can — but our score-improvement guarantee requires program completion first.' },
     { q: 'Is there a CCRN-K (knowledge professional) version?', a: 'Currently we focus on CCRN (clinical). CCRN-K is on the roadmap for Phase 2.' },
     { q: 'Mobile?', a: 'iOS + Android.' },
-    { q: 'Group pricing for my unit?', a: 'Yes — 5+ nurses get 25% off and we invoice the hospital directly. Email partners@nurseace.com.' },
+    { q: 'Group pricing for my unit?', a: 'Yes — 5+ nurses get 25% off and we invoice the hospital directly. Email partners@testavia.com.' },
   ]),
   instructors: baseInstructors('ccrn', [
     { name: 'Dr. Imani Carter', credentials: 'DNP, RN, AGACNP', specialty: 'CCRN — Critical Care + ECG', photoSrc: STUDENT_PHOTOS[1], bio: '12 years ICU. Builds and teaches the full CCRN curriculum.' },

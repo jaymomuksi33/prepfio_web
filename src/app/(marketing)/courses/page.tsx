@@ -7,9 +7,9 @@ import { BreadcrumbJsonLd } from '@/modules/seo/components/json-ld';
 import { CourseBadge } from '@/modules/courses/components/ui/course-badge';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'NurseAce Courses — TEAS, NCLEX, NP, CCRN',
+  title: 'Testavia Courses — TEAS, NCLEX, NP, CCRN',
   description:
-    'Every NurseAce program in one place. Pre-nursing, nursing school, NCLEX-RN/PN, NP boards, and CCRN. Pick your exam and start free.',
+    'Every Testavia program in one place. Pre-nursing, nursing school, NCLEX-RN/PN, NP boards, and CCRN. Pick your exam and start free.',
   path: '/courses',
 });
 
@@ -34,7 +34,7 @@ export default async function CoursesIndexPage() {
         <div className="container space-y-7 pb-12 pt-14 md:pt-20">
           <span className="eyebrow">Every program. One place.</span>
           <h1 className="display-h1 max-w-[18ch]">
-            Find your <span className="display-accent">NurseAce</span> prep.
+            Find your <span className="display-accent">Testavia</span> prep.
           </h1>
           <p className="lead">
             Whatever you&apos;re sitting — TEAS, HESI, NCLEX, NP boards, or CCRN — we have a

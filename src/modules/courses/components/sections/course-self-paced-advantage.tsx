@@ -19,7 +19,7 @@ export function CourseSelfPacedAdvantage() {
           <h2 className="display-h2 mx-auto max-w-3xl">Why self-paced?</h2>
           <p className="lead mx-auto text-center max-w-2xl">
             Most prep providers gate their flagship review behind a 3-day live
-            webinar you have to attend on their calendar. We don&rsquo;t. Every NurseAce
+            webinar you have to attend on their calendar. We don&rsquo;t. Every Testavia
             review, case study, and 1-on-1 is bookable on demand — because exam
             dates don&rsquo;t wait for the next cohort.
           </p>

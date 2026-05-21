@@ -102,7 +102,7 @@ function DesktopPanel({ onLinkClick }: { onLinkClick?: () => void }) {
           onClick={onLinkClick}
           className="group col-span-full flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm font-medium transition-colors hover:border-accent/40"
         >
-          <span>See every NurseAce program in one place</span>
+          <span>See every Testavia program in one place</span>
           <span className="inline-flex shrink-0 items-center gap-1 text-accent">
             All courses
             <ArrowUpRight
@@ -265,7 +265,7 @@ function FeaturedCard({ onLinkClick }: { onLinkClick?: () => void }) {
           NCLEX-RN with the <span className="text-accent">Triple Pass Guarantee</span>
         </h3>
         <p className="text-sm text-ink-soft">
-          Pass first try or we refund, extend, AND coach. 47,200+ nurses passed with NurseAce.
+          Pass first try or we refund, extend, AND coach. 47,200+ nurses passed with Testavia.
         </p>
       </div>
       <span className="relative mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent">

@@ -20,7 +20,7 @@ import type { CourseFaqItem } from '@/modules/courses/types';
 const PATH = '/nclex';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'NCLEX Prep Course & Review with Practice Questions | NurseAce',
+  title: 'NCLEX Prep Course & Review with Practice Questions | Testavia',
   description:
     'NCLEX prep course with 5,200+ NGN-aligned practice questions, full CAT review simulator, and US-licensed RN and PN authors. NCLEX-RN and NCLEX-PN tracks, plans from $29.',
   path: PATH,
@@ -43,7 +43,7 @@ const HUB_FAQ: readonly CourseFaqItem[] = [
     id: 'nclex-hub-bridge',
     question: "I'm bridging from LPN to RN. Which prep should I buy now?",
     answer:
-      "If your NCLEX-PN is the next milestone, start with NurseAce PN. When you complete your RN bridge, your account converts to NCLEX-RN prep at a 50% returning-student discount — no double-paying.",
+      "If your NCLEX-PN is the next milestone, start with Testavia PN. When you complete your RN bridge, your account converts to NCLEX-RN prep at a 50% returning-student discount — no double-paying.",
   },
   {
     id: 'nclex-hub-easier',
@@ -55,11 +55,11 @@ const HUB_FAQ: readonly CourseFaqItem[] = [
     id: 'nclex-hub-not-finished',
     question: "I haven't finished my program yet. Should I sign up now?",
     answer:
-      'Yes — most students who pass first try start NurseAce 6–12 weeks before their scheduled NCLEX date. If you have 3+ months to go, the Q-Bank + Video plan is the best entry point. You can upgrade when you get within 8 weeks.',
+      'Yes — most students who pass first try start Testavia 6–12 weeks before their scheduled NCLEX date. If you have 3+ months to go, the Q-Bank + Video plan is the best entry point. You can upgrade when you get within 8 weeks.',
   },
   {
     id: 'nclex-hub-platform',
-    question: 'Is the NurseAce platform the same for RN and PN?',
+    question: 'Is the Testavia platform the same for RN and PN?',
     answer:
       'Yes — the CAT simulator, adaptive planner, spaced-repetition flashcards, digital notebook, mobile + web sync, and instructor authorship process are identical across both products. What differs is the question bank (3,400 RN items vs 1,800 PN items), the scope of clinical reasoning (full assessment vs data collection / basic care), and the video library size (110+ hrs RN, 70+ hrs PN).',
   },
@@ -200,13 +200,13 @@ export default async function NclexHubPage() {
       <SubExamGrid
         eyebrow="Pick your exam"
         headline="NCLEX-RN or NCLEX-PN — pick the one you're sitting."
-        subline="RN for ADN and BSN graduates. PN for LPN and LVN candidates. Same NurseAce platform — different question bank, different scope of practice."
+        subline="RN for ADN and BSN graduates. PN for LPN and LVN candidates. Same Testavia platform — different question bank, different scope of practice."
         cards={[
           {
             eyebrow: 'For ADN / BSN grads',
             title: 'NCLEX-RN',
             imageSrc: '/images/exams/teas.png',
-            imageAlt: 'An RN candidate preparing for NCLEX-RN with NurseAce',
+            imageAlt: 'An RN candidate preparing for NCLEX-RN with Testavia',
             badge: 'Most popular',
             stats: [
               ...(typeof rnFrom === 'number'
@@ -229,7 +229,7 @@ export default async function NclexHubPage() {
             eyebrow: 'For LPN / LVN candidates',
             title: 'NCLEX-PN',
             imageSrc: '/images/exams/teas.png',
-            imageAlt: 'A PN candidate preparing for NCLEX-PN with NurseAce',
+            imageAlt: 'A PN candidate preparing for NCLEX-PN with Testavia',
             badge: 'Lowest price',
             stats: [
               ...(typeof pnFrom === 'number'
@@ -456,7 +456,7 @@ export default async function NclexHubPage() {
       />
 
       <CourseWhyChoose
-        eyebrow="Why NurseAce"
+        eyebrow="Why Testavia"
         headline={
           <>
             Why prepare for <span className="display-accent">NCLEX</span> with us?
@@ -534,7 +534,7 @@ export default async function NclexHubPage() {
             What our <span className="display-accent">students</span> say
           </>
         }
-        subline="RN and PN students, mixed. Real outcomes from real NurseAce students."
+        subline="RN and PN students, mixed. Real outcomes from real Testavia students."
         testimonials={[
           {
             id: 'hub-tst-1',

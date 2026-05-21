@@ -4,7 +4,7 @@ import { buildMetadata } from '@/modules/seo/lib/metadata';
 export const metadata: Metadata = buildMetadata({
   title: 'Refund policy',
   description:
-    'Every NurseAce plan includes a 30-day money-back guarantee. No forms, no retention calls.',
+    'Every Testavia plan includes a 30-day money-back guarantee. No forms, no retention calls.',
   path: '/refund',
 });
 
@@ -18,7 +18,7 @@ export default function RefundPage() {
         </h1>
         <p className="lead">
           Every plan ships with a no-questions-asked 30-day refund window. Email
-          hello@nurseace.com once and we&apos;ll process it. No forms. No retention calls. We&apos;d
+          hello@testavia.com once and we&apos;ll process it. No forms. No retention calls. We&apos;d
           rather you come back later than stay unhappy.
         </p>
       </div>

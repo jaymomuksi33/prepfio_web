@@ -46,7 +46,7 @@ export default async function NclexPnPage() {
         visualSlot={
           <CourseHeroPortrait
             src="/images/exams/teas.png"
-            alt="A NurseAce student practicing on the NCLEX-PN question bank"
+            alt="A Testavia student practicing on the NCLEX-PN question bank"
             stat={{ value: '1,800', label: 'PN-specific questions' }}
             badge="PN scope"
           />
@@ -164,7 +164,7 @@ export default async function NclexPnPage() {
             What our <span className="display-accent">PN students</span> say
           </>
         }
-        subline="Real NurseAce PN students. Real outcomes. Don’t take our word for it — take theirs."
+        subline="Real Testavia PN students. Real outcomes. Don’t take our word for it — take theirs."
         testimonials={[
           {
             id: 'pn-tst-1',
@@ -191,7 +191,7 @@ export default async function NclexPnPage() {
             outcome: 'CA LVN license, 6-week prep',
             rating: 5,
             quote:
-              "California LVN — figured I'd have to find a separate platform. Nope. NurseAce confirmed PN and LVN are the same exam and the content mapped perfectly.",
+              "California LVN — figured I'd have to find a separate platform. Nope. Testavia confirmed PN and LVN are the same exam and the content mapped perfectly.",
           },
           {
             id: 'pn-tst-4',

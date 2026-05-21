@@ -6,7 +6,7 @@ import {
 } from '@/modules/courses/components/og/course-og';
 
 export const runtime = 'nodejs';
-export const alt = 'NurseAce — NP Board Prep';
+export const alt = 'Testavia — NP Board Prep';
 export const size = COURSE_OG_SIZE;
 export const contentType = COURSE_OG_CONTENT_TYPE;
 

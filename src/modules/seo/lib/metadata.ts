@@ -12,7 +12,7 @@ interface BuildMetadataOptions {
   authors?: readonly string[];
 }
 
-const SITE_NAME = 'NurseAce';
+const SITE_NAME = 'Testavia';
 
 export function buildMetadata({
   title,

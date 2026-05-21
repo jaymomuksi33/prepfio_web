@@ -40,7 +40,7 @@ export function WhyChoose() {
     <section className="section section-tint" id="why">
       <div className="container space-y-10">
         <div className="space-y-3 text-center">
-          <span className="eyebrow">Why NurseAce</span>
+          <span className="eyebrow">Why Testavia</span>
           <h2 className="display-h2 mx-auto max-w-3xl">
             The only prep built <span className="display-accent">for the new NGN.</span>
           </h2>
@@ -60,7 +60,7 @@ export function WhyChoose() {
                 <th className="px-6 py-5 text-center font-display text-lg tracking-tight text-foreground">
                   <span className="inline-flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-accent" />
-                    NurseAce
+                    Testavia
                   </span>
                 </th>
                 <th className="px-6 py-5 text-center font-display text-lg tracking-tight text-muted-foreground">

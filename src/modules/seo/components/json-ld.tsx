@@ -87,7 +87,7 @@ export function CourseJsonLd({ course, path }: { course: Course; path: string })
     url: `${SITE_URL}${path}`,
     provider: {
       '@type': 'Organization',
-      name: 'NurseAce',
+      name: 'Testavia',
       url: SITE_URL,
     },
     educationalLevel: 'Professional certification preparation',

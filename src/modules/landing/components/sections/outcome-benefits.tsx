@@ -42,7 +42,7 @@ export function OutcomeBenefits() {
           <span className="eyebrow">What you walk away with</span>
           <h2 id="outcome-benefits-title" className="display-h2 mx-auto max-w-3xl">
             Four outcomes.{' '}
-            <span className="display-accent">Every single student who pays for NurseAce.</span>
+            <span className="display-accent">Every single student who pays for Testavia.</span>
           </h2>
         </header>
 

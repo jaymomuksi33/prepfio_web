@@ -5,7 +5,7 @@ import {
 } from '@/modules/courses/components/og/course-og';
 
 export const runtime = 'nodejs';
-export const alt = 'NurseAce — every course in one place';
+export const alt = 'Testavia — every course in one place';
 export const size = COURSE_OG_SIZE;
 export const contentType = COURSE_OG_CONTENT_TYPE;
 
@@ -32,12 +32,12 @@ export default function Image() {
         <div style={{ display: 'flex', flex: 1, alignItems: 'center', fontSize: 96, lineHeight: 1, letterSpacing: -3, fontWeight: 800 }}>
           <span>Find your{' '}</span>
           <span style={{ marginLeft: 24, background: 'linear-gradient(135deg, #22d3ee, #a5f3fc)', backgroundClip: 'text', color: 'transparent', WebkitBackgroundClip: 'text' }}>
-            NurseAce prep.
+            Testavia prep.
           </span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-          <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: -0.5 }}>NurseAce</div>
-          <div style={{ fontSize: 18, color: '#6e7f98' }}>nurse-ace.com / courses</div>
+          <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: -0.5 }}>Testavia</div>
+          <div style={{ fontSize: 18, color: '#6e7f98' }}>testavia.com / courses</div>
         </div>
       </div>
     ),

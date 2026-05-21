@@ -15,10 +15,10 @@ const nextConfig: NextConfig = {
 
   images: {
     remotePatterns: [
-      { protocol: 'https', hostname: 'cdn.nurseace.com' },
-      { protocol: 'https', hostname: 'cms.nurseace.com' },
-      { protocol: 'http', hostname: 'nurse-ace-cms-app.test' },
-      { protocol: 'https', hostname: 'nurse-ace-cms-app.test' },
+      { protocol: 'https', hostname: 'cdn.testavia.com' },
+      { protocol: 'https', hostname: 'cms.testavia.com' },
+      { protocol: 'http', hostname: 'testavia-cms-app.test' },
+      { protocol: 'https', hostname: 'testavia-cms-app.test' },
     ],
     deviceSizes: [320, 480, 640, 768, 1024, 1280, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 192, 256, 320, 384, 512],
@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
     webVitalsAttribution: ['FCP', 'LCP', 'CLS', 'TTFB', 'INP'],
   },
 
-  allowedDevOrigins: ['http://localhost:4062', 'http://nurse-ace-web.test'],
+  allowedDevOrigins: ['http://localhost:4062', 'http://testavia-web.test'],
 
   async headers() {
     return [

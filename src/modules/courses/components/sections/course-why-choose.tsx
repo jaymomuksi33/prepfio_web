@@ -59,7 +59,7 @@ interface CourseWhyChooseProps {
  * relying on the cards' background colours.
  */
 export function CourseWhyChoose({
-  eyebrow = 'Why NurseAce',
+  eyebrow = 'Why Testavia',
   headline,
   subline,
   benefits,

@@ -2,10 +2,10 @@ import type { SiteGlobals } from '../types';
 
 export const MOCK_GLOBALS: SiteGlobals = {
   brand: {
-    name: 'NurseAce',
+    name: 'Testavia',
     mark: 'N',
     tagline: 'Built by nurses who passed — for nurses who will',
-    contactEmail: 'hello@nurseace.com',
+    contactEmail: 'hello@testavia.com',
   },
   nav: [
     { label: 'Courses', href: '/courses' },
@@ -73,6 +73,6 @@ export const MOCK_GLOBALS: SiteGlobals = {
         ],
       },
     ],
-    legal: '© 2026 NurseAce, Inc. Not affiliated with the NCSBN, ATI, or Elsevier.',
+    legal: '© 2026 Testavia, Inc. Not affiliated with the NCSBN, ATI, or Elsevier.',
   },
 };

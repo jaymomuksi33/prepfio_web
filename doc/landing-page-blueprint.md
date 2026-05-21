@@ -1,6 +1,6 @@
-# NurseAce Landing Page Blueprint
+# Testavia Landing Page Blueprint
 
-> The single source of truth for how every conversion-oriented page on NurseAce is structured.
+> The single source of truth for how every conversion-oriented page on Testavia is structured.
 > If a page can convert a visitor — homepage, exam landing pages, course pages, comparison pages — it follows this blueprint.
 
 **Owner:** Joe (Big Daddy)
@@ -13,7 +13,7 @@
 
 Three reasons:
 
-1. **Consistency.** Every NurseAce landing surface (`/`, `/nclex-rn`, `/teas`, `/fnp`, `/for-schools`, future cohort/promo pages…) should feel like the same product made the same promises. The blueprint enforces that without micromanaging every page.
+1. **Consistency.** Every Testavia landing surface (`/`, `/nclex-rn`, `/teas`, `/fnp`, `/for-schools`, future cohort/promo pages…) should feel like the same product made the same promises. The blueprint enforces that without micromanaging every page.
 2. **CRO discipline.** Most landing pages quietly lose conversions because *one block is bleeding the others dry* — a generic hero, an unverifiable stat, a CTA forest. The blueprint encodes what research says actually moves the needle so we stop relitigating decisions per page.
 3. **Speed.** When a new page (state-specific NCLEX hub, employer page, etc.) needs to ship, the block list is already decided. Writers and designers fill blocks, they don't invent structure.
 
@@ -21,7 +21,7 @@ When NOT to use this blueprint: blog articles, legal pages, the dashboard. This 
 
 ---
 
-## 1 · The NurseAce conversion model
+## 1 · The Testavia conversion model
 
 Every page funnels to **one** primary conversion event:
 
@@ -46,7 +46,7 @@ The secondary CTA (when one exists) is **"See sample questions" / "See full curr
 
 ## 2 · Audience & voice
 
-NurseAce serves a wider funnel than a single-exam tool. Three personas, each gets primary positioning on different pages:
+Testavia serves a wider funnel than a single-exam tool. Three personas, each gets primary positioning on different pages:
 
 | Persona | Where they land | What they need to read in the first 5 seconds |
 |---|---|---|
@@ -98,7 +98,7 @@ Every conversion page is built from these 10 blocks, in this order. Some blocks 
 
 **Common mistakes:**
 
-- Hero that describes the *company* ("NurseAce is an AI-powered…") instead of the *outcome for the reader*
+- Hero that describes the *company* ("Testavia is an AI-powered…") instead of the *outcome for the reader*
 - More than one CTA in the hero
 - Trust strip with unverifiable claims ("trusted by thousands")
 
@@ -154,7 +154,7 @@ Every conversion page is built from these 10 blocks, in this order. Some blocks 
 
 ### Block 4 — Outcome-led benefits (3–4 cards)
 
-**Goal:** Show *what life looks like after using NurseAce.* Not what the product does — what the reader gets.
+**Goal:** Show *what life looks like after using Testavia.* Not what the product does — what the reader gets.
 
 **Required:**
 
@@ -185,7 +185,7 @@ The "Why Choose" section is this block.
 - Each step is **active voice, second person**: "Take," "Choose," "Practice"
 - A primary CTA below the steps ("Start step 1 — it's free")
 
-**NurseAce 3-step canonical:**
+**Testavia 3-step canonical:**
 
 1. **Tell us your exam.** NCLEX-RN, TEAS, FNP boards — pick your track.
 2. **Practice the real thing.** Adaptive questions written by US RNs and NPs.
@@ -219,7 +219,7 @@ This block goes **before** the deep product/feature blocks, not after.
 **Mistakes:**
 
 - Stock photos with fake names → instantly kills trust if spotted
-- Quotes about *the company* ("NurseAce is amazing") instead of *the outcome* ("I passed in 75")
+- Quotes about *the company* ("Testavia is amazing") instead of *the outcome* ("I passed in 75")
 - More than 6 — readers tune out
 
 ---
@@ -251,10 +251,10 @@ This block goes **before** the deep product/feature blocks, not after.
 
 - **5–7 questions, no more.** Past 7, readers stop reading and AI engines stop citing.
 - **`FAQPage` JSON-LD schema** — non-negotiable for AEO
-- Questions in the reader's voice ("Will this work if I've already failed once?") not in marketing voice ("What are NurseAce's pass guarantees?")
+- Questions in the reader's voice ("Will this work if I've already failed once?") not in marketing voice ("What are Testavia's pass guarantees?")
 - Answers ≤ 60 words. Citable, declarative, lead with the answer.
 
-**Required questions on every NurseAce conversion page** (adapt per exam):
+**Required questions on every Testavia conversion page** (adapt per exam):
 
 1. Is it really free to start? (Lead with: yes, and exactly what's included)
 2. Who writes the questions? (Lead with: practicing US RNs and NPs, names + credentials)
@@ -378,13 +378,13 @@ If a comparison feels weaker without naming, the **comparison itself** is weak �
 
 ### Required disclosures
 
-- "NurseAce is not affiliated with NCSBN / ATI / AANP" footnote on any page that mentions those bodies
+- "Testavia is not affiliated with NCSBN / ATI / AANP" footnote on any page that mentions those bodies
 - Refund policy linked from every page that mentions a guarantee
 - Pricing page reachable in ≤ 1 click from any conversion surface
 
 ---
 
-## 7 · Block-to-component map (existing NurseAce code)
+## 7 · Block-to-component map (existing Testavia code)
 
 For implementation reference, here's where each block currently lives:
 

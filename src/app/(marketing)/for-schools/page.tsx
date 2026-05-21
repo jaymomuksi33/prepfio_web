@@ -17,7 +17,7 @@ export default function ForSchoolsPage() {
         </h1>
         <p className="lead">
           Cohort licensing, exit-exam dashboards, and student-progress reporting. Email
-          schools@nurseace.com to request pricing and a demo.
+          schools@testavia.com to request pricing and a demo.
         </p>
       </div>
     </article>

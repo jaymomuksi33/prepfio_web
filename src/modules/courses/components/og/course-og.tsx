@@ -103,8 +103,8 @@ export function renderCourseOg(course: Course): ImageResponse {
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: -0.5 }}>NurseAce</div>
-            <div style={{ fontSize: 18, color: '#6e7f98' }}>nurse-ace.com</div>
+            <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: -0.5 }}>Testavia</div>
+            <div style={{ fontSize: 18, color: '#6e7f98' }}>testavia.com</div>
           </div>
           {typeof lowestPrice === 'number' ? (
             <div

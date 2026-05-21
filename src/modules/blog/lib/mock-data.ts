@@ -14,7 +14,7 @@ export const MOCK_BLOG_POSTS: readonly BlogPost[] = [
     content:
       "## The 85-question outcome\n\nThe NCLEX uses computer adaptive testing (CAT). The exam stops as soon as the engine is 95% confident you're above (or below) the passing standard. Here's what that means in practice…\n\n## Why most students don't get the short test\n\nThree mistakes…\n\n## What to actually do\n\nPractice CAT mocks, not random sets. Track your *trajectory* on the dial, not your raw percentage.",
     authorName: 'Dr. Mara Chen, RN, MSN',
-    authorBio: 'Practicing nurse-educator and lead item writer at NurseAce.',
+    authorBio: 'Practicing nurse-educator and lead item writer at Testavia.',
   },
   {
     id: 'post-2',
@@ -29,7 +29,7 @@ export const MOCK_BLOG_POSTS: readonly BlogPost[] = [
     content:
       '## Number sense\n\nFractions, percents, ratios — converting between them in your head buys you minutes back…\n\n## Algebra\n\nThe one-equation rule. The two-equation system. That is the entire test.\n\n## Measurement\n\nUnit conversions are the cheapest points on the exam.',
     authorName: 'Javier Ortiz, RN',
-    authorBio: 'Former TEAS prep instructor. Curriculum lead for ATI prep at NurseAce.',
+    authorBio: 'Former TEAS prep instructor. Curriculum lead for ATI prep at Testavia.',
   },
   {
     id: 'post-3',
@@ -44,7 +44,7 @@ export const MOCK_BLOG_POSTS: readonly BlogPost[] = [
     content:
       '## Week 1 — Diagnose\n\nYou cannot study what you do not know you do not know…\n\n## Week 2 — Push\n\n…\n\n## Week 3 — Polish\n\n…',
     authorName: 'Dana Kim, BSN',
-    authorBio: 'NurseAce content lead. Passed HESI A2 with a 96% composite.',
+    authorBio: 'Testavia content lead. Passed HESI A2 with a 96% composite.',
   },
 ];
 

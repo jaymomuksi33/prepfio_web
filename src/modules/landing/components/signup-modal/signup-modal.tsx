@@ -212,7 +212,7 @@ export function SignupModal() {
               <Check size={28} />
             </div>
             <div className="space-y-1.5">
-              <DialogTitle className="text-center">You&apos;re in. Welcome to NurseAce.</DialogTitle>
+              <DialogTitle className="text-center">You&apos;re in. Welcome to Testavia.</DialogTitle>
               <DialogDescription>
                 Your free <strong className="text-foreground">{data.exam}</strong> practice test is on its way to{' '}
                 <strong className="text-foreground">{data.email}</strong>. Check your inbox in the next 2 minutes.

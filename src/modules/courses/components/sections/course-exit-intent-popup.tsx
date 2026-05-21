@@ -18,7 +18,7 @@ interface CourseExitIntentPopupProps {
   offer: CourseExitIntent;
 }
 
-const EXIT_DISMISSED_KEY = 'nurseace.exit-intent-dismissed';
+const EXIT_DISMISSED_KEY = 'testavia.exit-intent-dismissed';
 const DISMISS_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
 export function CourseExitIntentPopup({

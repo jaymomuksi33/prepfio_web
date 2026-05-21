@@ -47,7 +47,7 @@ export default async function NclexRnPage() {
         visualSlot={
           <CourseHeroPortrait
             src="/images/exams/teas.png"
-            alt="A NurseAce student practicing on the NCLEX-RN question bank"
+            alt="A Testavia student practicing on the NCLEX-RN question bank"
             stat={{ value: '3,400', label: 'NGN-aligned questions' }}
             badge="2026 NGN"
           />
@@ -166,7 +166,7 @@ export default async function NclexRnPage() {
             What our <span className="display-accent">students</span> say
           </>
         }
-        subline="Real NurseAce students. Real outcomes. Don’t take our word for it — take theirs."
+        subline="Real Testavia students. Real outcomes. Don’t take our word for it — take theirs."
         testimonials={[
           {
             id: 'rn-tst-1',

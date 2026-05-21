@@ -31,8 +31,8 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL || 'http://localhost:4062'),
   title: {
-    default: 'NurseAce — Pass the NCLEX. Built by nurses who passed.',
-    template: '%s · NurseAce',
+    default: 'Testavia — Pass the NCLEX. Built by nurses who passed.',
+    template: '%s · Testavia',
   },
   description:
     'Adaptive NCLEX, TEAS 7, HESI A2, and FNP boards prep, written by practicing US nurses. Real-exam fidelity, video rationales, and an honest pass prediction.',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    siteName: 'NurseAce',
+    siteName: 'Testavia',
   },
   twitter: {
     card: 'summary_large_image',

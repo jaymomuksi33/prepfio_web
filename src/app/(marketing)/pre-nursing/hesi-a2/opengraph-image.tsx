@@ -6,7 +6,7 @@ import {
 } from '@/modules/courses/components/og/course-og';
 
 export const runtime = 'nodejs';
-export const alt = 'NurseAce — HESI A2 Prep';
+export const alt = 'Testavia — HESI A2 Prep';
 export const size = COURSE_OG_SIZE;
 export const contentType = COURSE_OG_CONTENT_TYPE;
 

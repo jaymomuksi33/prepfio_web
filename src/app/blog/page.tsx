@@ -7,7 +7,7 @@ import { buildMetadata } from '@/modules/seo/lib/metadata';
 export const metadata: Metadata = buildMetadata({
   title: 'Blog',
   description:
-    'Strategy, study plans, and pass stories from the NurseAce content team — written by practicing nurses.',
+    'Strategy, study plans, and pass stories from the Testavia content team — written by practicing nurses.',
   path: '/blog',
 });
 
