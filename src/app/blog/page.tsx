@@ -1,59 +1,116 @@
-import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from 'next';
-import { fetchAllPosts } from '@/modules/blog/lib/api-client';
+import {
+  fetchAllAuthors,
+  fetchAllCategories,
+  fetchAllPosts,
+  fetchFeaturedPosts,
+} from '@/modules/blog/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { BlogIndexHero } from '@/modules/blog/components/index/blog-index-hero';
+import { CategoryStrip } from '@/modules/blog/components/index/category-strip';
+import { FeaturedRow } from '@/modules/blog/components/index/featured-row';
+import { PostGrid } from '@/modules/blog/components/index/post-grid';
+import { NewsletterBanner } from '@/modules/blog/components/banners/newsletter-banner';
+import type { Author, Category } from '@/modules/blog/types';
+import Link from 'next/link';
+import { LayoutTemplate } from 'lucide-react';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Blog',
   description:
-    'Strategy, study plans, and pass stories from the Testavia content team — written by practicing nurses.',
+    'Strategy, study plans, and pass stories from the Testavia content team — written by practising nurses.',
   path: '/blog',
 });
 
+/**
+ * Build slug → entity lookup maps from a list. Used to resolve
+ * `categorySlug` / `authorSlug` on post cards without N-many fetches.
+ */
+function indexBySlug<T extends { readonly slug: string }>(
+  items: readonly T[],
+): ReadonlyMap<string, T> {
+  const map = new Map<string, T>();
+  for (const item of items) map.set(item.slug, item);
+  return map;
+}
+
 export default async function BlogIndex() {
-  const posts = await fetchAllPosts();
+  const [allPosts, featuredPosts, categories, authors] = await Promise.all([
+    fetchAllPosts(),
+    fetchFeaturedPosts(),
+    fetchAllCategories(),
+    fetchAllAuthors(),
+  ]);
+
+  const categoryBySlug: ReadonlyMap<string, Category> = indexBySlug(categories);
+  const authorBySlug: ReadonlyMap<string, Author> = indexBySlug(authors);
+
+  const heroPost = featuredPosts[0] ?? null;
+  const secondaryFeatured = featuredPosts.slice(1, 3);
+  const featuredSlugs = new Set(featuredPosts.map((p) => p.slug));
+  const recentPosts = allPosts.filter((p) => !featuredSlugs.has(p.slug));
+
   return (
     <section className="section">
-      <div className="container space-y-12">
-        <header className="space-y-3">
-          <span className="eyebrow">Blog</span>
-          <h1 className="display-h1 max-w-3xl">
-            Strategy from the floor. <span className="display-accent">Stories from the test centre.</span>
-          </h1>
-        </header>
+      <div className="container space-y-14">
+        <BlogIndexHero
+          featuredPost={heroPost}
+          category={heroPost ? categoryBySlug.get(heroPost.categorySlug) ?? null : null}
+          author={heroPost ? authorBySlug.get(heroPost.authorSlug) ?? null : null}
+        />
 
-        <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {posts.map((p) => (
-            <li
-              key={p.id}
-              className="group flex flex-col gap-4 rounded-3xl border border-border bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-            >
-              {p.coverImage ? (
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-bg-tint">
-                  <Image
-                    src={p.coverImage}
-                    alt={p.title}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              ) : null}
-              <div className="flex items-center gap-3 font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-                <span>{p.category}</span>
-                <span>·</span>
-                <span>{p.readingMinutes} min read</span>
-              </div>
-              <h2 className="font-display text-2xl leading-tight tracking-tight">
-                <Link href={`/blog/${p.slug}`} className="transition-colors group-hover:text-accent">
-                  {p.title}
-                </Link>
-              </h2>
-              <p className="text-sm leading-relaxed text-ink-soft">{p.excerpt}</p>
-            </li>
-          ))}
-        </ul>
+        <CategoryStrip categories={categories} active={null} />
+
+        {secondaryFeatured.length > 0 ? (
+          <FeaturedRow
+            posts={secondaryFeatured}
+            categoryBySlug={categoryBySlug}
+            authorBySlug={authorBySlug}
+          />
+        ) : null}
+
+        <div className="space-y-7">
+          <header className="flex items-baseline justify-between gap-4">
+            <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-medium tracking-tight">
+              Latest posts
+            </h2>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft">
+              {recentPosts.length} {recentPosts.length === 1 ? 'post' : 'posts'}
+            </p>
+          </header>
+          <PostGrid
+            posts={recentPosts}
+            categoryBySlug={categoryBySlug}
+            authorBySlug={authorBySlug}
+            columns={3}
+          />
+        </div>
+
+        <NewsletterBanner
+          block={{
+            kind: 'newsletter',
+            eyebrow: 'The Testavia digest',
+            headline: 'One letter a month.',
+            italicAccent: 'No filler.',
+            valueProps: [
+              'Long-form strategy essays from our educators.',
+              'Curated round-up of the month’s NCLEX, TEAS, and NP news.',
+              'Cancel anytime. Archive stays free.',
+            ],
+            submitLabel: 'Subscribe',
+          }}
+        />
+
+        {/* Editorial-only — discreet link to the banner kits showcase. */}
+        <div className="flex justify-end pt-2">
+          <Link
+            href="/blog/banner-kits"
+            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft transition-colors hover:text-accent"
+          >
+            <LayoutTemplate size={11} aria-hidden="true" />
+            Banner kits · editorial reference
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -1,11 +1,26 @@
-import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { fetchAllPostSlugs, fetchPostBySlug } from '@/modules/blog/lib/api-client';
+import {
+  fetchAllAuthors,
+  fetchAllCategories,
+  fetchAllPostSlugs,
+  fetchAllReviewers,
+  fetchAuthorBySlug,
+  fetchCategoryBySlug,
+  fetchPostBySlug,
+  fetchPostsByCategory,
+  fetchRelatedPosts,
+} from '@/modules/blog/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { ArticleJsonLd } from '@/modules/seo/components/json-ld';
 import { SITE_URL } from '@/modules/core/lib/env';
+import { PostHero } from '@/modules/blog/components/post/post-hero';
+import { PostBody } from '@/modules/blog/components/post/block-renderer';
+import { AuthorCard } from '@/modules/blog/components/post/author-card';
+import { RelatedPosts } from '@/modules/blog/components/post/related-posts';
+import { PostSidebar } from '@/modules/blog/components/post/post-sidebar';
+import { buildToc } from '@/modules/blog/lib/toc';
+import type { Author, Category, Reviewer } from '@/modules/blog/types';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -21,29 +36,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const post = await fetchPostBySlug(slug);
   if (!post) return { title: 'Post not found' };
+  const author = await fetchAuthorBySlug(post.authorSlug);
   return buildMetadata({
     title: post.title,
-    description: post.excerpt,
+    description: post.seo?.description ?? post.excerpt,
     path: `/blog/${post.slug}`,
-    ogImage: post.coverImage ?? undefined,
+    ogImage: post.seo?.ogImage ?? post.coverImage,
     type: 'article',
     publishedTime: post.publishedAt,
-    authors: [post.authorName],
+    authors: author ? [author.name] : undefined,
   });
 }
 
-function renderBody(content: string): string {
-  // Light-touch markdown → HTML for the mock posts. When Statamic Bard is wired,
-  // swap this for the proper Bard renderer (see twigera's bard-html module).
-  return content
-    .split(/\n\n+/)
-    .map((block) => {
-      if (block.startsWith('## ')) {
-        return `<h2>${block.replace(/^## /, '')}</h2>`;
-      }
-      return `<p>${block.replace(/\n/g, '<br/>')}</p>`;
-    })
-    .join('');
+function indexBySlug<T extends { readonly slug: string }>(
+  items: readonly T[],
+): ReadonlyMap<string, T> {
+  const map = new Map<string, T>();
+  for (const item of items) map.set(item.slug, item);
+  return map;
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -51,68 +61,105 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = await fetchPostBySlug(slug);
   if (!post) notFound();
 
-  return (
-    <article className="section">
-      <div className="container max-w-3xl space-y-8">
-        <ArticleJsonLd
-          title={post.title}
-          description={post.excerpt}
-          url={`${SITE_URL}/blog/${post.slug}`}
-          publishedAt={post.publishedAt}
-          authorName={post.authorName}
-          image={post.coverImage ?? undefined}
-        />
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground"
-        >
-          ← Back to all posts
-        </Link>
-        <header className="space-y-4">
-          <div className="flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-            <span>{post.category}</span>
-            <span>·</span>
-            <time dateTime={post.publishedAt}>
-              {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric',
-              })}
-            </time>
-            <span>·</span>
-            <span>{post.readingMinutes} min read</span>
-          </div>
-          <h1 className="display-h1">{post.title}</h1>
-          <p className="lead">{post.excerpt}</p>
-        </header>
+  const [
+    category,
+    author,
+    related,
+    moreInCategory,
+    allCategories,
+    allAuthors,
+    allReviewers,
+  ] = await Promise.all([
+    fetchCategoryBySlug(post.categorySlug),
+    fetchAuthorBySlug(post.authorSlug),
+    fetchRelatedPosts(post.slug, post.categorySlug, 3),
+    fetchPostsByCategory(post.categorySlug),
+    fetchAllCategories(),
+    fetchAllAuthors(),
+    fetchAllReviewers(),
+  ]);
 
-        {post.coverImage ? (
-          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-bg-tint">
-            <Image
-              src={post.coverImage}
-              alt={post.title}
-              fill
-              priority
-              sizes="(min-width: 1024px) 720px, 90vw"
-              className="object-cover"
+  const categoryBySlug: ReadonlyMap<string, Category> = indexBySlug(allCategories);
+  const authorBySlug: ReadonlyMap<string, Author> = indexBySlug(allAuthors);
+  const reviewersBySlug: ReadonlyMap<string, Reviewer> = indexBySlug(allReviewers);
+  const reviews = post.reviewers ?? [];
+
+  const toc = buildToc(post.blocks);
+  const sidebarMore = moreInCategory
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 3);
+
+  return (
+    <>
+      {/*
+        Tighter top padding than the site-wide `.section` class — editorial
+        rhythm prefers the title close to the header (32-56px breathing
+        room) instead of the marketing-page 64-112px. Bottom padding stays
+        generous since the related-posts section sits below.
+      */}
+      <article className="pt-8 pb-16 md:pt-12 md:pb-24 lg:pt-14 lg:pb-28">
+        <div className="container">
+          <ArticleJsonLd
+            title={post.title}
+            description={post.excerpt}
+            url={`${SITE_URL}/blog/${post.slug}`}
+            publishedAt={post.publishedAt}
+            authorName={author?.name ?? 'Testavia'}
+            image={post.coverImage}
+          />
+
+          {/*
+            Two-column grid. The grid defaults to `align-items: stretch`,
+            so the aside fills the height of the article column — that
+            gives `position: sticky` inside the aside something to stick
+            against. The sticky boundary is the grid row, so the sidebar
+            releases naturally when the article column ends (after
+            AuthorCard). RelatedPosts lives outside the grid as a
+            full-width "keep reading" footer.
+          */}
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 xl:gap-20">
+            <div className="min-w-0 max-w-[720px]">
+              <PostHero
+                post={post}
+                category={category}
+                author={author}
+                reviews={reviews}
+                reviewersBySlug={reviewersBySlug}
+              />
+              <PostBody blocks={post.blocks} />
+              {author ? <AuthorCard author={author} /> : null}
+            </div>
+
+            <aside className="hidden min-w-0 lg:block">
+              <div className="lg:sticky lg:top-24">
+                <PostSidebar
+                  category={category}
+                  toc={toc}
+                  moreInCategory={sidebarMore}
+                />
+              </div>
+            </aside>
+          </div>
+        </div>
+      </article>
+
+      {/*
+        Related posts — full-width footer section beneath the grid. Border
+        + tinted background visually separate it from the article body
+        and signal "you have left the post." Same container width as the
+        article, so the row list stays readable.
+      */}
+      {related.length > 0 ? (
+        <section className="border-t border-border bg-bg-tint">
+          <div className="container max-w-3xl py-16 md:py-20">
+            <RelatedPosts
+              posts={related}
+              categoryBySlug={categoryBySlug}
+              authorBySlug={authorBySlug}
             />
           </div>
-        ) : null}
-
-        <div
-          className="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-normal prose-headings:tracking-tight prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-4 prose-p:text-ink-soft prose-p:leading-relaxed prose-strong:text-foreground"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: renderBody(post.content) }}
-        />
-
-        <footer className="rounded-3xl border border-border bg-card p-6">
-          <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-            Written by
-          </p>
-          <p className="mt-1 font-display text-xl tracking-tight">{post.authorName}</p>
-          <p className="mt-2 text-sm text-ink-soft">{post.authorBio}</p>
-        </footer>
-      </div>
-    </article>
+        </section>
+      ) : null}
+    </>
   );
 }
