@@ -6,11 +6,11 @@ import { Button } from '@/modules/core/components/ui/button';
 import { useSignupModal } from '@/modules/landing/components/signup-modal/signup-modal-context';
 
 /**
- * Course routes render their own responsive sticky CTA bar
- * (`course-sticky-cta-bar.tsx`), so suppress the global mobile CTA
- * on those routes to avoid double-stacking.
+ * Routes that render their own responsive sticky CTA — course pages use
+ * `course-sticky-cta-bar.tsx`, and /pricing uses `pricing-sticky-bar.tsx`.
+ * Suppress the global mobile CTA on these routes to avoid double-stacking.
  */
-const COURSE_ROUTE_PREFIXES = [
+const SELF_STICKY_ROUTE_PREFIXES = [
   '/courses',
   '/pre-nursing',
   '/nursing-school',
@@ -18,11 +18,12 @@ const COURSE_ROUTE_PREFIXES = [
   '/nclex-pn',
   '/nurse-practitioner',
   '/ccrn',
+  '/pricing',
 ] as const;
 
 function isCourseRoute(pathname: string | null): boolean {
   if (!pathname) return false;
-  return COURSE_ROUTE_PREFIXES.some(
+  return SELF_STICKY_ROUTE_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
   );
 }

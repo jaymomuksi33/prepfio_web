@@ -1,28 +1,37 @@
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
-import { fetchAllPricingPlans } from '@/modules/pricing/lib/api-client';
-import { PricingSection } from '@/modules/landing/components/sections/pricing-section';
+import { fetchAllCourses } from '@/modules/courses/lib/api-client';
+import { buildPricingCatalog } from '@/modules/pricing/lib/queries/pricing-catalog';
+import { PricingHero } from '@/modules/pricing/components/sections/pricing-hero';
+import { PricingClient } from '@/modules/pricing/components/pricing-client';
+import { TestimonialsSection } from '@/modules/pricing/components/sections/testimonials-section';
+import { WhyTestavia } from '@/modules/pricing/components/sections/why-testavia';
+import { PricingComparisonDrawer } from '@/modules/pricing/components/sections/pricing-comparison-drawer';
+import { PricingFaq } from '@/modules/pricing/components/sections/pricing-faq';
+import { PricingFinalCta } from '@/modules/pricing/components/sections/pricing-final-cta';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Pricing',
+  title: 'Pricing — every Testavia exam-prep course',
   description:
-    'Simple plans for NCLEX, TEAS 7, HESI A2, and Nursing Test Banks. Cancel anytime, 30-day money-back guarantee.',
+    'Pre-Nursing, Nursing School, NCLEX-RN/PN, NP boards, CCRN. Plans from $29. Triple Pass Guarantee. 30-day money-back, no questions asked.',
   path: '/pricing',
 });
 
 export default async function PricingPage() {
-  const plans = await fetchAllPricingPlans();
+  // One fetch — catalog is derived synchronously from the same courses
+  // array the tier panel needs. Avoids double-walking the cache.
+  const courses = await fetchAllCourses();
+  const catalog = buildPricingCatalog(courses);
+
   return (
     <>
-      <section className="section pb-0">
-        <div className="container max-w-3xl text-center">
-          <span className="eyebrow">Pricing</span>
-          <h1 className="display-h1 mt-5">
-            Less than a textbook. <span className="display-accent">Worth more than your time.</span>
-          </h1>
-        </div>
-      </section>
-      <PricingSection plans={plans} />
+      <PricingHero catalogCount={catalog.length} />
+      <PricingClient catalog={catalog} courses={courses} />
+      <TestimonialsSection courses={courses} />
+      <WhyTestavia />
+      <PricingComparisonDrawer catalog={catalog} />
+      <PricingFaq />
+      <PricingFinalCta />
     </>
   );
 }
