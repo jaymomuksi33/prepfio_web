@@ -46,7 +46,7 @@ export function BannerShell({
     <aside
       aria-label={ariaLabel}
       className={cn(
-        'relative my-12 overflow-hidden rounded-[20px] border border-border p-7 md:p-9',
+        'relative my-10 overflow-hidden rounded-[20px] border border-border p-5 sm:p-7 md:p-9 md:my-12',
         TONE_CLASSES[tone],
         accentEdge === 'top' &&
           'before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-accent before:content-[""]',

@@ -86,7 +86,7 @@ export function VideoBanner({ block }: { block: VideoBannerBlock }) {
         </div>
 
         {/* Meta column */}
-        <div className="grid content-center gap-2 p-7 md:p-9">
+        <div className="grid content-center gap-2 p-5 sm:p-7 md:p-9">
           {block.eyebrow ? (
             <p className={bannerEyebrowClass} style={{ color: 'var(--accent)' }}>
               {block.eyebrow}

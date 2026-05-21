@@ -20,7 +20,7 @@ import { BannerShell } from './banner-shell';
 export function PriceTierBanner({ block }: { block: PriceTierBannerBlock }) {
   return (
     <BannerShell tone="surface" className="!p-0" aria-label={block.headline}>
-      <div className="border-b border-border bg-bg-tint p-7 md:p-9">
+      <div className="border-b border-border bg-bg-tint p-5 sm:p-7 md:p-9">
         <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
           Pricing snapshot
         </p>
@@ -40,26 +40,26 @@ export function PriceTierBanner({ block }: { block: PriceTierBannerBlock }) {
               key={i}
               className={
                 highlighted
-                  ? 'relative bg-foreground p-7 text-background md:p-9'
-                  : 'p-7 md:p-9'
+                  ? 'relative bg-foreground p-5 text-background sm:p-7 md:p-9'
+                  : 'p-5 sm:p-7 md:p-9'
               }
             >
-              {highlighted ? (
-                <span
-                  className="absolute right-7 top-7 rounded-full border border-accent/50 bg-accent/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-accent"
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p
+                  className={
+                    highlighted
+                      ? 'font-mono text-[10px] uppercase tracking-[0.22em] text-accent'
+                      : 'font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft'
+                  }
                 >
-                  Most popular
-                </span>
-              ) : null}
-              <p
-                className={
-                  highlighted
-                    ? 'font-mono text-[10px] uppercase tracking-[0.22em] text-accent'
-                    : 'font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft'
-                }
-              >
-                {tier.name}
-              </p>
+                  {tier.name}
+                </p>
+                {highlighted ? (
+                  <span className="rounded-full border border-accent/50 bg-accent/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-accent">
+                    Most popular
+                  </span>
+                ) : null}
+              </div>
               <p
                 className={
                   highlighted
@@ -104,7 +104,7 @@ export function PriceTierBanner({ block }: { block: PriceTierBannerBlock }) {
         })}
       </ul>
 
-      <div className="border-t border-border p-7 md:p-9">
+      <div className="border-t border-border p-5 sm:p-7 md:p-9">
         <Button asChild variant="primary" size="md">
           <Link href={block.cta.href}>
             {block.cta.label}

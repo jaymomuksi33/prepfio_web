@@ -38,7 +38,7 @@ export function AuthorCard({ author }: { readonly author: Author }) {
       className="my-12 overflow-hidden rounded-3xl border border-border bg-card"
     >
       {/* Eyebrow strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-tint px-6 py-3 md:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-tint px-5 py-3 sm:px-6 md:px-8">
         <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
           <BadgeCheck size={12} aria-hidden="true" strokeWidth={2.5} />
           Written by · Verified educator
@@ -48,7 +48,7 @@ export function AuthorCard({ author }: { readonly author: Author }) {
         </p>
       </div>
 
-      <div className="space-y-7 p-6 md:p-8">
+      <div className="space-y-7 p-5 sm:p-6 md:p-8">
         {/* Byline row */}
         <header className="flex flex-wrap items-start gap-5 md:gap-6">
           {author.avatarSrc ? null : (

@@ -69,15 +69,17 @@ export function CohortUrgencyBanner({ block }: { block: CohortUrgencyBannerBlock
             return (
               <li
                 key={i}
-                className="grid grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-3"
+                className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:grid sm:grid-cols-[auto_1fr_auto] sm:gap-4"
                 style={{ borderColor: 'rgba(255,255,255,0.12)' }}
               >
                 <span className="font-mono text-sm tabular-nums text-background/90">
                   {c.startDate}
                 </span>
-                <span className="text-sm text-background">{c.label}</span>
+                <span className="min-w-0 flex-1 text-sm text-background sm:flex-none">
+                  {c.label}
+                </span>
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest ${style.chip}`}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest ${style.chip}`}
                 >
                   <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
                   {STATUS_LABEL[c.status]}

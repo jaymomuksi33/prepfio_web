@@ -117,8 +117,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             AuthorCard). RelatedPosts lives outside the grid as a
             full-width "keep reading" footer.
           */}
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 xl:gap-20">
-            <div className="min-w-0 max-w-[720px]">
+          <div className="grid gap-10 md:gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 xl:gap-20">
+            <div className="min-w-0 mx-auto w-full max-w-[720px] lg:mx-0">
               <PostHero
                 post={post}
                 category={category}

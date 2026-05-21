@@ -51,12 +51,15 @@ export function PriorityFrameworkBanner({ block }: { block: PriorityFrameworkBan
         <ol className="space-y-2">
           {block.tiers.map((tier, i) => {
             const tone = TIER_TONES[i] ?? TIER_TONES[0];
-            // Bars taper: tier 1 = 100%, tier 5 = 70%.
+            // Bars taper top-to-bottom: tier 1 = 100%, tier 5 = 76%. The
+            // visual pyramid is intentional even on mobile — `min-w-0` on
+            // the inner span lets labels truncate gracefully on the
+            // narrowest bottom tier.
             const widthPct = 100 - i * 6;
             return (
               <li key={i} className="flex items-stretch">
                 <div
-                  className={`grid grid-cols-[auto_auto_1fr] items-center gap-3 rounded-xl border px-4 py-3 ${tone?.bar ?? ''}`}
+                  className={`grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-3 rounded-xl border px-3 py-3 sm:px-4 ${tone?.bar ?? ''}`}
                   style={{ width: `${widthPct}%` }}
                 >
                   <span
@@ -68,8 +71,8 @@ export function PriorityFrameworkBanner({ block }: { block: PriorityFrameworkBan
                   >
                     Tier {i + 1}
                   </span>
-                  <span className="grid grid-cols-1 md:grid-cols-[auto_1fr] md:gap-3">
-                    <span className="font-display text-[15px] font-medium tracking-tight text-foreground">
+                  <span className="grid min-w-0 grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)] md:gap-3">
+                    <span className="font-display text-[15px] font-medium leading-snug tracking-tight text-foreground">
                       {tier.label}
                     </span>
                     <span className="text-[13px] italic leading-snug text-ink-soft">

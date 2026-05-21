@@ -19,14 +19,14 @@ import { MarkdownText } from '../../lib/markdown-lite';
 export function ComparisonBanner({ block }: { block: ComparisonBannerBlock }) {
   return (
     <BannerShell tone="surface" className="!p-0" aria-label={block.title}>
-      <div className="border-b border-border p-7 md:p-9">
+      <div className="border-b border-border p-5 sm:p-7 md:p-9">
         <h3 className="font-display text-[clamp(1.35rem,2vw,1.7rem)] font-medium tracking-tight">
           {block.title}
         </h3>
       </div>
       <div className="grid divide-y divide-border md:grid-cols-2 md:divide-x md:divide-y-0">
         <div
-          className="p-7 md:p-9"
+          className="p-5 sm:p-7 md:p-9"
           style={{ background: 'color-mix(in oklch, var(--accent) 6%, transparent)' }}
         >
           <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-accent">
@@ -43,7 +43,7 @@ export function ComparisonBanner({ block }: { block: ComparisonBannerBlock }) {
             ))}
           </ul>
         </div>
-        <div className="p-7 md:p-9">
+        <div className="p-5 sm:p-7 md:p-9">
           <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-ink-soft">
             {block.them.label}
           </p>
@@ -59,7 +59,7 @@ export function ComparisonBanner({ block }: { block: ComparisonBannerBlock }) {
           </ul>
         </div>
       </div>
-      <div className="border-t border-border p-7 md:p-9">
+      <div className="border-t border-border p-5 sm:p-7 md:p-9">
         <Button asChild variant="ghost" size="md">
           <Link href={block.cta.href}>
             {block.cta.label}

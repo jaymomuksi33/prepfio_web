@@ -55,7 +55,7 @@ export function RelatedPosts({
             <li key={p.id}>
               <Link
                 href={`/blog/${p.slug}`}
-                className="group grid grid-cols-[88px_1fr_auto] items-center gap-4 p-3 transition-colors hover:bg-bg-tint sm:grid-cols-[120px_1fr_auto] sm:gap-5 sm:p-4"
+                className="group grid grid-cols-[72px_minmax(0,1fr)] items-center gap-3 p-3 transition-colors hover:bg-bg-tint sm:grid-cols-[120px_minmax(0,1fr)_auto] sm:gap-5 sm:p-4"
               >
                 {/* Thumbnail */}
                 <div className="relative aspect-[16/10] overflow-hidden">

@@ -49,7 +49,7 @@ export function PostCard({
             className="border-0"
           />
         </Link>
-        <div className="grid content-center gap-5 p-7 md:p-10">
+        <div className="grid content-center gap-5 p-6 sm:p-7 md:p-10">
           <div className="flex flex-wrap items-center gap-3">
             {category ? <CategoryChip category={category} /> : null}
             <PostMeta

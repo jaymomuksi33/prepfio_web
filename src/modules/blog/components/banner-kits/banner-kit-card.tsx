@@ -19,7 +19,7 @@ export function BannerKitCard({
   return (
     <article
       aria-labelledby={`kit-${kit.block.kind}`}
-      className="space-y-5 rounded-3xl border border-border bg-card/40 p-6 md:p-8"
+      className="space-y-5 rounded-3xl border border-border bg-card/40 p-5 sm:p-6 md:p-8"
     >
       <header className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-5">
         <div>
@@ -39,8 +39,10 @@ export function BannerKitCard({
         </code>
       </header>
 
-      {/* Live render */}
-      <div className="not-prose">
+      {/* Live render — neutralise the banner's default `my-*` margins so the
+          preview sits flush inside the card. The banner still has its own
+          padding/chrome so it reads correctly. */}
+      <div className="not-prose [&_aside]:my-0">
         <BannerRenderer block={kit.block} />
       </div>
 

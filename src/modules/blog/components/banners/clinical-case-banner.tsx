@@ -20,7 +20,7 @@ export function ClinicalCaseBanner({ block }: { block: ClinicalCaseBannerBlock }
   return (
     <BannerShell tone="surface" className="!p-0" aria-label={block.caseTitle}>
       {/* Chart header */}
-      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-bg-tint px-7 py-4 md:px-9">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border bg-bg-tint px-5 py-4 sm:px-7 md:px-9">
         <FileText size={16} aria-hidden="true" className="text-accent" />
         <p className={bannerEyebrowClass}>{block.eyebrow ?? 'NGN sample case'}</p>
         <span aria-hidden="true" className="h-3 w-px bg-border" />
@@ -29,7 +29,7 @@ export function ClinicalCaseBanner({ block }: { block: ClinicalCaseBannerBlock }
         </p>
       </div>
 
-      <div className="grid gap-6 p-7 md:p-9 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
+      <div className="grid gap-6 p-5 sm:p-7 md:p-9 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
         <div className="space-y-5">
           <p className="text-[15px] leading-[1.7] text-foreground/85">
             {block.stem}

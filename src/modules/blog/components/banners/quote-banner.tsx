@@ -25,7 +25,7 @@ export function QuoteBanner({ block }: { block: QuoteBannerBlock }) {
       <Quote
         size={36}
         aria-hidden="true"
-        className="absolute right-7 top-7 text-accent/30 md:right-9 md:top-9"
+        className="absolute right-5 top-5 text-accent/30 sm:right-7 sm:top-7 md:right-9 md:top-9"
       />
       <div className="grid gap-7 md:grid-cols-[1fr_auto] md:items-center">
         <div className="space-y-5">

@@ -19,7 +19,7 @@ export function DrugCardBanner({ block }: { block: DrugCardBannerBlock }) {
   return (
     <BannerShell tone="surface" className="!p-0" aria-label={`${block.drug} drug card`}>
       {/* Header — drug name + class */}
-      <div className="border-b border-dashed border-border bg-bg-tint px-7 py-5 md:px-9">
+      <div className="border-b border-dashed border-border bg-bg-tint px-5 py-5 sm:px-7 md:px-9">
         <div className="flex items-start justify-between gap-6">
           <div className="space-y-1">
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
@@ -41,7 +41,7 @@ export function DrugCardBanner({ block }: { block: DrugCardBannerBlock }) {
         </div>
       </div>
 
-      <div className="space-y-6 p-7 md:p-9">
+      <div className="space-y-6 p-5 sm:p-7 md:p-9">
         {/* Mechanism */}
         <div className="space-y-2">
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft">
