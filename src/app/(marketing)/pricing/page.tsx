@@ -3,7 +3,7 @@ import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { fetchAllCourses } from '@/modules/courses/lib/api-client';
 import { buildPricingCatalog } from '@/modules/pricing/lib/queries/pricing-catalog';
 import { PricingHero } from '@/modules/pricing/components/sections/pricing-hero';
-import { PricingClient } from '@/modules/pricing/components/pricing-client';
+import { CatalogTabs } from '@/modules/pricing/components/sections/catalog-tabs';
 import { TestimonialsSection } from '@/modules/pricing/components/sections/testimonials-section';
 import { WhyTestavia } from '@/modules/pricing/components/sections/why-testavia';
 import { PricingComparisonDrawer } from '@/modules/pricing/components/sections/pricing-comparison-drawer';
@@ -18,15 +18,13 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function PricingPage() {
-  // One fetch — catalog is derived synchronously from the same courses
-  // array the tier panel needs. Avoids double-walking the cache.
   const courses = await fetchAllCourses();
   const catalog = buildPricingCatalog(courses);
 
   return (
     <>
       <PricingHero catalogCount={catalog.length} />
-      <PricingClient catalog={catalog} courses={courses} />
+      <CatalogTabs catalog={catalog} />
       <TestimonialsSection courses={courses} />
       <WhyTestavia />
       <PricingComparisonDrawer catalog={catalog} />
