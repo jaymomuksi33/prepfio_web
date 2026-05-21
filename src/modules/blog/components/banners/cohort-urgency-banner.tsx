@@ -37,7 +37,7 @@ export function CohortUrgencyBanner({ block }: { block: CohortUrgencyBannerBlock
     <BannerShell tone="inverted" aria-label={block.headline}>
       <div className="grid gap-7 md:grid-cols-[1.1fr_1fr] md:items-start md:gap-10">
         <div className="space-y-4">
-          <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+          <p className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
             <span
               aria-hidden="true"
               className="relative grid h-2 w-2 place-items-center"
@@ -79,7 +79,7 @@ export function CohortUrgencyBanner({ block }: { block: CohortUrgencyBannerBlock
                   {c.label}
                 </span>
                 <span
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest ${style.chip}`}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[12px] uppercase tracking-widest ${style.chip}`}
                 >
                   <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
                   {STATUS_LABEL[c.status]}

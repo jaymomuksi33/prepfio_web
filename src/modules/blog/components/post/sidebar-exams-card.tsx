@@ -132,7 +132,7 @@ export function SidebarExamsCard({
         <header className="space-y-1">
           <p
             id="sidebar-exams"
-            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-accent"
+            className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-accent"
           >
             <Activity size={11} aria-hidden="true" />
             Prep for your exam
@@ -145,7 +145,7 @@ export function SidebarExamsCard({
         <ul className="space-y-5">
           {EXAM_GROUPS.map((group) => (
             <li key={group.family} className="space-y-1.5">
-              <p className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-ink-soft">
+              <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
                 {group.family}
               </p>
               <ul className="-mx-2">
@@ -202,7 +202,7 @@ export function SidebarExamsCard({
         <div className="border-t border-border pt-4">
           <Link
             href="/pricing"
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-accent underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.22em] text-accent underline-offset-4 hover:underline"
           >
             Compare all plans
             <ArrowUpRight size={11} aria-hidden="true" />

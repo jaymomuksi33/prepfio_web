@@ -71,7 +71,7 @@ export function CourseAuthorship({
                 <div className="font-display text-3xl leading-none tracking-tight text-foreground">
                   {s.value}
                 </div>
-                <div className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                <div className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                   {s.label}
                 </div>
               </li>
@@ -88,7 +88,7 @@ export function CourseAuthorship({
               <li key={step} className="flex items-start gap-3">
                 <span
                   aria-hidden="true"
-                  className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-soft font-mono text-[0.65rem] text-accent"
+                  className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-soft font-mono text-[0.75rem] text-accent"
                 >
                   {i + 1}
                 </span>

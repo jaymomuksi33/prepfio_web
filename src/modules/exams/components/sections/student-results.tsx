@@ -66,7 +66,7 @@ export function StudentResults({
                       <span className="font-display text-5xl text-accent">{initials}</span>
                     </div>
                   )}
-                  <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-foreground/90 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-background backdrop-blur-sm">
+                  <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-foreground/90 px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-background backdrop-blur-sm">
                     <span className="h-1.5 w-1.5 rounded-full bg-success" />
                     {outcomeLabel}
                   </div>
@@ -74,7 +74,7 @@ export function StudentResults({
                 <div className="flex flex-1 flex-col gap-3 p-5">
                   <div>
                     <p className="font-display text-base tracking-tight">{s.studentName}</p>
-                    <p className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                    <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                       {s.beforeScore} → {s.afterScore} · {s.weeks} weeks
                     </p>
                   </div>

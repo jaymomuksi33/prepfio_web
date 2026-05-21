@@ -76,7 +76,7 @@ export function PassPrediction() {
           <div className="flex items-center justify-between border-b border-border pb-4">
             <div>
               <p className="font-display text-xl tracking-tight">Your NCLEX readiness</p>
-              <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+              <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 Updated 2 min ago · 187 questions
               </p>
             </div>
@@ -95,7 +95,7 @@ export function PassPrediction() {
                     {score}
                     <span className="text-2xl">%</span>
                   </div>
-                  <div className="mt-1 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                  <div className="mt-1 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                     Pass likelihood
                   </div>
                 </div>
@@ -108,7 +108,7 @@ export function PassPrediction() {
               <div className="absolute left-[82%] h-full w-[12%] rounded-full bg-accent/30" />
               <div className="absolute left-[88%] top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-md" />
             </div>
-            <div className="flex justify-between font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+            <div className="flex justify-between font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
               <span>50%</span>
               <span>70%</span>
               <span>90%</span>
@@ -119,7 +119,7 @@ export function PassPrediction() {
           </div>
 
           <div className="mt-5 space-y-2 border-t border-border pt-4">
-            <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+            <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
               Focus next:
             </p>
             {FOCUS.map((f) => (

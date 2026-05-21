@@ -17,7 +17,7 @@ export function ExamFacts({ facts }: ExamFactsProps) {
               key={f.label}
               className="rounded-2xl border border-border bg-card p-6 shadow-sm"
             >
-              <p className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+              <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 {f.label}
               </p>
               <p className="mt-2 font-display text-3xl leading-none tracking-tight">{f.value}</p>

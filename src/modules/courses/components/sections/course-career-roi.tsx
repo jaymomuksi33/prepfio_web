@@ -21,7 +21,7 @@ export function CourseCareerRoi({ roi }: CourseCareerRoiProps) {
                 <TrendingUp size={22} aria-hidden="true" />
               </span>
               <div>
-                <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+                <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                   Avg. salary lift
                 </p>
                 <p className="font-display text-3xl leading-none tracking-tight text-success">

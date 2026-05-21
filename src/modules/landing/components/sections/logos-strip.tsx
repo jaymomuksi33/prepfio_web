@@ -11,7 +11,7 @@ export function LogosStrip() {
   return (
     <section className="py-12">
       <div className="container space-y-6">
-        <p className="text-center font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+        <p className="text-center font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
           Trusted by students from programs across the US
         </p>
         <ul className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 md:grid-cols-6">
@@ -21,7 +21,7 @@ export function LogosStrip() {
               className="flex flex-col items-center gap-0.5 text-center text-ink-soft"
             >
               <span className="font-display text-xl tracking-tight">{l.name}</span>
-              <span className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+              <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 {l.sub}
               </span>
             </li>

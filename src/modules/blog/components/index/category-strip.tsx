@@ -38,8 +38,8 @@ export function CategoryStrip({
                 href={href}
                 className={
                   isActive
-                    ? 'inline-flex items-center rounded-full bg-accent px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-accent-foreground'
-                    : 'inline-flex items-center rounded-full border border-border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.22em] text-ink-soft transition-colors hover:border-accent/40 hover:text-foreground'
+                    ? 'inline-flex items-center rounded-full bg-accent px-4 py-2 font-mono text-[12px] font-medium uppercase tracking-[0.22em] text-accent-foreground'
+                    : 'inline-flex items-center rounded-full border border-border px-4 py-2 font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft transition-colors hover:border-accent/40 hover:text-foreground'
                 }
               >
                 {it.name}

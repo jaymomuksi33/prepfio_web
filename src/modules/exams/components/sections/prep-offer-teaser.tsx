@@ -40,7 +40,7 @@ export function PrepOfferTeaser({
           {/* Free tier */}
           <div className="flex flex-col gap-5 rounded-3xl border border-border bg-card p-7 shadow-sm">
             <div>
-              <span className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+              <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 Tier 1
               </span>
               <h3 className="mt-1 font-display text-2xl tracking-tight">Free</h3>
@@ -75,16 +75,15 @@ export function PrepOfferTeaser({
                 'radial-gradient(70% 100% at 0% 0%, color-mix(in oklch, var(--accent-soft) 80%, transparent), transparent), var(--bg-tint)',
             }}
           >
-            <span className="absolute right-5 top-5 rounded-full bg-accent px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-accent-foreground">
+            <span className="absolute right-5 top-5 rounded-full bg-accent px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent-foreground">
               Pass-guaranteed
             </span>
             <div>
-              <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
+              <span className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
                 Tier 2
               </span>
               <h3 className="mt-1 font-display text-2xl tracking-tight">Full Prep</h3>
-              <p className="mt-1 text-sm text-ink-soft">
-                Everything you need to pass — backed by the Triple Pass Guarantee.
+              <p className="mt-1 text-base text-ink-soft md:text-md">                Everything you need to pass — backed by the Triple Pass Guarantee.
               </p>
             </div>
             <ul className="space-y-2.5 text-sm">

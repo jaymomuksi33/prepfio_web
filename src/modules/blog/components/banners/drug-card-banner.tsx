@@ -22,7 +22,7 @@ export function DrugCardBanner({ block }: { block: DrugCardBannerBlock }) {
       <div className="border-b border-dashed border-border bg-bg-tint px-5 py-5 sm:px-7 md:px-9">
         <div className="flex items-start justify-between gap-6">
           <div className="space-y-1">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+            <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
               Drug card
             </p>
             <h3 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-medium leading-tight tracking-tight">
@@ -44,7 +44,7 @@ export function DrugCardBanner({ block }: { block: DrugCardBannerBlock }) {
       <div className="space-y-6 p-5 sm:p-7 md:p-9">
         {/* Mechanism */}
         <div className="space-y-2">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft">
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
             Mechanism
           </p>
           <p className="text-[15px] leading-relaxed text-foreground/85">
@@ -55,7 +55,7 @@ export function DrugCardBanner({ block }: { block: DrugCardBannerBlock }) {
         {/* Two-column body */}
         <div className="grid gap-7 md:grid-cols-2">
           <section>
-            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+            <p className="mb-3 font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
               Key teaching
             </p>
             <ul className="space-y-2">
@@ -74,7 +74,7 @@ export function DrugCardBanner({ block }: { block: DrugCardBannerBlock }) {
             </ul>
           </section>
           <section>
-            <p className="mb-3 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-destructive">
+            <p className="mb-3 inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.22em] text-destructive">
               <AlertTriangle size={11} aria-hidden="true" />
               Watch for
             </p>

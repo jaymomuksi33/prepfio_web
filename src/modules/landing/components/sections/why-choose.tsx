@@ -29,7 +29,7 @@ function Cell({ value }: { value: ComparisonRow['us'] | ComparisonRow['others'] 
     return <span className="font-mono text-sm text-muted-foreground">—</span>;
   }
   return (
-    <span className="inline-block rounded-full bg-warning/15 px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-wide text-warning">
+    <span className="inline-block rounded-full bg-warning/15 px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-wide text-warning">
       {value}
     </span>
   );
@@ -54,7 +54,7 @@ export function WhyChoose() {
           <table className="w-full min-w-[560px] text-left">
             <thead>
               <tr className="border-b border-border bg-secondary/40">
-                <th className="px-6 py-5 font-mono text-[0.7rem] font-medium uppercase tracking-widest text-muted-foreground">
+                <th className="px-6 py-5 font-mono text-[0.75rem] font-medium uppercase tracking-widest text-muted-foreground">
                   Feature
                 </th>
                 <th className="px-6 py-5 text-center font-display text-lg tracking-tight text-foreground">

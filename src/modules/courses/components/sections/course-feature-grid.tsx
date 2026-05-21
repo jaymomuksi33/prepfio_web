@@ -86,7 +86,7 @@ export function CourseFeatureGrid({ featureGrid }: CourseFeatureGridProps) {
                 <h3 className="font-display text-lg leading-tight tracking-tight">
                   {f.headline}
                 </h3>
-                <p className="text-sm leading-relaxed text-ink-soft">{f.description}</p>
+                <p className="text-base leading-relaxed text-ink-soft md:text-md">{f.description}</p>
               </li>
             );
           })}

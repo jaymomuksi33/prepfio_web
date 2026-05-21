@@ -69,7 +69,7 @@ export function TrustBadge({ badge, variant = 'tile', className }: TrustBadgePro
       </span>
       <div className="flex flex-col">
         <span className="text-xs font-semibold leading-tight">{meta.label}</span>
-        <span className="font-mono text-[0.6rem] uppercase tracking-wider text-muted-foreground">
+        <span className="font-mono text-[0.75rem] uppercase tracking-wider text-muted-foreground">
           {meta.sublabel}
         </span>
       </div>

@@ -63,7 +63,7 @@ export default async function CoursesIndexPage() {
                         {c.hero.eyebrow ? c.hero.eyebrow.split(' · ')[0] : c.title.split(' ')[0]}
                       </CourseBadge>
                       {c.statsStrip[0]?.emphasis ? (
-                        <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
+                        <span className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
                           {c.statsStrip[0].value} {c.statsStrip[0].label}
                         </span>
                       ) : null}

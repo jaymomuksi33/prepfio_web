@@ -65,7 +65,7 @@ export function BannerShell({
  * Exported so banners stay short and consistent.
  */
 export const bannerEyebrowClass =
-  'font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground';
+  'font-mono text-[12px] uppercase tracking-[0.22em] text-muted-foreground';
 
 export const bannerHeadlineClass =
   'font-display text-[clamp(1.4rem,2.4vw,1.85rem)] font-medium leading-tight tracking-tight';

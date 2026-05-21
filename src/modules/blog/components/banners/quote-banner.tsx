@@ -44,7 +44,7 @@ export function QuoteBanner({ block }: { block: QuoteBannerBlock }) {
 
           <Link
             href={block.cta.href}
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-accent underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.22em] text-accent underline-offset-4 hover:underline"
           >
             {block.cta.label}
             <ArrowUpRight size={12} aria-hidden="true" />
@@ -62,7 +62,7 @@ export function QuoteBanner({ block }: { block: QuoteBannerBlock }) {
             {initials}
           </div>
           {block.examScore ? (
-            <div className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-accent">
+            <div className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[12px] uppercase tracking-widest text-accent">
               {block.examScore}
             </div>
           ) : null}

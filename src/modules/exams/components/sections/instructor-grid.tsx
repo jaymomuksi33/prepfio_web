@@ -108,14 +108,14 @@ function FeaturedInstructor({ instructor }: { instructor: CourseInstructor }) {
             <span className="font-display text-8xl text-accent">{initials}</span>
           </div>
         )}
-        <span className="absolute left-5 top-5 rounded-full bg-foreground/90 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-background backdrop-blur-sm">
+        <span className="absolute left-5 top-5 rounded-full bg-foreground/90 px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-background backdrop-blur-sm">
           Content lead
         </span>
       </div>
       <div className="space-y-3 p-7">
         <div>
           <p className="font-display text-2xl tracking-tight">{instructor.name}</p>
-          <p className="font-mono text-[0.65rem] uppercase tracking-widest text-accent">
+          <p className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
             {instructor.credentials}
           </p>
           <p className="mt-1 text-sm text-ink-soft">{instructor.specialty}</p>
@@ -161,7 +161,7 @@ function InstructorCompactCard({ instructor }: { instructor: CourseInstructor })
       <div className="mt-4 space-y-1">
         <p className="font-display text-lg leading-tight tracking-tight">{instructor.name}</p>
         <p className="text-sm text-ink-soft">{instructor.specialty}</p>
-        <p className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
+        <p className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
           {instructor.credentials}
         </p>
       </div>

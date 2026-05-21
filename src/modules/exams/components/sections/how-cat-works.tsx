@@ -69,7 +69,7 @@ export function HowCatWorks({ examName, minItems, maxItems, maxHours }: HowCatWo
                 <h3 className="mt-4 font-display text-xl leading-tight tracking-tight">
                   {s.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{s.body}</p>
+                <p className="mt-3 text-base leading-relaxed text-ink-soft md:text-md">{s.body}</p>
               </li>
             );
           })}

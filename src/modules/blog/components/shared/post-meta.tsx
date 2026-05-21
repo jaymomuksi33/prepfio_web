@@ -23,7 +23,7 @@ export function PostMeta({
 
   return (
     <div
-      className={`inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft ${className ?? ''}`}
+      className={`inline-flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft ${className ?? ''}`}
     >
       <time dateTime={publishedAt}>{formattedDate}</time>
       <span aria-hidden="true">·</span>

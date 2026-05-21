@@ -80,7 +80,7 @@ export function VideoBanner({ block }: { block: VideoBannerBlock }) {
             </span>
           </div>
           {/* Duration pill */}
-          <span className="absolute bottom-3 right-3 rounded-full bg-foreground/90 px-2.5 py-1 font-mono text-[11px] tabular-nums text-background">
+          <span className="absolute bottom-3 right-3 rounded-full bg-foreground/90 px-2.5 py-1 font-mono text-[12px] tabular-nums text-background">
             {block.duration}
           </span>
         </div>

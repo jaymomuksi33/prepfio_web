@@ -30,7 +30,7 @@ export function ExamCountdownBanner({ block }: { block: ExamCountdownBannerBlock
       <div className="relative grid gap-7 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-10">
         {/* Big number */}
         <div className="space-y-1 md:border-r md:border-background/15 md:pr-10">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
             Days to your exam
           </p>
           <p
@@ -55,7 +55,7 @@ export function ExamCountdownBanner({ block }: { block: ExamCountdownBannerBlock
           <p className="text-[15px] leading-relaxed text-background/90">
             {block.body}
           </p>
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-accent">
+          <p className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-widest text-accent">
             <CalendarClock size={12} aria-hidden="true" />
             {block.examLabel} · {block.examDate}
           </p>

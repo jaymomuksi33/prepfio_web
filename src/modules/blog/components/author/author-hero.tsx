@@ -24,7 +24,7 @@ export function AuthorHero({
     <header className="space-y-7">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-ink-soft transition-colors hover:text-foreground"
+        className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-widest text-ink-soft transition-colors hover:text-foreground"
       >
         <ChevronLeft size={12} aria-hidden="true" />
         Back to all posts
@@ -43,7 +43,7 @@ export function AuthorHero({
           </div>
         )}
         <div className="space-y-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
             Author · {postCount} {postCount === 1 ? 'post' : 'posts'}
           </p>
           <h1 className="font-display text-[clamp(2rem,4.2vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.035em] text-foreground">

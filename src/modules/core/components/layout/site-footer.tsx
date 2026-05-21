@@ -24,7 +24,7 @@ export async function SiteFooter() {
           </div>
           {globals.footer.columns.map((col) => (
             <div key={col.title}>
-              <h4 className="mb-4 font-mono text-[0.7rem] font-medium uppercase tracking-widest text-muted-foreground">
+              <h4 className="mb-4 font-mono text-[0.75rem] font-medium uppercase tracking-widest text-muted-foreground">
                 {col.title}
               </h4>
               <ul className="space-y-2.5">

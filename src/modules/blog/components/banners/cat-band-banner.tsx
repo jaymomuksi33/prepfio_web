@@ -26,7 +26,7 @@ export function CATBandBanner({ block }: { block: CATBandBannerBlock }) {
     <BannerShell tone="surface" aria-label={block.title}>
       <div className="space-y-7">
         <div className="space-y-2 max-w-[60ch]">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
             CAT engine
           </p>
           <h3 className="font-display text-[clamp(1.4rem,2.2vw,1.85rem)] font-medium leading-tight tracking-tight">
@@ -43,7 +43,7 @@ export function CATBandBanner({ block }: { block: CATBandBannerBlock }) {
             style={{ left: `${clampedBand}%` }}
           >
             <div className="flex flex-col items-center gap-1">
-              <span className="rounded-full border border-accent/40 bg-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-accent">
+              <span className="rounded-full border border-accent/40 bg-card px-2 py-0.5 font-mono text-[12px] uppercase tracking-widest text-accent">
                 {block.markerCaption}
               </span>
               <MapPin
@@ -74,7 +74,7 @@ export function CATBandBanner({ block }: { block: CATBandBannerBlock }) {
           </div>
 
           {/* Tick labels */}
-          <div className="mt-3 grid grid-cols-3 font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+          <div className="mt-3 grid grid-cols-3 font-mono text-[12px] uppercase tracking-widest text-ink-soft">
             <span>Below standard</span>
             <span className="text-center">Passing line</span>
             <span className="text-right">Above standard</span>
@@ -85,7 +85,7 @@ export function CATBandBanner({ block }: { block: CATBandBannerBlock }) {
             className="absolute -translate-x-1/2 text-center"
             style={{ left: `${clampedLine}%`, bottom: '-4px' }}
           >
-            <span className="font-mono text-[10px] uppercase tracking-widest text-foreground">
+            <span className="font-mono text-[12px] uppercase tracking-widest text-foreground">
               Pass
             </span>
           </div>

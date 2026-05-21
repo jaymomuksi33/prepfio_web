@@ -134,7 +134,7 @@ function MobilePanel({ onLinkClick }: { onLinkClick?: () => void }) {
           className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/30 blur-3xl"
         />
         <div className="relative space-y-2">
-          <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
+          <span className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
             Flagship · 99% pass rate
           </span>
           <h3 className="font-display text-lg leading-tight tracking-tight">
@@ -192,12 +192,12 @@ function GroupSection({
           <Link
             href={group.hubHref}
             onClick={onLinkClick}
-            className="font-mono text-[0.65rem] font-semibold uppercase tracking-widest text-foreground hover:text-accent"
+            className="font-mono text-[0.75rem] font-semibold uppercase tracking-widest text-foreground hover:text-accent"
           >
             {group.label}
           </Link>
         ) : (
-          <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-widest text-foreground">
+          <span className="font-mono text-[0.75rem] font-semibold uppercase tracking-widest text-foreground">
             {group.label}
           </span>
         )}
@@ -228,7 +228,7 @@ function GroupSection({
                 <span
                   className={cn(
                     'font-mono uppercase tracking-widest text-muted-foreground',
-                    variant === 'mobile' ? 'text-[0.62rem]' : 'text-[0.6rem]',
+                    variant === 'mobile' ? 'text-[0.75rem]' : 'text-[0.75rem]',
                   )}
                 >
                   {link.meta}
@@ -258,7 +258,7 @@ function FeaturedCard({ onLinkClick }: { onLinkClick?: () => void }) {
         className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/30 blur-3xl"
       />
       <div className="relative space-y-3">
-        <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
+        <span className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
           Flagship · 99% pass rate
         </span>
         <h3 className="font-display text-xl leading-tight tracking-tight">

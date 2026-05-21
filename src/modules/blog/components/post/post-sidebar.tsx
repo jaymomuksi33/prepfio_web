@@ -55,7 +55,7 @@ export function PostSidebar({
         >
           <p
             id="sidebar-more"
-            className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft"
+            className="mb-4 font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft"
           >
             More in {category.name}
           </p>
@@ -69,7 +69,7 @@ export function PostSidebar({
                   <p className="font-display text-[14px] font-medium leading-snug tracking-tight transition-colors group-hover:text-accent">
                     {p.title}
                   </p>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+                  <p className="font-mono text-[12px] uppercase tracking-widest text-ink-soft">
                     {p.readingMinutes} min read
                   </p>
                 </Link>
@@ -86,7 +86,7 @@ export function PostSidebar({
       >
         <p
           id="sidebar-newsletter"
-          className="mb-2 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-accent"
+          className="mb-2 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-accent"
         >
           <Mail size={11} aria-hidden="true" />
           Get the digest

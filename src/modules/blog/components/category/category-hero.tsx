@@ -20,13 +20,13 @@ export function CategoryHero({
     <header className="space-y-6">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-ink-soft transition-colors hover:text-foreground"
+        className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-widest text-ink-soft transition-colors hover:text-foreground"
       >
         <ChevronLeft size={12} aria-hidden="true" />
         Back to all posts
       </Link>
 
-      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+      <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
         Category · {postCount} {postCount === 1 ? 'post' : 'posts'}
       </p>
 

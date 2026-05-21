@@ -128,7 +128,7 @@ function PersonaCard({ persona, index, total }: PersonaCardProps) {
         >
           <Icon size={22} strokeWidth={2} />
         </span>
-        <span className="font-mono text-[0.55rem] uppercase tracking-[0.3em] text-muted-foreground">
+        <span className="font-mono text-[0.75rem] uppercase tracking-[0.3em] text-muted-foreground">
           Persona · {label}
         </span>
       </div>
@@ -137,7 +137,7 @@ function PersonaCard({ persona, index, total }: PersonaCardProps) {
         <h3 className="font-display text-xl leading-tight tracking-tight md:text-2xl">
           {persona.headline}
         </h3>
-        <p className="text-sm leading-relaxed text-ink-soft md:text-[0.95rem]">
+        <p className="text-base leading-relaxed text-ink-soft md:text-md md:text-[0.95rem]">
           {persona.description}
         </p>
       </div>
@@ -146,7 +146,7 @@ function PersonaCard({ persona, index, total }: PersonaCardProps) {
           surfacing it here completes the "this profile → that plan" visual. */}
       <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/60 pt-4">
         <div className="flex flex-col">
-          <span className="font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+          <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
             Your match
           </span>
           <span className="font-display text-sm tracking-tight text-foreground">

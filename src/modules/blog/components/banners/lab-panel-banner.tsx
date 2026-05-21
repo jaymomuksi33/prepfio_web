@@ -20,7 +20,7 @@ export function LabValuePanelBanner({ block }: { block: LabValuePanelBannerBlock
     <BannerShell tone="surface" className="!p-0" aria-label={block.title}>
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border bg-bg-tint px-5 py-5 sm:px-7 md:px-9">
         <div className="min-w-0 space-y-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
             Vital values
           </p>
           <h3 className="font-display text-[clamp(1.3rem,2vw,1.6rem)] font-medium leading-tight tracking-tight">
@@ -36,13 +36,13 @@ export function LabValuePanelBanner({ block }: { block: LabValuePanelBannerBlock
       {/* Column headers — desktop only; on mobile each row carries its
           own inline label so the panel reads like a card list. */}
       <div className="hidden gap-2 border-b border-border px-5 py-3 sm:grid sm:grid-cols-[1.2fr_1fr_1fr] sm:px-7 md:px-9">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+        <p className="font-mono text-[12px] uppercase tracking-widest text-ink-soft">
           Lab
         </p>
-        <p className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+        <p className="font-mono text-[12px] uppercase tracking-widest text-ink-soft">
           Normal
         </p>
-        <p className="font-mono text-[10px] uppercase tracking-widest text-destructive">
+        <p className="font-mono text-[12px] uppercase tracking-widest text-destructive">
           Critical
         </p>
       </div>
@@ -59,7 +59,7 @@ export function LabValuePanelBanner({ block }: { block: LabValuePanelBannerBlock
             <span className="flex flex-wrap items-baseline gap-x-2 font-mono text-[13px] tabular-nums text-foreground/85 sm:contents">
               <span
                 aria-hidden="true"
-                className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-ink-soft sm:hidden"
+                className="font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft sm:hidden"
               >
                 Normal
               </span>
@@ -71,7 +71,7 @@ export function LabValuePanelBanner({ block }: { block: LabValuePanelBannerBlock
             >
               <span
                 aria-hidden="true"
-                className="font-mono text-[9.5px] font-medium uppercase tracking-[0.22em] sm:hidden"
+                className="font-mono text-[12px] font-medium uppercase tracking-[0.22em] sm:hidden"
                 style={{ color: 'var(--destructive)' }}
               >
                 Critical

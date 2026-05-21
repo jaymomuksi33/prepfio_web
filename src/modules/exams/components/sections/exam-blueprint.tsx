@@ -37,7 +37,7 @@ export function ExamBlueprint({ source, headline, subline, categories }: ExamBlu
           <span className="eyebrow">What&apos;s tested</span>
           <h2 className="display-h2 mx-auto max-w-3xl">{headline}</h2>
           {subline ? <p className="lead mx-auto text-center max-w-2xl">{subline}</p> : null}
-          <p className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+          <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
             Source: {source}
           </p>
         </header>

@@ -69,11 +69,11 @@ export function EditorialCard({
       {/* Header strip — only shown when there is a review date to report. */}
       {latestDate ? (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-success/20 bg-success/10 px-4 py-2.5">
-          <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-success">
+          <p className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-success">
             <ShieldCheck size={12} aria-hidden="true" strokeWidth={2.5} />
             Editorial
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft">
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
             Last reviewed · {latestDate}
           </p>
         </div>
@@ -100,7 +100,7 @@ function AuthorPanel({ author }: { readonly author: Author }) {
 
   return (
     <div className="p-4">
-      <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft">
+      <p className="mb-3 font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
         Written by
       </p>
       <Link
@@ -120,7 +120,7 @@ function AuthorPanel({ author }: { readonly author: Author }) {
           <p className="font-display text-[14px] font-medium tracking-tight text-foreground transition-colors group-hover:text-accent">
             {author.name}
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+          <p className="font-mono text-[12px] uppercase tracking-widest text-ink-soft">
             {author.credentials}
           </p>
           <p className="text-[12px] italic text-ink-soft">{author.role}</p>
@@ -137,7 +137,7 @@ function ReviewerPanel({
 }) {
   return (
     <div className="p-4">
-      <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-success">
+      <p className="mb-3 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-success">
         <ShieldCheck size={11} aria-hidden="true" strokeWidth={2.5} />
         Medically reviewed
       </p>
@@ -164,7 +164,7 @@ function ReviewerPanel({
                   <p className="font-display text-[14px] font-medium tracking-tight text-foreground transition-colors group-hover:text-accent">
                     {reviewer.name}
                   </p>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+                  <p className="font-mono text-[12px] uppercase tracking-widest text-ink-soft">
                     {reviewer.credentials}
                   </p>
                   <p className="text-[12px] italic text-ink-soft">

@@ -44,7 +44,7 @@ export function CourseSpecialtyTabs({ tabs }: CourseSpecialtyTabsProps) {
               )}
             >
               {t.label}
-              <span className="ml-2 font-mono text-[0.6rem] uppercase tracking-widest text-accent">
+              <span className="ml-2 font-mono text-[0.75rem] uppercase tracking-widest text-accent">
                 {t.board}
               </span>
             </button>
@@ -79,7 +79,7 @@ export function CourseSpecialtyTabs({ tabs }: CourseSpecialtyTabsProps) {
                     >
                       {s.value}
                     </div>
-                    <div className="mt-1 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                    <div className="mt-1 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                       {s.label}
                     </div>
                   </li>
@@ -100,7 +100,7 @@ export function CourseSpecialtyTabs({ tabs }: CourseSpecialtyTabsProps) {
             </div>
 
             <div className="space-y-3 rounded-2xl border border-border bg-bg-deep p-5">
-              <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+              <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 What&apos;s in the program
               </p>
               <ul className="space-y-2 text-sm">
@@ -132,7 +132,7 @@ export function CourseSpecialtyTabs({ tabs }: CourseSpecialtyTabsProps) {
           aria-label="All NP specialty programs"
           className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-2 text-sm text-muted-foreground"
         >
-          <span className="font-mono text-[0.65rem] uppercase tracking-widest">
+          <span className="font-mono text-[0.75rem] uppercase tracking-widest">
             Open directly:
           </span>
           {tabs.map((t) => (

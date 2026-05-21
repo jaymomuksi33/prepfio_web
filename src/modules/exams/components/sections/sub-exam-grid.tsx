@@ -118,11 +118,11 @@ function SubExamShelf({ card, index }: SubExamShelfProps) {
       >
         {!hasImage ? (
           <div className="flex items-start justify-between gap-3">
-            <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
+            <span className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
               {card.eyebrow}
             </span>
             {card.badge ? (
-              <span className="inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.6rem] font-semibold uppercase tracking-widest text-accent-foreground">
+              <span className="inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.75rem] font-semibold uppercase tracking-widest text-accent-foreground">
                 {card.badge}
               </span>
             ) : null}
@@ -140,7 +140,7 @@ function SubExamShelf({ card, index }: SubExamShelfProps) {
                 <div className="font-display text-xl leading-none tracking-tight text-foreground md:text-2xl">
                   {s.value}
                 </div>
-                <div className="mt-1.5 font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+                <div className="mt-1.5 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                   {s.label}
                 </div>
               </li>
@@ -148,7 +148,7 @@ function SubExamShelf({ card, index }: SubExamShelfProps) {
           </ul>
         ) : null}
 
-        <p className="text-sm leading-relaxed text-ink-soft md:text-base">
+        <p className="text-base leading-relaxed text-ink-soft md:text-md md:text-base">
           {card.description}
         </p>
 
@@ -225,13 +225,13 @@ function ImagePanel({ card, isReverse }: ImagePanelProps) {
         }}
       />
 
-      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-background/30 bg-background/95 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-foreground shadow-sm backdrop-blur">
+      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-background/30 bg-background/95 px-3 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-foreground shadow-sm backdrop-blur">
         <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
         {card.eyebrow}
       </span>
 
       {card.badge ? (
-        <span className="absolute right-4 top-4 inline-flex items-center rounded-full bg-accent px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-widest text-accent-foreground shadow-sm">
+        <span className="absolute right-4 top-4 inline-flex items-center rounded-full bg-accent px-2.5 py-1 font-mono text-[0.75rem] font-semibold uppercase tracking-widest text-accent-foreground shadow-sm">
           {card.badge}
         </span>
       ) : null}

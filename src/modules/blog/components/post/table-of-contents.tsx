@@ -54,7 +54,7 @@ export function TableOfContents({ items }: { readonly items: readonly TocEntry[]
 
   return (
     <nav aria-label="On this page">
-      <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+      <p className="mb-4 font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
         On this page
       </p>
       <ol className="space-y-0">

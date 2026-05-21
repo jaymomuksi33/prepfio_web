@@ -130,7 +130,7 @@ export function CoursePricingTiers({
 
                 <div>
                   <p className="font-display text-xl tracking-tight">{tier.name}</p>
-                  <p className="mt-1 text-sm text-ink-soft">{tier.description}</p>
+                  <p className="mt-1 text-base text-ink-soft md:text-md">{tier.description}</p>
                 </div>
 
                 {price ? (
@@ -197,7 +197,7 @@ export function CoursePricingTiers({
                   )}
 
                   {guarantee ? (
-                    <p className="flex items-center gap-1.5 text-[0.7rem] leading-snug text-success">
+                    <p className="flex items-center gap-1.5 text-[0.75rem] leading-snug text-success">
                       <ShieldCheck size={12} aria-hidden="true" />
                       {guarantee.badgeText} included
                     </p>

@@ -127,7 +127,7 @@ export default async function NclexHubPage() {
               Start free practice test
               <ArrowRight size={14} />
             </SignupTrigger>
-            <span className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+            <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
               Free for 7 days · 50 questions · no credit card
             </span>
           </div>
@@ -146,7 +146,7 @@ export default async function NclexHubPage() {
                 ))}
               </span>
               <span className="font-display tracking-tight text-foreground">4.9</span>
-              <span className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+              <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 across 4,300+ student reviews
               </span>
             </span>
@@ -178,7 +178,7 @@ export default async function NclexHubPage() {
                 >
                   {s.value}
                 </div>
-                <div className="mt-1 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                <div className="mt-1 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                   {s.label}
                 </div>
               </li>
@@ -614,7 +614,7 @@ export default async function NclexHubPage() {
               >
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="font-display text-xl tracking-tight">{card.exam}</h3>
-                  <span className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                  <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                     Failed-attempt cost
                   </span>
                 </div>
@@ -669,7 +669,7 @@ export default async function NclexHubPage() {
                 href="/nclex-rn"
                 className="group flex flex-col items-start gap-2 rounded-3xl border border-border bg-card p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-md"
               >
-                <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
+                <span className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
                   For ADN / BSN grads
                 </span>
                 <span className="font-display text-2xl tracking-tight">
@@ -693,7 +693,7 @@ export default async function NclexHubPage() {
                 href="/nclex-pn"
                 className="group flex flex-col items-start gap-2 rounded-3xl border border-border bg-card p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-md"
               >
-                <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
+                <span className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
                   For LPN / LVN candidates
                 </span>
                 <span className="font-display text-2xl tracking-tight">
@@ -714,7 +714,7 @@ export default async function NclexHubPage() {
                 </span>
               </Link>
             </div>
-            <p className="mt-6 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+            <p className="mt-6 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
               Still not sure? The FAQ above maps the most common cases (bridging,
               both exams, not finished yet)
             </p>

@@ -16,18 +16,21 @@
 .dark {
   --spacing: 0.25rem;
 
-  /* Type scale */
-  --text-xs: 0.75rem;     --text-xs--line-height: 1.1rem;
-  --text-sm: 0.875rem;    --text-sm--line-height: 1.4rem;
-  --text-base: 1rem;      --text-base--line-height: 1.6rem;
-  --text-lg: 1.125rem;    --text-lg--line-height: 1.75rem;
-  --text-xl: 1.25rem;     --text-xl--line-height: 1.85rem;
-  --text-2xl: 1.5rem;     --text-2xl--line-height: 2rem;
-  --text-3xl: 1.875rem;   --text-3xl--line-height: 2.25rem;
-  --text-4xl: 2.25rem;    --text-4xl--line-height: 2.5rem;
-  --text-5xl: 3rem;       --text-5xl--line-height: 1.05;
-  --text-6xl: 3.75rem;    --text-6xl--line-height: 1.02;
-  --text-7xl: 4.75rem;    --text-7xl--line-height: 0.98;
+  /* Type scale — 2026 conversion-tuned.
+     Body baseline raised to 17/18px on desktop (matches iOS HIG, Medium, NYT)
+     while keeping 16px on mobile for native feel. Labels never below 12px. */
+  --text-xs: 0.75rem;     --text-xs--line-height: 1.1rem;   /* 12px — caption / label floor */
+  --text-sm: 0.9375rem;   --text-sm--line-height: 1.45rem;  /* 15px — dense UI body */
+  --text-base: 1rem;      --text-base--line-height: 1.6rem; /* 16px — mobile body, form inputs */
+  --text-md: 1.0625rem;   --text-md--line-height: 1.65rem;  /* 17px — desktop body (iOS HIG default) */
+  --text-lg: 1.125rem;    --text-lg--line-height: 1.75rem;  /* 18px — lead / desktop marketing body */
+  --text-xl: 1.25rem;     --text-xl--line-height: 1.85rem;  /* 20px — card titles */
+  --text-2xl: 1.5rem;     --text-2xl--line-height: 2rem;    /* 24px */
+  --text-3xl: 1.875rem;   --text-3xl--line-height: 2.25rem; /* 30px */
+  --text-4xl: 2.25rem;    --text-4xl--line-height: 2.5rem;  /* 36px */
+  --text-5xl: 3rem;       --text-5xl--line-height: 1.05;    /* 48px */
+  --text-6xl: 3.75rem;    --text-6xl--line-height: 1.02;    /* 60px */
+  --text-7xl: 4.75rem;    --text-7xl--line-height: 0.98;    /* 76px */
 
   --tracking-tighter: -0.045em;
   --tracking-tight: -0.025em;
@@ -36,9 +39,18 @@
   --tracking-wider: 0.08em;
   --tracking-widest: 0.16em;
 
-  --font-display: var(--font-sans);
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  /* Editorial-clinical pairing.
+     - --font-sans (Inter) is the workhorse: body, UI, navigation, default headings.
+     - --font-display aliases sans by default so existing `font-display` usage
+       across hundreds of card titles stays Inter (no regression).
+     - --font-serif (Fraunces) is the *speaker*: reserved for hero displays
+       (`.display-h1` / `.display-h2`) and opt-in moments via `font-serif`.
+       next/font writes --next-font-* on the html element; we chain those
+       with system fallbacks so the cascade keeps working if a font fails. */
+  --font-sans: var(--next-font-sans), "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--next-font-display), "Fraunces", "Iowan Old Style", "Source Serif Pro", "Georgia", "Cambria", serif;
+  --font-display: var(--next-font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--next-font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
 
   --radius: 0.875rem;        /* 14px — matches source's --radius */
   --radius-lg: 1.25rem;      /* 20px — matches source's --radius-lg */
@@ -194,9 +206,13 @@
   --color-bg-deep: var(--bg-deep);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
   --radius-md: var(--radius);
   --radius-lg: var(--radius-lg);
+  /* Expose the new 17px tier as a Tailwind utility (text-md) */
+  --text-md: var(--text-md);
+  --text-md--line-height: var(--text-md--line-height);
 }
 
 @layer utilities {
@@ -227,6 +243,9 @@
     color: var(--foreground);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11", "tnum";
+    /* 17px desktop / 16px mobile body. Matches iOS HIG default (17pt)
+       and the 16-20px mobile band recommended for marketing reads. */
+    font-size: 1rem;
     line-height: 1.55;
     background-image:
       radial-gradient(60% 50% at 0% 0%, color-mix(in oklch, var(--accent) 8%, transparent), transparent 60%),
@@ -265,11 +284,21 @@
     );
   }
 
+  @media (min-width: 768px) {
+    body { font-size: 1.0625rem; } /* 17px — desktop body */
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: var(--tracking-tight);
     color: var(--ink);
+  }
+
+  /* iOS Safari auto-zooms any input < 16px on focus, which jerks the
+     viewport and tanks signup-form completion. Hard-floor inputs at 16px. */
+  input, textarea, select {
+    font-size: 1rem;
   }
 
   ::selection {
@@ -326,38 +355,47 @@
     animation: pulse-dot 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
 
+  /* Hero / section-level speaker. Fraunces wants slightly less negative
+     tracking than Inter at display sizes — too tight and the serifs
+     collide; Fraunces' optical-size ("opsz") axis adapts stroke contrast
+     to the rendered size automatically. */
   .display-h1 {
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-family: var(--font-serif);
+    font-weight: 600;
     font-size: clamp(2.5rem, 5.4vw, 4.75rem);
     line-height: 1.02;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.028em;
     color: var(--ink);
+    font-feature-settings: "ss01", "ss03";
   }
 
   .display-h2 {
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-family: var(--font-serif);
+    font-weight: 600;
     font-size: clamp(2rem, 4vw, 3.25rem);
     line-height: 1.05;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.022em;
     color: var(--ink);
+    font-feature-settings: "ss01";
   }
 
-  /* Source-style: gradient cyan text, no italic */
+  /* Cyan-gradient accent — kept italic-friendly so Fraunces' italic axis
+     can carry the brand voice when used as `<em>`/`<i>` inside a headline. */
   .display-accent {
     background: linear-gradient(135deg, var(--primary), color-mix(in oklch, var(--primary) 70%, white));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .lead {
-    font-size: var(--text-lg);
-    line-height: 1.65;
+    /* Promoted from 18px → ~20px on desktop so the hero subline reads
+       as primary copy, not as a secondary blurb. */
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem); /* 17px → 20px */
+    line-height: 1.55;
     color: var(--ink-soft);
-    max-width: 64ch;
+    max-width: 60ch;
   }
 
   .section {

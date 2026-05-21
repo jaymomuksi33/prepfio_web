@@ -23,7 +23,7 @@ export function AreYouOnRightPage({ headline, body, link }: AreYouOnRightPagePro
           </span>
           <div>
             <p className="font-display text-base leading-tight tracking-tight">{headline}</p>
-            <p className="text-sm text-ink-soft">{body}</p>
+            <p className="text-base text-ink-soft md:text-md">{body}</p>
           </div>
         </div>
         <Link

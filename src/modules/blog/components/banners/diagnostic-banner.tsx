@@ -39,7 +39,7 @@ export function DiagnosticBanner({ block }: { block: DiagnosticBannerBlock }) {
       </div>
       <div className="grid gap-6 md:max-w-[78%]">
         <span
-          className="inline-flex w-fit items-center rounded-full border border-accent/40 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-accent md:hidden"
+          className="inline-flex w-fit items-center rounded-full border border-accent/40 px-3 py-1 font-mono text-[12px] uppercase tracking-widest text-accent md:hidden"
         >
           {block.badge}
         </span>

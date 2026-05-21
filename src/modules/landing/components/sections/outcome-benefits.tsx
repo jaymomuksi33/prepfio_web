@@ -56,7 +56,7 @@ export function OutcomeBenefits() {
                 <Icon size={20} />
               </span>
               <h3 className="font-display text-xl leading-tight tracking-tight">{headline}</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">{body}</p>
+              <p className="text-base leading-relaxed text-ink-soft md:text-md">{body}</p>
             </li>
           ))}
         </ul>

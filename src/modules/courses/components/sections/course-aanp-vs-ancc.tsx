@@ -15,20 +15,20 @@ export function CourseAanpVsAncc({ comparator: cmp }: CourseAanpVsAnccProps) {
 
         <div className="grid gap-5 md:grid-cols-[1fr_1fr_2fr] md:items-stretch">
           <div className="rounded-3xl border border-border bg-card p-7 shadow-sm">
-            <p className="font-mono text-[0.65rem] uppercase tracking-widest text-accent">
+            <p className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
               AANP
             </p>
             <h3 className="mt-2 font-display text-2xl tracking-tight">Clinical-heavy</h3>
-            <p className="mt-2 text-sm text-ink-soft">
+            <p className="mt-2 text-base text-ink-soft md:text-md">
               Most clinic-bound NPs choose AANP. Faster pace, more direct patient care.
             </p>
           </div>
           <div className="rounded-3xl border border-border bg-card p-7 shadow-sm">
-            <p className="font-mono text-[0.65rem] uppercase tracking-widest text-accent">
+            <p className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
               ANCC
             </p>
             <h3 className="mt-2 font-display text-2xl tracking-tight">Broader scope</h3>
-            <p className="mt-2 text-sm text-ink-soft">
+            <p className="mt-2 text-base text-ink-soft md:text-md">
               Mix of clinical, research, and professional issues. Required for academic and
               PMHNP roles.
             </p>
@@ -40,7 +40,7 @@ export function CourseAanpVsAncc({ comparator: cmp }: CourseAanpVsAnccProps) {
                 <tr>
                   <th
                     scope="col"
-                    className="w-1/3 px-4 py-3 text-left font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground"
+                    className="w-1/3 px-4 py-3 text-left font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground"
                   >
                     Attribute
                   </th>

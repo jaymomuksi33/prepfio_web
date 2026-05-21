@@ -116,7 +116,7 @@ export function CourseExitIntentPopup({
               {offer.offerLabel}
             </Button>
             {offer.disclaimer ? (
-              <p className="text-center text-[0.65rem] text-muted-foreground">
+              <p className="text-center text-[0.75rem] text-muted-foreground">
                 {offer.disclaimer}
               </p>
             ) : null}

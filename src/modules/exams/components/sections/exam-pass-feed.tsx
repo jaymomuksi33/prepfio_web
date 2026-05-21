@@ -47,7 +47,7 @@ export function ExamPassFeed({ events }: ExamPassFeedProps) {
             <strong className="text-foreground">{e.outcome}</strong>
           </p>
         </div>
-        <span className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground sm:ml-4">
+        <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground sm:ml-4">
           {e.time}
         </span>
       </div>

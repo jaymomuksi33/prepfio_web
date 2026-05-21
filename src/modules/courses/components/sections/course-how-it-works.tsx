@@ -85,7 +85,7 @@ export function CourseHowItWorks({
             {ctaLabel}
             <ArrowRight size={14} />
           </SignupTrigger>
-          <p className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+          <p className="inline-flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
             <Sparkles size={11} aria-hidden="true" className="text-accent" />
             Free for 7 days · no credit card · no auto-bill
           </p>
@@ -152,7 +152,7 @@ function StepShelf({ step, index }: StepShelfProps) {
 
       {/* Step body */}
       <div className="flex flex-col justify-center gap-2.5 md:py-6">
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.25em] text-accent">
+        <p className="font-mono text-[0.75rem] uppercase tracking-[0.25em] text-accent">
           Step {stepLabel}
         </p>
         <h3 className="font-display text-2xl leading-tight tracking-tight md:text-3xl">
@@ -162,7 +162,7 @@ function StepShelf({ step, index }: StepShelfProps) {
           {step.description}
         </p>
         {step.meta ? (
-          <p className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-foreground">
+          <p className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-foreground">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
             {step.meta}
           </p>

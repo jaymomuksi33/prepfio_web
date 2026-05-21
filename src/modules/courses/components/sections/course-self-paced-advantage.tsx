@@ -31,7 +31,7 @@ export function CourseSelfPacedAdvantage() {
               <CalendarX2 size={20} strokeWidth={2} aria-hidden="true" />
             </span>
             <h3 className="font-display text-lg tracking-tight">No 3-day attendance window</h3>
-            <p className="text-sm leading-relaxed text-ink-soft">
+            <p className="text-base leading-relaxed text-ink-soft md:text-md">
               Miss a live session and you&rsquo;ve missed the review. Our reviews and case
               studies are recorded, indexed, and rewatchable as many times as it takes.
             </p>
@@ -41,7 +41,7 @@ export function CourseSelfPacedAdvantage() {
               <Smartphone size={20} strokeWidth={2} aria-hidden="true" />
             </span>
             <h3 className="font-display text-lg tracking-tight">Drill in 5-minute pockets</h3>
-            <p className="text-sm leading-relaxed text-ink-soft">
+            <p className="text-base leading-relaxed text-ink-soft md:text-md">
               Between clinicals, before bed, during a commute. Mobile-first means you
               don&rsquo;t need to block a desk-and-laptop hour to make progress.
             </p>
@@ -51,7 +51,7 @@ export function CourseSelfPacedAdvantage() {
               <RotateCcw size={20} strokeWidth={2} aria-hidden="true" />
             </span>
             <h3 className="font-display text-lg tracking-tight">Reset and re-pace anytime</h3>
-            <p className="text-sm leading-relaxed text-ink-soft">
+            <p className="text-base leading-relaxed text-ink-soft md:text-md">
               Exam pushed back? Pause your plan. Pulled forward? Re-pace it. The
               adaptive planner reshapes around your real test date — without
               re-enrolling in another cohort.

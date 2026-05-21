@@ -40,14 +40,14 @@ export function CourseBeforeAfterCaseStudies({
                 </div>
                 <div>
                   <p className="font-display text-base tracking-tight">{c.studentName}</p>
-                  <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+                  <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                     {c.weeks} weeks of prep
                   </p>
                 </div>
               </div>
               <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl bg-bg-deep px-4 py-3">
                 <div className="text-center">
-                  <div className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                  <div className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                     Before
                   </div>
                   <div className="mt-0.5 font-display text-lg leading-none tracking-tight text-ink-soft">
@@ -56,7 +56,7 @@ export function CourseBeforeAfterCaseStudies({
                 </div>
                 <ArrowRight size={16} className="text-accent" aria-hidden="true" />
                 <div className="text-center">
-                  <div className="font-mono text-[0.6rem] uppercase tracking-widest text-success">
+                  <div className="font-mono text-[0.75rem] uppercase tracking-widest text-success">
                     After
                   </div>
                   <div className="mt-0.5 font-display text-lg leading-none tracking-tight text-success">

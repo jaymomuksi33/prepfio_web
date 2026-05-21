@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono, Fraunces } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Toaster } from 'sonner';
@@ -15,15 +15,25 @@ import './globals.css';
 
 const sans = Inter({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--next-font-sans',
   display: 'swap',
   preload: true,
   axes: ['opsz'],
 });
 
+const display = Fraunces({
+  subsets: ['latin'],
+  variable: '--next-font-display',
+  display: 'swap',
+  preload: true,
+  // Variable font — next/font requires omitting `weight` when `axes`
+  // is set so the wght axis stays addressable via CSS font-weight.
+  axes: ['SOFT', 'WONK', 'opsz'],
+});
+
 const mono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--next-font-mono',
   display: 'swap',
   preload: false,
 });
@@ -62,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable}`}
+      className={`${sans.variable} ${display.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body>

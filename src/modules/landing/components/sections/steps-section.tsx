@@ -63,7 +63,7 @@ export function StepsSection() {
             Start free practice test
             <ArrowRight size={18} />
           </SignupTrigger>
-          <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+          <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
             Free · No credit card · 60 seconds
           </p>
         </div>

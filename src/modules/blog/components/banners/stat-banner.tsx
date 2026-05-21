@@ -37,7 +37,7 @@ export function StatBanner({ block }: { block: StatBannerBlock }) {
           <p className="text-sm italic text-ink-soft">{block.caption}</p>
           <Link
             href={block.cta.href}
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-accent underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-widest text-accent underline-offset-4 hover:underline"
           >
             {block.cta.label}
             <ArrowUpRight size={12} aria-hidden="true" />

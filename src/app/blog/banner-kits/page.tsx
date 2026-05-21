@@ -24,7 +24,7 @@ export default function BannerKitsPage() {
       <div className="container space-y-12">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-ink-soft transition-colors hover:text-foreground"
+          className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-widest text-ink-soft transition-colors hover:text-foreground"
         >
           <ChevronLeft size={12} aria-hidden="true" />
           Back to all posts
@@ -42,13 +42,13 @@ export default function BannerKitsPage() {
             data, so what you see is what an editor will get.
           </p>
           <ul className="flex flex-wrap items-center gap-3 pt-3">
-            <li className="rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-ink-soft">
+            <li className="rounded-full border border-border bg-card px-3 py-1 font-mono text-[12px] uppercase tracking-widest text-ink-soft">
               {BANNER_KITS.length} kits
             </li>
-            <li className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-accent">
+            <li className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[12px] uppercase tracking-widest text-accent">
               All CTAs link to money pages
             </li>
-            <li className="rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-ink-soft">
+            <li className="rounded-full border border-border bg-card px-3 py-1 font-mono text-[12px] uppercase tracking-widest text-ink-soft">
               Statamic Bard-shaped
             </li>
           </ul>
@@ -58,7 +58,7 @@ export default function BannerKitsPage() {
         <section aria-labelledby="generic" className="space-y-8">
           <header className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-4">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+              <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
                 Section one
               </p>
               <h2
@@ -84,7 +84,7 @@ export default function BannerKitsPage() {
         <section aria-labelledby="niche" className="space-y-8">
           <header className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-4">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+              <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
                 Section two
               </p>
               <h2

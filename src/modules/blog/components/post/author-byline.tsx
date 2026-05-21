@@ -36,7 +36,7 @@ export function AuthorByline({ author, size = 'sm' }: { readonly author: Author;
         <span className="font-display font-medium tracking-tight text-foreground transition-colors group-hover:text-accent">
           {author.name}
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+        <span className="font-mono text-[12px] uppercase tracking-widest text-ink-soft">
           {author.credentials}
         </span>
       </span>

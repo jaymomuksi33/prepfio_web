@@ -56,7 +56,7 @@ export function RetakerSupportBanner({ block }: { block: RetakerSupportBannerBlo
                 key={i}
                 className="grid grid-cols-[auto_1fr] items-baseline gap-3 rounded-full border border-accent/25 bg-card/60 px-4 py-2.5"
               >
-                <span className="font-mono text-[11px] tabular-nums uppercase tracking-widest text-accent">
+                <span className="font-mono text-[12px] tabular-nums uppercase tracking-widest text-accent">
                   Step {i + 1}
                 </span>
                 <span className="text-[14px] leading-snug text-foreground/85">

@@ -150,7 +150,7 @@ function HeroCourseStack() {
       />
 
       {/* Eyebrow above the stack — small instrument label */}
-      <div className="mb-4 flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">
+      <div className="mb-4 flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.18em] text-muted-foreground">
         <span className="relative inline-flex h-1.5 w-1.5">
           <span className="absolute inset-0 animate-ping rounded-full bg-accent/60" />
           <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-accent" />
@@ -173,7 +173,7 @@ function HeroCourseStack() {
             >
               <span
                 className={cn(
-                  'font-mono text-[0.65rem] font-semibold uppercase tracking-[0.18em]',
+                  'font-mono text-[0.75rem] font-semibold uppercase tracking-[0.18em]',
                   track.featured ? 'text-accent' : 'text-muted-foreground group-hover:text-accent',
                 )}
               >
@@ -188,7 +188,7 @@ function HeroCourseStack() {
                 >
                   {track.title}
                 </div>
-                <div className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                <div className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                   {track.meta}
                 </div>
               </div>

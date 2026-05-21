@@ -65,7 +65,7 @@ export function PricingSection({ plans }: PricingSectionProps) {
               )}
             >
               90-day
-              <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[0.6rem] font-semibold uppercase tracking-widest text-accent-foreground">
+              <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[0.75rem] font-semibold uppercase tracking-widest text-accent-foreground">
                 Save 45%
               </span>
             </button>
@@ -78,7 +78,7 @@ export function PricingSection({ plans }: PricingSectionProps) {
             <blockquote className="italic text-foreground">
               &ldquo;{PRICING_MICRO_QUOTE.text}&rdquo;
             </blockquote>
-            <figcaption className="mt-1 font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+            <figcaption className="mt-1 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
               {PRICING_MICRO_QUOTE.name} · {PRICING_MICRO_QUOTE.outcome}
             </figcaption>
           </div>
@@ -94,13 +94,13 @@ export function PricingSection({ plans }: PricingSectionProps) {
               )}
             >
               {p.highlight ? (
-                <span className="absolute -top-3 left-7 rounded-full bg-accent px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-accent-foreground shadow-sm">
+                <span className="absolute -top-3 left-7 rounded-full bg-accent px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent-foreground shadow-sm">
                   {p.highlight}
                 </span>
               ) : null}
               <div>
                 <p className="font-display text-xl tracking-tight">{p.name}</p>
-                <p className="mt-1 text-sm text-ink-soft">{p.description}</p>
+                <p className="mt-1 text-base text-ink-soft md:text-md">{p.description}</p>
               </div>
               <div className="flex items-baseline gap-1">
                 <span className="font-display text-5xl leading-none tracking-tight">

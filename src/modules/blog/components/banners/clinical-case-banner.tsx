@@ -24,7 +24,7 @@ export function ClinicalCaseBanner({ block }: { block: ClinicalCaseBannerBlock }
         <FileText size={16} aria-hidden="true" className="text-accent" />
         <p className={bannerEyebrowClass}>{block.eyebrow ?? 'NGN sample case'}</p>
         <span aria-hidden="true" className="h-3 w-px bg-border" />
-        <p className="font-mono text-[11px] uppercase tracking-widest text-foreground">
+        <p className="font-mono text-[12px] uppercase tracking-widest text-foreground">
           {block.caseTitle}
         </p>
       </div>
@@ -85,7 +85,7 @@ export function ClinicalCaseBanner({ block }: { block: ClinicalCaseBannerBlock }
 
         {/* Rationale sidebar */}
         <div className="space-y-4 rounded-2xl border border-border bg-bg-tint p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
             Rationale
           </p>
           <p className="text-[13px] leading-relaxed text-foreground/85">

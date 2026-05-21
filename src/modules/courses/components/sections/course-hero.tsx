@@ -39,7 +39,7 @@ export function CourseHero({
               {hero.badges.map((b) => (
                 <li
                   key={b}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft/40 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-accent"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft/40 px-3 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent"
                 >
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
                   {b}
@@ -106,7 +106,7 @@ export function CourseHero({
                   >
                     {s.value}
                   </div>
-                  <div className="mt-1 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                  <div className="mt-1 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                     {s.label}
                   </div>
                 </li>

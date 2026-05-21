@@ -21,7 +21,7 @@ export function PriceTierBanner({ block }: { block: PriceTierBannerBlock }) {
   return (
     <BannerShell tone="surface" className="!p-0" aria-label={block.headline}>
       <div className="border-b border-border bg-bg-tint p-5 sm:p-7 md:p-9">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+        <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
           Pricing snapshot
         </p>
         <h3 className="mt-2 font-display text-[clamp(1.4rem,2.2vw,1.8rem)] font-medium leading-tight tracking-tight">
@@ -48,14 +48,14 @@ export function PriceTierBanner({ block }: { block: PriceTierBannerBlock }) {
                 <p
                   className={
                     highlighted
-                      ? 'font-mono text-[10px] uppercase tracking-[0.22em] text-accent'
-                      : 'font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft'
+                      ? 'font-mono text-[12px] uppercase tracking-[0.22em] text-accent'
+                      : 'font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft'
                   }
                 >
                   {tier.name}
                 </p>
                 {highlighted ? (
-                  <span className="rounded-full border border-accent/50 bg-accent/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-accent">
+                  <span className="rounded-full border border-accent/50 bg-accent/15 px-2.5 py-1 font-mono text-[12px] uppercase tracking-widest text-accent">
                     Most popular
                   </span>
                 ) : null}

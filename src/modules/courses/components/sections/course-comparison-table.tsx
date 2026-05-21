@@ -30,7 +30,7 @@ export function CourseComparisonTable({ tiers, rows }: CourseComparisonTableProp
               <tr>
                 <th
                   scope="col"
-                  className="w-1/4 px-5 py-4 text-left font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground"
+                  className="w-1/4 px-5 py-4 text-left font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground"
                 >
                   Feature
                 </th>

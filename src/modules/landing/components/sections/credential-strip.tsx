@@ -69,7 +69,7 @@ export function CredentialStrip() {
                 <strong className="font-display text-lg tracking-tight">4.9 / 5</strong>{' '}
                 <span className="text-ink-soft">— Excellent</span>
               </p>
-              <p className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+              <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 3,284 verified student reviews
               </p>
             </div>
@@ -98,7 +98,7 @@ export function CredentialStrip() {
 
         {/* Row 2 — named schools */}
         <div className="space-y-3 border-t border-border/60 pt-5">
-          <p className="text-center font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+          <p className="text-center font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
             Trusted by students from programs across the US
           </p>
           <ul className="grid grid-cols-3 gap-x-4 gap-y-3 sm:grid-cols-6">
@@ -108,7 +108,7 @@ export function CredentialStrip() {
                 className="flex flex-col items-center gap-0.5 text-center text-ink-soft"
               >
                 <span className="font-display text-base tracking-tight md:text-lg">{s.name}</span>
-                <span className="font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+                <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                   {s.sub}
                 </span>
               </li>

@@ -29,13 +29,13 @@ export function CourseSubProductCards({
               className="group relative flex flex-col gap-5 rounded-3xl border border-border bg-card p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md"
             >
               {c.highlight ? (
-                <span className="absolute -top-3 left-7 rounded-full bg-accent px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-widest text-accent-foreground shadow-sm">
+                <span className="absolute -top-3 left-7 rounded-full bg-accent px-2.5 py-1 font-mono text-[0.75rem] font-semibold uppercase tracking-widest text-accent-foreground shadow-sm">
                   {c.highlight}
                 </span>
               ) : null}
               <div>
                 <h3 className="font-display text-2xl tracking-tight">{c.title}</h3>
-                <p className="mt-2 text-sm text-ink-soft">{c.description}</p>
+                <p className="mt-2 text-base text-ink-soft md:text-md">{c.description}</p>
               </div>
               <ul className="space-y-2 text-sm">
                 {c.features.map((f) => (

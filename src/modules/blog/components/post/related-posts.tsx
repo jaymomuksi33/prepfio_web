@@ -37,7 +37,7 @@ export function RelatedPosts({
   return (
     <section aria-labelledby="related" className="mt-16">
       <header className="mb-6 space-y-2">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+        <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
           Keep reading
         </p>
         <h2
@@ -72,7 +72,7 @@ export function RelatedPosts({
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     {category ? (
-                      <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+                      <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
                         {category.name}
                       </span>
                     ) : null}

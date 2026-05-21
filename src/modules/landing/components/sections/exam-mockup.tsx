@@ -8,7 +8,7 @@ function Chrome({ url }: { url: string }) {
       <span className="h-2.5 w-2.5 rounded-full bg-destructive/40" />
       <span className="h-2.5 w-2.5 rounded-full bg-warning/40" />
       <span className="h-2.5 w-2.5 rounded-full bg-success/40" />
-      <span className="ml-3 truncate font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+      <span className="ml-3 truncate font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
         {url}
       </span>
     </div>
@@ -33,7 +33,7 @@ function NclexMock() {
     <div className={wrapper}>
       <Chrome url="NCLEX · Question 28 / 85" />
       <div className="space-y-3 p-5">
-        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-accent-soft-foreground">
+        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent-soft-foreground">
           Pharmacology · Select all
         </span>
         <p className="text-sm leading-snug">
@@ -80,7 +80,7 @@ function TeasMock() {
     <div className={wrapper}>
       <Chrome url="TEAS 7 · Science · Q 14" />
       <div className="space-y-3 p-5">
-        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-accent-soft-foreground">
+        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent-soft-foreground">
           Anatomy & Physiology
         </span>
         <p className="text-sm leading-snug">
@@ -127,7 +127,7 @@ function HesiMock() {
     <div className={wrapper}>
       <Chrome url="HESI A2 · Math · Q 8" />
       <div className="space-y-3 p-5">
-        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-accent-soft-foreground">
+        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent-soft-foreground">
           Dosage calculation
         </span>
         <div className="space-y-1 font-mono text-xs leading-relaxed text-ink-soft">
@@ -174,14 +174,14 @@ function BanksMock() {
     <div className={wrapper}>
       <Chrome url="Test Banks · Library" />
       <div className="space-y-3 p-5">
-        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-accent-soft-foreground">
+        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent-soft-foreground">
           10,248 questions across 42 subjects
         </span>
         <ul className="grid grid-cols-3 gap-2 text-center">
           {items.map((it) => (
             <li key={it.l} className="rounded-xl border border-border bg-secondary/30 p-2.5">
               <div className="font-display text-lg leading-none tracking-tight">{it.n}</div>
-              <div className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+              <div className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 {it.l}
               </div>
             </li>
@@ -191,7 +191,7 @@ function BanksMock() {
           <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
             <div className="h-full w-[64%] bg-accent" />
           </div>
-          <div className="flex items-center justify-between font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+          <div className="flex items-center justify-between font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
             <span>64% complete</span>
             <span>6,558 / 10,248</span>
           </div>
@@ -212,14 +212,14 @@ function ExitMock() {
     <div className={wrapper}>
       <Chrome url="Exit Exam · Report" />
       <div className="space-y-4 p-5">
-        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-accent-soft-foreground">
+        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent-soft-foreground">
           ATI Comprehensive Predictor · 94.2%
         </span>
         <div className="flex items-end gap-3">
           <div className="font-display text-6xl leading-none tracking-tight text-accent">
             94<span className="text-3xl">.2%</span>
           </div>
-          <div className="rounded-full border border-success/40 bg-success/10 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-success">
+          <div className="rounded-full border border-success/40 bg-success/10 px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-success">
             Pass predicted
           </div>
         </div>
@@ -253,7 +253,7 @@ function CcrnMock() {
     <div className={wrapper}>
       <Chrome url="CCRN · Practice exam · Adult" />
       <div className="space-y-4 p-5">
-        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-accent-soft-foreground">
+        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent-soft-foreground">
           AACN body-system focus
         </span>
         <ul className="space-y-2">
@@ -284,7 +284,7 @@ function FnpMock() {
     <div className={wrapper}>
       <Chrome url="FNP · Clinical case" />
       <div className="space-y-3 p-5">
-        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-accent-soft-foreground">
+        <span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent-soft-foreground">
           Case 14 · 52 y/o female · primary care
         </span>
         <ul className="space-y-1 rounded-xl bg-secondary/40 p-3 text-xs">

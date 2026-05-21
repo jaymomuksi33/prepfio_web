@@ -133,7 +133,7 @@ function BenefitCard({ benefit, index, total }: BenefitCardProps) {
           <Icon size={26} strokeWidth={2} />
         </span>
 
-        <span className="font-mono text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">
+        <span className="font-mono text-[0.75rem] uppercase tracking-[0.25em] text-muted-foreground">
           {label}
         </span>
       </div>
@@ -142,7 +142,7 @@ function BenefitCard({ benefit, index, total }: BenefitCardProps) {
         {benefit.outcome}
       </h3>
 
-      <p className="relative text-sm leading-relaxed text-ink-soft md:text-base">
+      <p className="relative text-base leading-relaxed text-ink-soft md:text-md md:text-base">
         {benefit.explainer}
       </p>
 

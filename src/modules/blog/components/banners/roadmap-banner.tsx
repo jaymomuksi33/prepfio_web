@@ -56,7 +56,7 @@ export function RoadmapBanner({ block }: { block: RoadmapBannerBlock }) {
                     }
                   />
                 </span>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-ink-soft md:mt-3">
+                <p className="font-mono text-[12px] uppercase tracking-widest text-ink-soft md:mt-3">
                   {step.week}
                 </p>
               </div>

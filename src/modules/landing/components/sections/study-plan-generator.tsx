@@ -78,7 +78,7 @@ export function StudyPlanGenerator() {
         <div className="grid gap-6 rounded-3xl border border-border bg-card p-6 shadow-lg md:grid-cols-[0.85fr_1fr] md:p-10">
           <div className="space-y-6">
             <div className="space-y-2">
-              <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+              <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 Exam
               </p>
               <div className="flex flex-wrap gap-2">
@@ -101,7 +101,7 @@ export function StudyPlanGenerator() {
             </div>
 
             <div className="space-y-3">
-              <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+              <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 Weeks until exam <strong className="ml-2 text-foreground">{weeks}</strong>
               </p>
               <Slider
@@ -116,7 +116,7 @@ export function StudyPlanGenerator() {
             </div>
 
             <div className="space-y-3">
-              <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+              <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 Hours per week <strong className="ml-2 text-foreground">{hours}</strong>
               </p>
               <Slider
@@ -155,11 +155,11 @@ export function StudyPlanGenerator() {
                 <p className="font-display text-xl tracking-tight">
                   {exam} · {weeks}-week plan
                 </p>
-                <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+                <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                   {hours} hrs/wk · {questions.toLocaleString()} questions
                 </p>
               </div>
-              <span className="rounded-full bg-accent px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-accent-foreground">
+              <span className="rounded-full bg-accent px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-accent-foreground">
                 Preview
               </span>
             </div>
@@ -170,7 +170,7 @@ export function StudyPlanGenerator() {
                   key={i}
                   className="flex items-center gap-3 rounded-xl bg-card px-3 py-2.5 text-sm shadow-xs"
                 >
-                  <span className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground w-7">
+                  <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground w-7">
                     W{i + 1}
                   </span>
                   <span className="w-24 truncate font-medium">{t}</span>

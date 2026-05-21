@@ -46,10 +46,10 @@ export function ProblemStatement() {
               key={p.label}
               className="space-y-2 rounded-2xl border border-border bg-card p-6 shadow-sm"
             >
-              <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
+              <p className="font-mono text-[0.75rem] uppercase tracking-[0.18em] text-accent">
                 {p.label}
               </p>
-              <p className="text-sm leading-relaxed text-ink-soft">{p.body}</p>
+              <p className="text-base leading-relaxed text-ink-soft md:text-md">{p.body}</p>
             </li>
           ))}
         </ul>

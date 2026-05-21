@@ -108,7 +108,7 @@ export function CourseTestimonials({
                 </div>
                 <div className="min-w-0">
                   <p className="truncate font-display text-sm tracking-tight">{t.name}</p>
-                  <p className="truncate font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                  <p className="truncate font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                     {t.role} · {t.outcome}
                   </p>
                 </div>

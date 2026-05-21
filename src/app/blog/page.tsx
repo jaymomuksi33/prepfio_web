@@ -74,7 +74,7 @@ export default async function BlogIndex() {
             <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-medium tracking-tight">
               Latest posts
             </h2>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft">
+            <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
               {recentPosts.length} {recentPosts.length === 1 ? 'post' : 'posts'}
             </p>
           </header>
@@ -105,7 +105,7 @@ export default async function BlogIndex() {
         <div className="flex justify-end pt-2">
           <Link
             href="/blog/banner-kits"
-            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft transition-colors hover:text-accent"
+            className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft transition-colors hover:text-accent"
           >
             <LayoutTemplate size={11} aria-hidden="true" />
             Banner kits · editorial reference

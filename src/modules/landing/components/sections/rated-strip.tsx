@@ -17,7 +17,7 @@ export function RatedStrip() {
               Rated <strong className="font-display text-lg tracking-tight">4.9 / 5</strong> —
               Excellent
             </p>
-            <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+            <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
               Based on 3,284 verified student reviews
             </p>
           </div>

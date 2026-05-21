@@ -61,7 +61,7 @@ export function FeaturesSection({ features }: FeaturesSectionProps) {
                 <h3 className="mt-5 font-display text-xl leading-tight tracking-tight">
                   {f.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{f.body}</p>
+                <p className="mt-2.5 text-base leading-relaxed text-ink-soft md:text-md">{f.body}</p>
               </li>
             );
           })}

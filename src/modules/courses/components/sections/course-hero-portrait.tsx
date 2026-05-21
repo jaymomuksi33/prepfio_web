@@ -67,7 +67,7 @@ export function CourseHeroPortrait({
         />
 
         {badge ? (
-          <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-background/30 bg-background/95 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-foreground shadow-sm backdrop-blur">
+          <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-background/30 bg-background/95 px-3 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-foreground shadow-sm backdrop-blur">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
             {badge}
           </span>
@@ -80,7 +80,7 @@ export function CourseHeroPortrait({
               {stat.value}
             </div>
             <div className="h-8 w-px bg-border" aria-hidden="true" />
-            <div className="font-mono text-[0.6rem] uppercase tracking-widest text-foreground">
+            <div className="font-mono text-[0.75rem] uppercase tracking-widest text-foreground">
               {stat.label}
             </div>
           </div>

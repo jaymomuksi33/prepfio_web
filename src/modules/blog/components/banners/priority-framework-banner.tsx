@@ -37,7 +37,7 @@ export function PriorityFrameworkBanner({ block }: { block: PriorityFrameworkBan
     <BannerShell tone="surface" aria-label={block.title}>
       <div className="space-y-6">
         <div className="space-y-2 max-w-[60ch]">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
             Priority framework
           </p>
           <h3 className="font-display text-[clamp(1.4rem,2.2vw,1.85rem)] font-medium leading-tight tracking-tight">
@@ -67,7 +67,7 @@ export function PriorityFrameworkBanner({ block }: { block: PriorityFrameworkBan
                     className={`h-2 w-2 rounded-full ${tone?.dot ?? 'bg-accent'}`}
                   />
                   <span
-                    className={`font-mono text-[11px] font-semibold uppercase tracking-widest ${tone?.text ?? 'text-accent'}`}
+                    className={`font-mono text-[12px] font-semibold uppercase tracking-widest ${tone?.text ?? 'text-accent'}`}
                   >
                     Tier {i + 1}
                   </span>

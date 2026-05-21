@@ -152,7 +152,7 @@ export function CourseNgnDemoGrid({
                   </p>
                   <p
                     className={cn(
-                      'mt-1 font-mono text-[0.55rem] uppercase tracking-widest',
+                      'mt-1 font-mono text-[0.75rem] uppercase tracking-widest',
                       isActive ? 'text-accent' : 'text-muted-foreground',
                     )}
                   >
@@ -171,16 +171,16 @@ export function CourseNgnDemoGrid({
             className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm"
           >
             <header className="flex items-center justify-between border-b border-border/60 bg-bg-tint/50 px-5 py-3">
-              <span className="font-mono text-[0.6rem] uppercase tracking-widest text-foreground">
+              <span className="font-mono text-[0.75rem] uppercase tracking-widest text-foreground">
                 {activeCard.itemTypeLabel}
               </span>
-              <span className="font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+              <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 {activeCard.bankCount}
               </span>
             </header>
 
             <div className="space-y-4 p-5 md:p-7">
-              <p className="font-mono text-[0.55rem] uppercase tracking-widest text-accent">
+              <p className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
                 {activeCard.category}
               </p>
               <p className="text-sm leading-relaxed text-foreground md:text-base">
@@ -190,7 +190,7 @@ export function CourseNgnDemoGrid({
               <NgnDemoBody card={activeCard} />
 
               <div className="rounded-2xl border border-accent/30 bg-accent-soft/30 p-4 text-xs leading-relaxed text-foreground md:text-sm">
-                <p className="flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-widest text-accent">
+                <p className="flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-widest text-accent">
                   <CircleCheck size={11} strokeWidth={2.25} aria-hidden="true" />
                   Rationale
                 </p>
@@ -200,7 +200,7 @@ export function CourseNgnDemoGrid({
           </article>
         </div>
 
-        <p className="mx-auto max-w-2xl text-center font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+        <p className="mx-auto max-w-2xl text-center font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
           Sample items · click any tab to swap the demo · full bank lives inside the platform
         </p>
       </div>
@@ -386,14 +386,14 @@ function BowtieBody({
       {/* Distractor row — shows what the wrong options would have been. */}
       {actionDistractors.length + monitorDistractors.length > 0 ? (
         <div className="rounded-lg border border-dashed border-border bg-bg-tint/30 px-3 py-2">
-          <p className="mb-1.5 font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+          <p className="mb-1.5 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
             Distractors (not picked)
           </p>
           <div className="flex flex-wrap gap-1.5">
             {[...actionDistractors, ...monitorDistractors].map((d, i) => (
               <span
                 key={i}
-                className="inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 text-[0.65rem] text-muted-foreground line-through"
+                className="inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 text-[0.75rem] text-muted-foreground line-through"
               >
                 {d.text}
               </span>
@@ -418,7 +418,7 @@ function BowtieCornerBox({
   }
   return (
     <div className="flex flex-col gap-1 rounded-xl border border-success/40 bg-success/10 px-3 py-2.5 text-success">
-      <span className="font-mono text-[0.5rem] uppercase tracking-widest opacity-80">
+      <span className="font-mono text-[0.75rem] uppercase tracking-widest opacity-80">
         {label}
       </span>
       <span className="flex items-start gap-1.5 text-xs">
@@ -438,7 +438,7 @@ function BowtieCornerBox({
 function BowtieConditionBox({ condition }: { condition: string }) {
   return (
     <div className="relative z-10 rounded-2xl border-2 border-accent bg-card px-4 py-4 text-center shadow-md">
-      <p className="font-mono text-[0.5rem] uppercase tracking-widest text-accent">
+      <p className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
         Condition
       </p>
       <p className="mt-1 font-display text-sm leading-tight tracking-tight text-foreground">
@@ -458,7 +458,7 @@ function BowtieList({
 }) {
   return (
     <div>
-      <p className="mb-1.5 font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+      <p className="mb-1.5 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
         {label}
       </p>
       <ul className="space-y-1.5">
@@ -505,7 +505,7 @@ function ClozeBody({
             return (
               <span
                 key={i}
-                className="mx-0.5 inline-flex items-center rounded-md border border-success/50 bg-success/15 px-2 py-0.5 font-mono text-[0.7rem] font-semibold uppercase tracking-wide text-success"
+                className="mx-0.5 inline-flex items-center rounded-md border border-success/50 bg-success/15 px-2 py-0.5 font-mono text-[0.75rem] font-semibold uppercase tracking-wide text-success"
               >
                 {value}
               </span>
@@ -515,7 +515,7 @@ function ClozeBody({
         })}
       </p>
       <div>
-        <p className="mb-1.5 font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+        <p className="mb-1.5 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
           Available chips (some are distractors)
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -525,7 +525,7 @@ function ClozeBody({
               <span
                 key={i}
                 className={cn(
-                  'inline-flex items-center rounded-full border px-2.5 py-1 text-[0.65rem]',
+                  'inline-flex items-center rounded-full border px-2.5 py-1 text-[0.75rem]',
                   isCorrect
                     ? 'border-success/40 bg-success/10 text-success'
                     : 'border-border bg-card text-foreground',
@@ -558,13 +558,13 @@ function MatrixBody({
       <table className="w-full border-collapse text-left text-xs">
         <thead className="bg-bg-tint/50">
           <tr>
-            <th className="px-2.5 py-2 font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+            <th className="px-2.5 py-2 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
               Finding
             </th>
             {columns.map((c) => (
               <th
                 key={c}
-                className="px-2.5 py-2 text-center font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground"
+                className="px-2.5 py-2 text-center font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground"
               >
                 {c}
               </th>
@@ -612,7 +612,7 @@ function TrendBody({
 }) {
   return (
     <div className="space-y-2">
-      <p className="font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+      <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
         Over the last shift
       </p>
       <div className="flex flex-wrap items-end gap-1.5">
@@ -626,7 +626,7 @@ function TrendBody({
                 : 'border-border text-foreground',
             )}
           >
-            <span className="font-mono text-[0.55rem] uppercase tracking-widest opacity-70">
+            <span className="font-mono text-[0.75rem] uppercase tracking-widest opacity-70">
               {point.time}
             </span>
             <span className="font-display text-sm leading-none tracking-tight">
@@ -652,7 +652,7 @@ function HighlightBody({ text }: { text: string }) {
   const parts = text.split(HIGHLIGHT_PATTERN);
   return (
     <div className="rounded-xl border border-border bg-bg-tint/40 p-3 text-xs leading-relaxed text-foreground">
-      <p className="mb-1.5 font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+      <p className="mb-1.5 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
         Chart note · findings requiring follow-up are highlighted
       </p>
       <p>
@@ -694,12 +694,12 @@ function ClusterBody({
         >
           <span
             aria-hidden="true"
-            className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-success font-mono text-[0.55rem] text-background"
+            className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-success font-mono text-[0.75rem] text-background"
           >
             {i + 1}
           </span>
           <div className="space-y-0.5">
-            <p className="font-mono text-[0.55rem] uppercase tracking-widest text-muted-foreground">
+            <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
               Step {i + 1} · {s.label}
             </p>
             <p className="text-success">{s.outcome}</p>

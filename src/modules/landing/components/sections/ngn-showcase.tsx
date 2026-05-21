@@ -92,7 +92,7 @@ function BowtieDemo() {
   return (
     <div className="grid items-center gap-6 md:grid-cols-3">
       <div className="space-y-2">
-        <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+        <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
           Actions
         </p>
         <Chip correct>Administer O₂ via nasal cannula</Chip>
@@ -100,7 +100,7 @@ function BowtieDemo() {
         <Chip>Give PO fluids 250 mL</Chip>
       </div>
       <div className="space-y-3 text-center">
-        <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+        <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
           Condition
         </p>
         <div className="rounded-2xl border-2 border-accent bg-accent-soft px-4 py-3 font-display text-lg leading-tight tracking-tight">
@@ -114,7 +114,7 @@ function BowtieDemo() {
         </svg>
       </div>
       <div className="space-y-2">
-        <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+        <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
           Monitor
         </p>
         <Chip correct>SpO₂</Chip>
@@ -137,7 +137,7 @@ function MatrixDemo() {
     <div className="overflow-x-auto">
       <table className="w-full min-w-[560px] text-sm">
         <thead>
-          <tr className="text-left font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+          <tr className="text-left font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
             <th className="px-3 py-2">Finding</th>
             <th className="px-3 py-2 text-center">Expected</th>
             <th className="px-3 py-2 text-center">Unexpected</th>
@@ -179,7 +179,7 @@ function TrendDemo() {
         ].map(([k, v]) => (
           <div key={k} className="rounded-xl border border-border bg-secondary/30 px-3 py-2">
             <div className="font-display text-lg tracking-tight">{k}</div>
-            <div className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+            <div className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
               {v}
             </div>
           </div>
@@ -229,7 +229,7 @@ function DropdownDemo() {
         <Sel>muscle weakness</Sel> and <Sel>cardiac dysrhythmias</Sel>.
       </p>
       <div className="rounded-xl border border-border bg-secondary/30 p-4">
-        <p className="mb-2 font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+        <p className="mb-2 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
           Select from:
         </p>
         <div className="flex flex-wrap gap-2 text-sm">

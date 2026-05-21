@@ -46,12 +46,12 @@ export function CourseCurriculumNavigator({ sections }: CourseCurriculumNavigato
                     </span>
                     <div>
                       <h3 className="font-display text-2xl tracking-tight">{sec.title}</h3>
-                      <p className="text-sm text-muted-foreground">{sec.description}</p>
+                      <p className="text-base text-muted-foreground md:text-md">{sec.description}</p>
                     </div>
                   </div>
                   {sec.bundlePrice ? (
                     <div className="rounded-2xl border border-success/30 bg-success/10 px-4 py-2.5 text-sm">
-                      <span className="font-mono text-[0.65rem] uppercase tracking-widest text-success">
+                      <span className="font-mono text-[0.75rem] uppercase tracking-widest text-success">
                         Bundle save ${sec.bundleSavings}
                       </span>
                       <span className="ml-2 font-display text-lg tracking-tight">
@@ -70,7 +70,7 @@ export function CourseCurriculumNavigator({ sections }: CourseCurriculumNavigato
                       <div className="space-y-1">
                         <h4 className="font-display text-base tracking-tight">{m.name}</h4>
                         {m.outcomeProof ? (
-                          <p className="font-mono text-[0.65rem] uppercase tracking-widest text-success">
+                          <p className="font-mono text-[0.75rem] uppercase tracking-widest text-success">
                             {m.outcomeProof}
                           </p>
                         ) : null}

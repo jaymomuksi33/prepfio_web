@@ -3,7 +3,7 @@ import * as React from 'react';
 import { cn } from '@/modules/core/lib/cn';
 
 const courseBadgeVariants = cva(
-  'inline-flex items-center gap-1.5 rounded-full font-mono text-[0.6rem] font-semibold uppercase tracking-widest',
+  'inline-flex items-center gap-1.5 rounded-full font-mono text-[0.75rem] font-semibold uppercase tracking-widest',
   {
     variants: {
       variant: {

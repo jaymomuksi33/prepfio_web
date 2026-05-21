@@ -23,7 +23,7 @@ export function BannerKitCard({
     >
       <header className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-5">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
             Kit · {String(index + 1).padStart(2, '0')}
           </p>
           <h2
@@ -34,7 +34,7 @@ export function BannerKitCard({
           </h2>
           <p className="mt-1 text-[15px] italic text-ink-soft">{kit.tagline}</p>
         </div>
-        <code className="rounded-full border border-border bg-bg-tint px-3 py-1 font-mono text-[11px] tracking-tight text-ink-soft">
+        <code className="rounded-full border border-border bg-bg-tint px-3 py-1 font-mono text-[12px] tracking-tight text-ink-soft">
           kind: &lsquo;{kit.block.kind}&rsquo;
         </code>
       </header>
@@ -48,20 +48,20 @@ export function BannerKitCard({
 
       <footer className="grid gap-4 rounded-2xl border border-border bg-bg-tint p-5 md:grid-cols-[1fr_1fr] md:gap-7">
         <div>
-          <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft">
+          <p className="mb-2 font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
             Best used
           </p>
           <p className="text-[14px] leading-relaxed text-foreground/85">{kit.usage}</p>
         </div>
         <div>
-          <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft">
+          <p className="mb-2 font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
             Fields
           </p>
           <ul className="flex flex-wrap gap-2">
             {kit.fields.map((f) => (
               <li
                 key={f}
-                className="rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-foreground/85"
+                className="rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[12px] text-foreground/85"
               >
                 {f}
               </li>

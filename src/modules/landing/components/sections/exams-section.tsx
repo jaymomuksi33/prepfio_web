@@ -80,10 +80,10 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
               >
                 <div className={cn('space-y-5', reverse && 'md:order-2')}>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-foreground px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-background">
+                    <span className="rounded-full bg-foreground px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-background">
                       {ex.code}
                     </span>
-                    <span className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+                    <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                       {ex.meta}
                     </span>
                   </div>
@@ -166,7 +166,7 @@ function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: bo
         />
 
         {/* Governing body credential chip — top-left */}
-        <div className="absolute left-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-foreground backdrop-blur-sm">
+        <div className="absolute left-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-3 py-1.5 font-mono text-[0.75rem] uppercase tracking-[0.18em] text-foreground backdrop-blur-sm">
           <span
             className="inline-block h-1.5 w-1.5 rounded-full"
             style={{ background: `oklch(0.72 0.14 ${hue})` }}
@@ -199,7 +199,7 @@ function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: bo
       />
 
       <div className="relative space-y-6">
-        <div className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.18em] text-muted-foreground">
           <span
             className="inline-block h-1.5 w-1.5 rounded-full"
             style={{ background: `oklch(0.72 0.14 ${hue})` }}
@@ -227,7 +227,7 @@ function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: bo
 
         <dl className="grid grid-cols-2 gap-4 border-t border-border/70 pt-5">
           <div className="space-y-1">
-            <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
+            <dt className="font-mono text-[0.75rem] uppercase tracking-[0.18em] text-muted-foreground">
               Format
             </dt>
             <dd className="text-sm font-medium leading-snug text-foreground">
@@ -235,7 +235,7 @@ function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: bo
             </dd>
           </div>
           <div className="space-y-1">
-            <dt className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
+            <dt className="font-mono text-[0.75rem] uppercase tracking-[0.18em] text-muted-foreground">
               Library
             </dt>
             <dd className="text-sm font-medium leading-snug text-foreground">
@@ -248,7 +248,7 @@ function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: bo
           {exam.features.map((f) => (
             <span
               key={f}
-              className="rounded-full border border-border/70 bg-background/40 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground"
+              className="rounded-full border border-border/70 bg-background/40 px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground"
             >
               {f}
             </span>

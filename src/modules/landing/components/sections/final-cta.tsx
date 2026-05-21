@@ -39,7 +39,7 @@ export function FinalCta() {
               <blockquote className="italic text-foreground">
                 &ldquo;{FINAL_MICRO_QUOTE.text}&rdquo;
               </blockquote>
-              <figcaption className="mt-1 font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+              <figcaption className="mt-1 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 {FINAL_MICRO_QUOTE.name} · {FINAL_MICRO_QUOTE.outcome}
               </figcaption>
             </div>

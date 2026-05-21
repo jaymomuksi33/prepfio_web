@@ -43,7 +43,7 @@ export function CourseInstructorProfiles({
                 </p>
                 <p className="text-sm text-muted-foreground">{inst.specialty}</p>
               </div>
-              <p className="text-sm text-ink-soft">{inst.bio}</p>
+              <p className="text-base text-ink-soft md:text-md">{inst.bio}</p>
             </li>
           ))}
         </ul>

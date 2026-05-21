@@ -109,7 +109,7 @@ export function HeaderNav() {
               onLinkClick={() => setMobileOpen(false)}
             />
             <div className="mt-2 border-t border-border px-4 pt-5">
-              <p className="px-2 pb-2 font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+              <p className="px-2 pb-2 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 More
               </p>
               <ul className="space-y-0.5">

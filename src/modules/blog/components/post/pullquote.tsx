@@ -23,7 +23,7 @@ export function Pullquote({
         <MarkdownText>{text}</MarkdownText>
       </blockquote>
       {attribution ? (
-        <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-widest text-ink-soft">
+        <figcaption className="mt-3 font-mono text-[12px] uppercase tracking-widest text-ink-soft">
           — {attribution}
         </figcaption>
       ) : null}

@@ -47,8 +47,7 @@ export function CourseCeBadge({
             Earn <span className="text-warning">{credits.contactHours} contact hours</span> on
             completion
           </h3>
-          <p className="text-sm text-ink-soft">
-            Certificate downloadable from your dashboard. Accepted in all 50 state nursing
+          <p className="text-base text-ink-soft md:text-md">            Certificate downloadable from your dashboard. Accepted in all 50 state nursing
             boards.
           </p>
         </div>

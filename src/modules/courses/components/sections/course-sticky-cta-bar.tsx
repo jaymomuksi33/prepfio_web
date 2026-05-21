@@ -25,7 +25,7 @@ export function CourseStickyCtaBar({
     <StickyBar showAfterY={900}>
       <div className="container flex items-center justify-between gap-3 py-3">
         <div className="flex min-w-0 flex-col">
-          <span className="truncate font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+          <span className="truncate font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
             {courseTitle} · {recommendedTier.name}
           </span>
           {price ? (

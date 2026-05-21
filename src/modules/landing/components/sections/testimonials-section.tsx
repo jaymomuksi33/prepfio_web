@@ -24,7 +24,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
               key={t.id}
               className="flex flex-col gap-5 rounded-3xl border border-border bg-card p-7 shadow-sm transition-shadow hover:shadow-md"
             >
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-success">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-widest text-success">
                 <TrendingUp size={12} />
                 {t.score}
               </span>
@@ -50,7 +50,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   {t.role ? (
                     <p className="truncate text-xs text-ink-soft">{t.role}</p>
                   ) : null}
-                  <p className="truncate font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+                  <p className="truncate font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                     {t.exam}
                   </p>
                 </div>

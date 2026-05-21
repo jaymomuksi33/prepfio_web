@@ -39,11 +39,11 @@ export function AuthorCard({ author }: { readonly author: Author }) {
     >
       {/* Eyebrow strip */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-tint px-5 py-3 sm:px-6 md:px-8">
-        <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+        <p className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-accent">
           <BadgeCheck size={12} aria-hidden="true" strokeWidth={2.5} />
           Written by · Verified educator
         </p>
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft">
+        <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
           Testavia editorial
         </p>
       </div>
@@ -89,7 +89,7 @@ export function AuthorCard({ author }: { readonly author: Author }) {
                 <p className="font-display text-[clamp(1.3rem,1.8vw,1.6rem)] font-medium tracking-tight tabular-nums text-foreground">
                   {stat.value}
                 </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft">
+                <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
                   {stat.label}
                 </p>
               </li>
@@ -101,7 +101,7 @@ export function AuthorCard({ author }: { readonly author: Author }) {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-5">
           <Link
             href={`/blog/author/${author.slug}`}
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-accent underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.22em] text-accent underline-offset-4 hover:underline"
           >
             All posts by {firstName}
             <ArrowUpRight size={12} aria-hidden="true" />
@@ -111,7 +111,7 @@ export function AuthorCard({ author }: { readonly author: Author }) {
               href={author.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-ink-soft transition-colors hover:text-accent"
+              className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft transition-colors hover:text-accent"
             >
               <Linkedin size={12} aria-hidden="true" />
               LinkedIn

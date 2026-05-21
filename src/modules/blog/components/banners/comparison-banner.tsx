@@ -29,7 +29,7 @@ export function ComparisonBanner({ block }: { block: ComparisonBannerBlock }) {
           className="p-5 sm:p-7 md:p-9"
           style={{ background: 'color-mix(in oklch, var(--accent) 6%, transparent)' }}
         >
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-accent">
+          <p className="mb-4 font-mono text-[12px] uppercase tracking-widest text-accent">
             {block.us.label}
           </p>
           <ul className="space-y-3">
@@ -44,7 +44,7 @@ export function ComparisonBanner({ block }: { block: ComparisonBannerBlock }) {
           </ul>
         </div>
         <div className="p-5 sm:p-7 md:p-9">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-ink-soft">
+          <p className="mb-4 font-mono text-[12px] uppercase tracking-widest text-ink-soft">
             {block.them.label}
           </p>
           <ul className="space-y-3">
