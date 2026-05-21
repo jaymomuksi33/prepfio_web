@@ -113,7 +113,7 @@ export function CourseNgnDemoGrid({
             role="tablist"
             aria-orientation="vertical"
             aria-label="NGN item types"
-            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 md:mx-0 md:flex-col md:gap-2 md:overflow-visible md:px-0 md:pb-0"
+            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 scroll-fade-x md:mx-0 md:flex-col md:gap-2 md:overflow-visible md:px-0 md:pb-0 md:[mask-image:none]"
           >
             {cards.map((card) => {
               const isActive = card.id === activeCard.id;

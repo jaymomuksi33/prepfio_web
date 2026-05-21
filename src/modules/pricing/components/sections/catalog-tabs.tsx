@@ -97,10 +97,10 @@ function TabNav({ byFamily, familiesWithEntries }: TabNavProps) {
   return (
     <BaseTabs.List
       className={cn(
-        // Mobile: horizontal scroll-chip rail.
-        '-mx-4 flex gap-2 overflow-x-auto px-4 py-2',
-        // Desktop: sticky vertical sidebar.
-        'lg:sticky lg:top-24 lg:m-0 lg:flex-col lg:gap-1 lg:self-start lg:overflow-visible lg:px-0',
+        // Mobile: horizontal scroll-chip rail with fade-edge affordance.
+        '-mx-4 flex gap-2 overflow-x-auto px-4 py-2 scroll-fade-x',
+        // Desktop: sticky vertical sidebar (drop fade-mask when vertical).
+        'lg:sticky lg:top-24 lg:m-0 lg:flex-col lg:gap-1 lg:self-start lg:overflow-visible lg:px-0 lg:[mask-image:none]',
       )}
     >
       {familiesWithEntries.map((family, idx) => {

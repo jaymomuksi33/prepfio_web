@@ -63,7 +63,7 @@ export function StickyBar({
       aria-hidden={!shown}
       {...rest}
     >
-      <div className="pointer-events-auto border-t border-border/80 bg-popover/95 backdrop-blur-xl">
+      <div className="pointer-events-auto border-t border-border/80 bg-popover/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
         {children}
       </div>
     </div>

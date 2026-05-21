@@ -134,7 +134,7 @@ function MatrixDemo() {
     ['Reports itching at IV site', 2],
   ];
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto scroll-fade-x md:[mask-image:none]">
       <table className="w-full min-w-[560px] text-sm">
         <thead>
           <tr className="text-left font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">

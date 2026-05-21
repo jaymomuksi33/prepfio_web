@@ -72,7 +72,7 @@ export function CourseProactiveChatTrigger({
           <p className="text-xs text-ink-soft">
             A Testavia educator can help you pick in 2 minutes.
           </p>
-          <Button size="sm" variant="accent" className="mt-2 w-full" onClick={openModal}>
+          <Button size="md" variant="accent" className="mt-2 w-full" onClick={openModal}>
             Chat with us
           </Button>
         </div>

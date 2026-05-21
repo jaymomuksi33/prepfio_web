@@ -34,7 +34,7 @@ export function MobileStickyCTA() {
   if (isCourseRoute(pathname)) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center p-3 md:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
       <Button
         onClick={openModal}
         variant="accent"

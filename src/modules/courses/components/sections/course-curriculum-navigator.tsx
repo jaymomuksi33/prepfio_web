@@ -79,7 +79,7 @@ export function CourseCurriculumNavigator({ sections }: CourseCurriculumNavigato
                         <span className="font-display text-xl leading-none tracking-tight">
                           ${m.price}
                         </span>
-                        <SignupTrigger size="sm" variant="ghost">
+                        <SignupTrigger size="md" variant="ghost">
                           Start
                           <ArrowRight size={14} aria-hidden="true" />
                         </SignupTrigger>

@@ -92,7 +92,7 @@ export function ClinicalCaseBanner({ block }: { block: ClinicalCaseBannerBlock }
             {block.rationale}
           </p>
           <hr className="rule" />
-          <Button asChild variant="ghost" size="sm" className="w-full">
+          <Button asChild variant="ghost" size="md" className="w-full">
             <Link href={block.cta.href}>
               {block.cta.label}
               <ArrowRight size={12} aria-hidden="true" />

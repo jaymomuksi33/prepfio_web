@@ -66,7 +66,7 @@ export function StatsSection({ stats }: StatsSectionProps) {
   return (
     <section className="section pb-0">
       <div className="container">
-        <ul className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-10">
           {stats.map((s) => (
             <li key={s.id} className="space-y-2 text-center md:text-left">
               <CountUp stat={s} />

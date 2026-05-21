@@ -225,6 +225,26 @@
     .container { padding-inline: 2rem; }
   }
   .shadow-glow { box-shadow: var(--shadow-glow); }
+
+  /* Fade-edge for horizontal scroll rails — signals scrollability without
+     a separate gradient div. Pair with `md:[mask-image:none]` (or `lg:`)
+     on rails that stop overflowing at a wider breakpoint. */
+  .scroll-fade-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%
+    );
+  }
 }
 
 @layer base {

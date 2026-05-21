@@ -26,7 +26,7 @@ export function CategoryStrip({
   return (
     <nav
       aria-label="Filter by category"
-      className="-mx-6 overflow-x-auto px-6 py-2 md:mx-0 md:overflow-visible md:px-0"
+      className="-mx-6 overflow-x-auto px-6 py-2 scroll-fade-x md:mx-0 md:overflow-visible md:px-0 md:[mask-image:none]"
     >
       <ul className="flex min-w-max items-center gap-2 md:flex-wrap">
         {items.map((it) => {
