@@ -89,7 +89,7 @@ export function Hero({ hero }: HeroProps) {
         <div className="animate-in-up space-y-7">
           <span className="eyebrow">{hero.eyebrow}</span>
 
-          <h1 className="display-h1 max-w-[15ch]">
+          <h1 className="display-h1 max-w-[14ch]">
             {hero.headline}{' '}
             <span className="display-accent">{hero.headlineAccent}</span>
           </h1>

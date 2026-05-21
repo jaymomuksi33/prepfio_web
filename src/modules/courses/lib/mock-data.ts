@@ -804,7 +804,7 @@ const NURSING_SCHOOL: Course = {
     { value: '22,000+', label: 'Nursing students' },
     { value: '5,100+', label: 'Subject questions' },
     { value: '190+ hrs', label: 'Video library' },
-    { value: '0.6 GPA', label: 'Avg. lift / term', emphasis: true },
+    { value: '+0.6', label: 'GPA lift / term', emphasis: true },
   ],
   socialProof: {
     boldNumber: { value: '22,000+', label: 'nursing students using Testavia in school' },

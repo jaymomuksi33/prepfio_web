@@ -50,8 +50,9 @@ export function WhyChoose() {
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-3xl border border-border bg-card shadow-sm">
-          <table className="w-full min-w-[560px] text-left">
+        {/* Desktop: comparison table. Mobile: stacked card list (below). */}
+        <div className="hidden overflow-hidden rounded-3xl border border-border bg-card shadow-sm md:block">
+          <table className="w-full text-left">
             <thead>
               <tr className="border-b border-border bg-secondary/40">
                 <th className="px-6 py-5 font-mono text-[0.75rem] font-medium uppercase tracking-widest text-muted-foreground">
@@ -83,6 +84,40 @@ export function WhyChoose() {
             </tbody>
           </table>
         </div>
+
+        {/*
+          Mobile fallback. Each feature becomes a row with two side-by-side
+          columns (Testavia vs. Others) — preserves the comparison without
+          forcing a horizontal scroll. Hidden at md+ where the table renders.
+        */}
+        <ul className="space-y-3 md:hidden">
+          {ROWS.map((r) => (
+            <li
+              key={`${r.label}-card`}
+              className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
+            >
+              <p className="px-4 py-3 text-sm font-medium text-foreground">{r.label}</p>
+              <dl className="grid grid-cols-2 gap-px border-t border-border bg-border">
+                <div className="flex items-center gap-3 bg-card px-4 py-3">
+                  <dt className="font-mono text-[0.65rem] uppercase tracking-widest text-accent">
+                    Testavia
+                  </dt>
+                  <dd className="ml-auto">
+                    <Cell value={r.us} />
+                  </dd>
+                </div>
+                <div className="flex items-center gap-3 bg-secondary/40 px-4 py-3">
+                  <dt className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+                    Others
+                  </dt>
+                  <dd className="ml-auto">
+                    <Cell value={r.others} />
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
 
         <p className="text-center text-xs text-muted-foreground">
           Based on publicly-available feature pages of leading NCLEX prep providers as of 2025.

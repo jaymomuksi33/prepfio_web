@@ -95,7 +95,7 @@ export function CourseHero({
               {statsStrip.map((s) => (
                 <li
                   key={s.label}
-                  className="rounded-2xl border border-border bg-card/50 px-3.5 py-3"
+                  className="rounded-2xl border border-border bg-card/50 p-4 sm:px-3.5 sm:py-3"
                 >
                   <div
                     className={

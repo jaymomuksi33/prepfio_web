@@ -74,7 +74,7 @@ export function CourseHowItWorks({
           ) : null}
         </header>
 
-        <ol className="mx-auto max-w-5xl space-y-10 md:space-y-16">
+        <ol className="mx-auto max-w-5xl space-y-6 md:space-y-16">
           {steps.map((step, index) => (
             <StepShelf key={step.id} step={step} index={index} />
           ))}
@@ -115,9 +115,9 @@ function StepShelf({ step, index }: StepShelfProps) {
   return (
     <li
       className={cn(
-        'animate-in-up grid items-stretch gap-6 md:gap-10',
-        // Two-column grid on md+: number column is auto-sized to its content.
-        'md:grid-cols-[auto_1fr]',
+        // Mobile: dense horizontal row (small numeral | body). Desktop: editorial shelf.
+        'animate-in-up grid items-center gap-4 md:items-stretch md:gap-10',
+        'grid-cols-[auto_1fr] md:grid-cols-[auto_1fr]',
         // On odd rows, flip the visual order so the number renders on the right.
         isOdd && 'md:[&>*:first-child]:order-2',
       )}
@@ -126,7 +126,7 @@ function StepShelf({ step, index }: StepShelfProps) {
       {/* Numeric character — the editorial moment. */}
       <div
         className={cn(
-          'relative flex shrink-0 items-start justify-center md:min-w-[12rem]',
+          'relative flex shrink-0 items-center justify-center md:items-start md:min-w-[12rem]',
           // Mirror the inside-edge accent rule depending on which side the number sits on.
           isOdd
             ? 'md:border-r md:border-accent/25 md:pr-8 md:items-end md:justify-end'
@@ -135,7 +135,7 @@ function StepShelf({ step, index }: StepShelfProps) {
       >
         <span
           aria-hidden="true"
-          className="font-display text-[6rem] leading-none tracking-tighter text-accent/85 md:text-[9rem]"
+          className="font-display text-[3.5rem] leading-none tracking-tighter text-accent/85 md:text-[9rem]"
           style={{
             // Subtle inner-gradient on the digits — keeps them feeling typographic, not flat.
             background:
