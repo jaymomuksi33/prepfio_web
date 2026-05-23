@@ -87,7 +87,7 @@ export function CourseSpecialtyTabs({ tabs }: CourseSpecialtyTabsProps) {
               </ul>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Button asChild variant="accent" size="lg">
+                <Button asChild variant="primary" size="lg">
                   <Link href={active.href}>
                     Open {active.label} prep
                     <ArrowRight size={16} aria-hidden="true" />

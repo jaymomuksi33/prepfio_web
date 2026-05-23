@@ -112,7 +112,7 @@ export function CourseExitIntentPopup({
               onChange={(e) => setEmail(e.target.value)}
               aria-label="Email address"
             />
-            <Button type="submit" variant="accent" className="w-full">
+            <Button type="submit" variant="primary" className="w-full">
               {offer.offerLabel}
             </Button>
             {offer.disclaimer ? (

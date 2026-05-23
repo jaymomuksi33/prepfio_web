@@ -53,7 +53,7 @@ export function CohortUrgencyBanner({ block }: { block: CohortUrgencyBannerBlock
           <p className="text-[15px] leading-relaxed text-background/90 max-w-[44ch]">
             {block.subline}
           </p>
-          <Button asChild variant="accent" size="md" className="mt-2">
+          <Button asChild variant="primary" size="md" className="mt-2">
             <Link href={block.cta.href}>
               {block.cta.label}
               <ArrowRight size={14} aria-hidden="true" />

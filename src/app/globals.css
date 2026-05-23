@@ -107,6 +107,30 @@
   --bg-tint: oklch(0.205 0.028 250);                 /* alt section bg = card */
   --bg-deep: oklch(0.225 0.03 250);                  /* deeper alt */
 
+  /* Exam-family palette — semantic per-exam accents used by the exams
+     section + pricing catalog strips. Each family ships a `-bg` (the
+     surface wash) and a `-fg` (the saturated hue used on chips, dots and
+     gradient overlays). The `-hue` exposes the raw hue angle so dynamic
+     gradient styles can interpolate without re-declaring chroma/lightness. */
+  --exam-cyan-bg: oklch(0.32 0.06 200);
+  --exam-cyan-fg: oklch(0.78 0.13 200);
+  --exam-cyan-hue: 200;
+  --exam-violet-bg: oklch(0.32 0.06 310);
+  --exam-violet-fg: oklch(0.7 0.18 310);
+  --exam-violet-hue: 310;
+  --exam-emerald-bg: oklch(0.32 0.06 160);
+  --exam-emerald-fg: oklch(0.74 0.14 160);
+  --exam-emerald-hue: 160;
+  --exam-amber-bg: oklch(0.34 0.06 75);
+  --exam-amber-fg: oklch(0.82 0.16 85);
+  --exam-amber-hue: 75;
+  --exam-rose-bg: oklch(0.32 0.06 15);
+  --exam-rose-fg: oklch(0.72 0.18 15);
+  --exam-rose-hue: 15;
+  --exam-sky-bg: oklch(0.32 0.06 220);
+  --exam-sky-fg: oklch(0.74 0.14 220);
+  --exam-sky-hue: 220;
+
   /* Cyan-glow shadows — distinctive accent on dark fields */
   --shadow-2xs: 0 1px rgb(0 0 0 / 0.2);
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
@@ -164,6 +188,28 @@
   --bg-tint: oklch(0.97 0.012 240);
   --bg-deep: oklch(0.94 0.022 240);
 
+  /* Exam-family palette — light-mode overrides. The `-bg` flips to a pale
+     wash (near-white with a tint), the `-fg` keeps the saturated hue but
+     drops lightness a touch for AA contrast on white surfaces. */
+  --exam-cyan-bg: oklch(0.95 0.04 200);
+  --exam-cyan-fg: oklch(0.55 0.13 200);
+  --exam-cyan-hue: 200;
+  --exam-violet-bg: oklch(0.94 0.04 310);
+  --exam-violet-fg: oklch(0.52 0.18 310);
+  --exam-violet-hue: 310;
+  --exam-emerald-bg: oklch(0.94 0.04 160);
+  --exam-emerald-fg: oklch(0.5 0.13 160);
+  --exam-emerald-hue: 160;
+  --exam-amber-bg: oklch(0.95 0.05 75);
+  --exam-amber-fg: oklch(0.62 0.16 75);
+  --exam-amber-hue: 75;
+  --exam-rose-bg: oklch(0.95 0.04 15);
+  --exam-rose-fg: oklch(0.56 0.18 15);
+  --exam-rose-hue: 15;
+  --exam-sky-bg: oklch(0.95 0.03 220);
+  --exam-sky-fg: oklch(0.55 0.13 220);
+  --exam-sky-hue: 220;
+
   --shadow-2xs: 0 1px rgb(13 25 56 / 0.04);
   --shadow-xs: 0 1px 2px 0 rgb(13 25 56 / 0.05);
   --shadow-sm: 0 1px 3px 0 rgb(13 25 56 / 0.06), 0 1px 2px -1px rgb(13 25 56 / 0.05);
@@ -204,6 +250,21 @@
   --color-ink-soft: var(--ink-soft);
   --color-bg-tint: var(--bg-tint);
   --color-bg-deep: var(--bg-deep);
+  /* Exam-family Tailwind utilities — usage: `bg-exam-cyan-bg`,
+     `text-exam-cyan-fg`, etc. The `-hue` is plain CSS, not a color, so
+     it's referenced via `var(--exam-cyan-hue)` inline (not Tailwind). */
+  --color-exam-cyan-bg: var(--exam-cyan-bg);
+  --color-exam-cyan-fg: var(--exam-cyan-fg);
+  --color-exam-violet-bg: var(--exam-violet-bg);
+  --color-exam-violet-fg: var(--exam-violet-fg);
+  --color-exam-emerald-bg: var(--exam-emerald-bg);
+  --color-exam-emerald-fg: var(--exam-emerald-fg);
+  --color-exam-amber-bg: var(--exam-amber-bg);
+  --color-exam-amber-fg: var(--exam-amber-fg);
+  --color-exam-rose-bg: var(--exam-rose-bg);
+  --color-exam-rose-fg: var(--exam-rose-fg);
+  --color-exam-sky-bg: var(--exam-sky-bg);
+  --color-exam-sky-fg: var(--exam-sky-fg);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
   --font-serif: var(--font-serif);

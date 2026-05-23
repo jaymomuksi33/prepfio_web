@@ -20,22 +20,28 @@ interface ExamsSectionProps {
   exams: readonly Exam[];
 }
 
+// Tailwind utility classes generated from the exam-family tokens in
+// globals.css. Each family swaps automatically between dark + light themes
+// because the underlying `--exam-{color}-bg` token is theme-scoped.
 const ACCENT_BG: Record<ExamColor, string> = {
-  cyan: 'bg-[oklch(0.95_0.04_200)] dark:bg-[oklch(0.32_0.06_200)]',
-  violet: 'bg-[oklch(0.94_0.04_310)] dark:bg-[oklch(0.32_0.06_310)]',
-  emerald: 'bg-[oklch(0.94_0.04_160)] dark:bg-[oklch(0.32_0.06_160)]',
-  amber: 'bg-[oklch(0.95_0.05_75)] dark:bg-[oklch(0.34_0.06_75)]',
-  rose: 'bg-[oklch(0.95_0.04_15)] dark:bg-[oklch(0.32_0.06_15)]',
-  sky: 'bg-[oklch(0.95_0.03_220)] dark:bg-[oklch(0.32_0.06_220)]',
+  cyan: 'bg-exam-cyan-bg',
+  violet: 'bg-exam-violet-bg',
+  emerald: 'bg-exam-emerald-bg',
+  amber: 'bg-exam-amber-bg',
+  rose: 'bg-exam-rose-bg',
+  sky: 'bg-exam-sky-bg',
 };
 
-const ACCENT_HUE: Record<ExamColor, string> = {
-  cyan: '200',
-  violet: '310',
-  emerald: '160',
-  amber: '75',
-  rose: '15',
-  sky: '220',
+// CSS-var references for inline gradient styles where Tailwind utilities
+// can't reach (dynamic background-image with interpolated hue). The hue
+// token is just a number — it composes inside oklch() / color-mix().
+const ACCENT_HUE_VAR: Record<ExamColor, string> = {
+  cyan: 'var(--exam-cyan-hue)',
+  violet: 'var(--exam-violet-hue)',
+  emerald: 'var(--exam-emerald-hue)',
+  amber: 'var(--exam-amber-hue)',
+  rose: 'var(--exam-rose-hue)',
+  sky: 'var(--exam-sky-hue)',
 };
 
 const GOVERNING_BODY: Record<string, string> = {
@@ -131,7 +137,7 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
  * section renders cohesively while remaining photos are commissioned.
  */
 function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: boolean }) {
-  const hue = ACCENT_HUE[exam.color];
+  const hueVar = ACCENT_HUE_VAR[exam.color];
   const image = EXAM_IMAGES[exam.code];
   const governingBody = GOVERNING_BODY[exam.code] ?? exam.meta;
 
@@ -143,7 +149,7 @@ function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: bo
           ACCENT_BG[exam.color],
         )}
         style={{
-          backgroundImage: `radial-gradient(120% 80% at 0% 0%, oklch(0.72 0.14 ${hue} / 0.28), transparent 60%), radial-gradient(80% 60% at 100% 100%, oklch(0.72 0.14 ${hue} / 0.18), transparent 65%)`,
+          backgroundImage: `radial-gradient(120% 80% at 0% 0%, oklch(0.72 0.14 ${hueVar} / 0.28), transparent 60%), radial-gradient(80% 60% at 100% 100%, oklch(0.72 0.14 ${hueVar} / 0.18), transparent 65%)`,
         }}
       >
         {/* Decorative grid — clinical underlay behind the nurse */}
@@ -170,7 +176,7 @@ function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: bo
         <div className="absolute left-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-3 py-1.5 font-mono text-[0.75rem] uppercase tracking-[0.18em] text-foreground backdrop-blur-sm">
           <span
             className="inline-block h-1.5 w-1.5 rounded-full"
-            style={{ background: `oklch(0.72 0.14 ${hue})` }}
+            style={{ background: `oklch(0.72 0.14 ${hueVar})` }}
           />
           {governingBody}
         </div>
@@ -186,7 +192,7 @@ function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: bo
         ACCENT_BG[exam.color],
       )}
       style={{
-        backgroundImage: `radial-gradient(120% 80% at 0% 0%, oklch(0.72 0.14 ${hue} / 0.18), transparent 60%), radial-gradient(80% 60% at 100% 100%, oklch(0.72 0.14 ${hue} / 0.12), transparent 65%)`,
+        backgroundImage: `radial-gradient(120% 80% at 0% 0%, oklch(0.72 0.14 ${hueVar} / 0.18), transparent 60%), radial-gradient(80% 60% at 100% 100%, oklch(0.72 0.14 ${hueVar} / 0.12), transparent 65%)`,
       }}
     >
       <div
@@ -203,7 +209,7 @@ function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: bo
         <div className="flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.18em] text-muted-foreground">
           <span
             className="inline-block h-1.5 w-1.5 rounded-full"
-            style={{ background: `oklch(0.72 0.14 ${hue})` }}
+            style={{ background: `oklch(0.72 0.14 ${hueVar})` }}
           />
           {governingBody}
         </div>
@@ -213,7 +219,7 @@ function ExamProfileCard({ exam, priority = false }: { exam: Exam; priority?: bo
             className="font-display font-bold leading-[0.95] tracking-[-0.045em]"
             style={{
               fontSize: 'clamp(2.75rem, 6vw, 4.5rem)',
-              backgroundImage: `linear-gradient(135deg, oklch(0.72 0.14 ${hue}), color-mix(in oklch, oklch(0.72 0.14 ${hue}) 60%, white))`,
+              backgroundImage: `linear-gradient(135deg, oklch(0.72 0.14 ${hueVar}), color-mix(in oklch, oklch(0.72 0.14 ${hueVar}) 60%, white))`,
               WebkitBackgroundClip: 'text',
               backgroundClip: 'text',
               color: 'transparent',

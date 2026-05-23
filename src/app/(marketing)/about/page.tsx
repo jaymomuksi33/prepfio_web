@@ -456,7 +456,7 @@ export default function AboutPage() {
               actually sat the test. So we built one.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <SignupTrigger size="lg" variant="accent" className="w-full sm:w-auto">
+              <SignupTrigger size="lg" variant="primary" className="w-full sm:w-auto">
                 Try a free practice exam
                 <ArrowRight size={16} />
               </SignupTrigger>
@@ -1418,7 +1418,7 @@ export default function AboutPage() {
                 and we&apos;ll fix it. That&apos;s the deal.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <SignupTrigger size="lg" variant="accent">
+                <SignupTrigger size="lg" variant="primary">
                   Start the free exam
                   <ArrowRight size={16} />
                 </SignupTrigger>

@@ -62,7 +62,7 @@ export function ExamCountdownBanner({ block }: { block: ExamCountdownBannerBlock
         </div>
 
         {/* CTA */}
-        <Button asChild variant="accent" size="md" className="md:self-end">
+        <Button asChild variant="primary" size="md" className="md:self-end">
           <Link href={block.cta.href}>
             {block.cta.label}
             <ArrowRight size={14} aria-hidden="true" />

@@ -36,12 +36,12 @@ export function CourseStickyCtaBar({
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {recommendedTier.cta.action === 'signup-modal' ? (
-            <SignupTrigger size="md" variant="accent">
+            <SignupTrigger size="md" variant="primary">
               {ctaLabel}
               <ArrowRight size={16} aria-hidden="true" />
             </SignupTrigger>
           ) : (
-            <Button asChild size="md" variant="accent">
+            <Button asChild size="md" variant="primary">
               <a href={recommendedTier.cta.href ?? '#pricing'}>
                 {ctaLabel}
                 <ArrowRight size={16} aria-hidden="true" />

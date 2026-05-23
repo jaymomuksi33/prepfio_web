@@ -44,7 +44,7 @@ export function OfferBanner({ block }: { block: OfferBannerBlock }) {
             {block.body}
           </p>
         </div>
-        <Button asChild variant="accent" size="md" className="self-start md:self-end">
+        <Button asChild variant="primary" size="md" className="self-start md:self-end">
           <Link href={block.ctaHref}>
             {block.ctaLabel}
             <ArrowRight size={14} aria-hidden="true" />

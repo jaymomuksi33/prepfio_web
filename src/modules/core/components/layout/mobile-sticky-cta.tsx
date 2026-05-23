@@ -37,7 +37,7 @@ export function MobileStickyCTA() {
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
       <Button
         onClick={openModal}
-        variant="accent"
+        variant="primary"
         size="md"
         className="pointer-events-auto w-full max-w-sm shadow-xl"
       >

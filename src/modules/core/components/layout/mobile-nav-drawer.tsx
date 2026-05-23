@@ -127,7 +127,7 @@ export function MobileNavDrawer({ className }: MobileNavDrawerProps) {
             {/* Footer dock */}
             <div className="shrink-0 border-t border-border bg-card/60 p-4">
               <div className="flex flex-col gap-2">
-                <SignupTrigger size="md" variant="accent" className="w-full">
+                <SignupTrigger size="md" variant="primary" className="w-full">
                   Get started free
                   <ArrowRight size={14} aria-hidden="true" />
                 </SignupTrigger>

@@ -81,7 +81,7 @@ export default function RefundPage() {
             footnotes.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg" variant="accent">
+            <Button asChild size="lg" variant="primary">
               <a href="mailto:refunds@testavia.com">
                 <Mail size={16} aria-hidden="true" />
                 Request a refund
@@ -238,7 +238,7 @@ export default function RefundPage() {
                 If it&apos;s not for you, you never paid in the first place.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <SignupTrigger size="lg" variant="accent">
+                <SignupTrigger size="lg" variant="primary">
                   Get started free
                   <ArrowRight size={16} />
                 </SignupTrigger>

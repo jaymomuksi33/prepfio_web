@@ -35,7 +35,7 @@ export function PricingFinalCta() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
-                <SignupTrigger variant="accent" size="lg">
+                <SignupTrigger variant="primary" size="lg">
                   Start with the free diagnostic
                 </SignupTrigger>
                 <a

@@ -123,19 +123,24 @@ export function CatalogStrip({ entry }: CatalogStripProps) {
   );
 }
 
+// Course family colors are sourced from the design-token palette in
+// globals.css (`--exam-{color}-fg`) so they swap between dark + light
+// themes alongside the rest of the system. Maps the course-color string
+// → CSS variable reference (string so it composes inside Tailwind
+// arbitrary-value classes like `bg-[var(--course-color)]`).
 function courseColorToOklch(color: CourseColor): string {
   switch (color) {
     case 'cyan':
-      return 'oklch(0.78 0.13 200)';
+      return 'var(--exam-cyan-fg)';
     case 'violet':
-      return 'oklch(0.7 0.18 290)';
+      return 'var(--exam-violet-fg)';
     case 'emerald':
-      return 'oklch(0.74 0.14 165)';
+      return 'var(--exam-emerald-fg)';
     case 'amber':
-      return 'oklch(0.82 0.16 85)';
+      return 'var(--exam-amber-fg)';
     case 'rose':
-      return 'oklch(0.72 0.18 15)';
+      return 'var(--exam-rose-fg)';
     case 'sky':
-      return 'oklch(0.74 0.14 230)';
+      return 'var(--exam-sky-fg)';
   }
 }

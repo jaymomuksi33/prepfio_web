@@ -108,7 +108,7 @@ export default function AffiliatesPage() {
             their audience.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg" variant="accent">
+            <Button asChild size="lg" variant="primary">
               <a href="mailto:partnerships@testavia.com?subject=Affiliate%20application">
                 Apply to the program
                 <ArrowRight size={16} />
@@ -276,7 +276,7 @@ export default function AffiliatesPage() {
                 We&apos;ll get back fast.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <Button asChild size="lg" variant="accent">
+                <Button asChild size="lg" variant="primary">
                   <a href="mailto:partnerships@testavia.com?subject=Affiliate%20application">
                     <Mail size={16} aria-hidden="true" />
                     partnerships@testavia.com

@@ -195,7 +195,7 @@ export function SignupModal() {
                 <p className="text-xs text-destructive">{errors.email.message}</p>
               ) : null}
             </div>
-            <Button type="submit" size="lg" variant="accent" className="w-full" disabled={isSubmitting}>
+            <Button type="submit" size="lg" variant="primary" className="w-full" disabled={isSubmitting}>
               {isSubmitting ? 'Sending…' : 'Send me my free test'}
               <ArrowRight size={18} />
             </Button>

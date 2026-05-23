@@ -8,10 +8,19 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        // PRIMARY — the brand CTA. Cyan at rest in both themes. Hover
+        // brightens slightly so the affordance reads without a hue shift.
         primary:
-          'bg-foreground text-background hover:bg-primary hover:text-primary-foreground shadow-sm hover:shadow-md active:translate-y-px',
+          'bg-primary text-primary-foreground hover:brightness-110 shadow-sm hover:shadow-md active:translate-y-px',
+        // ACCENT — alias of primary, kept for any callsite that semantically
+        // wants the "highlight" reading rather than "primary action".
         accent:
-          'bg-accent text-accent-foreground hover:brightness-105 shadow-sm hover:shadow-md active:translate-y-px',
+          'bg-accent text-accent-foreground hover:brightness-110 shadow-sm hover:shadow-md active:translate-y-px',
+        // SECONDARY — the previous "primary" treatment (inverted foreground/
+        // background pair). Use this for muted dark CTAs that should NOT
+        // compete with the brand cyan.
+        secondary:
+          'bg-foreground text-background hover:opacity-90 shadow-sm hover:shadow-md active:translate-y-px',
         ghost:
           'border border-border bg-transparent text-foreground hover:bg-secondary hover:border-foreground/30',
         link: 'text-foreground underline-offset-4 hover:underline px-0 rounded-none',

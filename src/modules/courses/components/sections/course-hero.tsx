@@ -64,7 +64,7 @@ export function CourseHero({
             <CourseCtaButton
               cta={hero.primaryCta}
               size="lg"
-              variant="accent"
+              variant="primary"
               trailing={<ArrowRight size={18} />}
             />
             <CourseCtaButton

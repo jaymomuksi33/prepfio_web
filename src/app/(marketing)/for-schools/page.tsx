@@ -98,7 +98,7 @@ export default function ForSchoolsPage() {
             41 states.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg" variant="accent">
+            <Button asChild size="lg" variant="primary">
               <a href="#contact">
                 Talk to our schools team
                 <ArrowRight size={16} />
@@ -238,7 +238,7 @@ export default function ForSchoolsPage() {
                 send pricing.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <Button asChild size="lg" variant="accent">
+                <Button asChild size="lg" variant="primary">
                   <a href="mailto:schools@testavia.com">
                     <Mail size={16} aria-hidden="true" />
                     schools@testavia.com
