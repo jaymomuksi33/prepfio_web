@@ -1,58 +1,133 @@
 import Link from 'next/link';
-import { ArrowRight, Quote } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, Quote, ShieldCheck, Sparkles, Timer } from 'lucide-react';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 
-/**
- * PLACEHOLDER micro-testimonial adjacent to the final CTA. Per blueprint §4 —
- * social proof next to the conversion ask reduces last-minute hesitation.
- * Will be replaced via CMS.
- */
 const FINAL_MICRO_QUOTE = {
   text: 'The free practice test got me past the panic. Six weeks later I passed AANP on the first sit.',
   name: 'Rosa P.',
   outcome: 'FNP-BC, Phoenix, AZ',
 };
 
+const TRUST_BULLETS = [
+  { Icon: Timer, label: '60-second start' },
+  { Icon: ShieldCheck, label: 'No card required' },
+  { Icon: Sparkles, label: 'Real exam questions' },
+] as const;
+
 export function FinalCta() {
   return (
     <section className="section">
       <div className="container">
         <div
-          className="relative isolate overflow-hidden rounded-[2rem] border border-border p-10 text-center md:p-16"
+          className="relative isolate overflow-hidden rounded-[2.25rem] border border-border shadow-[0_30px_80px_-30px_color-mix(in_oklch,var(--accent)_35%,transparent)]"
           style={{
             background:
-              'radial-gradient(80% 100% at 0% 0%, color-mix(in oklch, var(--accent-soft) 90%, transparent), transparent), radial-gradient(70% 100% at 100% 100%, color-mix(in oklch, var(--bg-deep) 90%, transparent), transparent), var(--bg-tint)',
+              'radial-gradient(60% 80% at 90% 100%, color-mix(in oklch, var(--accent) 28%, transparent), transparent 65%), radial-gradient(70% 90% at 0% 0%, color-mix(in oklch, var(--accent-soft) 90%, transparent), transparent 60%), var(--bg-tint)',
           }}
         >
-          <span className="eyebrow">Your license is closer than you think</span>
-          <h2 className="display-h2 mx-auto mt-5 max-w-3xl">
-            Start studying in <span className="display-accent">the next 60 seconds.</span>
-          </h2>
-          <p className="lead mx-auto mt-4 text-center">
-            Free practice test. No credit card. Real questions. You&apos;ll see for yourself.
-          </p>
+          {/* Grid backdrop — texture under the nurse cutout */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-[0.18]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, color-mix(in oklch, var(--accent) 30%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklch, var(--accent) 30%, transparent) 1px, transparent 1px)',
+              backgroundSize: '48px 48px',
+              maskImage:
+                'radial-gradient(80% 80% at 80% 100%, black, transparent 70%)',
+            }}
+          />
 
-          <figure className="mx-auto mt-7 flex max-w-xl items-start gap-3 rounded-2xl border border-border bg-card/80 px-5 py-4 text-left shadow-sm backdrop-blur-sm">
-            <Quote size={16} className="mt-1 shrink-0 text-accent" />
-            <div className="flex-1 text-sm leading-snug">
-              <blockquote className="italic text-foreground">
-                &ldquo;{FINAL_MICRO_QUOTE.text}&rdquo;
-              </blockquote>
-              <figcaption className="mt-1 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
-                {FINAL_MICRO_QUOTE.name} · {FINAL_MICRO_QUOTE.outcome}
-              </figcaption>
+          <div className="relative grid items-end gap-10 p-8 md:p-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:p-16">
+            {/* LEFT — copy + CTAs */}
+            <div className="space-y-7">
+              <span className="eyebrow">Your license is closer than you think</span>
+              <h2 className="display-h2 max-w-2xl">
+                Start studying in{' '}
+                <span className="display-accent">the next 60 seconds.</span>
+              </h2>
+              <p className="lead max-w-xl">
+                Free practice test. No credit card. Real questions from your exam. You&apos;ll
+                see for yourself why students switch.
+              </p>
+
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {TRUST_BULLETS.map(({ Icon, label }) => (
+                  <li
+                    key={label}
+                    className="inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground"
+                  >
+                    <Icon size={14} className="text-accent" aria-hidden="true" />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <SignupTrigger size="lg" variant="primary">
+                  Start free practice test
+                  <ArrowRight size={18} />
+                </SignupTrigger>
+                <Button asChild size="lg" variant="ghost">
+                  <Link href="#pricing-catalog">See pricing</Link>
+                </Button>
+              </div>
+
+              <figure className="mt-4 flex max-w-lg items-start gap-3 rounded-2xl border border-border bg-card/80 px-5 py-4 text-left shadow-sm backdrop-blur-sm">
+                <Quote size={16} className="mt-1 shrink-0 text-accent" />
+                <div className="flex-1 text-sm leading-snug">
+                  <blockquote className="italic text-foreground">
+                    &ldquo;{FINAL_MICRO_QUOTE.text}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-1 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
+                    {FINAL_MICRO_QUOTE.name} · {FINAL_MICRO_QUOTE.outcome}
+                  </figcaption>
+                </div>
+              </figure>
             </div>
-          </figure>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <SignupTrigger size="lg" variant="primary">
-              Start free practice test
-              <ArrowRight size={18} />
-            </SignupTrigger>
-            <Button asChild size="lg" variant="ghost">
-              <Link href="#pricing">See pricing</Link>
-            </Button>
+            {/* RIGHT — nurse portrait with NURSING PREP card */}
+            <div className="relative mx-auto w-full max-w-sm self-end lg:max-w-md">
+              {/* Cyan glow disc behind the nurse */}
+              <div
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 -z-10 mx-auto h-[90%] w-[90%] rounded-full blur-3xl"
+                style={{
+                  background:
+                    'radial-gradient(closest-side, color-mix(in oklch, var(--accent) 55%, transparent), transparent 70%)',
+                }}
+              />
+
+              {/* Floating stat tags — flank the nurse, sm+ only */}
+              <div className="absolute -left-2 top-8 hidden rounded-2xl border border-border bg-card/95 px-4 py-3 text-left shadow-lg backdrop-blur-sm sm:block">
+                <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+                  Pass rate
+                </p>
+                <p className="font-display text-2xl tracking-tight text-foreground">
+                  94<span className="text-accent">%</span>
+                </p>
+              </div>
+
+              <div className="absolute -right-2 top-32 hidden rounded-2xl border border-border bg-card/95 px-4 py-3 text-left shadow-lg backdrop-blur-sm sm:block">
+                <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+                  Students
+                </p>
+                <p className="font-display text-2xl tracking-tight text-foreground">
+                  12k<span className="text-accent">+</span>
+                </p>
+              </div>
+
+              <Image
+                src="/images/about/nursing.png"
+                alt="Smiling nurse in blue scrubs holding a NURSING PREP card"
+                width={796}
+                height={1250}
+                sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 80vw"
+                className="relative block h-auto w-full select-none drop-shadow-[0_30px_40px_color-mix(in_oklch,var(--bg-deep)_45%,transparent)]"
+              />
+            </div>
           </div>
         </div>
       </div>

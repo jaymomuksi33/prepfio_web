@@ -101,14 +101,16 @@ export function CredentialStrip() {
           <p className="text-center font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
             Trusted by students from programs across the US
           </p>
-          <ul className="grid grid-cols-3 gap-x-4 gap-y-3 sm:grid-cols-6">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 md:grid-cols-6">
             {SCHOOLS.map((s) => (
               <li
                 key={s.name}
                 className="flex flex-col items-center gap-0.5 text-center text-ink-soft"
               >
-                <span className="font-display text-base tracking-tight md:text-lg">{s.name}</span>
-                <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
+                <span className="font-display text-sm tracking-tight sm:text-base md:text-lg">
+                  {s.name}
+                </span>
+                <span className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground sm:text-[0.75rem]">
                   {s.sub}
                 </span>
               </li>

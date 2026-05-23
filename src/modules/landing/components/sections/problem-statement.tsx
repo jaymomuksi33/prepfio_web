@@ -122,35 +122,37 @@ export function ProblemStatement() {
                 }}
               />
 
-              {/* FAIL stamp — rotated top-right */}
-              <div className="absolute right-4 top-4 grid h-20 w-20 rotate-[10deg] place-items-center rounded-full border-2 border-destructive/70 bg-card/90 p-2 text-center font-mono text-[0.55rem] uppercase tracking-widest text-destructive shadow-lg backdrop-blur md:right-6 md:top-6 md:h-24 md:w-24 md:text-[0.6rem]">
+              {/* FAIL stamp — rotated top-right. Smaller on phone so it doesn't eat 30%+ of the image width. */}
+              <div className="absolute right-3 top-3 grid h-16 w-16 rotate-[10deg] place-items-center rounded-full border-2 border-destructive/70 bg-card/90 p-1.5 text-center font-mono text-[0.5rem] uppercase tracking-widest text-destructive shadow-lg backdrop-blur sm:right-4 sm:top-4 sm:h-20 sm:w-20 sm:p-2 sm:text-[0.55rem] md:right-6 md:top-6 md:h-24 md:w-24 md:text-[0.6rem]">
                 <div className="grid h-full w-full place-items-center rounded-full border border-dashed border-destructive/40">
                   <div className="leading-tight">
                     Fail
                     <br />
                     rate
                     <br />
-                    <span className="font-display text-base text-foreground md:text-lg">27%</span>
+                    <span className="font-display text-sm text-foreground sm:text-base md:text-lg">
+                      27%
+                    </span>
                   </div>
                 </div>
               </div>
 
-              {/* $200 retake-fee badge — bottom-left */}
-              <div className="absolute bottom-4 left-4 -rotate-2 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-xl backdrop-blur md:bottom-6 md:left-6">
-                <p className="font-display text-2xl leading-none tracking-tight tabular-nums text-destructive md:text-3xl">
+              {/* $200 retake-fee badge — bottom-left. Compact on phone. */}
+              <div className="absolute bottom-3 left-3 -rotate-2 rounded-xl border border-border bg-card/95 px-3 py-2 shadow-xl backdrop-blur sm:bottom-4 sm:left-4 sm:rounded-2xl sm:px-4 sm:py-3 md:bottom-6 md:left-6">
+                <p className="font-display text-xl leading-none tracking-tight tabular-nums text-destructive sm:text-2xl md:text-3xl">
                   $200
                 </p>
-                <p className="mt-1 font-mono text-[0.6rem] uppercase tracking-widest text-ink-soft">
-                  retake fee · per attempt
+                <p className="mt-1 font-mono text-[0.55rem] uppercase tracking-widest text-ink-soft sm:text-[0.6rem]">
+                  retake fee
                 </p>
               </div>
 
-              {/* 45 days badge — bottom-right */}
-              <div className="absolute bottom-4 right-4 rotate-2 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-xl backdrop-blur md:bottom-6 md:right-6">
-                <p className="font-display text-2xl leading-none tracking-tight tabular-nums text-warning md:text-3xl">
+              {/* 45 days badge — bottom-right. Compact on phone. */}
+              <div className="absolute bottom-3 right-3 rotate-2 rounded-xl border border-border bg-card/95 px-3 py-2 shadow-xl backdrop-blur sm:bottom-4 sm:right-4 sm:rounded-2xl sm:px-4 sm:py-3 md:bottom-6 md:right-6">
+                <p className="font-display text-xl leading-none tracking-tight tabular-nums text-warning sm:text-2xl md:text-3xl">
                   45 d
                 </p>
-                <p className="mt-1 font-mono text-[0.6rem] uppercase tracking-widest text-ink-soft">
+                <p className="mt-1 font-mono text-[0.55rem] uppercase tracking-widest text-ink-soft sm:text-[0.6rem]">
                   waiting period
                 </p>
               </div>

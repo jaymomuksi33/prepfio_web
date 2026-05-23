@@ -164,7 +164,7 @@ function HeroCourseStack() {
             <Link
               href={track.href}
               className={cn(
-                'group relative flex items-center gap-4 rounded-2xl border border-border bg-card/80 px-5 py-4 backdrop-blur-sm transition-all duration-300',
+                'group relative flex items-center gap-3 rounded-2xl border border-border bg-card/80 px-4 py-4 backdrop-blur-sm transition-all duration-300 sm:gap-4 sm:px-5',
                 'hover:-translate-y-1 hover:rotate-0 hover:border-accent/45 hover:bg-card hover:shadow-glow',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                 track.featured &&
@@ -173,7 +173,9 @@ function HeroCourseStack() {
             >
               <span
                 className={cn(
-                  'font-mono text-[0.75rem] font-semibold uppercase tracking-[0.18em]',
+                  // Allow the chip text to wrap to two lines (e.g. "NURSE / PRACTITIONER")
+                  // at the smallest widths instead of pushing the title off-screen.
+                  'max-w-[7.5rem] shrink-0 break-words font-mono text-[0.7rem] font-semibold uppercase leading-tight tracking-[0.16em] sm:max-w-none sm:text-[0.75rem] sm:tracking-[0.18em]',
                   track.featured ? 'text-accent' : 'text-muted-foreground group-hover:text-accent',
                 )}
               >
@@ -182,13 +184,13 @@ function HeroCourseStack() {
               <div className="min-w-0 flex-1">
                 <div
                   className={cn(
-                    'font-display leading-tight tracking-tight',
-                    track.featured ? 'text-xl md:text-2xl' : 'text-lg',
+                    'truncate font-display leading-tight tracking-tight sm:whitespace-normal',
+                    track.featured ? 'text-lg sm:text-xl md:text-2xl' : 'text-base sm:text-lg',
                   )}
                 >
                   {track.title}
                 </div>
-                <div className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
+                <div className="truncate font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground sm:text-[0.75rem]">
                   {track.meta}
                 </div>
               </div>

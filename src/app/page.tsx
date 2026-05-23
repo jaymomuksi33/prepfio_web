@@ -13,10 +13,8 @@ import { StepsSection } from '@/modules/landing/components/sections/steps-sectio
 import { ExamsSection } from '@/modules/landing/components/sections/exams-section';
 import { WhyChoose } from '@/modules/landing/components/sections/why-choose';
 import { FeaturesSection } from '@/modules/landing/components/sections/features-section';
-import { NgnShowcase } from '@/modules/landing/components/sections/ngn-showcase';
 import { PassPrediction } from '@/modules/landing/components/sections/pass-prediction';
 import { StatsSection } from '@/modules/landing/components/sections/stats-section';
-import { StudyPlanGenerator } from '@/modules/landing/components/sections/study-plan-generator';
 import { TestimonialsSection } from '@/modules/landing/components/sections/testimonials-section';
 import { CatalogTabs } from '@/modules/pricing/components/sections/catalog-tabs';
 import { buildPricingCatalog } from '@/modules/pricing/lib/queries/pricing-catalog';
@@ -71,10 +69,8 @@ export default async function HomePage() {
       {/* Block 9 — Competitive proof + product depth */}
       <WhyChoose />
       <FeaturesSection features={features} />
-      <NgnShowcase />
       <PassPrediction />
       <StatsSection stats={stats} />
-      <StudyPlanGenerator />
 
       {/* Block 10 — FAQ */}
       <FaqSection faqs={faqs} />
