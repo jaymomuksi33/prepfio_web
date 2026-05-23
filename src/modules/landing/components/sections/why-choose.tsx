@@ -7,8 +7,9 @@ interface ComparisonRow {
 }
 
 const ROWS: readonly ComparisonRow[] = [
-  { label: 'NGN item types (bowtie, matrix, trend)', us: true, others: 'Partial' },
-  { label: 'Adaptive CAT simulator', us: true, others: 'Mixed' },
+  { label: 'Covers TEAS, HESI, NCLEX, NP boards & CCRN', us: true, others: 'Partial' },
+  { label: 'NGN item types for NCLEX (bowtie, matrix, trend)', us: true, others: 'Partial' },
+  { label: 'Adaptive practice modeled on each exam', us: true, others: 'Mixed' },
   { label: 'Pass prediction with confidence band', us: true, others: 'No' },
   { label: 'Written by practicing US RNs/NPs', us: true, others: 'Mixed' },
   { label: 'Video rationales for every question', us: true, others: 'Limited' },
@@ -42,11 +43,13 @@ export function WhyChoose() {
         <div className="space-y-3 text-center">
           <span className="eyebrow">Why Testavia</span>
           <h2 className="display-h2 mx-auto max-w-3xl">
-            The only prep built <span className="display-accent">for the new NGN.</span>
+            Built by US RNs,{' '}
+            <span className="display-accent">for every nursing exam.</span>
           </h2>
           <p className="lead mx-auto text-center">
-            We rebuilt from scratch in 2023 when the NCLEX changed. Most prep providers are still
-            patching 10-year-old question banks.
+            We rebuilt from scratch when NCSBN released the NGN, when TEAS rolled out v7, and when
+            NP boards last refreshed. Most prep providers are still patching 10-year-old content
+            on one exam, let alone all of them.
           </p>
         </div>
 
@@ -120,7 +123,8 @@ export function WhyChoose() {
         </ul>
 
         <p className="text-center text-xs text-muted-foreground">
-          Based on publicly-available feature pages of leading NCLEX prep providers as of 2025.
+          Based on publicly-available feature pages of leading nursing-exam prep providers
+          (NCLEX, TEAS, HESI, NP, CCRN) as of 2025.
         </p>
       </div>
     </section>

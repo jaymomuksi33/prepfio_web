@@ -10,7 +10,7 @@ const STEPS = [
   {
     n: '02',
     title: 'Practice the real thing',
-    body: 'Adaptive CAT questions mirror the actual NCLEX algorithm. No fluff, no outdated content.',
+    body: 'Adaptive practice mirrors how your exam actually scores — NCLEX CAT, TEAS scaled scoring, NP board adaptive. No fluff, no outdated content.',
   },
   {
     n: '03',
@@ -19,10 +19,19 @@ const STEPS = [
   },
 ] as const;
 
+/**
+ * StepsSection — three-step flowchart, no card frames.
+ *
+ * Replaces the prior 3-col card grid. Each step is a vertical column with
+ * a large numbered medallion at the top; a dashed SVG path connects the
+ * medallions across the desktop layout, and a thin vertical line connects
+ * them when the column stacks on mobile. The visual reads as a SEQUENCE,
+ * not three independent things.
+ */
 export function StepsSection() {
   return (
     <section className="section section-deep">
-      <div className="container space-y-10">
+      <div className="container space-y-12">
         <header className="space-y-3 text-center">
           <span className="eyebrow">How it works</span>
           <h2 className="display-h2 mx-auto max-w-2xl">
@@ -30,35 +39,66 @@ export function StepsSection() {
           </h2>
         </header>
 
-        <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
-          {STEPS.map((s, i) => (
-            <li
-              key={s.n}
-              className="group relative rounded-3xl border border-border bg-card p-8 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"
-            >
-              <div
-                aria-hidden
-                className="font-display text-7xl leading-none text-accent/30 transition-colors group-hover:text-accent/55"
-              >
-                {s.n}
-              </div>
-              <h3 className="mt-3 font-display text-2xl leading-tight tracking-tight">
-                {s.title}
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-ink-soft">{s.body}</p>
-              {i < STEPS.length - 1 ? (
+        <div className="relative">
+          {/* desktop dashed connector — spans the full row behind the medallions */}
+          <svg
+            aria-hidden
+            preserveAspectRatio="none"
+            viewBox="0 0 1000 12"
+            className="absolute left-0 right-0 top-[2.5rem] z-0 hidden h-3 w-full md:block"
+            fill="none"
+          >
+            <path
+              d="M80 6 H 920"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeDasharray="6 8"
+              className="text-accent/50"
+            />
+          </svg>
+
+          <ol className="relative grid gap-12 md:grid-cols-3 md:gap-10">
+            {STEPS.map((s, i) => (
+              <li key={s.n} className="relative flex flex-col items-center text-center">
+                {/* mobile vertical connector — visible only between items on small screens */}
+                {i < STEPS.length - 1 ? (
+                  <span
+                    aria-hidden
+                    className="absolute left-1/2 top-[5.5rem] h-12 w-px -translate-x-1/2 bg-accent/30 md:hidden"
+                    style={{
+                      backgroundImage:
+                        'linear-gradient(to bottom, transparent 0, var(--accent) 0, var(--accent) 6px, transparent 6px, transparent 12px)',
+                      backgroundSize: '1px 12px',
+                    }}
+                  />
+                ) : null}
+
+                {/* numbered medallion */}
                 <span
                   aria-hidden
-                  className="hidden md:absolute md:right-0 md:top-1/2 md:translate-x-1/2 md:-translate-y-1/2 md:block"
+                  className="relative z-10 grid h-20 w-20 place-items-center rounded-full border border-accent/40 bg-card text-accent shadow-glow"
                 >
-                  <span className="block h-px w-10 bg-border" />
+                  <span
+                    className="font-display font-semibold tabular-nums"
+                    style={{ fontSize: '1.75rem', lineHeight: 1 }}
+                  >
+                    {s.n}
+                  </span>
                 </span>
-              ) : null}
-            </li>
-          ))}
-        </ol>
 
-        <div className="flex flex-col items-center gap-2 pt-2">
+                {/* content */}
+                <h3 className="mt-6 font-display text-2xl leading-tight tracking-tight md:text-3xl">
+                  {s.title}
+                </h3>
+                <p className="mt-3 max-w-xs text-base leading-relaxed text-ink-soft md:text-md">
+                  {s.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="flex flex-col items-center gap-2 pt-4">
           <SignupTrigger size="lg" variant="primary">
             Start free practice test
             <ArrowRight size={18} />

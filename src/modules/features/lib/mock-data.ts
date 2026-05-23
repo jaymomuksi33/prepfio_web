@@ -5,13 +5,13 @@ export const MOCK_FEATURES: readonly Feature[] = [
     id: 'feat-fidelity',
     icon: 'target',
     title: 'Real-exam fidelity',
-    body: 'Questions written to match NCLEX item formats pixel-for-pixel — including bow-tie, matrix, and unfolding case studies.',
+    body: 'Questions written to match the actual format of every exam — NCLEX bow-ties and matrices, TEAS scaled items, HESI critical-thinking sets, NP case studies, CCRN clinical scenarios.',
   },
   {
     id: 'feat-cat',
     icon: 'brain',
-    title: 'Adaptive CAT simulator',
-    body: 'Practice with the same computer-adaptive algorithm the real exam uses — between 85 and 150 questions per test.',
+    title: 'Adaptive practice engine',
+    body: 'Practice with the algorithm your real exam actually uses — CAT for NCLEX (85–150 items), scaled scoring for TEAS/HESI, adaptive case-flow for NP boards.',
   },
   {
     id: 'feat-video',

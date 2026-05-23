@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { Quote, Star } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/modules/core/components/ui/avatar';
+import { getInitials } from '@/modules/testimonials/lib/initials';
 
 export interface CourseTestimonial {
   readonly id: string;
@@ -8,29 +10,6 @@ export interface CourseTestimonial {
   readonly outcome: string;
   readonly quote: string;
   readonly rating?: 1 | 2 | 3 | 4 | 5;
-}
-
-// Hoisted regexes — avoid recompiling per call / per iteration (perf rule js-hoist-regexp).
-const NAME_WHITESPACE = /\s+/;
-const ASCII_UPPER_LETTER = /[A-Z]/;
-
-/**
- * Reduces a display name like "Amina O." or "Priya K." to its first two
- * uppercase letter initials ("AO", "PK"). Strips non-letter characters
- * (periods, dashes) so a trailing initial like "Priya K." yields "PK", not
- * "P.".
- *
- * @param name Display name as it appears in the testimonial data.
- * @returns Up to two uppercase letters. Empty string when the name has no
- *   alphabetic characters (effectively unreachable in production data).
- */
-function getInitials(name: string): string {
-  return name
-    .split(NAME_WHITESPACE)
-    .map((part) => part.charAt(0).toUpperCase())
-    .filter((ch) => ASCII_UPPER_LETTER.test(ch))
-    .slice(0, 2)
-    .join('');
 }
 
 interface CourseTestimonialsProps {
@@ -100,12 +79,11 @@ export function CourseTestimonials({
               </blockquote>
 
               <figcaption className="flex items-center gap-3 border-t border-border/60 pt-4">
-                <div
-                  aria-hidden="true"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-soft font-display text-sm tracking-tight text-accent"
-                >
-                  {getInitials(t.name)}
-                </div>
+                <Avatar className="h-10 w-10 bg-accent-soft">
+                  <AvatarFallback className="font-display tracking-tight">
+                    {getInitials(t.name)}
+                  </AvatarFallback>
+                </Avatar>
                 <div className="min-w-0">
                   <p className="truncate font-display text-sm tracking-tight">{t.name}</p>
                   <p className="truncate font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">

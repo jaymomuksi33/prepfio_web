@@ -21,10 +21,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/modules/core/components/ui/accordion';
+import { Avatar, AvatarFallback } from '@/modules/core/components/ui/avatar';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 import { WhyChoose } from '@/modules/landing/components/sections/why-choose';
 import { MOCK_TESTIMONIALS } from '@/modules/testimonials/lib/mock-data';
+import { getInitials } from '@/modules/testimonials/lib/initials';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 
 export const metadata: Metadata = buildMetadata({
@@ -549,15 +551,9 @@ export default function AboutPage() {
 
             {/* floating quote bubble — bottom */}
             <div className="absolute -bottom-4 -left-2 flex max-w-[260px] items-start gap-3 rounded-2xl border border-border bg-card/95 p-3 shadow-xl backdrop-blur md:-bottom-6 md:-left-10">
-              <span className="relative grid h-11 w-11 shrink-0 overflow-hidden rounded-full bg-secondary">
-                <Image
-                  src={heroQuote.photo ?? '/images/about/sarah.png'}
-                  alt={heroQuote.name}
-                  fill
-                  sizes="44px"
-                  className="object-cover"
-                />
-              </span>
+              <Avatar>
+                <AvatarFallback>{getInitials(heroQuote.name)}</AvatarFallback>
+              </Avatar>
               <div className="min-w-0">
                 <p className="text-xs leading-snug text-foreground">
                   &ldquo;Felt identical to the real thing.&rdquo;
@@ -1321,15 +1317,11 @@ export default function AboutPage() {
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
                   <div className="mt-auto flex items-center gap-3 border-t border-border pt-4">
-                    <span className="relative grid h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-card bg-secondary shadow-md">
-                      <Image
-                        src={t.photo ?? '/images/about/sarah.png'}
-                        alt={t.name}
-                        fill
-                        sizes="56px"
-                        className="object-cover"
-                      />
-                    </span>
+                    <Avatar className="h-14 w-14 border-2 border-card shadow-md">
+                      <AvatarFallback className="text-base">
+                        {getInitials(t.name)}
+                      </AvatarFallback>
+                    </Avatar>
                     <div className="min-w-0">
                       <p className="truncate font-display text-base tracking-tight">{t.name}</p>
                       <p className="truncate text-xs text-ink-soft">{t.role}</p>

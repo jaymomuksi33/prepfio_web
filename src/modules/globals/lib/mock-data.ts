@@ -16,11 +16,11 @@ export const MOCK_GLOBALS: SiteGlobals = {
     { label: 'About', href: '/about' },
   ],
   hero: {
-    eyebrow: 'Built by nurses who passed — for nurses who will',
-    headline: 'Your NCLEX is closer than you think.',
-    headlineAccent: "We'll get you there.",
+    eyebrow: 'Trusted by 50,000+ US nursing students · 94% first-try pass',
+    headline: '#1 online nursing exam prep courses',
+    headlineAccent: 'that actually pass you.',
     subheadline:
-      "Practice with questions so close to the real exam, test day feels like déjà vu. Warm support, adaptive CAT, and pass prediction — for TEAS, HESI, NCLEX & more.",
+      "TEAS, HESI, NCLEX-RN/PN, NP boards, and CCRN — every nursing exam, one platform, one Triple Pass Guarantee. Written by US-licensed RNs who passed before you, priced so you don't have to choose between paying rent and passing the test.",
     primaryCta: 'Start free practice test',
     secondaryCta: 'See pricing',
     secondaryHref: '#pricing',

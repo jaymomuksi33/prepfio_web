@@ -1,8 +1,9 @@
 'use client';
 
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { cn } from '@/modules/core/lib/cn';
+import { useScrollSpy } from '@/modules/core/hooks/use-scroll-spy';
 import {
   EXAM_FAMILY_LABEL,
   EXAM_FAMILY_ORDER,
@@ -16,16 +17,24 @@ interface CatalogTabsProps {
 }
 
 /**
- * Vertical-tab catalog browser.
+ * Scroll-driven vertical-tab catalog browser.
  *
- * Desktop: sticky vertical sidebar on the left, dense horizontal strips on
- * the right. Each strip links to its course's own `#pricing` section.
- * Mobile: tabs collapse into a horizontal scroll-chip rail above the strips.
+ * Desktop: sticky vertical sidebar on the left, vertically-stacked panels
+ * on the right. The active tab follows scroll position via IntersectionObserver
+ * (`useScrollSpy`) — as the user reads down the page, the sidebar's active
+ * state animates to the family currently in view. Clicking a tab smooth-
+ * scrolls to its panel.
  *
- * Default tab is `nclex` when present — it's the headline product. Local
- * state only; URL-hash deep-linking is a deliberate follow-up (would need
- * `useSyncExternalStore` to satisfy the React Compiler rule, plus a
- * manual `hashchange` dispatch on `history.replaceState` to avoid scroll).
+ * Mobile: collapses to a horizontal scroll-chip rail. Panels still stack
+ * vertically below. Scroll-spy still fires but the rail isn't sticky, so
+ * the visual feedback is less obvious — that's fine; mobile users tend to
+ * scroll linearly and don't need the spy as much.
+ *
+ * The panels are rendered as a plain `<div id>` stack (NOT `BaseTabs.Panel`)
+ * because Base UI's tabs hide inactive panels — which would break scroll-spy.
+ * Base UI's role here is the sidebar's a11y semantics (keyboard nav,
+ * `aria-selected`, `role="tab"`) + the controlled `value` API the scroll-spy
+ * drives.
  */
 export function CatalogTabs({ catalog }: CatalogTabsProps) {
   const byFamily = useMemo(() => groupByFamily(catalog), [catalog]);
@@ -34,16 +43,30 @@ export function CatalogTabs({ catalog }: CatalogTabsProps) {
     [byFamily],
   );
 
+  const ids = useMemo(
+    () => familiesWithEntries.map(panelIdFor),
+    [familiesWithEntries],
+  );
+  const spyActive = useScrollSpy({ ids });
+
   const defaultFamily: ExamFamily =
     familiesWithEntries.find((f) => f === 'nclex') ??
     familiesWithEntries[0] ??
     'nclex';
 
-  const [active, setActive] = useState<ExamFamily>(defaultFamily);
+  const active: ExamFamily =
+    spyActive !== null && isPanelId(spyActive)
+      ? familyFromPanelId(spyActive)
+      : defaultFamily;
 
-  const handleValueChange = (value: string) => {
-    if (isExamFamily(value)) setActive(value);
-  };
+  const handleValueChange = useCallback((value: string) => {
+    if (!isExamFamily(value)) return;
+    const el = document.getElementById(panelIdFor(value));
+    if (el === null) return;
+    // Native smooth-scroll; the scroll-spy hook will catch up and update
+    // the active state once the panel enters the spy band.
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
 
   if (familiesWithEntries.length === 0) {
     return null;
@@ -59,8 +82,8 @@ export function CatalogTabs({ catalog }: CatalogTabsProps) {
             <span className="display-accent">Every plan, side-by-side.</span>
           </h2>
           <p className="lead mx-auto text-center">
-            Tap an exam family on the left — open the course&apos;s full pricing on the
-            right. Same prices everywhere. No upsells in the funnel.
+            Scroll through every family — the sidebar follows along. Same prices everywhere.
+            No upsells in the funnel.
           </p>
         </header>
 
@@ -71,15 +94,18 @@ export function CatalogTabs({ catalog }: CatalogTabsProps) {
         >
           <TabNav byFamily={byFamily} familiesWithEntries={familiesWithEntries} />
 
-          <div>
+          {/* Stacked panels — NOT BaseTabs.Panel, since we want them all
+              visible at once for scroll-spy to read. Each panel anchors to
+              `panelIdFor(family)` for click-to-scroll + spy observation. */}
+          <div className="space-y-16">
             {familiesWithEntries.map((family) => (
-              <BaseTabs.Panel
+              <div
                 key={family}
-                value={family}
-                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl"
+                id={panelIdFor(family)}
+                className="scroll-mt-24 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl"
               >
                 <FamilyPanel family={family} entries={byFamily.get(family) ?? []} />
-              </BaseTabs.Panel>
+              </div>
             ))}
           </div>
         </BaseTabs.Root>
@@ -105,38 +131,43 @@ function TabNav({ byFamily, familiesWithEntries }: TabNavProps) {
     >
       {familiesWithEntries.map((family, idx) => {
         const entries = byFamily.get(family) ?? [];
-        const fromPrice = Math.min(...entries.map((e) => e.fromPrice));
 
         return (
           <BaseTabs.Tab
             key={family}
             value={family}
             className={cn(
-              // Mobile chip
-              'group relative shrink-0 rounded-full border border-border bg-card px-4 py-2 text-left transition-all',
+              // Base — mobile chip
+              'group relative shrink-0 rounded-full border border-border bg-card px-5 py-2.5 text-left transition-all',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-              'data-[selected]:border-accent data-[selected]:bg-accent data-[selected]:text-accent-foreground data-[selected]:shadow-glow',
-              // Desktop sidebar row
-              'lg:flex lg:w-full lg:items-center lg:justify-between lg:gap-3 lg:rounded-2xl lg:border-0 lg:bg-transparent lg:px-4 lg:py-3 lg:shadow-none',
-              'lg:hover:bg-bg-tint/60 lg:data-[selected]:bg-bg-tint lg:data-[selected]:shadow-sm',
+              // ACTIVE — subtle cyan tint + cyan border (matches the site's
+              // eyebrow-pill aesthetic, not a custom new color block). Text
+              // stays at full foreground contrast so it always reads.
+              'data-[active]:border-accent data-[active]:bg-accent/15',
+              // Desktop — vertical sidebar row layout
+              'lg:flex lg:w-full lg:items-center lg:justify-between lg:gap-4 lg:rounded-2xl lg:border lg:border-transparent lg:bg-transparent lg:px-5 lg:py-4',
+              'lg:hover:bg-bg-tint/60 lg:hover:border-border',
+              // Desktop active — drop border (rail strip carries the indicator)
+              'lg:data-[active]:border-transparent lg:data-[active]:bg-accent/10',
             )}
           >
-            {/* Active rail — desktop only, painted via a pseudo via data attr */}
+            {/* Active rail — vertical cyan bar on the left edge, desktop only */}
             <span
               aria-hidden="true"
-              className="hidden lg:absolute lg:left-0 lg:top-2 lg:bottom-2 lg:w-1 lg:rounded-r-full lg:bg-accent lg:opacity-0 lg:transition-opacity group-data-[selected]:lg:opacity-100"
+              className="hidden lg:absolute lg:left-0 lg:top-2 lg:bottom-2 lg:w-1 lg:rounded-r-full lg:bg-accent lg:opacity-0 lg:transition-opacity group-data-[active]:lg:opacity-100"
             />
 
-            <span className="flex items-center gap-2 whitespace-nowrap text-sm font-medium lg:gap-3">
-              <span className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground group-data-[selected]:text-current lg:w-6">
+            <span className="flex items-center gap-3 whitespace-nowrap lg:gap-4">
+              <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground tabular-nums transition-colors group-data-[active]:text-accent lg:w-7">
                 {`0${idx + 1}`.slice(-2)}
               </span>
-              <span className="font-display tracking-tight">{EXAM_FAMILY_LABEL[family]}</span>
+              <span className="font-display text-base font-medium tracking-tight text-foreground lg:text-lg">
+                {EXAM_FAMILY_LABEL[family]}
+              </span>
             </span>
 
-            <span className="ml-2 hidden font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground group-data-[selected]:text-current lg:flex lg:flex-col lg:items-end lg:leading-tight">
-              <span>{entries.length}</span>
-              <span>from ${fromPrice}</span>
+            <span className="ml-2 hidden font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors group-data-[active]:text-accent lg:flex lg:items-center">
+              {entries.length}
             </span>
           </BaseTabs.Tab>
         );
@@ -170,6 +201,22 @@ function FamilyPanel({ family, entries }: FamilyPanelProps) {
       </ul>
     </div>
   );
+}
+
+/** Prefix used so panel ids don't collide with other anchored sections. */
+const PANEL_ID_PREFIX = 'pricing-family-';
+
+function panelIdFor(family: ExamFamily): string {
+  return `${PANEL_ID_PREFIX}${family}`;
+}
+
+function isPanelId(value: string): boolean {
+  return value.startsWith(PANEL_ID_PREFIX);
+}
+
+function familyFromPanelId(id: string): ExamFamily {
+  const family = id.slice(PANEL_ID_PREFIX.length);
+  return isExamFamily(family) ? family : 'nclex';
 }
 
 function groupByFamily(

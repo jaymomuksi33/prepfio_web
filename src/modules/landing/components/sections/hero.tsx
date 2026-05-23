@@ -87,7 +87,7 @@ export function Hero({ hero }: HeroProps) {
       />
       <div className="container grid gap-12 pb-16 pt-14 md:grid-cols-[1.1fr_0.9fr] md:items-center md:pt-20 lg:gap-16 lg:pb-24 lg:pt-24">
         <div className="animate-in-up space-y-7">
-          <span className="eyebrow">{hero.eyebrow}</span>
+          {hero.eyebrow ? <span className="eyebrow">{hero.eyebrow}</span> : null}
 
           <h1 className="display-h1 max-w-[14ch]">
             {hero.headline}{' '}

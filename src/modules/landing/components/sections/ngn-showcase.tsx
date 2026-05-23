@@ -31,13 +31,14 @@ export function NgnShowcase() {
     <section id="ngn" className="section section-tint">
       <div className="container space-y-10">
         <header className="space-y-3 text-center">
-          <span className="eyebrow">NGN item types</span>
+          <span className="eyebrow">Format depth · NCLEX-NGN demo</span>
           <h2 className="display-h2 mx-auto max-w-3xl">
             Every new question format. <span className="display-accent">Fully interactive.</span>
           </h2>
           <p className="lead mx-auto text-center">
-            The NCLEX added six new item types in 2023. We built realistic practice for all of them
-            — not screenshots, not text descriptions. Try them now.
+            The NCLEX added six new item types in 2023. We built realistic practice for all of
+            them — not screenshots, not text descriptions. Try them now. The same depth ships for
+            TEAS, HESI, NP boards, and CCRN.
           </p>
         </header>
 
@@ -68,6 +69,29 @@ export function NgnShowcase() {
             </TabsContent>
           ))}
         </Tabs>
+
+        {/* Cross-exam format-coverage strip — signals breadth without bloating
+            the demo above. Each chip is a real link to the exam's hub. */}
+        <ul className="flex flex-wrap items-center justify-center gap-2 pt-2 text-center">
+          <li className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+            Same depth for →
+          </li>
+          {[
+            { label: 'TEAS 7', href: '/pre-nursing/teas-7' },
+            { label: 'HESI A2', href: '/pre-nursing/hesi-a2' },
+            { label: 'NP boards', href: '/nurse-practitioner' },
+            { label: 'CCRN', href: '/ccrn' },
+          ].map((x) => (
+            <li key={x.href}>
+              <a
+                href={x.href}
+                className="inline-flex items-center rounded-full border border-border bg-card px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-widest text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+              >
+                {x.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

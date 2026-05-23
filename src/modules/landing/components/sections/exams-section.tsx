@@ -59,14 +59,15 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
     <section id="exams" className="section">
       <div className="container space-y-12">
         <header className="space-y-3 text-center">
-          <span className="eyebrow">One platform · Every nursing exam</span>
+          <span className="eyebrow">Here&apos;s what we built for you</span>
           <h2 className="display-h2 mx-auto max-w-3xl">
-            Pick your exam.{' '}
-            <span className="display-accent">See what you&apos;ll practice.</span>
+            Pick your prep course.{' '}
+            <span className="display-accent">Here&apos;s how we get you to pass.</span>
           </h2>
           <p className="lead mx-auto text-center">
-            Every question is written and reviewed by practicing US RNs and NPs — so when you sit
-            down on test day, it feels familiar.
+            Every prep course ships with a massive question bank — 1,500 to 4,200 practice items,
+            all written by US-licensed RNs who passed before you. Same item formats, same pacing,
+            same pressure as the real test. You don&apos;t run out of practice before test day.
           </p>
         </header>
 

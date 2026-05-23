@@ -75,7 +75,7 @@ export function PassPrediction() {
         <div className="rounded-3xl border border-border bg-card p-7 shadow-lg">
           <div className="flex items-center justify-between border-b border-border pb-4">
             <div>
-              <p className="font-display text-xl tracking-tight">Your NCLEX readiness</p>
+              <p className="font-display text-xl tracking-tight">Your exam readiness</p>
               <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
                 Updated 2 min ago · 187 questions
               </p>

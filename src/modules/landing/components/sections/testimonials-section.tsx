@@ -1,5 +1,6 @@
-import Image from 'next/image';
 import { TrendingUp } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/modules/core/components/ui/avatar';
+import { getInitials } from '@/modules/testimonials/lib/initials';
 import type { Testimonial } from '@/modules/testimonials/types';
 
 interface TestimonialsSectionProps {
@@ -32,19 +33,9 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                 &ldquo;{t.quote}&rdquo;
               </blockquote>
               <div className="mt-auto flex items-center gap-3 border-t border-border pt-4">
-                <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-secondary text-sm font-medium text-ink-soft">
-                  {t.photo ? (
-                    <Image
-                      src={t.photo}
-                      alt={t.name}
-                      fill
-                      sizes="44px"
-                      className="object-cover"
-                    />
-                  ) : (
-                    t.initial
-                  )}
-                </span>
+                <Avatar>
+                  <AvatarFallback>{getInitials(t.name)}</AvatarFallback>
+                </Avatar>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium">{t.name}</p>
                   {t.role ? (
