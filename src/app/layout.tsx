@@ -56,9 +56,12 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
   },
-  icons: {
-    icon: '/favicon.ico',
-  },
+  // No `icons` block here — Next.js auto-generates <link rel="icon"> and
+  // <link rel="apple-touch-icon"> from the file conventions in src/app/:
+  //   icon.svg         → /icon (theme-aware SVG, primary favicon)
+  //   apple-icon.png   → /apple-icon (180×180, iOS home screen)
+  //   favicon.ico      → /favicon.ico (legacy fallback)
+  //   manifest.ts      → /manifest.webmanifest (PWA + Android icons)
 };
 
 export const viewport: Viewport = {
