@@ -59,7 +59,7 @@ export function ExamHero({ eyebrow, h1, h1Accent, lead, secondaryCta, image }: E
           <p className="lead max-w-2xl">{lead}</p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <SignupTrigger size="lg" variant="primary">
-              Start free practice test
+              Get started free
               <ArrowRight size={18} aria-hidden="true" />
             </SignupTrigger>
             {secondaryCta ? (

@@ -67,7 +67,7 @@ export function FinalCta() {
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <SignupTrigger size="lg" variant="primary">
-                  Start free practice test
+                  Get started free
                   <ArrowRight size={18} />
                 </SignupTrigger>
                 <Button asChild size="lg" variant="ghost">

@@ -239,7 +239,7 @@ export default function RefundPage() {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <SignupTrigger size="lg" variant="accent">
-                  Start free practice test
+                  Get started free
                   <ArrowRight size={16} />
                 </SignupTrigger>
                 <Button asChild size="lg" variant="ghost">

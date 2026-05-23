@@ -10,7 +10,6 @@ export const MOCK_GLOBALS: SiteGlobals = {
   nav: [
     { label: 'Courses', href: '/courses' },
     { label: 'Nursing School', href: '/nursing-school' },
-    { label: 'For schools', href: '/for-schools' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Blog', href: '/blog' },
     { label: 'About', href: '/about' },
@@ -21,7 +20,7 @@ export const MOCK_GLOBALS: SiteGlobals = {
     headlineAccent: 'that actually pass you.',
     subheadline:
       "TEAS, HESI, NCLEX-RN/PN, NP boards, and CCRN — every nursing exam, one platform, one Triple Pass Guarantee. Written by US-licensed RNs who passed before you, priced so you don't have to choose between paying rent and passing the test.",
-    primaryCta: 'Start free practice test',
+    primaryCta: 'Get started free',
     secondaryCta: 'See pricing',
     secondaryHref: '#pricing',
     trust: [

@@ -41,7 +41,7 @@ export function MobileStickyCTA() {
         size="md"
         className="pointer-events-auto w-full max-w-sm shadow-xl"
       >
-        Start free practice test
+        Get started free
         <ArrowRight size={16} />
       </Button>
     </div>

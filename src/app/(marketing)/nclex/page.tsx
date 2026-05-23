@@ -124,7 +124,7 @@ export default async function NclexHubPage() {
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <SignupTrigger size="md" variant="primary">
-              Start free practice test
+              Get started free
               <ArrowRight size={14} />
             </SignupTrigger>
             <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">

@@ -1,6 +1,9 @@
+'use client';
+
 import Link from 'next/link';
-import { ArrowUpRight, BookOpenText, Sparkles, Stethoscope, Activity, Award } from 'lucide-react';
+import { ArrowUpRight, BookOpenText, ChevronDown, Stethoscope, Activity, Award } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
 import { cn } from '@/modules/core/lib/cn';
 
 interface CourseLink {
@@ -25,14 +28,6 @@ const COURSE_GROUPS: readonly CourseGroup[] = [
       { label: 'TEAS 7', href: '/pre-nursing/teas-7', meta: 'Avg +12 pt lift' },
       { label: 'HESI A2', href: '/pre-nursing/hesi-a2', meta: 'All 8 subjects' },
       { label: 'Pre-Nursing hub', href: '/pre-nursing' },
-    ],
-  },
-  {
-    label: 'Nursing School',
-    icon: Sparkles,
-    hubHref: '/nursing-school',
-    links: [
-      { label: 'Nursing School companion', href: '/nursing-school', meta: '5,100+ Q · 190h video' },
     ],
   },
   {
@@ -124,6 +119,7 @@ function DesktopPanel({ onLinkClick }: { onLinkClick?: () => void }) {
 function MobilePanel({ onLinkClick }: { onLinkClick?: () => void }) {
   return (
     <div className="flex flex-col gap-1 px-2 pb-2">
+      {/* Flagship featured card — stays visible above the accordion. */}
       <Link
         href="/nclex-rn"
         onClick={onLinkClick}
@@ -147,19 +143,63 @@ function MobilePanel({ onLinkClick }: { onLinkClick?: () => void }) {
         </div>
       </Link>
 
-      {COURSE_GROUPS.map((group) => (
-        <GroupSection
-          key={group.label}
-          group={group}
-          onLinkClick={onLinkClick}
-          variant="mobile"
-        />
-      ))}
+      {/* Each group is a collapsible row — closed by default so the drawer
+          scans short. Tap the header to expand the family's links. */}
+      <BaseAccordion.Root className="mx-2 mt-1">
+        {COURSE_GROUPS.map((group) => {
+          const Icon = group.icon;
+          return (
+            <BaseAccordion.Item
+              key={group.label}
+              value={group.label}
+              className="border-b border-border/60 last:border-b-0"
+            >
+              <BaseAccordion.Header>
+                <BaseAccordion.Trigger
+                  className="group flex w-full min-h-[3rem] items-center justify-between gap-3 rounded-xl px-2 py-3 text-left font-display text-base font-medium tracking-tight transition-colors hover:bg-accent-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&[data-panel-open]_.chev]:rotate-180"
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent-soft text-accent-soft-foreground">
+                      <Icon size={14} aria-hidden="true" />
+                    </span>
+                    {group.label}
+                  </span>
+                  <ChevronDown
+                    size={18}
+                    className="chev shrink-0 text-muted-foreground transition-transform duration-200"
+                    aria-hidden="true"
+                  />
+                </BaseAccordion.Trigger>
+              </BaseAccordion.Header>
+              <BaseAccordion.Panel className="overflow-hidden data-[ending-style]:animate-accordion-up data-[starting-style]:animate-accordion-down">
+                <ul className="space-y-0.5 pb-2 pl-11">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        onClick={onLinkClick}
+                        className="flex min-h-[2.75rem] flex-col justify-center rounded-lg px-3 py-2 transition-colors hover:bg-accent-soft/40 active:bg-accent-soft/60"
+                      >
+                        <span className="text-base font-medium text-foreground">{link.label}</span>
+                        {link.meta ? (
+                          <span className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+                            {link.meta}
+                          </span>
+                        ) : null}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </BaseAccordion.Panel>
+            </BaseAccordion.Item>
+          );
+        })}
+      </BaseAccordion.Root>
 
       <Link
         href="/courses"
         onClick={onLinkClick}
-        className="mt-2 mx-2 flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-sm font-medium hover:border-accent/40"
+        className="mt-3 mx-2 flex min-h-[3rem] items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-sm font-medium hover:border-accent/40"
       >
         <span>All courses</span>
         <ArrowUpRight size={14} className="text-accent" aria-hidden="true" />

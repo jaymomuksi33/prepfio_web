@@ -100,7 +100,7 @@ export function StepsSection() {
 
         <div className="flex flex-col items-center gap-2 pt-4">
           <SignupTrigger size="lg" variant="primary">
-            Start free practice test
+            Get started free
             <ArrowRight size={18} />
           </SignupTrigger>
           <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">

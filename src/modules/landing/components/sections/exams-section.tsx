@@ -103,7 +103,7 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
                   </ul>
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <SignupTrigger size="md" variant="primary">
-                      Start free practice test
+                      Get started free
                       <ArrowRight size={14} />
                     </SignupTrigger>
                     <Button size="sm" variant="link" asChild>

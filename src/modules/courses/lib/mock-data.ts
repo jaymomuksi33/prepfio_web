@@ -96,7 +96,7 @@ const PRE_NURSING: Course = {
     h1Accent: 'On your first try.',
     credibilitySubline:
       '8,400+ students enrolled. Average TEAS jump: +12 points in 6 weeks. Score 10+ points or your money back.',
-    primaryCta: { label: 'Start free practice test', action: 'signup-modal' },
+    primaryCta: { label: 'Get started free', action: 'signup-modal' },
     secondaryCta: { label: 'See what you get', action: 'href', href: '#sub-products' },
     heroVideoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     heroVideoPoster: '/images/students/student-2.jpg',
@@ -1023,7 +1023,7 @@ const NCLEX_RN: Course = {
     h1Accent: 'First try.',
     credibilitySubline:
       '3,400 NGN-aligned questions, full CAT simulator, US-licensed RN authors. Built by nurses who have sat the exam — and passed it.',
-    primaryCta: { label: 'Start free practice test', action: 'signup-modal' },
+    primaryCta: { label: 'Get started free', action: 'signup-modal' },
     secondaryCta: { label: 'See pricing', action: 'href', href: '#pricing' },
     freeTrialOffer: {
       headline: 'Free for 7 days',
@@ -1412,7 +1412,7 @@ const NCLEX_PN: Course = {
     h1Accent: 'Without the RN markup.',
     credibilitySubline:
       '1,800 PN-specific questions written to the NCSBN PN test plan — not RN content trimmed down. Plans start at $29, the lowest entry price on the market for PN prep.',
-    primaryCta: { label: 'Start free practice test', action: 'signup-modal' },
+    primaryCta: { label: 'Get started free', action: 'signup-modal' },
     secondaryCta: { label: 'See pricing', action: 'href', href: '#pricing' },
     freeTrialOffer: {
       headline: 'Free for 7 days',
@@ -2299,7 +2299,7 @@ const CCRN: Course = {
     h1Accent: 'For ICU nurses, by ICU nurses.',
     credibilitySubline:
       'Pass the CCRN. Earn 13.75 ANCC-accredited contact hours. Most hospitals reimburse the full cost.',
-    primaryCta: { label: 'Start free practice test', action: 'signup-modal' },
+    primaryCta: { label: 'Get started free', action: 'signup-modal' },
     secondaryCta: { label: 'See pricing', action: 'href', href: '#pricing' },
   },
   statsStrip: [
