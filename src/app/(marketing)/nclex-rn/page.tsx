@@ -7,10 +7,10 @@ import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseHeroPortrait } from '@/modules/courses/components/sections/course-hero-portrait';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
 import { CourseVideoEmbed } from '@/modules/courses/components/sections/course-video-embed';
-import { CourseWhoFor } from '@/modules/courses/components/sections/course-who-for';
+import { CourseNclexWhoFor } from '@/modules/courses/components/sections/course-nclex-who-for';
 import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-feature-grid';
-import { CourseWhyChoose } from '@/modules/courses/components/sections/course-why-choose';
-import { CourseHowItWorks } from '@/modules/courses/components/sections/course-how-it-works';
+import { CourseNclexWhyPrepare } from '@/modules/courses/components/sections/course-nclex-why-prepare';
+import { CourseNclexHowItWorks } from '@/modules/courses/components/sections/course-nclex-how-it-works';
 import { CourseSelfPacedAdvantage } from '@/modules/courses/components/sections/course-self-paced-advantage';
 import { CourseAuthorship } from '@/modules/courses/components/sections/course-authorship';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
@@ -94,9 +94,13 @@ export default async function NclexRnPage() {
           title={course.title}
         />
       ) : null}
-      {course.whyChoose ? <CourseWhyChoose {...course.whyChoose} /> : null}
-      {course.howItWorks ? <CourseHowItWorks {...course.howItWorks} /> : null}
-      {course.whoFor ? <CourseWhoFor whoFor={course.whoFor} /> : null}
+      {course.whyChoose ? (
+        <CourseNclexWhyPrepare section={course.whyChoose} />
+      ) : null}
+      {course.howItWorks ? (
+        <CourseNclexHowItWorks section={course.howItWorks} />
+      ) : null}
+      {course.whoFor ? <CourseNclexWhoFor whoFor={course.whoFor} /> : null}
       {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
       <CourseSelfPacedAdvantage />
       <CoursePricingTiers tiers={course.pricingTiers} />
