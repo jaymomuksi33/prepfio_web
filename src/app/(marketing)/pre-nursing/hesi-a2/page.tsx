@@ -8,10 +8,10 @@ import { CourseHesiHeroMosaic } from '@/modules/courses/components/sections/cour
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
 import { CourseVideoEmbed } from '@/modules/courses/components/sections/course-video-embed';
 import { CourseSubjectMatrix } from '@/modules/courses/components/sections/course-subject-matrix';
-import { CourseWhoFor } from '@/modules/courses/components/sections/course-who-for';
+import { CourseHesiWhoFor } from '@/modules/courses/components/sections/course-hesi-who-for';
 import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-feature-grid';
-import { CourseWhyChoose } from '@/modules/courses/components/sections/course-why-choose';
-import { CourseHowItWorks } from '@/modules/courses/components/sections/course-how-it-works';
+import { CourseHesiWhyPrepare } from '@/modules/courses/components/sections/course-hesi-why-prepare';
+import { CourseHesiHowItWorks } from '@/modules/courses/components/sections/course-hesi-how-it-works';
 import { CourseSelfPacedAdvantage } from '@/modules/courses/components/sections/course-self-paced-advantage';
 import { CourseAuthorship } from '@/modules/courses/components/sections/course-authorship';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
@@ -83,9 +83,13 @@ export default async function HesiA2Page() {
           title={course.title}
         />
       ) : null}
-      {course.whyChoose ? <CourseWhyChoose {...course.whyChoose} /> : null}
-      {course.howItWorks ? <CourseHowItWorks {...course.howItWorks} /> : null}
-      {course.whoFor ? <CourseWhoFor whoFor={course.whoFor} /> : null}
+      {course.whyChoose ? (
+        <CourseHesiWhyPrepare section={course.whyChoose} />
+      ) : null}
+      {course.howItWorks ? (
+        <CourseHesiHowItWorks section={course.howItWorks} />
+      ) : null}
+      {course.whoFor ? <CourseHesiWhoFor whoFor={course.whoFor} /> : null}
       {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
       <CourseSelfPacedAdvantage />
       {course.guarantee ? (

@@ -8,10 +8,10 @@ import { CourseTeasHeroLift } from '@/modules/courses/components/sections/course
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
 import { CourseVideoEmbed } from '@/modules/courses/components/sections/course-video-embed';
 import { CourseSchoolCutoffExplorer } from '@/modules/courses/components/sections/course-school-cutoff-explorer';
-import { CourseWhoFor } from '@/modules/courses/components/sections/course-who-for';
+import { CourseTeasWhoFor } from '@/modules/courses/components/sections/course-teas-who-for';
 import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-feature-grid';
-import { CourseWhyChoose } from '@/modules/courses/components/sections/course-why-choose';
-import { CourseHowItWorks } from '@/modules/courses/components/sections/course-how-it-works';
+import { CourseTeasWhyPrepare } from '@/modules/courses/components/sections/course-teas-why-prepare';
+import { CourseTeasHowItWorks } from '@/modules/courses/components/sections/course-teas-how-it-works';
 import { CourseSelfPacedAdvantage } from '@/modules/courses/components/sections/course-self-paced-advantage';
 import { CourseAuthorship } from '@/modules/courses/components/sections/course-authorship';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
@@ -83,9 +83,13 @@ export default async function Teas7Page() {
           title={course.title}
         />
       ) : null}
-      {course.whyChoose ? <CourseWhyChoose {...course.whyChoose} /> : null}
-      {course.howItWorks ? <CourseHowItWorks {...course.howItWorks} /> : null}
-      {course.whoFor ? <CourseWhoFor whoFor={course.whoFor} /> : null}
+      {course.whyChoose ? (
+        <CourseTeasWhyPrepare section={course.whyChoose} />
+      ) : null}
+      {course.howItWorks ? (
+        <CourseTeasHowItWorks section={course.howItWorks} />
+      ) : null}
+      {course.whoFor ? <CourseTeasWhoFor whoFor={course.whoFor} /> : null}
       {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
       <CourseSelfPacedAdvantage />
       {course.guarantee ? (
