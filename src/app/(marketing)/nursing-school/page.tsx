@@ -11,14 +11,14 @@ import { CourseCurriculumNavigator } from '@/modules/courses/components/sections
 import { CourseNursingWhyPrepare } from '@/modules/courses/components/sections/course-nursing-why-prepare';
 import { CourseNursingHowItWorks } from '@/modules/courses/components/sections/course-nursing-how-it-works';
 import { CourseNursingWhoFor } from '@/modules/courses/components/sections/course-nursing-who-for';
-import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-feature-grid';
-import { CourseSelfPacedAdvantage } from '@/modules/courses/components/sections/course-self-paced-advantage';
+import { CourseNursingFeatureGrid } from '@/modules/courses/components/sections/course-nursing-feature-grid';
+import { CourseNursingSelfPaced } from '@/modules/courses/components/sections/course-nursing-self-paced';
 import { CourseAuthorship } from '@/modules/courses/components/sections/course-authorship';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
 import { CourseInstructorProfiles } from '@/modules/courses/components/sections/course-instructor-profiles';
 import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/sections/course-before-after-case-studies';
-import { CourseTestimonials } from '@/modules/courses/components/sections/course-testimonials';
+import { CourseNursingTestimonials } from '@/modules/courses/components/sections/course-nursing-testimonials';
 import { CourseRetakeCost } from '@/modules/courses/components/sections/course-retake-cost';
 import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
@@ -94,9 +94,9 @@ export default async function NursingSchoolPage() {
       ) : null}
       {course.whoFor ? <CourseNursingWhoFor whoFor={course.whoFor} /> : null}
       {course.featureGrid ? (
-        <CourseFeatureGrid featureGrid={course.featureGrid} />
+        <CourseNursingFeatureGrid featureGrid={course.featureGrid} />
       ) : null}
-      <CourseSelfPacedAdvantage />
+      <CourseNursingSelfPaced />
       {course.guarantee ? (
         <section className="section">
           <div className="container max-w-5xl">
@@ -114,7 +114,7 @@ export default async function NursingSchoolPage() {
       />
       <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
       {course.testimonialsBlock ? (
-        <CourseTestimonials {...course.testimonialsBlock} />
+        <CourseNursingTestimonials section={course.testimonialsBlock} />
       ) : null}
       {course.retakeCost ? <CourseRetakeCost section={course.retakeCost} /> : null}
       <CourseFaq items={course.faq} />

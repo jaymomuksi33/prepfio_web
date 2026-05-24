@@ -218,6 +218,16 @@ export interface CourseCurriculumModule {
   readonly slug: string;
   readonly price: number;
   readonly outcomeProof?: string;
+  /**
+   * Optional content-density signals rendered on the curriculum card
+   * instead of the per-module price. The price still lives on the
+   * pricing tiers below — duplicating it on every module card dilutes
+   * the conversion ladder. Show what's IN the module (videos +
+   * questions) on the curriculum block, charge for it on the pricing
+   * block.
+   */
+  readonly videoCount?: number;
+  readonly questionCount?: number;
 }
 
 export type CourseCurriculumGroupId =
