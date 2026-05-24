@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
   Target,
@@ -8,14 +7,10 @@ import {
   Brain,
   Compass,
 } from 'lucide-react';
-
-export type CourseWhyChooseIcon =
-  | 'target'
-  | 'clock'
-  | 'shield'
-  | 'sparkles'
-  | 'brain'
-  | 'compass';
+import type {
+  CourseWhyChooseBenefit,
+  CourseWhyChooseIcon,
+} from '@/modules/courses/types';
 
 const ICONS: Record<CourseWhyChooseIcon, LucideIcon> = {
   target: Target,
@@ -26,21 +21,13 @@ const ICONS: Record<CourseWhyChooseIcon, LucideIcon> = {
   compass: Compass,
 };
 
-export interface CourseWhyChooseBenefit {
-  readonly id: string;
-  readonly icon: CourseWhyChooseIcon;
-  readonly outcome: string;
-  readonly explainer: string;
-}
-
 interface CourseWhyChooseProps {
   readonly eyebrow?: string;
-  /**
-   * H2 content. Accepts a string OR JSX so callers can highlight a portion
-   * with `<span className="display-accent">…</span>` — e.g. emphasising the
-   * exam name in "Why prepare for <NCLEX-RN> with us?".
-   */
-  readonly headline: ReactNode;
+  /** H2 text. Renders alongside `headlineAccent` (if set) styled with `display-accent`. */
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  /** Optional text rendered after the accent — for mid-string accent layouts. */
+  readonly headlineSuffix?: string;
   readonly subline?: string;
   readonly benefits: readonly CourseWhyChooseBenefit[];
 }
@@ -61,6 +48,8 @@ interface CourseWhyChooseProps {
 export function CourseWhyChoose({
   eyebrow = 'Why Testavia',
   headline,
+  headlineAccent,
+  headlineSuffix,
   subline,
   benefits,
 }: CourseWhyChooseProps) {
@@ -81,7 +70,16 @@ export function CourseWhyChoose({
       <div className="container space-y-12">
         <header className="space-y-3 text-center">
           <span className="eyebrow">{eyebrow}</span>
-          <h2 className="display-h2 mx-auto max-w-3xl">{headline}</h2>
+          <h2 className="display-h2 mx-auto max-w-3xl">
+            {headline}
+            {headlineAccent ? (
+              <>
+                {' '}
+                <span className="display-accent">{headlineAccent}</span>
+              </>
+            ) : null}
+            {headlineSuffix ? <> {headlineSuffix}</> : null}
+          </h2>
           {subline ? (
             <p className="lead mx-auto text-center max-w-2xl">{subline}</p>
           ) : null}

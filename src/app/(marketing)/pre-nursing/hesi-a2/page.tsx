@@ -2,15 +2,29 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { fetchCourseBySlug } from '@/modules/courses/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { CoursePageTint } from '@/modules/courses/components/page-tint';
 import { CourseHero } from '@/modules/courses/components/sections/course-hero';
+import { CourseHesiHeroMosaic } from '@/modules/courses/components/sections/course-hesi-hero-mosaic';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
-import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
-import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/sections/course-before-after-case-studies';
+import { CourseVideoEmbed } from '@/modules/courses/components/sections/course-video-embed';
+import { CourseSubjectMatrix } from '@/modules/courses/components/sections/course-subject-matrix';
+import { CourseWhoFor } from '@/modules/courses/components/sections/course-who-for';
+import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-feature-grid';
+import { CourseWhyChoose } from '@/modules/courses/components/sections/course-why-choose';
+import { CourseHowItWorks } from '@/modules/courses/components/sections/course-how-it-works';
+import { CourseSelfPacedAdvantage } from '@/modules/courses/components/sections/course-self-paced-advantage';
+import { CourseAuthorship } from '@/modules/courses/components/sections/course-authorship';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
 import { CourseInstructorProfiles } from '@/modules/courses/components/sections/course-instructor-profiles';
+import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/sections/course-before-after-case-studies';
+import { CourseTestimonials } from '@/modules/courses/components/sections/course-testimonials';
+import { CourseRetakeCost } from '@/modules/courses/components/sections/course-retake-cost';
+import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
+import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed';
+import { FinalCta } from '@/modules/landing/components/sections/final-cta';
 
 const SLUG = 'hesi-a2' as const;
 const PATH = '/pre-nursing/hesi-a2';
@@ -25,24 +39,75 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+/**
+ * HESI A2 landing page.
+ *
+ * Page personality: "the 8-subject specialist." The defining HESI value
+ * prop is breadth (all 8 subjects covered with depth on the science
+ * triad) so the page leads with the subjects, not the platform.
+ *
+ * Distinctive treatments vs NCLEX-RN / TEAS:
+ * - Hero visual is the 8-subject brick mosaic, not a portrait
+ * - Signature section (`CourseSubjectMatrix`) sits immediately after the
+ *   pass-feed — the visitor sees "yes, all 8 subjects, here's exactly
+ *   what's tested in each" before any pricing or feature pitch
+ * - Feature grid is demoted below How-It-Works because the matrix already
+ *   handles "what's covered" — the grid only adds platform-level features
+ * - Color tint is emerald via `course.color: 'emerald'`
+ */
 export default async function HesiA2Page() {
   const course = await fetchCourseBySlug(SLUG);
   if (!course) notFound();
 
   return (
-    <>
-      <CourseHero hero={course.hero} statsStrip={course.statsStrip} guarantee={course.guarantee} />
+    <CoursePageTint color={course.color}>
+      <CourseHero
+        hero={course.hero}
+        statsStrip={course.statsStrip}
+        guarantee={course.guarantee}
+        visualSlot={<CourseHesiHeroMosaic />}
+      />
       <CourseSocialProofBar proof={course.socialProof} />
-      <section className="section">
-        <div className="container max-w-5xl">
-          <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
-        </div>
-      </section>
-      <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
+      {course.passFeedEvents ? <ExamPassFeed events={course.passFeedEvents} /> : null}
+
+      {/* SIGNATURE SECTION — placed high so the 8-subject answer comes
+          before any pitch. */}
+      {course.subjectMatrix ? (
+        <CourseSubjectMatrix section={course.subjectMatrix} />
+      ) : null}
+
+      {course.hero.heroVideoUrl && course.hero.heroVideoPoster ? (
+        <CourseVideoEmbed
+          url={course.hero.heroVideoUrl}
+          posterSrc={course.hero.heroVideoPoster}
+          title={course.title}
+        />
+      ) : null}
+      {course.whyChoose ? <CourseWhyChoose {...course.whyChoose} /> : null}
+      {course.howItWorks ? <CourseHowItWorks {...course.howItWorks} /> : null}
+      {course.whoFor ? <CourseWhoFor whoFor={course.whoFor} /> : null}
+      {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
+      <CourseSelfPacedAdvantage />
+      {course.guarantee ? (
+        <section className="section">
+          <div className="container max-w-5xl">
+            <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
+          </div>
+        </section>
+      ) : null}
       <CoursePricingTiers tiers={course.pricingTiers} guarantee={course.guarantee} />
       <CourseComparisonTable tiers={course.pricingTiers} rows={course.comparisonRows} />
-      <CourseInstructorProfiles instructors={course.instructors} />
+      {course.authorship ? <CourseAuthorship {...course.authorship} /> : null}
+      <CourseInstructorProfiles
+        instructors={course.instructors}
+        headline="Taught by pre-nursing science educators, not test-prep generalists."
+        subline="The science triad (Bio, Chem, A&P) is where most HESI candidates lose points. Our instructors are former university lecturers who teach pre-nursing for a living — not gig-tutors."
+      />
+      <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
+      {course.testimonialsBlock ? <CourseTestimonials {...course.testimonialsBlock} /> : null}
+      {course.retakeCost ? <CourseRetakeCost section={course.retakeCost} /> : null}
       <CourseFaq items={course.faq} />
+      <FinalCta />
       <CoursePageEphemera
         course={course}
         path={PATH}
@@ -52,6 +117,6 @@ export default async function HesiA2Page() {
           { name: 'HESI A2', path: PATH },
         ]}
       />
-    </>
+    </CoursePageTint>
   );
 }

@@ -601,6 +601,354 @@ const TEAS_7: Course = {
     { slug: 'hesi-a2', title: 'HESI A2', blurb: 'For schools that require HESI instead of TEAS.' },
   ],
   exitIntent: SHARED_EXIT_INTENT,
+  whoFor: {
+    eyebrow: 'Who is this for?',
+    headline: 'Is TEAS 7 prep right',
+    headlineAccent: 'for me?',
+    subline:
+      "Three common candidate profiles. The plan that works for you depends less on how long you have and more on what got you here.",
+    personas: [
+      {
+        id: 'teas-persona-first-time',
+        icon: 'graduate',
+        headline: 'First-time TEAS taker',
+        description:
+          "Pre-nursing prereqs done, BSN/ABSN application window opens in 6–12 weeks. You want structured content that lifts every section, not just your weakest.",
+        recommendedTierId: 'teas-bundle',
+        recommendedLabel: 'Best fit: TEAS Bundle',
+      },
+      {
+        id: 'teas-persona-retaker',
+        icon: 'repeat',
+        headline: 'Retaking after a low first attempt',
+        description:
+          "First TEAS came back below your target school's cutoff. You don't need more questions — you need a diagnosis of what broke and 1-on-1 accountability to fix it.",
+        recommendedTierId: 'teas-private',
+        recommendedLabel: 'Best fit: TEAS + Private Tutor',
+      },
+      {
+        id: 'teas-persona-working-cna',
+        icon: 'briefcase',
+        headline: 'Working CNA on a tight schedule',
+        description:
+          "Twelve-hour shifts plus prereqs plus TEAS. You need mobile-first practice you can do between patients, with a guided 6-week schedule so you don't waste a single break.",
+        recommendedTierId: 'teas-bundle',
+        recommendedLabel: 'Best fit: TEAS Bundle',
+      },
+    ],
+  },
+  featureGrid: {
+    eyebrow: 'Everything in the program',
+    headline: 'Every TEAS section.',
+    headlineAccent: 'No upsells.',
+    subline:
+      "Q-bank, video, mocks, diagnostic, score-lift guarantee, and the mobile app — all four TEAS sections, one price. No surprise add-ons at checkout.",
+    features: [
+      {
+        id: 'teas-feat-qbank',
+        icon: 'qbank',
+        headline: '1,250 TEAS-blueprint questions',
+        description:
+          "Adaptive Q-bank built to the 2024 TEAS 7 blueprint update — including the new scenario-based Science items. Custom assessments by topic.",
+      },
+      {
+        id: 'teas-feat-video',
+        icon: 'video',
+        headline: '40+ hours of section video',
+        description:
+          "Reading, Math, Science (A&P, biology, chemistry), and English/Usage — taught by educators who teach pre-nursing for a living.",
+      },
+      {
+        id: 'teas-feat-mocks',
+        icon: 'simulator',
+        headline: 'Two full-length mock TEAS',
+        description:
+          "Timed, blueprint-weighted, 170 questions in 209 minutes — the real format. Most students say our mocks felt harder than test day.",
+      },
+      {
+        id: 'teas-feat-diagnostic',
+        icon: 'assessment',
+        headline: 'Day-1 diagnostic',
+        description:
+          "Section-level diagnostic on day 1 gives you a personalized 6-week plan and seeds the score-lift guarantee.",
+      },
+      {
+        id: 'teas-feat-guarantee',
+        icon: 'guarantee',
+        headline: '+10 point score-lift guarantee',
+        description:
+          "Don't lift 10 points from your day-1 diagnostic? Full refund + 90 days free access to retake. Falsifiable. Specific.",
+      },
+      {
+        id: 'teas-feat-mobile',
+        icon: 'mobile',
+        headline: 'iOS, Android, web — synced',
+        description:
+          "70% of our students drill on phone between shifts and review rationales on laptop at night. Progress syncs in real time.",
+      },
+    ],
+  },
+  whyChoose: {
+    headline: 'Why prepare for',
+    headlineAccent: 'TEAS 7',
+    headlineSuffix: 'with us?',
+    subline:
+      "Four reasons our +12-average-lift students said mattered most — outcomes, not feature lists.",
+    benefits: [
+      {
+        id: 'teas-why-cutoff',
+        icon: 'target',
+        outcome: "Hit your target school's cutoff, not just 'pass'",
+        explainer:
+          "Top BSN programs want 80+. Our median student lifts 12 points in 6 weeks; 94% hit their target school's cutoff. The diagnostic shows you the exact gap to close.",
+      },
+      {
+        id: 'teas-why-time',
+        icon: 'clock',
+        outcome: '6-week guided schedule, not 5-month marathon',
+        explainer:
+          "The adaptive planner pulls you toward your weakest section first. Most students sit TEAS confident in 6 focused weeks — strong students in 4.",
+      },
+      {
+        id: 'teas-why-science',
+        icon: 'brain',
+        outcome: 'A&P that finally clicks',
+        explainer:
+          "TEAS 7 Science is the section that breaks the most candidates. Twenty hours of A&P video walk every body system; 80+ new clinical-reasoning items teach the 2024 blueprint update.",
+      },
+      {
+        id: 'teas-why-guarantee',
+        icon: 'shield',
+        outcome: "Money back if you don't lift 10 points",
+        explainer:
+          "Take the diagnostic on day 1, sit your real exam within 90 days. If your composite doesn't lift 10+ points, we refund the full plan — and extend your access 90 days free.",
+      },
+    ],
+  },
+  howItWorks: {
+    headline: 'Get started in',
+    headlineAccent: '3 steps',
+    subline:
+      "From signup to your first TEAS practice question in under 60 seconds — no gated onboarding, no scheduling calls.",
+    steps: [
+      {
+        id: 'teas-step-1',
+        title: 'Take the section-level diagnostic',
+        description:
+          'Email + test date. 40 blueprint-weighted questions across all four TEAS sections. We score you against your target school’s cutoff in minutes.',
+        meta: 'Takes 5 minutes · no credit card',
+      },
+      {
+        id: 'teas-step-2',
+        title: 'Get a 6-week guided plan',
+        description:
+          "Diagnostic results route you to a plan that closes your specific gap. Strong reader, weak in Science? The plan reflects it.",
+        meta: 'Personalised plan in seconds',
+      },
+      {
+        id: 'teas-step-3',
+        title: 'Drill the right questions, daily',
+        description:
+          "Adaptive practice keeps pulling weak topics to the top. Mocks at week 3 and week 5 calibrate readiness. You sit the real TEAS knowing what you'll score.",
+        meta: 'Median lift: +12 points',
+      },
+    ],
+  },
+  authorship: {
+    headline: 'Who writes our',
+    headlineAccent: 'TEAS questions?',
+    subline:
+      "Not a content farm. Not an AI generator. Every question is written by an educator who teaches pre-nursing students for a living and reviewed twice for blueprint fidelity.",
+    stats: [
+      { value: '8', label: 'pre-nursing educator authors' },
+      { value: '4-step', label: 'review on every question' },
+      { value: '2024', label: 'TEAS 7 blueprint, fully aligned' },
+      { value: 'Quarterly', label: 'refresh — no stale items' },
+    ],
+  },
+  testimonialsBlock: {
+    eyebrow: 'TEAS 7 reviews · 4.9 ★ across 2,100+ ratings',
+    headline: 'What our',
+    headlineAccent: 'TEAS students',
+    headlineSuffix: 'say',
+    subline:
+      "Real Testavia students. Real score lifts. Real BSN acceptances.",
+    testimonials: [
+      {
+        id: 'teas-tst-1',
+        name: 'Hannah O.',
+        role: 'Pre-nursing, UTexas Austin',
+        outcome: '64 → 87 in 6 weeks',
+        rating: 5,
+        quote:
+          "A&P finally clicked. The TEAS Science videos rebuilt my foundation. UTexas Austin accepted me three weeks after my real exam.",
+      },
+      {
+        id: 'teas-tst-2',
+        name: 'Marcus T.',
+        role: 'Pre-nursing, Cal State LA',
+        outcome: '69 → 85 in 5 weeks',
+        rating: 5,
+        quote:
+          "I needed an 80 minimum for Cal State LA. Came back from career-changing and hit 85. The 6-week plan kept me on schedule even working 30 hours/week.",
+      },
+      {
+        id: 'teas-tst-3',
+        name: 'Aaliyah R.',
+        role: 'CNA → pre-nursing',
+        outcome: '58 → 83 in 8 weeks',
+        rating: 5,
+        quote:
+          "Working nights as a CNA. The mobile app turned every break into prep time. Drilled flashcards on bus, watched videos before bed. Hit 83 first try.",
+      },
+      {
+        id: 'teas-tst-4',
+        name: 'Priya M.',
+        role: 'Retaker — pre-nursing',
+        outcome: '71 → 86 second attempt',
+        rating: 5,
+        quote:
+          "First TEAS was 71 — three points below my target. The private tutor caught that I was overthinking Math word problems. Second attempt, 86. In.",
+      },
+      {
+        id: 'teas-tst-5',
+        name: 'Devon S.',
+        role: 'Pre-nursing, ABSN bound',
+        outcome: '62 → 84 in 7 weeks',
+        rating: 5,
+        quote:
+          "ABSN programs are brutal — most want 80+. The diagnostic showed me Reading was solid and Science was a disaster. The plan reflected exactly that.",
+      },
+      {
+        id: 'teas-tst-6',
+        name: 'Olu A.',
+        role: 'Working pre-nursing',
+        outcome: '67 → 82 in 6 weeks',
+        rating: 5,
+        quote:
+          "Honestly thought I'd retake. Sat the real TEAS, hit 82 first try. The mocks felt harder than test day — exactly like everyone in the reviews said.",
+      },
+    ],
+  },
+  retakeCost: {
+    eyebrow: 'Cost of failing',
+    headline: 'What does a TEAS retake actually cost?',
+    lead:
+      "About $1,800 and six months. The retake fee is the smallest line — missing your school's admission cycle pushes everything by half a year, and CNA wages don't pause when you pause to re-prep.",
+    items: [
+      { id: 'teas-cost-fee', amount: '$115', label: '— ATI TEAS retake fee per attempt' },
+      { id: 'teas-cost-wait', amount: '30 days', label: '— mandatory wait between attempts at most testing centers' },
+      { id: 'teas-cost-cycle', amount: '6 months', label: '— typical delay to the next BSN admission window' },
+      { id: 'teas-cost-wages', amount: '~$1,500/mo', label: '— pre-RN wages forfeited if you reduce shifts to retake' },
+      { id: 'teas-cost-win', amount: 'Hit your school cutoff first try', label: 'and skip every line above', tone: 'success' },
+    ],
+  },
+  passFeedEvents: [
+    { name: 'Hannah', city: 'Austin, TX', outcome: 'accepted to UTexas Austin BSN with 87% TEAS', time: '2 min ago' },
+    { name: 'Marcus', city: 'Los Angeles, CA', outcome: 'accepted to Cal State LA BSN with 85% TEAS', time: '11 min ago' },
+    { name: 'Aaliyah', city: 'Atlanta, GA', outcome: 'TEAS lift +25 points in 8 weeks', time: '19 min ago' },
+    { name: 'Devon', city: 'Phoenix, AZ', outcome: 'accepted to Grand Canyon ABSN with 84% TEAS', time: '27 min ago' },
+  ],
+  schoolCutoffs: {
+    eyebrow: 'What score gets you where',
+    headline: 'TEAS cutoffs at the schools',
+    headlineAccent: 'students apply to most.',
+    subline:
+      "Recent-cycle composite cutoffs at 10 representative BSN and ABSN programs, ultra-competitive to safety. Numbers are illustrative — every program updates yearly and weights composite vs. section minimums differently. Tap a school for the recent cutoff context.",
+    cutoffSuffix: '%',
+    schools: [
+      {
+        id: 'teas-school-upenn',
+        school: 'University of Pennsylvania',
+        programLabel: 'ABSN',
+        location: 'Philadelphia, PA',
+        cutoff: 85,
+        tier: 'ultra-competitive',
+        note: 'Penn ABSN doesn’t publish a hard floor; admitted-class median composite has run ~85% for the last three cycles. Strong science section (A&P emphasis) helps.',
+      },
+      {
+        id: 'teas-school-duke',
+        school: 'Duke University',
+        programLabel: 'ABSN',
+        location: 'Durham, NC',
+        cutoff: 85,
+        tier: 'ultra-competitive',
+        note: 'Duke ABSN scores composite holistically — recent admits cluster at 84–87% composite with no single section below 75%.',
+      },
+      {
+        id: 'teas-school-vanderbilt',
+        school: 'Vanderbilt University',
+        programLabel: 'BSN',
+        location: 'Nashville, TN',
+        cutoff: 80,
+        tier: 'reach',
+        note: 'Vanderbilt prefers 80%+ composite. Science section is weighted heavily — Bio + A&P are the typical filters.',
+      },
+      {
+        id: 'teas-school-utaustin',
+        school: 'UT Austin',
+        programLabel: 'BSN',
+        location: 'Austin, TX',
+        cutoff: 78,
+        tier: 'target',
+        note: 'UTexas Austin lists 70% minimum on paper; the practical admit median runs 78–82% composite. Most of our recent admits sat at 80%+.',
+      },
+      {
+        id: 'teas-school-ucla',
+        school: 'UCLA',
+        programLabel: 'BSN',
+        location: 'Los Angeles, CA',
+        cutoff: 75,
+        tier: 'target',
+        note: 'UCLA caps composite weight at ~30% of the admission rubric — strong GPA + recommendations carry as much weight. A 75–80% composite is competitive.',
+      },
+      {
+        id: 'teas-school-emory',
+        school: 'Emory University',
+        programLabel: 'BSN',
+        location: 'Atlanta, GA',
+        cutoff: 75,
+        tier: 'target',
+        note: 'Emory requires 75% composite AND 70% on each individual section. The section floor is what trips most candidates up — the Science section is usually the blocker.',
+      },
+      {
+        id: 'teas-school-mercer',
+        school: 'Mercer University',
+        programLabel: 'ABSN',
+        location: 'Atlanta, GA',
+        cutoff: 70,
+        tier: 'target',
+        note: 'Mercer ABSN is a frequent destination for career-changers — composite around 70–78% is the typical admit window.',
+      },
+      {
+        id: 'teas-school-calstate',
+        school: 'Cal State LA',
+        programLabel: 'BSN',
+        location: 'Los Angeles, CA',
+        cutoff: 65,
+        tier: 'safety',
+        note: 'Cal State LA publishes a 65% composite minimum. Strong CA-resident pool means an admitted student typically sits at 75%+ even where the published floor is lower.',
+      },
+      {
+        id: 'teas-school-grandcanyon',
+        school: 'Grand Canyon University',
+        programLabel: 'ABSN',
+        location: 'Phoenix, AZ',
+        cutoff: 62,
+        tier: 'safety',
+        note: 'GCU ABSN has rolling admissions and a 62% composite minimum. Holistic review — TEAS is one signal among grades, prereqs, and a personal statement.',
+      },
+      {
+        id: 'teas-school-chamberlain',
+        school: 'Chamberlain University',
+        programLabel: 'BSN',
+        location: 'Multiple campuses',
+        cutoff: 58,
+        tier: 'safety',
+        note: 'Chamberlain runs cohort-based BSN with the lowest published TEAS floor in this list. Pair with strong prereq GPA for the strongest application.',
+      },
+    ],
+  },
 };
 
 const HESI_A2: Course = {
@@ -781,6 +1129,352 @@ const HESI_A2: Course = {
     { slug: 'teas-7', title: 'TEAS 7', blurb: 'For schools that require TEAS instead.' },
   ],
   exitIntent: SHARED_EXIT_INTENT,
+  whoFor: {
+    eyebrow: 'Who is this for?',
+    headline: 'Is HESI A2 prep right',
+    headlineAccent: 'for me?',
+    subline:
+      "Three common candidate profiles. HESI A2 spans 8 subjects — the plan you need depends on which ones got you here.",
+    personas: [
+      {
+        id: 'hesi-persona-first-time',
+        icon: 'graduate',
+        headline: 'First-time HESI taker',
+        description:
+          "Prereqs done, nursing-school application opens soon. You want every subject covered — especially the science triad (Bio, Chem, A&P) most schools weight heaviest.",
+        recommendedTierId: 'hesi-bundle',
+        recommendedLabel: 'Best fit: HESI Bundle',
+      },
+      {
+        id: 'hesi-persona-weak-subject',
+        icon: 'repeat',
+        headline: 'Strong overall, one weak subject',
+        description:
+          "You're solid on most subjects but one — usually Chemistry or A&P — is dragging your composite below the cutoff. You need 1-on-1 help on that subject, not a generic plan.",
+        recommendedTierId: 'hesi-private',
+        recommendedLabel: 'Best fit: HESI + Private Tutor',
+      },
+      {
+        id: 'hesi-persona-working',
+        icon: 'briefcase',
+        headline: 'Working full-time on prereqs',
+        description:
+          "Long shifts plus chemistry homework plus HESI. You need mobile-first practice you can do between patients and a 6-week schedule that respects your real calendar.",
+        recommendedTierId: 'hesi-bundle',
+        recommendedLabel: 'Best fit: HESI Bundle',
+      },
+    ],
+  },
+  featureGrid: {
+    eyebrow: 'Everything in the program',
+    headline: 'All 8 HESI subjects.',
+    headlineAccent: 'One price.',
+    subline:
+      "Math, Reading, Vocab, Grammar, Biology, Chemistry, A&P, and Physics — every subject your school might require. No upsells, no per-subject pricing.",
+    features: [
+      {
+        id: 'hesi-feat-qbank',
+        icon: 'qbank',
+        headline: '1,000 HESI-blueprint questions',
+        description:
+          "Every subject covered. Adaptive practice keeps pulling weak topics to the top. Custom assessments let you drill one subject at a time.",
+      },
+      {
+        id: 'hesi-feat-video',
+        icon: 'video',
+        headline: '30+ hours of subject video',
+        description:
+          "20 hours of A&P alone — the section that breaks the most candidates. Bio and Chem rebuilt from the ground up by a former university lecturer.",
+      },
+      {
+        id: 'hesi-feat-mocks',
+        icon: 'simulator',
+        headline: 'Two full-length mock HESI',
+        description:
+          "Timed, all 8 subjects, real format. The mocks felt harder than test day — exactly the calibration you need.",
+      },
+      {
+        id: 'hesi-feat-diagnostic',
+        icon: 'assessment',
+        headline: 'Subject-level diagnostic',
+        description:
+          "Day-1 diagnostic shows you which of the 8 subjects need work and which are already past your school's cutoff. Seeds the score-lift guarantee.",
+      },
+      {
+        id: 'hesi-feat-guarantee',
+        icon: 'guarantee',
+        headline: '+10 point score-lift guarantee',
+        description:
+          "Real-exam composite at least 10 points above your diagnostic? Guarantee redeemed. Below? Full refund plus 90 days free to retake.",
+      },
+      {
+        id: 'hesi-feat-mobile',
+        icon: 'mobile',
+        headline: 'iOS, Android, web — synced',
+        description:
+          "Drill between shifts on phone, watch A&P video on laptop at night. Progress syncs in real time across devices.",
+      },
+    ],
+  },
+  whyChoose: {
+    headline: 'Why prepare for',
+    headlineAccent: 'HESI A2',
+    headlineSuffix: 'with us?',
+    subline:
+      "Four reasons our +11-average-lift students said mattered most — especially on the science triad most providers gloss over.",
+    benefits: [
+      {
+        id: 'hesi-why-science',
+        icon: 'brain',
+        outcome: 'The science triad, actually taught',
+        explainer:
+          "Bio, Chem, and A&P are 60% of the HESI weight at most schools. We have a former university Biology lecturer teaching the triad with clinical context — not slide-deck reruns.",
+      },
+      {
+        id: 'hesi-why-all-eight',
+        icon: 'target',
+        outcome: 'Every subject your school requires',
+        explainer:
+          "Schools require different subsets — some want Critical Thinking, some want Physics, most want Math + the science triad. We cover all 8 so you don't have to pay twice.",
+      },
+      {
+        id: 'hesi-why-time',
+        icon: 'clock',
+        outcome: 'Pass in 6 weeks, not 6 months',
+        explainer:
+          "Adaptive planner prioritizes your weakest subjects first. Most students sit HESI confident in 6 focused weeks; strong students 4. Median lift: +11 points.",
+      },
+      {
+        id: 'hesi-why-guarantee',
+        icon: 'shield',
+        outcome: "Money back if you don't lift 10 points",
+        explainer:
+          "Diagnostic on day 1, real exam within 90 days. If composite doesn't lift 10+ points, full refund of the plan, plus 90 days of free access to retake.",
+      },
+    ],
+  },
+  howItWorks: {
+    headline: 'Get started in',
+    headlineAccent: '3 steps',
+    subline:
+      "From signup to your first HESI practice question in under 60 seconds — no gated onboarding, no scheduling calls.",
+    steps: [
+      {
+        id: 'hesi-step-1',
+        title: 'Take the subject-level diagnostic',
+        description:
+          'Email + test date. 80 blueprint-weighted questions across all 8 HESI subjects. We score you by subject in minutes.',
+        meta: 'Takes 8 minutes · no credit card',
+      },
+      {
+        id: 'hesi-step-2',
+        title: 'Get a plan that targets weak subjects',
+        description:
+          "Your subject-level diagnostic routes you to a 6-week plan. Weak in Chem? Plan front-loads Chem. Solid except A&P? Plan focuses there.",
+        meta: 'Personalised plan in seconds',
+      },
+      {
+        id: 'hesi-step-3',
+        title: 'Drill the right questions, daily',
+        description:
+          "Adaptive practice keeps pulling weak topics first. A&P video on phone between shifts. Mocks at week 3 and week 5 confirm readiness.",
+        meta: 'Median lift: +11 points',
+      },
+    ],
+  },
+  authorship: {
+    headline: 'Who writes our',
+    headlineAccent: 'HESI questions?',
+    subline:
+      "Not a content farm. Not an AI generator. Every question is written from the actual HESI A2 blueprint by educators who teach pre-nursing science for a living.",
+    stats: [
+      { value: '6', label: 'pre-nursing educator authors' },
+      { value: '4-step', label: 'review on every question' },
+      { value: '8 of 8', label: 'HESI A2 subjects covered' },
+      { value: 'Quarterly', label: 'refresh — no stale items' },
+    ],
+  },
+  testimonialsBlock: {
+    eyebrow: 'HESI A2 reviews · 4.9 ★ across 1,400+ ratings',
+    headline: 'What our',
+    headlineAccent: 'HESI students',
+    headlineSuffix: 'say',
+    subline:
+      "Real Testavia students. Real composite lifts. Real ABSN acceptances.",
+    testimonials: [
+      {
+        id: 'hesi-tst-1',
+        name: 'Marcus T.',
+        role: 'Pre-nursing, Mercer ABSN',
+        outcome: '71 → 91 in 5 weeks',
+        rating: 5,
+        quote:
+          "Bio went from 58 to 92. The HESI Bio series rebuilt the foundation I'd lost in undergrad. Mercer ABSN accepted me with a 91 composite.",
+      },
+      {
+        id: 'hesi-tst-2',
+        name: 'Sade M.',
+        role: 'Pre-nursing, ABSN bound',
+        outcome: '74 → 88 in 4 weeks',
+        rating: 5,
+        quote:
+          "Tight timeline — four weeks. The 4-week plan compressed everything but didn't skip anything. A&P video saved me, and the mocks calibrated my pacing.",
+      },
+      {
+        id: 'hesi-tst-3',
+        name: 'Jordan K.',
+        role: 'Working pre-nursing',
+        outcome: '63 → 82 in 7 weeks',
+        rating: 5,
+        quote:
+          "Worked 40 hours/week through prep. The mobile app made it possible — drilled questions during lunches, watched A&P video before bed. Hit 82 first try.",
+      },
+      {
+        id: 'hesi-tst-4',
+        name: 'Aisha B.',
+        role: 'Retaker — pre-nursing',
+        outcome: '69 → 86 second attempt',
+        rating: 5,
+        quote:
+          "First HESI was 69 — six points below my school's cutoff. The private tutor diagnosed Chem as my weak link. Second attempt I hit 86 and got the spot.",
+      },
+      {
+        id: 'hesi-tst-5',
+        name: 'Devon R.',
+        role: 'CNA → pre-nursing',
+        outcome: '67 → 83 in 6 weeks',
+        rating: 5,
+        quote:
+          "Twelve-hour CNA shifts plus HESI prep. The mobile-first approach kept me on schedule. The A&P content was the difference — clinical context, not just slides.",
+      },
+      {
+        id: 'hesi-tst-6',
+        name: 'Priya N.',
+        role: 'IEN, pre-nursing US license',
+        outcome: '72 → 89 in 6 weeks',
+        rating: 5,
+        quote:
+          "Trained in Mumbai, now applying to US BSN bridges. Math and English came easy; A&P framed for US clinical scope was new. The video lectures bridged it perfectly.",
+      },
+    ],
+  },
+  retakeCost: {
+    eyebrow: 'Cost of failing',
+    headline: 'What does a HESI retake actually cost?',
+    lead:
+      "About $2,100 and six months. The retake fee is the smallest line — missing your school's admission cycle pushes everything by half a year, and most candidates can't afford to pause work to re-prep.",
+    items: [
+      { id: 'hesi-cost-fee', amount: '$135', label: '— Elsevier HESI A2 retake fee per attempt' },
+      { id: 'hesi-cost-wait', amount: '60 days', label: '— mandatory wait between attempts at most testing centers' },
+      { id: 'hesi-cost-cycle', amount: '6 months', label: '— typical delay to the next nursing-school cycle' },
+      { id: 'hesi-cost-wages', amount: '~$1,500/mo', label: '— pre-RN wages forfeited if you reduce shifts to retake' },
+      { id: 'hesi-cost-win', amount: 'Hit your cutoff first try', label: 'and skip every line above', tone: 'success' },
+    ],
+  },
+  passFeedEvents: [
+    { name: 'Marcus', city: 'Atlanta, GA', outcome: 'accepted to Mercer ABSN with 91% HESI', time: '4 min ago' },
+    { name: 'Sade', city: 'Tampa, FL', outcome: 'HESI lift +14 points in 4 weeks', time: '13 min ago' },
+    { name: 'Aisha', city: 'Cleveland, OH', outcome: 'accepted to Cleveland State ABSN with 86% HESI', time: '22 min ago' },
+    { name: 'Devon', city: 'Phoenix, AZ', outcome: 'CNA → pre-nursing, 83% HESI first try', time: '31 min ago' },
+  ],
+  subjectMatrix: {
+    eyebrow: 'All 8 HESI A2 subjects',
+    headline: 'The full',
+    headlineAccent: 'subject map.',
+    headlineSuffix: 'Tap one — see what’s tested, how we cover it.',
+    subline:
+      "HESI A2 spans 8 subjects. Your nursing school requires some subset — usually Math, Reading, Vocab, Grammar, Bio, Chem, and A&P. Physics is required by a smaller set of programs. Below: what each subject actually tests, how many questions you'll see, and how much video we ship for it.",
+    subjects: [
+      {
+        id: 'hesi-subj-math',
+        icon: 'math',
+        name: 'Math',
+        meta: '50 items · ~50 min',
+        tested:
+          "Fractions, decimals, ratios, proportions, percentages, basic algebra, military-time conversions, dimensional analysis, and unit conversion — the math you'll use at the bedside and that prereqs assume you remember. Our Math video series rebuilds from fractions through algebra.",
+        questionCount: '180 questions',
+        videoHours: '5.5 hours',
+        schoolNote: 'Required by ~99% of HESI-using nursing programs.',
+      },
+      {
+        id: 'hesi-subj-reading',
+        icon: 'reading',
+        name: 'Reading Comprehension',
+        meta: '47 items · ~60 min',
+        tested:
+          "Identify main idea and supporting details, distinguish fact from opinion, draw inferences from technical and narrative passages, identify the writer's purpose, and read a passage for clinical relevance. Passages skew toward health/healthcare contexts.",
+        questionCount: '140 questions',
+        videoHours: '3 hours',
+        schoolNote: 'Required by ~99% of HESI-using programs.',
+      },
+      {
+        id: 'hesi-subj-vocab',
+        icon: 'vocab',
+        name: 'Vocab & General Knowledge',
+        meta: '50 items · ~50 min',
+        tested:
+          "General academic vocabulary plus 50–60 high-yield medical terms (prefixes, suffixes, roots like cardio-, -itis, hyper-, -ectomy). Heavy emphasis on identifying word meaning from context — not rote definitions.",
+        questionCount: '110 questions',
+        videoHours: '2 hours',
+        schoolNote: 'Required by ~95% of HESI-using programs.',
+      },
+      {
+        id: 'hesi-subj-grammar',
+        icon: 'grammar',
+        name: 'Grammar',
+        meta: '50 items · ~50 min',
+        tested:
+          "Identify correct sentence structure, subject-verb agreement, pronoun reference, parallelism, modifier placement, common usage errors, and punctuation in academic prose. Item style mirrors what you'll see on standardized tests.",
+        questionCount: '120 questions',
+        videoHours: '2.5 hours',
+        schoolNote: 'Required by ~95% of HESI-using programs.',
+      },
+      {
+        id: 'hesi-subj-biology',
+        icon: 'biology',
+        name: 'Biology',
+        meta: '30 items · ~25 min',
+        tested:
+          "Cell biology and the cell cycle, basic genetics (DNA, RNA, inheritance patterns), photosynthesis and cellular respiration, classification of organisms, and homeostasis. Less depth than university Biology — more breadth across foundational concepts.",
+        questionCount: '110 questions',
+        videoHours: '4 hours',
+        schoolNote: 'Part of the "science triad" weighted heaviest by most BSN/ABSN programs.',
+      },
+      {
+        id: 'hesi-subj-chemistry',
+        icon: 'chemistry',
+        name: 'Chemistry',
+        meta: '30 items · ~25 min',
+        tested:
+          "Atomic structure and the periodic table, chemical bonding (ionic vs covalent), basic stoichiometry, acids/bases/pH, balancing reactions, and properties of solutions. Calculator-friendly format.",
+        questionCount: '100 questions',
+        videoHours: '4 hours',
+        schoolNote: 'Heavily weighted by science-focused BSN programs — Mercer, Emory, UT Austin.',
+      },
+      {
+        id: 'hesi-subj-anatomy',
+        icon: 'anatomy',
+        name: 'Anatomy & Physiology',
+        meta: '30 items · ~25 min',
+        tested:
+          "Twelve body systems — skeletal, muscular, cardiovascular, respiratory, nervous, endocrine, digestive, urinary, reproductive, integumentary, lymphatic, sensory — at the depth that matches the HESI blueprint. The single most consequential subject for HESI score.",
+        questionCount: '180 questions',
+        videoHours: '12 hours',
+        schoolNote: 'The science most candidates fear most. Twenty hours of video alone goes into A&P + body-system walkthroughs.',
+      },
+      {
+        id: 'hesi-subj-physics',
+        icon: 'physics',
+        name: 'Physics',
+        meta: '25 items · ~50 min',
+        tested:
+          "Basic mechanics — friction, momentum, acceleration — plus simple electrical concepts (current, resistance) and a small amount of optics. Concept-led, not heavy calculation.",
+        questionCount: '60 questions',
+        videoHours: '2 hours',
+        schoolNote: 'Required by a smaller subset of programs — check your school. Skip the Physics module if yours doesn’t.',
+      },
+    ],
+  },
 };
 
 const NURSING_SCHOOL: Course = {
@@ -1397,6 +2091,165 @@ const NCLEX_RN: Course = {
       },
     ],
   },
+  whyChoose: {
+    headline: 'Why prepare for',
+    headlineAccent: 'NCLEX-RN',
+    headlineSuffix: 'with us?',
+    subline:
+      "Four reasons our top-scoring students said mattered most — outcomes, not features.",
+    benefits: [
+      {
+        id: 'rn-why-pass',
+        icon: 'target',
+        outcome: 'Walk in test day knowing what’s coming',
+        explainer:
+          "Practice on NGN items written by US-licensed RNs to the April 2026 NCSBN test plan. No surprise item types, no unfamiliar interface.",
+      },
+      {
+        id: 'rn-why-time',
+        icon: 'clock',
+        outcome: 'Cut prep time from 10 weeks to 6',
+        explainer:
+          "The adaptive planner pulls you toward your weakest categories first. Most students sit NCLEX confident in 6 focused weeks.",
+      },
+      {
+        id: 'rn-why-authors',
+        icon: 'shield',
+        outcome: 'Written by nurses who have sat the exam',
+        explainer:
+          '32 US-licensed RN + NP authors, every question reviewed by a second clinician and an educator. No content farm, no AI generator, no test-prep generalists.',
+      },
+      {
+        id: 'rn-why-confidence',
+        icon: 'brain',
+        outcome: 'Stop guessing, see your pass probability',
+        explainer:
+          "Every readiness assessment outputs a Low → Very High score. 92% of Yellow or Green scorers pass first try.",
+      },
+    ],
+  },
+  howItWorks: {
+    headline: 'Get started in',
+    headlineAccent: '3 steps',
+    subline:
+      "From signup to your first practice question in under 60 seconds — no gated onboarding, no scheduling calls.",
+    steps: [
+      {
+        id: 'rn-step-1',
+        title: 'Take the free practice test',
+        description:
+          'Email + exam date. 50 real NGN-aligned questions. We score you against the actual NCLEX-RN test plan in minutes.',
+        meta: 'Takes 60 seconds · no credit card',
+      },
+      {
+        id: 'rn-step-2',
+        title: 'Get matched to a plan',
+        description:
+          'Your diagnostic score routes you to the plan most likely to get you a 75-question pass. Upgrade only if you want to.',
+        meta: 'Personalised match in seconds',
+      },
+      {
+        id: 'rn-step-3',
+        title: 'Drill the right questions, daily',
+        description:
+          'Adaptive planner picks the next 30 questions based on your weak categories. Spaced-repetition flashcards seal what you miss.',
+        meta: 'Median student passes in 6 weeks',
+      },
+    ],
+  },
+  authorship: {
+    headline: 'Who writes our',
+    headlineAccent: 'questions?',
+    stats: [
+      { value: '32', label: 'US-licensed RN + NP authors' },
+      { value: '4-step', label: 'review on every question' },
+      { value: '100%', label: 'aligned to April 2026 NCSBN plan' },
+      { value: 'Quarterly', label: 'refresh — no stale items' },
+    ],
+  },
+  testimonialsBlock: {
+    eyebrow: 'Reviews · 4.9 ★ across 3,200+ ratings',
+    headline: 'What our',
+    headlineAccent: 'students',
+    headlineSuffix: 'say',
+    subline:
+      "Real Testavia students. Real outcomes. Don’t take our word for it — take theirs.",
+    testimonials: [
+      {
+        id: 'rn-tst-1',
+        name: 'Amina O.',
+        role: 'RN, Houston, TX',
+        outcome: 'Passed NCLEX-RN in 75 questions',
+        rating: 5,
+        quote:
+          "Three weeks of daily 30-question drills and the readiness assessment told me I was Green. Walked into Pearson and passed in 75 — exactly what the Predictor said.",
+      },
+      {
+        id: 'rn-tst-2',
+        name: 'Marcus L.',
+        role: 'BSN, Phoenix, AZ',
+        outcome: 'Passed first try, new-grad job intact',
+        rating: 5,
+        quote:
+          "I had a contingent offer at a Level-1 trauma center. The Sure PASS coaching session changed how I read NGN cases. Now I'm orienting in the ER.",
+      },
+      {
+        id: 'rn-tst-3',
+        name: 'Priya K.',
+        role: 'IEN — RN, Boston, MA',
+        outcome: 'NCLEX-RN passed on first US attempt',
+        rating: 5,
+        quote:
+          "I trained in Mumbai and the delegation and HIPAA scope was a total shift for me. The rationales spelled out the why every single time. That alone got me past first try.",
+      },
+      {
+        id: 'rn-tst-4',
+        name: 'Grace W.',
+        role: 'RN, Atlanta, GA',
+        outcome: 'Passed in 82 questions, 5-week prep',
+        rating: 5,
+        quote:
+          "I worked two retail shifts a week through prep and the mobile app saved me. I drilled on my phone during breaks. The flashcards put the hard-to-remember labs on rotation automatically.",
+      },
+      {
+        id: 'rn-tst-5',
+        name: 'Tasha B.',
+        role: 'RN, Cleveland, OH',
+        outcome: 'Retaker — passed in 75 on second try',
+        rating: 5,
+        quote:
+          "I failed once with another provider. Switched to Intense PREP, did the daily check-ins for six weeks, passed in 75. The coach diagnosis was: I was overthinking SATA items. They fixed that.",
+      },
+      {
+        id: 'rn-tst-6',
+        name: 'Carlos D.',
+        role: 'BSN, Miami, FL',
+        outcome: 'Sure PASS — passed in 85',
+        rating: 5,
+        quote:
+          'The two 1-on-1 sessions on Sure PASS rebuilt how I read NGN questions. I went from second-guessing every SATA item to picking the right options on the first read.',
+      },
+    ],
+  },
+  retakeCost: {
+    eyebrow: 'Cost of failing',
+    headline: 'What does a retake cost?',
+    lead:
+      "About $5,800 and 90 days. Failing NCLEX-RN doesn't just cost the retake fee — it costs months of lost wages, a possible rescinded job offer, and the emotional tax of doing this twice. The math compounds.",
+    items: [
+      { id: 'rn-cost-fee', amount: '$400', label: '— NCSBN retake fee per attempt' },
+      { id: 'rn-cost-wait', amount: '45–90 days', label: '— mandatory wait before you can re-sit' },
+      { id: 'rn-cost-wages', amount: '~$5,400/mo', label: '— RN wages forfeited during the wait' },
+      { id: 'rn-cost-offer', amount: 'Job-offer revocation risk', label: '— some hires are contingent on passing' },
+      { id: 'rn-cost-win', amount: 'Pass first try', label: 'and skip every line above', tone: 'success' },
+    ],
+  },
+  passFeedEvents: [
+    { name: 'Amina', city: 'Houston, TX', outcome: 'passed NCLEX-RN in 75 questions', time: '2 min ago' },
+    { name: 'Marcus', city: 'Phoenix, AZ', outcome: 'passed NCLEX-RN first try', time: '9 min ago' },
+    { name: 'Grace', city: 'Atlanta, GA', outcome: 'passed NCLEX-RN in 82 questions', time: '17 min ago' },
+    { name: 'Priya', city: 'Boston, MA', outcome: 'passed NCLEX-RN first try', time: '24 min ago' },
+  ],
 };
 
 const NCLEX_PN: Course = {

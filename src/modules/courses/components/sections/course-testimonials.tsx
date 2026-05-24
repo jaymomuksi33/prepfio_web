@@ -1,23 +1,17 @@
-import type { ReactNode } from 'react';
 import { Quote, Star } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/modules/core/components/ui/avatar';
 import { getInitials } from '@/modules/testimonials/lib/initials';
-
-export interface CourseTestimonial {
-  readonly id: string;
-  readonly name: string;
-  readonly role: string;
-  readonly outcome: string;
-  readonly quote: string;
-  readonly rating?: 1 | 2 | 3 | 4 | 5;
-}
+import type { CourseTestimonialItem } from '@/modules/courses/types';
 
 interface CourseTestimonialsProps {
   readonly eyebrow?: string;
-  /** H2 content. Accepts JSX so callers can inline accent spans. */
-  readonly headline: ReactNode;
+  /** H2 text. Renders alongside `headlineAccent` (if set) styled with `display-accent`. */
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  /** Optional text rendered after the accent. */
+  readonly headlineSuffix?: string;
   readonly subline?: string;
-  readonly testimonials: readonly CourseTestimonial[];
+  readonly testimonials: readonly CourseTestimonialItem[];
 }
 
 /**
@@ -29,6 +23,8 @@ interface CourseTestimonialsProps {
 export function CourseTestimonials({
   eyebrow = 'Reviews',
   headline,
+  headlineAccent,
+  headlineSuffix,
   subline,
   testimonials,
 }: CourseTestimonialsProps) {
@@ -38,25 +34,36 @@ export function CourseTestimonials({
       <div className="container space-y-10">
         <header className="space-y-3 text-center">
           <span className="eyebrow">{eyebrow}</span>
-          <h2 className="display-h2 mx-auto max-w-3xl">{headline}</h2>
+          <h2 className="display-h2 mx-auto max-w-3xl">
+            {headline}
+            {headlineAccent ? (
+              <>
+                {' '}
+                <span className="display-accent">{headlineAccent}</span>
+              </>
+            ) : null}
+            {headlineSuffix ? <> {headlineSuffix}</> : null}
+          </h2>
           {subline ? (
             <p className="lead mx-auto text-center max-w-2xl">{subline}</p>
           ) : null}
         </header>
 
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((t) => (
+          {testimonials.map((t) => {
+            const rating = t.rating;
+            return (
             <li
               key={t.id}
               className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-7 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <Quote size={18} className="shrink-0 text-accent" aria-hidden="true" />
-                {typeof t.rating === 'number' ? (
+                {rating !== undefined ? (
                   <div
                     className="flex gap-0.5"
                     role="img"
-                    aria-label={`${t.rating} out of 5 stars`}
+                    aria-label={`${rating} out of 5 stars`}
                   >
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
@@ -64,7 +71,7 @@ export function CourseTestimonials({
                         size={12}
                         aria-hidden="true"
                         className={
-                          i < t.rating!
+                          i < rating
                             ? 'fill-accent text-accent'
                             : 'fill-border/30 text-border/30'
                         }
@@ -92,7 +99,8 @@ export function CourseTestimonials({
                 </div>
               </figcaption>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

@@ -1,24 +1,15 @@
-import type { ReactNode } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { cn } from '@/modules/core/lib/cn';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
-
-export interface CourseHowItWorksStep {
-  readonly id: string;
-  readonly title: string;
-  readonly description: string;
-  /**
-   * Optional short caption rendered as a mono micro-tag below the description
-   * (e.g. "Takes 60 seconds", "Free, no card required"). Adds a third beat
-   * to each row beyond title + description.
-   */
-  readonly meta?: string;
-}
+import type { CourseHowItWorksStep } from '@/modules/courses/types';
 
 interface CourseHowItWorksProps {
   readonly eyebrow?: string;
-  /** H2 content. Accepts JSX so callers can inline accent spans. */
-  readonly headline: ReactNode;
+  /** H2 text. Renders alongside `headlineAccent` (if set) styled with `display-accent`. */
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  /** Optional text rendered after the accent. */
+  readonly headlineSuffix?: string;
   readonly subline?: string;
   readonly steps: readonly CourseHowItWorksStep[];
   /**
@@ -48,6 +39,8 @@ interface CourseHowItWorksProps {
 export function CourseHowItWorks({
   eyebrow = 'How it works',
   headline,
+  headlineAccent,
+  headlineSuffix,
   subline,
   steps,
   ctaLabel = 'Start step 1 — free practice test',
@@ -68,7 +61,16 @@ export function CourseHowItWorks({
       <div className="container space-y-14">
         <header className="space-y-3 text-center">
           <span className="eyebrow">{eyebrow}</span>
-          <h2 className="display-h2 mx-auto max-w-3xl">{headline}</h2>
+          <h2 className="display-h2 mx-auto max-w-3xl">
+            {headline}
+            {headlineAccent ? (
+              <>
+                {' '}
+                <span className="display-accent">{headlineAccent}</span>
+              </>
+            ) : null}
+            {headlineSuffix ? <> {headlineSuffix}</> : null}
+          </h2>
           {subline ? (
             <p className="lead mx-auto text-center max-w-2xl">{subline}</p>
           ) : null}

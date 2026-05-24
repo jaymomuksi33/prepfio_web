@@ -1,20 +1,19 @@
-import type { ReactNode } from 'react';
 import { Users, BookCheck, GitMerge, Activity } from 'lucide-react';
-
-export interface CourseAuthorshipStat {
-  readonly value: string;
-  readonly label: string;
-}
+import type { CourseStat } from '@/modules/courses/types';
 
 interface CourseAuthorshipProps {
-  /** H2 content. Accepts JSX so callers can inline accent spans. */
-  readonly headline?: ReactNode;
+  readonly eyebrow?: string;
+  /** H2 text. Renders alongside `headlineAccent` (if set) styled with `display-accent`. */
+  readonly headline?: string;
+  readonly headlineAccent?: string;
+  /** Optional text rendered after the accent. */
+  readonly headlineSuffix?: string;
   readonly subline?: string;
-  readonly stats?: readonly CourseAuthorshipStat[];
+  readonly stats?: readonly CourseStat[];
   readonly qcSteps?: readonly string[];
 }
 
-const DEFAULT_STATS: readonly CourseAuthorshipStat[] = [
+const DEFAULT_STATS: readonly CourseStat[] = [
   { value: '32', label: 'US-licensed RN + NP authors' },
   { value: '4-step', label: 'review on every question' },
   { value: '100%', label: 'aligned to April 2026 NCSBN plan' },
@@ -36,11 +35,10 @@ const DEFAULT_QC: readonly string[] = [
  * answers that without us needing to publish every author.
  */
 export function CourseAuthorship({
-  headline = (
-    <>
-      Who writes our <span className="display-accent">questions?</span>
-    </>
-  ),
+  eyebrow = 'Content authorship',
+  headline = 'Who writes our',
+  headlineAccent = 'questions?',
+  headlineSuffix,
   subline = 'Not a content farm. Not an AI generator. Not a generalist test-prep team. Every question is written by a US-licensed clinician who has been on the other side of the bed.',
   stats = DEFAULT_STATS,
   qcSteps = DEFAULT_QC,
@@ -49,8 +47,17 @@ export function CourseAuthorship({
     <section className="section">
       <div className="container max-w-5xl space-y-10">
         <header className="space-y-3 text-center">
-          <span className="eyebrow">Content authorship</span>
-          <h2 className="display-h2 mx-auto max-w-3xl">{headline}</h2>
+          <span className="eyebrow">{eyebrow}</span>
+          <h2 className="display-h2 mx-auto max-w-3xl">
+            {headline}
+            {headlineAccent ? (
+              <>
+                {' '}
+                <span className="display-accent">{headlineAccent}</span>
+              </>
+            ) : null}
+            {headlineSuffix ? <> {headlineSuffix}</> : null}
+          </h2>
           <p className="lead mx-auto text-center max-w-2xl">{subline}</p>
         </header>
 

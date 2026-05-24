@@ -340,6 +340,223 @@ export interface CourseFeatureGrid {
 }
 
 /* ------------------------------------------------------------------
+ * Why-Choose · Outcome-led benefits grid (conversion-blueprint block 4).
+ * Stored as data so per-exam fixtures can populate four benefits each
+ * without page files carrying copy.
+ * ------------------------------------------------------------------ */
+
+export type CourseWhyChooseIcon =
+  | 'target'
+  | 'clock'
+  | 'shield'
+  | 'sparkles'
+  | 'brain'
+  | 'compass';
+
+export interface CourseWhyChooseBenefit {
+  readonly id: string;
+  readonly icon: CourseWhyChooseIcon;
+  /** Outcome-led headline for the card (what the student GETS, not what we DO). */
+  readonly outcome: string;
+  readonly explainer: string;
+}
+
+export interface CourseWhyChooseSection {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  /** Optional text rendered after the accent — used for mid-string accents like "Why prepare for {EXAM} with us?". */
+  readonly headlineSuffix?: string;
+  readonly subline?: string;
+  readonly benefits: readonly CourseWhyChooseBenefit[];
+}
+
+/* ------------------------------------------------------------------
+ * How-It-Works · 3-step mechanism (conversion-blueprint block 5).
+ * ------------------------------------------------------------------ */
+
+export interface CourseHowItWorksStep {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  /**
+   * Optional short mono-tag caption rendered below the description
+   * (e.g. "Takes 60 seconds · no credit card"). Adds a third beat per row.
+   */
+  readonly meta?: string;
+}
+
+export interface CourseHowItWorksSection {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  /** Optional text rendered after the accent. */
+  readonly headlineSuffix?: string;
+  readonly subline?: string;
+  readonly steps: readonly CourseHowItWorksStep[];
+  /** Optional override for the inline CTA below the step list. */
+  readonly ctaLabel?: string;
+}
+
+/* ------------------------------------------------------------------
+ * Testimonials block · Short-form social proof distinct from
+ * CourseBeforeAfterCaseStudies (which leads with score lift).
+ * ------------------------------------------------------------------ */
+
+export type CourseTestimonialRating = 1 | 2 | 3 | 4 | 5;
+
+export interface CourseTestimonialItem {
+  readonly id: string;
+  readonly name: string;
+  readonly role: string;
+  readonly outcome: string;
+  readonly quote: string;
+  readonly rating?: CourseTestimonialRating;
+}
+
+export interface CourseTestimonialsBlock {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  /** Optional text rendered after the accent. */
+  readonly headlineSuffix?: string;
+  readonly subline?: string;
+  readonly testimonials: readonly CourseTestimonialItem[];
+}
+
+/* ------------------------------------------------------------------
+ * Retake-cost · "Cost of failing" framing rendered between testimonials
+ * and FAQ. Items render as a bullet list with cost-tone vs success-tone.
+ * ------------------------------------------------------------------ */
+
+export type CourseRetakeCostTone = 'cost' | 'success';
+
+export interface CourseRetakeCostItem {
+  readonly id: string;
+  /** Bolded amount or label rendered as the leading strong text. */
+  readonly amount: string;
+  /** The rest of the line after the bolded amount. */
+  readonly label: string;
+  /** Defaults to 'cost' (accent dot). Use 'success' for the final positive line. */
+  readonly tone?: CourseRetakeCostTone;
+}
+
+export interface CourseRetakeCostSection {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly lead: string;
+  readonly items: readonly CourseRetakeCostItem[];
+}
+
+/* ------------------------------------------------------------------
+ * Live pass-feed · Recent-pass events rendered in the ExamPassFeed
+ * ticker. For NCLEX this is "passed in X questions"; for HESI/TEAS
+ * it's "accepted to school X".
+ * ------------------------------------------------------------------ */
+
+export interface CoursePassFeedEvent {
+  readonly name: string;
+  readonly city: string;
+  readonly outcome: string;
+  readonly time: string;
+}
+
+/* ------------------------------------------------------------------
+ * Subject matrix · HESI A2 signature section. Eight subjects rendered
+ * as an interactive grid where each subject is a Base UI Tabs.Tab and
+ * the active subject expands a detail panel below the grid.
+ * The icon set is intentionally subject-specific (math/reading/biology)
+ * rather than the generic CourseFeatureIcon set used elsewhere.
+ * ------------------------------------------------------------------ */
+
+export type CourseSubjectIcon =
+  | 'math'
+  | 'reading'
+  | 'vocab'
+  | 'grammar'
+  | 'biology'
+  | 'chemistry'
+  | 'anatomy'
+  | 'physics';
+
+export interface CourseSubjectMatrixSubject {
+  readonly id: string;
+  readonly icon: CourseSubjectIcon;
+  readonly name: string;
+  /** Short factual tag rendered as the mono micro-tag on the tile. */
+  readonly meta: string;
+  /** Plain prose describing what's tested in this subject. */
+  readonly tested: string;
+  /** Question-bank stat for this subject (e.g. "120 questions"). */
+  readonly questionCount: string;
+  /** Video stat for this subject (e.g. "4.5 hours"). */
+  readonly videoHours: string;
+  /** Optional school-context hint (e.g. "Required by ~90% of BSN programs"). */
+  readonly schoolNote?: string;
+}
+
+export interface CourseSubjectMatrixSection {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  readonly headlineSuffix?: string;
+  readonly subline?: string;
+  readonly subjects: readonly CourseSubjectMatrixSubject[];
+}
+
+/* ------------------------------------------------------------------
+ * School cutoff explorer · TEAS 7 signature section. List of BSN/ABSN
+ * programs with their TEAS minimum cutoffs so the reader can see exactly
+ * "what score gets me where" before committing to a tier.
+ * ------------------------------------------------------------------ */
+
+export type CourseSchoolTier =
+  | 'reach'
+  | 'target'
+  | 'safety'
+  | 'ultra-competitive';
+
+export interface CourseSchoolCutoff {
+  readonly id: string;
+  readonly school: string;
+  readonly programLabel: string;
+  readonly location: string;
+  /** Whole-number cutoff in the exam's native scoring system (e.g. 80 for TEAS). */
+  readonly cutoff: number;
+  readonly tier: CourseSchoolTier;
+  /** Optional plain-language context shown on the active row. */
+  readonly note?: string;
+}
+
+export interface CourseSchoolCutoffSection {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  readonly headlineSuffix?: string;
+  readonly subline?: string;
+  /** Suffix appended to numeric cutoffs in the UI (e.g. "%" for TEAS). */
+  readonly cutoffSuffix?: string;
+  readonly schools: readonly CourseSchoolCutoff[];
+}
+
+/* ------------------------------------------------------------------
+ * Authorship · Stats + optional QC steps for the content-credibility
+ * block. Reuses CourseStat shape for the headline numbers.
+ * ------------------------------------------------------------------ */
+
+export interface CourseAuthorshipSection {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  /** Optional text rendered after the accent. */
+  readonly headlineSuffix?: string;
+  readonly subline?: string;
+  readonly stats: readonly CourseStat[];
+  /** Optional override for the 4-step review checklist. */
+  readonly qcSteps?: readonly string[];
+}
+
+/* ------------------------------------------------------------------
  * Top-level Course
  * ------------------------------------------------------------------ */
 
@@ -379,4 +596,19 @@ export interface Course {
   readonly careerRoi?: CourseCareerRoi;
   readonly whoFor?: CourseWhoFor;
   readonly featureGrid?: CourseFeatureGrid;
+
+  // Conversion-blueprint sections — populated for HESI A2, TEAS 7,
+  // NCLEX-RN, and (when ready) NCLEX-PN. Optional means existing
+  // fixtures that don't render these sections keep compiling.
+  readonly whyChoose?: CourseWhyChooseSection;
+  readonly howItWorks?: CourseHowItWorksSection;
+  readonly testimonialsBlock?: CourseTestimonialsBlock;
+  readonly retakeCost?: CourseRetakeCostSection;
+  readonly authorship?: CourseAuthorshipSection;
+  readonly passFeedEvents?: readonly CoursePassFeedEvent[];
+
+  // Page-specific signature sections — distinct landing-page personality
+  // per exam. HESI uses subjectMatrix; TEAS uses schoolCutoffs.
+  readonly subjectMatrix?: CourseSubjectMatrixSection;
+  readonly schoolCutoffs?: CourseSchoolCutoffSection;
 }

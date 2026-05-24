@@ -62,12 +62,9 @@ export default async function NclexPnPage() {
         ]}
       />
       <CourseWhyChoose
-        headline={
-          <>
-            Why prepare for <span className="display-accent">NCLEX-PN</span>{' '}
-            with us?
-          </>
-        }
+        headline="Why prepare for"
+        headlineAccent="NCLEX-PN"
+        headlineSuffix="with us?"
         subline="Built specifically for the PN test plan and the LPN/LVN scope. Not RN material trimmed down — and the price reflects that."
         benefits={[
           {
@@ -101,11 +98,8 @@ export default async function NclexPnPage() {
         ]}
       />
       <CourseHowItWorks
-        headline={
-          <>
-            Get started in <span className="display-accent">3 steps</span>
-          </>
-        }
+        headline="Get started in"
+        headlineAccent="3 steps"
         subline="From signup to your first PN-scope practice question in under 60 seconds — no gated onboarding, no scheduling calls."
         steps={[
           {
@@ -137,11 +131,8 @@ export default async function NclexPnPage() {
       <CoursePricingTiers tiers={course.pricingTiers} />
       <CourseComparisonTable tiers={course.pricingTiers} rows={course.comparisonRows} />
       <CourseAuthorship
-        headline={
-          <>
-            Who writes our <span className="display-accent">PN questions?</span>
-          </>
-        }
+        headline="Who writes our"
+        headlineAccent="PN questions?"
         subline="Not a content farm. Not an AI generator. Not RN content trimmed for PN. The clinical scenarios you practice are written by US-licensed clinicians who have worked at LPN/LVN scope and supervised in it."
         stats={[
           { value: '18', label: 'PN-scope RN + LPN-experienced authors' },
@@ -159,11 +150,9 @@ export default async function NclexPnPage() {
 
       <CourseTestimonials
         eyebrow="LPN/LVN reviews · 4.9 ★ across 1,100+ ratings"
-        headline={
-          <>
-            What our <span className="display-accent">PN students</span> say
-          </>
-        }
+        headline="What our"
+        headlineAccent="PN students"
+        headlineSuffix="say"
         subline="Real Testavia PN students. Real outcomes. Don’t take our word for it — take theirs."
         testimonials={[
           {
