@@ -1486,8 +1486,8 @@ const NURSING_SCHOOL: Course = {
   color: 'cyan',
   hero: {
     eyebrow: 'Nursing School · Subject Mastery',
-    h1: 'Pass every class.',
-    h1Accent: 'Fall in love with nursing again.',
+    h1: 'Pass every nursing school class.',
+    h1Accent: 'Fall in love with the work.',
     credibilitySubline:
       'Used by 22,000+ nursing students across 380 programs. Average GPA lift: 0.6 in one term.',
     primaryCta: { label: 'Start free this week', action: 'signup-modal' },
