@@ -53,6 +53,22 @@ const PASS_PROBABILITY: Record<CourseWhyChooseIcon, number> = {
 
 interface CourseNclexWhyPrepareProps {
   readonly section: CourseWhyChooseSection;
+  /**
+   * Exam-family label used in the eyebrow and channel codes — defaults
+   * to 'NCLEX-RN'. Pass 'NCLEX-PN' on PN pages and 'NCLEX' on the hub
+   * so the CAT channel codes read as 'PN-CAT · 01' / 'NCLEX-CAT · 01'
+   * respectively, instead of all reading 'RN-CAT'.
+   */
+  readonly examLabel?: string;
+}
+
+/**
+ * Derive the short channel-code prefix from an exam label.
+ * `NCLEX-RN` → `RN`, `NCLEX-PN` → `PN`, `NCLEX` → `NCLEX`.
+ */
+function deriveChannelPrefix(examLabel: string): string {
+  const stripped = examLabel.replace(/^NCLEX-?/, '');
+  return stripped.length > 0 ? stripped : 'NCLEX';
 }
 
 /**
@@ -73,8 +89,11 @@ interface CourseNclexWhyPrepareProps {
  */
 export function CourseNclexWhyPrepare({
   section,
+  examLabel = 'NCLEX-RN',
 }: CourseNclexWhyPrepareProps) {
   const total = section.benefits.length;
+  const channelPrefix = deriveChannelPrefix(examLabel);
+  const eyebrowText = section.eyebrow ?? `${examLabel} · Why prepare`;
   return (
     <section className="section relative isolate overflow-hidden">
       <div
@@ -90,7 +109,7 @@ export function CourseNclexWhyPrepare({
         <header className="space-y-3 text-center">
           <span className="eyebrow inline-flex items-center gap-2">
             <Activity size={11} aria-hidden="true" className="text-accent" />
-            NCLEX-RN · Why prepare
+            {eyebrowText}
           </span>
           <h2 className="display-h2 mx-auto max-w-3xl">
             {section.headline}
@@ -118,6 +137,7 @@ export function CourseNclexWhyPrepare({
                 total={total}
                 Icon={ICONS[benefit.icon]}
                 channelLabel={CHANNEL_LABEL[benefit.icon]}
+                channelPrefix={channelPrefix}
                 passProbability={PASS_PROBABILITY[benefit.icon]}
               />
             </li>
@@ -134,6 +154,7 @@ interface ReadinessPanelProps {
   readonly total: number;
   readonly Icon: LucideIcon;
   readonly channelLabel: string;
+  readonly channelPrefix: string;
   readonly passProbability: number;
 }
 
@@ -149,9 +170,10 @@ function ReadinessPanel({
   total,
   Icon,
   channelLabel,
+  channelPrefix,
   passProbability,
 }: ReadinessPanelProps) {
-  const channelCode = `RN-CAT · ${String(index + 1).padStart(2, '0')}`;
+  const channelCode = `${channelPrefix}-CAT · ${String(index + 1).padStart(2, '0')}`;
   const totalCode = String(total).padStart(2, '0');
 
   return (

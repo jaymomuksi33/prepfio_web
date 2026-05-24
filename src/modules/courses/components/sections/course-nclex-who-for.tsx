@@ -58,6 +58,11 @@ const BARCODE_PATTERNS: readonly (readonly number[])[] = [
 
 interface CourseNclexWhoForProps {
   readonly whoFor: CourseWhoFor;
+  /**
+   * Exam-family label rendered in the dossier header bar (e.g. 'NCLEX-RN · 2026').
+   * Defaults to 'NCLEX-RN'. Pass 'NCLEX-PN' on PN pages and 'NCLEX' on the hub.
+   */
+  readonly examLabel?: string;
 }
 
 /**
@@ -77,7 +82,10 @@ interface CourseNclexWhoForProps {
  * Distinct from HESI's clinical-study profile and TEAS's academic-
  * transcript treatments. Same data shape; bespoke rendering.
  */
-export function CourseNclexWhoFor({ whoFor }: CourseNclexWhoForProps) {
+export function CourseNclexWhoFor({
+  whoFor,
+  examLabel = 'NCLEX-RN',
+}: CourseNclexWhoForProps) {
   return (
     <section className="section relative isolate overflow-hidden">
       <div
@@ -120,7 +128,11 @@ export function CourseNclexWhoFor({ whoFor }: CourseNclexWhoForProps) {
         <ul className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
           {whoFor.personas.map((persona, index) => (
             <li key={persona.id}>
-              <CandidateDossier persona={persona} index={index} />
+              <CandidateDossier
+                persona={persona}
+                index={index}
+                examLabel={examLabel}
+              />
             </li>
           ))}
         </ul>
@@ -132,6 +144,7 @@ export function CourseNclexWhoFor({ whoFor }: CourseNclexWhoForProps) {
 interface CandidateDossierProps {
   readonly persona: CourseWhoForPersona;
   readonly index: number;
+  readonly examLabel: string;
 }
 
 /**
@@ -140,10 +153,16 @@ interface CandidateDossierProps {
  * tag; structured PRE-EXAM STATUS and SUGGESTED STUDY TRACK fields fill
  * the body; a barcode strip + candidate-ID legend close the card.
  */
-function CandidateDossier({ persona, index }: CandidateDossierProps) {
+function CandidateDossier({
+  persona,
+  index,
+  examLabel,
+}: CandidateDossierProps) {
   const Icon = ICONS[persona.icon];
   const status = CANDIDATE_STATUS[persona.icon];
   const candidateId = `CAND-${String(index + 1).padStart(3, '0')}`;
+  const trackLabel = examLabel.replace(/^NCLEX-?/, '') || 'NCLEX';
+  const barcodeLegend = `▌ ${candidateId} · ${trackLabel} · 26`;
   const barcodePattern =
     BARCODE_PATTERNS[index % BARCODE_PATTERNS.length] ?? BARCODE_PATTERNS[0] ?? [];
 
@@ -156,7 +175,7 @@ function CandidateDossier({ persona, index }: CandidateDossierProps) {
           {candidateId}
         </span>
         <span className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-          NCLEX-RN · 2026
+          {examLabel} · 2026
         </span>
       </div>
 
@@ -207,7 +226,7 @@ function CandidateDossier({ persona, index }: CandidateDossierProps) {
         <div className="mt-auto space-y-1.5 pt-3">
           <Barcode pattern={barcodePattern} />
           <p className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-            <span>▌ {candidateId} · RN · 26</span>
+            <span>{barcodeLegend}</span>
             <span>· Open file</span>
           </p>
         </div>

@@ -14,6 +14,11 @@ import type { CourseHowItWorksSection } from '@/modules/courses/types';
 
 interface CourseNclexHowItWorksProps {
   readonly section: CourseHowItWorksSection;
+  /**
+   * Exam-family label rendered in the section eyebrow. Defaults to
+   * 'NCLEX-RN'. Pass 'NCLEX-PN' on PN pages and 'NCLEX' on the hub.
+   */
+  readonly examLabel?: string;
 }
 
 interface CjmmOperation {
@@ -66,9 +71,11 @@ const STAGE_TITLES: readonly string[] = [
  */
 export function CourseNclexHowItWorks({
   section,
+  examLabel = 'NCLEX-RN',
 }: CourseNclexHowItWorksProps) {
   const steps = section.steps;
   if (steps.length === 0) return null;
+  const eyebrowText = section.eyebrow ?? `${examLabel} · CJMM pathway`;
 
   return (
     <section className="section section-tint relative isolate overflow-hidden">
@@ -85,7 +92,7 @@ export function CourseNclexHowItWorks({
         <header className="space-y-3 text-center">
           <span className="eyebrow inline-flex items-center gap-2">
             <Brain size={11} aria-hidden="true" className="text-accent" />
-            NCLEX-RN · CJMM pathway
+            {eyebrowText}
           </span>
           <h2 className="display-h2 mx-auto max-w-3xl">
             {section.headline}

@@ -5,10 +5,11 @@ import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseHeroPortrait } from '@/modules/courses/components/sections/course-hero-portrait';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
-import { CourseWhoFor } from '@/modules/courses/components/sections/course-who-for';
+import { CoursePageTint } from '@/modules/courses/components/page-tint';
+import { CourseNclexWhoFor } from '@/modules/courses/components/sections/course-nclex-who-for';
 import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-feature-grid';
-import { CourseWhyChoose } from '@/modules/courses/components/sections/course-why-choose';
-import { CourseHowItWorks } from '@/modules/courses/components/sections/course-how-it-works';
+import { CourseNclexWhyPrepare } from '@/modules/courses/components/sections/course-nclex-why-prepare';
+import { CourseNclexHowItWorks } from '@/modules/courses/components/sections/course-nclex-how-it-works';
 import { CourseSelfPacedAdvantage } from '@/modules/courses/components/sections/course-self-paced-advantage';
 import { CourseAuthorship } from '@/modules/courses/components/sections/course-authorship';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
@@ -39,7 +40,7 @@ export default async function NclexPnPage() {
   if (!course) notFound();
 
   return (
-    <>
+    <CoursePageTint color={course.color}>
       <CourseHero
         hero={course.hero}
         statsStrip={course.statsStrip}
@@ -61,71 +62,21 @@ export default async function NclexPnPage() {
           { name: 'Sara', city: 'Denver, CO', outcome: 'LPN license in hand — bridging to RN next', time: '32 min ago' },
         ]}
       />
-      <CourseWhyChoose
-        headline="Why prepare for"
-        headlineAccent="NCLEX-PN"
-        headlineSuffix="with us?"
-        subline="Built specifically for the PN test plan and the LPN/LVN scope. Not RN material trimmed down — and the price reflects that."
-        benefits={[
-          {
-            id: 'pn-why-scope',
-            icon: 'target',
-            outcome: 'PN-scope questions, not recycled RN',
-            explainer:
-              "1,800 questions written ground-up to the NCSBN PN test plan — Coordinated Care, Safety, Basic Care + Comfort. The scope you'll actually be tested on.",
-          },
-          {
-            id: 'pn-why-price',
-            icon: 'sparkles',
-            outcome: 'Lowest entry price on the market',
-            explainer:
-              "PN plans start at $29/30 days — less than half what most providers charge for a PN starter. Save your money for boards, not prep markup.",
-          },
-          {
-            id: 'pn-why-authors',
-            icon: 'shield',
-            outcome: 'Written by PN-experienced clinicians',
-            explainer:
-              '18 PN-experienced RN and LPN authors. Every question is reviewed for PN scope — what an LPN/LVN should do, what is delegated up, and why.',
-          },
-          {
-            id: 'pn-why-bridge',
-            icon: 'compass',
-            outcome: 'Bridge to RN at half price',
-            explainer:
-              "Plan an LPN-to-RN bridge later? Your account converts to NCLEX-RN prep at 50% off — no double-paying when you upgrade your license.",
-          },
-        ]}
-      />
-      <CourseHowItWorks
-        headline="Get started in"
-        headlineAccent="3 steps"
-        subline="From signup to your first PN-scope practice question in under 60 seconds — no gated onboarding, no scheduling calls."
-        steps={[
-          {
-            id: 'pn-step-1',
-            title: 'Take the free practice test',
-            description:
-              'Email + exam date. 50 PN-scope NGN questions. We score you against the actual NCLEX-PN test plan in minutes.',
-            meta: 'Takes 60 seconds · no credit card',
-          },
-          {
-            id: 'pn-step-2',
-            title: 'Get matched to a plan',
-            description:
-              'Your diagnostic score routes you to the PN plan most likely to get you a first-try pass. Plans start at $29.',
-            meta: 'Personalised match in seconds',
-          },
-          {
-            id: 'pn-step-3',
-            title: 'Drill PN-scope questions, daily',
-            description:
-              'Adaptive planner pulls from PN-test-plan categories. Spaced-repetition flashcards seal what you miss. Drill on phone between shifts.',
-            meta: 'Most PN students pass in 4–6 weeks',
-          },
-        ]}
-      />
-      {course.whoFor ? <CourseWhoFor whoFor={course.whoFor} /> : null}
+      {course.whyChoose ? (
+        <CourseNclexWhyPrepare
+          section={course.whyChoose}
+          examLabel="NCLEX-PN"
+        />
+      ) : null}
+      {course.howItWorks ? (
+        <CourseNclexHowItWorks
+          section={course.howItWorks}
+          examLabel="NCLEX-PN"
+        />
+      ) : null}
+      {course.whoFor ? (
+        <CourseNclexWhoFor whoFor={course.whoFor} examLabel="NCLEX-PN" />
+      ) : null}
       {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
       <CourseSelfPacedAdvantage />
       <CoursePricingTiers tiers={course.pricingTiers} />
@@ -246,6 +197,6 @@ export default async function NclexPnPage() {
           { name: 'NCLEX-PN', path: PATH },
         ]}
       />
-    </>
+    </CoursePageTint>
   );
 }

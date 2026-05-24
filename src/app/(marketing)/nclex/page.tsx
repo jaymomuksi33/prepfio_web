@@ -9,8 +9,12 @@ import { CourseRnVsPnExplainer } from '@/modules/courses/components/sections/cou
 import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-feature-grid';
 import { CourseNgnDemoGrid } from '@/modules/courses/components/sections/course-ngn-demo-grid';
 import { NGN_DEMO_CARDS } from '@/modules/courses/lib/ngn-demo-cards';
-import { CourseWhyChoose } from '@/modules/courses/components/sections/course-why-choose';
-import { CourseHowItWorks } from '@/modules/courses/components/sections/course-how-it-works';
+import { CourseNclexWhyPrepare } from '@/modules/courses/components/sections/course-nclex-why-prepare';
+import { CourseNclexHowItWorks } from '@/modules/courses/components/sections/course-nclex-how-it-works';
+import type {
+  CourseHowItWorksSection,
+  CourseWhyChooseSection,
+} from '@/modules/courses/types';
 import { CourseTestimonials } from '@/modules/courses/components/sections/course-testimonials';
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed';
@@ -26,6 +30,75 @@ export const metadata: Metadata = buildMetadata({
     'NCLEX prep course with 5,200+ NGN-aligned practice questions, full CAT review simulator, and US-licensed RN and PN authors. NCLEX-RN and NCLEX-PN tracks, plans from $29.',
   path: PATH,
 });
+
+const HUB_WHY_CHOOSE: CourseWhyChooseSection = {
+  eyebrow: 'Why Testavia',
+  headline: 'Why prepare for',
+  headlineAccent: 'NCLEX',
+  headlineSuffix: 'with us?',
+  subline:
+    "Four things shared across NCLEX-RN and NCLEX-PN that move the pass rate. The plan you pick changes the scope, not the platform.",
+  benefits: [
+    {
+      id: 'hub-why-ngn',
+      icon: 'target',
+      outcome: 'Every NGN item type, real items',
+      explainer:
+        'Bowtie, matrix, cloze, drag-drop, trend, highlight, and the full unfolding case-study cluster. Aligned to the April 2026 NCSBN test plan.',
+    },
+    {
+      id: 'hub-why-cat',
+      icon: 'brain',
+      outcome: 'CAT simulator that mirrors the real exam',
+      explainer:
+        "Same adaptive algorithm shape as Pearson VUE's CAT, identical interface, instant pass-probability readout. Unlimited attempts.",
+    },
+    {
+      id: 'hub-why-authors',
+      icon: 'shield',
+      outcome: 'Written by US-licensed nurses',
+      explainer:
+        'Every question is authored by a clinician with relevant scope experience. RN content by RNs and NPs. PN content by PN-experienced educators. Reviewed four times before publication.',
+    },
+    {
+      id: 'hub-why-bridge',
+      icon: 'compass',
+      outcome: 'LPN-to-RN bridge at half price',
+      explainer:
+        'Start PN now, bridge later — your account converts to NCLEX-RN prep at 50% off when your bridge program completes.',
+    },
+  ],
+};
+
+const HUB_HOW_IT_WORKS: CourseHowItWorksSection = {
+  headline: 'Get started in',
+  headlineAccent: '3 steps',
+  subline:
+    "Whichever NCLEX you're sitting, the path is the same — from signup to first practice question in under 60 seconds.",
+  steps: [
+    {
+      id: 'hub-step-1',
+      title: 'Take the free practice test',
+      description:
+        'Email + exam (RN or PN) + exam date. 50 real NGN-aligned questions. We score you in minutes.',
+      meta: 'Takes 60 seconds · no credit card',
+    },
+    {
+      id: 'hub-step-2',
+      title: 'Get matched to a plan',
+      description:
+        'Your diagnostic score routes you to the plan most likely to get you a first-try pass. Different scope per exam, same platform.',
+      meta: 'Personalised match in seconds',
+    },
+    {
+      id: 'hub-step-3',
+      title: 'Drill, review, and pass',
+      description:
+        'Adaptive planner, daily question drills, spaced-repetition flashcards. Sure PASS adds two 1-on-1 strategy sessions with a senior educator.',
+      meta: 'Median pass time: 6 weeks (RN) · 4–6 weeks (PN)',
+    },
+  ],
+};
 
 const HUB_FAQ: readonly CourseFaqItem[] = [
   {
@@ -320,72 +393,8 @@ export default async function NclexHubPage() {
         cards={NGN_DEMO_CARDS}
       />
 
-      <CourseWhyChoose
-        eyebrow="Why Testavia"
-        headline="Why prepare for"
-        headlineAccent="NCLEX"
-        headlineSuffix="with us?"
-        subline="Four things shared across NCLEX-RN and NCLEX-PN that move the pass rate. The plan you pick changes the scope, not the platform."
-        benefits={[
-          {
-            id: 'hub-why-ngn',
-            icon: 'target',
-            outcome: 'Every NGN item type, real items',
-            explainer:
-              "Bowtie, matrix, cloze, drag-drop, trend, highlight, and the full unfolding case-study cluster. Aligned to the April 2026 NCSBN test plan.",
-          },
-          {
-            id: 'hub-why-cat',
-            icon: 'brain',
-            outcome: 'CAT simulator that mirrors the real exam',
-            explainer:
-              "Same adaptive algorithm shape as Pearson VUE's CAT, identical interface, instant pass-probability readout. Unlimited attempts.",
-          },
-          {
-            id: 'hub-why-authors',
-            icon: 'shield',
-            outcome: 'Written by US-licensed nurses',
-            explainer:
-              "Every question is authored by a clinician with relevant scope experience. RN content by RNs and NPs. PN content by PN-experienced educators. Reviewed four times before publication.",
-          },
-          {
-            id: 'hub-why-bridge',
-            icon: 'compass',
-            outcome: 'LPN-to-RN bridge at half price',
-            explainer:
-              "Start PN now, bridge later — your account converts to NCLEX-RN prep at 50% off when your bridge program completes.",
-          },
-        ]}
-      />
-
-      <CourseHowItWorks
-        headline="Get started in"
-        headlineAccent="3 steps"
-        subline="Whichever NCLEX you're sitting, the path is the same — from signup to first practice question in under 60 seconds."
-        steps={[
-          {
-            id: 'hub-step-1',
-            title: 'Take the free practice test',
-            description:
-              'Email + exam (RN or PN) + exam date. 50 real NGN-aligned questions. We score you in minutes.',
-            meta: 'Takes 60 seconds · no credit card',
-          },
-          {
-            id: 'hub-step-2',
-            title: 'Get matched to a plan',
-            description:
-              'Your diagnostic score routes you to the plan most likely to get you a first-try pass. Different scope per exam, same platform.',
-            meta: 'Personalised match in seconds',
-          },
-          {
-            id: 'hub-step-3',
-            title: 'Drill, review, and pass',
-            description:
-              'Adaptive planner, daily question drills, spaced-repetition flashcards. Sure PASS adds two 1-on-1 strategy sessions with a senior educator.',
-            meta: 'Median pass time: 6 weeks (RN) · 4–6 weeks (PN)',
-          },
-        ]}
-      />
+      <CourseNclexWhyPrepare section={HUB_WHY_CHOOSE} examLabel="NCLEX" />
+      <CourseNclexHowItWorks section={HUB_HOW_IT_WORKS} examLabel="NCLEX" />
 
       <CourseTestimonials
         eyebrow="Reviews · 4.9 ★ across 4,300+ ratings"
