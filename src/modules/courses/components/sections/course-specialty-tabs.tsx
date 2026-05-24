@@ -54,7 +54,7 @@ export function CourseSpecialtyTabs({ tabs }: CourseSpecialtyTabsProps) {
         <div
           role="tabpanel"
           aria-labelledby={`specialty-${active.id}`}
-          className="rounded-3xl border border-border bg-card p-7 shadow-sm md:p-10"
+          className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-7 md:p-10"
         >
           <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
             <div className="space-y-5">
@@ -64,7 +64,7 @@ export function CourseSpecialtyTabs({ tabs }: CourseSpecialtyTabsProps) {
               </h3>
               <p className="text-base text-ink-soft">{active.description}</p>
 
-              <ul className="grid grid-cols-3 gap-3 pt-2">
+              <ul className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
                 {active.stats.map((s) => (
                   <li
                     key={s.label}

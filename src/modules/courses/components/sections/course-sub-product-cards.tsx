@@ -45,7 +45,7 @@ export function CourseSubProductCards({
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto flex items-center justify-between border-t border-border/60 pt-5">
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-border/60 pt-5">
                 <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
                   From <span className="font-display text-xl text-foreground">${c.priceFrom}</span>
                 </span>
