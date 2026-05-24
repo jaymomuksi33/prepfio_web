@@ -136,7 +136,7 @@ function StampedCard({
   const stampNumber = String(index + 1).padStart(2, '0');
 
   return (
-    <article className="group relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-sm transition-transform hover:-translate-y-0.5 md:p-8">
+    <article className="group relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-sm transition-transform hover:-translate-y-0.5 sm:p-7 md:p-8">
       {/* Form-paper dotted-grid background. */}
       <div
         aria-hidden="true"
@@ -149,7 +149,7 @@ function StampedCard({
       />
 
       {/* Top-left file-number tag. */}
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-tint/50 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-foreground">
           <Icon size={11} strokeWidth={2.4} aria-hidden="true" className="text-accent" />
           File · {fileNumber}
@@ -172,7 +172,7 @@ function StampedCard({
       </div>
 
       {/* Bottom mono classification tag. */}
-      <div className="mt-auto flex items-end justify-between gap-3 border-t border-dashed border-border/70 pt-4">
+      <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-1 border-t border-dashed border-border/70 pt-4">
         <span className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
           {fileTag}
         </span>

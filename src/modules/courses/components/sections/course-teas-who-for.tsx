@@ -140,7 +140,7 @@ function TranscriptCard({ persona, index }: TranscriptCardProps) {
       />
 
       {/* Institutional header bar. */}
-      <div className="flex items-center justify-between gap-3 border-b border-accent/30 bg-accent-soft/30 px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-accent/30 bg-accent-soft/30 px-4 py-3 sm:px-5">
         <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
           {applicationNumber}
         </span>
@@ -150,7 +150,7 @@ function TranscriptCard({ persona, index }: TranscriptCardProps) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-5 p-6">
+      <div className="flex flex-1 flex-col gap-5 p-5 sm:p-6">
         {/* Applicant identity block. */}
         <header className="flex items-start gap-3">
           <span
@@ -194,7 +194,7 @@ function TranscriptCard({ persona, index }: TranscriptCardProps) {
         </TranscriptField>
 
         {/* Footer signature line. */}
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-dashed border-border/70 pt-4">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-dashed border-border/70 pt-4">
           <span className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
             Signed · admissions
           </span>

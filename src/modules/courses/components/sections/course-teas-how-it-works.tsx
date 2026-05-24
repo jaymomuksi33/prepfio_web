@@ -138,7 +138,7 @@ function StageStop({
   return (
     <>
       <li
-        className="relative animate-in-up rounded-3xl border border-accent/30 bg-card p-6 pt-9 shadow-sm md:p-7 md:pt-10"
+        className="relative animate-in-up rounded-3xl border border-accent/30 bg-card p-5 pt-9 shadow-sm sm:p-6 sm:pt-9 md:p-7 md:pt-10"
         style={{ animationDelay }}
       >
         {/* Half-overlapping station marker — sits over the top border. */}

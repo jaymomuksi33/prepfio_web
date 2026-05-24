@@ -129,7 +129,7 @@ function ClinicalProfileCard({ persona, index }: ClinicalProfileCardProps) {
   return (
     <article className="group relative flex h-full animate-in-up flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-colors hover:border-accent/50">
       {/* Institutional header bar — file number + study ID. */}
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-bg-tint/40 px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-border bg-bg-tint/40 px-4 py-3 sm:px-5">
         <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-foreground">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
           Study profile
@@ -139,7 +139,7 @@ function ClinicalProfileCard({ persona, index }: ClinicalProfileCardProps) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-5 p-6">
+      <div className="flex flex-1 flex-col gap-5 p-5 sm:p-6">
         {/* Patient identifier — icon + name + chart classification tag. */}
         <header className="flex items-start gap-3">
           <span

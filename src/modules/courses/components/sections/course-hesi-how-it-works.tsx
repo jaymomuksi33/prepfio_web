@@ -147,10 +147,10 @@ function FunnelStage({
   return (
     <>
       <li
-        className="animate-in-up flex h-full flex-col gap-5 rounded-3xl border border-border bg-card p-6 shadow-sm md:p-7"
+        className="animate-in-up flex h-full flex-col gap-5 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6 md:p-7"
         style={{ animationDelay }}
       >
-        <header className="flex items-baseline justify-between gap-3">
+        <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <span className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-accent">
             Stage {stepLabel}
           </span>

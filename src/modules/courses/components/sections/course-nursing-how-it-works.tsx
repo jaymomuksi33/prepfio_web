@@ -191,7 +191,7 @@ function RotationCard({
         style={{ animationDelay }}
       >
         {/* Wristband top stripe — rotation code + step number. */}
-        <header className="flex items-center justify-between gap-3 border-b border-accent/30 bg-accent text-background px-5 py-2.5">
+        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-accent/30 bg-accent text-background px-4 py-2.5 sm:px-5">
           <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em]">
             <span
               aria-hidden="true"
@@ -204,7 +204,7 @@ function RotationCard({
           </span>
         </header>
 
-        <div className="flex flex-col gap-4 p-6 md:p-7">
+        <div className="flex flex-col gap-4 p-5 sm:p-6 md:p-7">
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-accent">
             {rotationName}
           </p>

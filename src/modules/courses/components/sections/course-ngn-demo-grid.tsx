@@ -170,7 +170,7 @@ export function CourseNgnDemoGrid({
             aria-labelledby={`${activeCard.id}-tab`}
             className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm"
           >
-            <header className="flex items-center justify-between border-b border-border/60 bg-bg-tint/50 px-5 py-3">
+            <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border/60 bg-bg-tint/50 px-4 py-3 sm:px-5">
               <span className="font-mono text-[0.75rem] uppercase tracking-widest text-foreground">
                 {activeCard.itemTypeLabel}
               </span>

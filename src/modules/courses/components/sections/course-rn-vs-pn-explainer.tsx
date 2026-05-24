@@ -15,8 +15,8 @@ export function CourseRnVsPnExplainer({
           <h2 className="display-h2 mx-auto max-w-3xl">{diff.headline}</h2>
         </header>
 
-        <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-          <table className="w-full text-sm">
+        <div className="overflow-x-auto rounded-3xl border border-border bg-card shadow-sm scroll-fade-x md:[mask-image:none]">
+          <table className="w-full min-w-[560px] text-sm">
             <thead className="bg-bg-deep">
               <tr>
                 <th

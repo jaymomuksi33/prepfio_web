@@ -172,7 +172,7 @@ function PathwayNode({
 
   return (
     <li
-      className="relative grid animate-in-up grid-cols-[auto_1fr] gap-5 pb-12 last:pb-0 sm:gap-7"
+      className="relative grid animate-in-up grid-cols-[auto_1fr] gap-4 pb-10 last:pb-0 sm:gap-7 sm:pb-12"
       style={{ animationDelay }}
     >
       {/* Left rail — numbered node + connecting line to the next node. */}
@@ -199,7 +199,7 @@ function PathwayNode({
       </div>
 
       {/* Right column — content card. */}
-      <article className="rounded-3xl border border-border bg-card p-6 shadow-sm md:p-7">
+      <article className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6 md:p-7">
         {/* Stage code strip. */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">

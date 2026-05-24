@@ -109,7 +109,7 @@ function EvaluationReport({ testimonial: t, index }: EvaluationReportProps) {
       />
 
       {/* Institutional eval-code header. */}
-      <header className="flex items-center justify-between gap-3 border-b border-accent/25 bg-accent-soft/30 px-5 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-accent/25 bg-accent-soft/30 px-4 py-3 sm:px-5">
         <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
           Rotation eval
@@ -119,7 +119,7 @@ function EvaluationReport({ testimonial: t, index }: EvaluationReportProps) {
         </span>
       </header>
 
-      <div className="flex flex-1 flex-col gap-4 p-6">
+      <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         {/* Student identity strip — avatar + name. */}
         <header className="flex items-center gap-3">
           <Avatar className="h-11 w-11 shrink-0 border border-accent/30 bg-accent-soft text-accent">

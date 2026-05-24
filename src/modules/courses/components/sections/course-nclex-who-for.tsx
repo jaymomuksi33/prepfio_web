@@ -169,7 +169,7 @@ function CandidateDossier({
   return (
     <article className="group relative flex h-full animate-in-up flex-col overflow-hidden rounded-3xl border border-accent/30 bg-card shadow-sm transition-colors hover:border-accent/60">
       {/* Dark institutional top bar. */}
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-bg-deep px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-border bg-bg-deep px-4 py-3 sm:px-5">
         <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
           {candidateId}
@@ -179,7 +179,7 @@ function CandidateDossier({
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-5 p-6">
+      <div className="flex flex-1 flex-col gap-5 p-5 sm:p-6">
         {/* Candidate identity strip. */}
         <header className="flex items-start gap-3">
           <span
@@ -225,7 +225,7 @@ function CandidateDossier({
         {/* Barcode footer — visual signature unique per card. */}
         <div className="mt-auto space-y-1.5 pt-3">
           <Barcode pattern={barcodePattern} />
-          <p className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+          <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
             <span>{barcodeLegend}</span>
             <span>· Open file</span>
           </p>

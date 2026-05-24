@@ -185,7 +185,7 @@ function CarePlanCard({
       />
 
       {/* Institutional header bar. */}
-      <header className="flex items-center justify-between gap-3 border-b border-border bg-bg-tint/40 px-5 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-border bg-bg-tint/40 px-4 py-3 sm:px-5">
         <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
           <Icon size={11} strokeWidth={2.4} aria-hidden="true" />
           Care plan · {planNumber}
@@ -198,7 +198,7 @@ function CarePlanCard({
         </span>
       </header>
 
-      <div className="flex flex-1 flex-col gap-5 p-6">
+      <div className="flex flex-1 flex-col gap-5 p-5 sm:p-6">
         {/* ASSESSMENT field — derived from icon family. */}
         <CarePlanField label="Assessment">
           <p className="text-sm leading-relaxed text-ink-soft">{assessment}</p>

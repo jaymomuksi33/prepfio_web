@@ -148,9 +148,9 @@ function ElementTile({
 
   if (inverted) {
     return (
-      <article className="group relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border-2 border-accent bg-accent text-background shadow-lg transition-transform hover:-translate-y-0.5 md:p-7 p-6">
+      <article className="group relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border-2 border-accent bg-accent text-background shadow-lg transition-transform hover:-translate-y-0.5 p-5 sm:p-6 md:p-7">
         {/* Inverted variant uses background-on-accent for chromatic weight. */}
-        <header className="flex items-start justify-between gap-3">
+        <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
           <span className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-background/90">
             {atomicNumber}
             <span className="opacity-60"> / {groupCount}</span>
@@ -184,7 +184,7 @@ function ElementTile({
   }
 
   return (
-    <article className="group relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border-2 border-accent/30 bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/60 md:p-7 p-6">
+    <article className="group relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border-2 border-accent/30 bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/60 p-5 sm:p-6 md:p-7">
       {/* Faint glow plate behind the symbol — gives the icon "energy" without
           competing with the outcome text. */}
       <div
@@ -196,7 +196,7 @@ function ElementTile({
         }}
       />
 
-      <header className="flex items-start justify-between gap-3">
+      <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
         <span className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-muted-foreground">
           {atomicNumber}
           <span className="opacity-60"> / {groupCount}</span>

@@ -110,7 +110,7 @@ export function CourseNursingHeroChart() {
         />
 
         {/* Chart title strip. */}
-        <header className="mb-3 flex items-center justify-between gap-3">
+        <header className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
             <GraduationCap
               size={12}

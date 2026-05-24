@@ -179,7 +179,7 @@ function ReadinessPanel({
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-accent/30 bg-card shadow-sm transition-colors hover:border-accent/60">
       {/* Top instrument bar — channel code + LED indicator dots. */}
-      <header className="flex items-center justify-between gap-3 border-b border-border bg-bg-deep px-4 py-2.5">
+      <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border bg-bg-deep px-4 py-2.5">
         <span className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
           {channelCode}
         </span>
@@ -191,7 +191,7 @@ function ReadinessPanel({
       </header>
 
       {/* Panel body — dial on the left, content on the right. */}
-      <div className="grid flex-1 gap-5 p-6 md:grid-cols-[auto_1fr] md:items-start md:gap-6 md:p-7">
+      <div className="grid flex-1 gap-5 p-5 sm:p-6 md:grid-cols-[auto_1fr] md:items-start md:gap-6 md:p-7">
         <ProbabilityDial probability={passProbability} Icon={Icon} />
 
         <div className="space-y-3">
@@ -205,7 +205,7 @@ function ReadinessPanel({
       </div>
 
       {/* Bottom status strip. */}
-      <footer className="flex items-center justify-between gap-3 border-t border-border bg-bg-deep px-4 py-2.5">
+      <footer className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border bg-bg-deep px-4 py-2.5">
         <span className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
           ▸ {channelLabel}
         </span>

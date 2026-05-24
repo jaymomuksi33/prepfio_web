@@ -179,7 +179,7 @@ function ReferenceCard({
   const totalCount = String(total).padStart(2, '0');
 
   return (
-    <article className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-accent/50">
+    <article className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-accent/50 sm:p-6">
       {/* Top corner cut — visual flair that says "tear here" like a
           real pocket reference card. */}
       <div
@@ -192,7 +192,7 @@ function ReferenceCard({
       />
 
       {/* Top strip — reference number + category code. */}
-      <header className="flex items-center justify-between gap-3 border-b border-dashed border-border/70 pb-3">
+      <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-dashed border-border/70 pb-3">
         <span className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
           Ref · {refNumber}
           <span className="opacity-50"> / {totalCount}</span>
@@ -228,7 +228,7 @@ function ReferenceCard({
       </div>
 
       {/* Source-signature footer. */}
-      <footer className="mt-auto flex items-center justify-between gap-2 border-t border-dashed border-border/70 pt-3">
+      <footer className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-dashed border-border/70 pt-3">
         <span className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
           Source · Testavia Clinical
         </span>

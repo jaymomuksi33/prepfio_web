@@ -178,7 +178,7 @@ function AssignmentSheet({ persona, index }: AssignmentSheetProps) {
   return (
     <article className="group relative flex h-full animate-in-up flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-colors hover:border-accent/50">
       {/* Hospital-style institutional header bar. */}
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-bg-tint/50 px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-border bg-bg-tint/50 px-4 py-3 sm:px-5">
         <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-foreground">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
           Student assignment · {String(index + 1).padStart(2, '0')}
@@ -188,7 +188,7 @@ function AssignmentSheet({ persona, index }: AssignmentSheetProps) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-5 p-6">
+      <div className="flex flex-1 flex-col gap-5 p-5 sm:p-6">
         {/* Identity + unit-code block. */}
         <header className="flex items-start gap-3">
           <span
@@ -247,9 +247,9 @@ function AssignmentSheet({ persona, index }: AssignmentSheetProps) {
               />
             ))}
           </div>
-          <p className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+          <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
             <span>▾ {assignmentId}</span>
-            <span>{shift.acuity}</span>
+            <span className="text-right">{shift.acuity}</span>
           </p>
         </div>
       </div>
