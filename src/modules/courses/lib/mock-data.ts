@@ -1701,6 +1701,254 @@ const NURSING_SCHOOL: Course = {
       bundleSavings: 36,
     },
   ],
+  whoFor: {
+    eyebrow: 'Who is this for?',
+    headline: 'Where are you right now',
+    headlineAccent: 'in nursing school?',
+    subline:
+      "Three common student profiles. Your plan depends less on what year you're in and more on the gap between what your professor expects and what you walked in knowing.",
+    personas: [
+      {
+        id: 'ns-persona-first-year',
+        icon: 'graduate',
+        headline: 'First-year, first semester',
+        description:
+          "Just started nursing school proper. Pharm and Med-Surg I are looming. You want to walk into lectures already knowing the concepts so class becomes review, not your first exposure.",
+        recommendedTierId: 'ns-full-program',
+        recommendedLabel: 'Best fit: Full Program',
+      },
+      {
+        id: 'ns-persona-struggling',
+        icon: 'repeat',
+        headline: 'Failing or repeating a class',
+        description:
+          "Got a D or below in Med-Surg, Pharm, or another core. Program lets you retake once — you can't afford to fail twice. You need targeted help on the one class that broke you.",
+        recommendedTierId: 'ns-single-subject',
+        recommendedLabel: 'Best fit: Single Subject',
+      },
+      {
+        id: 'ns-persona-absn',
+        icon: 'clock',
+        headline: 'ABSN, accelerated track',
+        description:
+          "Twelve months to complete what others do in two years. Sleep is optional, GPA isn't. You need pre-lecture video the day before class plus practice questions the day after — every weekday.",
+        recommendedTierId: 'ns-term-pass',
+        recommendedLabel: 'Best fit: Term Pass',
+      },
+    ],
+  },
+  featureGrid: {
+    eyebrow: 'Everything in the platform',
+    headline: 'Every nursing-school class.',
+    headlineAccent: 'One subscription.',
+    subline:
+      "5,100+ questions, 190+ hours of video, clinical scenarios, dosage-calc drills, HESI Exit prep, and a term planner — across every nursing-school subject your professor will assign.",
+    features: [
+      {
+        id: 'ns-feat-qbank',
+        icon: 'qbank',
+        headline: '5,100+ subject questions',
+        description:
+          "Adaptive practice across all 16 subjects — Pharm, Med-Surg I/II, Mental Health, OB, Peds, Geriatrics, plus the prerequisite and transition modules. Drill by class, by topic, or by your weakest concept.",
+      },
+      {
+        id: 'ns-feat-video',
+        icon: 'video',
+        headline: '190+ hours of class video',
+        description:
+          "Concise lecture-replacement videos taught by current nursing-school faculty. Pre-watch before class, re-watch before exams. Mobile + web sync.",
+      },
+      {
+        id: 'ns-feat-cases',
+        icon: 'simulator',
+        headline: '200+ clinical case studies',
+        description:
+          "Unfolding case studies that walk you through clinical-judgment scenarios the way your professor expects — the same Clinical Judgment Model the NCLEX uses.",
+      },
+      {
+        id: 'ns-feat-planner',
+        icon: 'study-plan',
+        headline: 'Term study planner',
+        description:
+          "Day-by-day schedule for your whole semester. Pre-watch on Sunday, lecture on Monday, practice on Tuesday, review on Friday. Customized to your program's syllabus.",
+      },
+      {
+        id: 'ns-feat-exit',
+        icon: 'exit-exam',
+        headline: 'HESI Exit Exam prep',
+        description:
+          "600+ HESI Exit-style questions plus a dedicated Exit Mock — included in Term Pass and Full Program. Pass your exit on first try, lock in your graduation.",
+      },
+      {
+        id: 'ns-feat-bridge',
+        icon: 'predictor',
+        headline: 'Auto-bridge to NCLEX-RN',
+        description:
+          "Full Program plan auto-upgrades into NCLEX-RN prep on your graduation date — at no extra cost. Term Pass students upgrade for $79.",
+      },
+    ],
+  },
+  whyChoose: {
+    headline: 'Why prep with us through',
+    headlineAccent: 'nursing school?',
+    subline:
+      "Four reasons our +0.6-GPA-per-term students said mattered most — outcomes, not features.",
+    benefits: [
+      {
+        id: 'ns-why-coverage',
+        icon: 'target',
+        outcome: "Every class your professor assigns, covered",
+        explainer:
+          "All 16 nursing-school subjects — Pharm, Med-Surg I/II, Mental Health, OB, Peds, Geriatrics, plus the prerequisite and transition modules. No class your professor will assign that we don't cover.",
+      },
+      {
+        id: 'ns-why-time',
+        icon: 'clock',
+        outcome: 'Lift a weak class in 6 weeks, not next semester',
+        explainer:
+          "Targeted study schedule pulls you toward the topics you're losing points on. Most students lift a full letter grade in 6 focused weeks — fast enough to save your current term, not just next.",
+      },
+      {
+        id: 'ns-why-faculty',
+        icon: 'shield',
+        outcome: 'Faculty-authored, not student-volunteer',
+        explainer:
+          "Every video is recorded by a current nursing-school faculty member with active clinical practice. DNP, MSN, PhD authors. Reviewed every 12 months for evidence-based practice updates.",
+      },
+      {
+        id: 'ns-why-exit',
+        icon: 'brain',
+        outcome: 'Pass your HESI Exit + every comp exam',
+        explainer:
+          "600+ HESI Exit-style questions plus a dedicated Exit Mock are built into the Term Pass. 94% of completers pass their HESI Exit first try — and the Full Program auto-bridges you into NCLEX.",
+      },
+    ],
+  },
+  howItWorks: {
+    headline: 'Three rotations from',
+    headlineAccent: 'lecture to mastery.',
+    subline:
+      "Nursing school is a rotation system. We mirror it — diagnose your weak topics, schedule your term, drill daily through your clinical year.",
+    steps: [
+      {
+        id: 'ns-step-1',
+        title: 'Take the term-readiness diagnostic',
+        description:
+          "Tell us what you're taking this term (Pharm, Med-Surg I, etc.). 60 blueprint-weighted questions identify your weakest 2–3 classes by topic. We score you against your school's typical cutoff in minutes.",
+        meta: 'Takes 12 minutes · no credit card',
+      },
+      {
+        id: 'ns-step-2',
+        title: 'Get a week-by-week term planner',
+        description:
+          "Diagnostic results route you to a day-by-day schedule for the term. Pre-watch on Sunday, lecture on Monday, practice on Tuesday, review on Friday — already aligned to your program's syllabus.",
+        meta: 'Personalised plan in seconds',
+      },
+      {
+        id: 'ns-step-3',
+        title: 'Pre-watch, drill, repeat',
+        description:
+          "Watch the 8–12-minute concept video the day before lecture; drill 20–30 questions the day after; spaced-repetition flashcards seal the rest. Median lift: +0.6 GPA per term, +1.0 letter grade in Pharm.",
+        meta: 'Median: +0.6 GPA per term',
+      },
+    ],
+  },
+  authorship: {
+    eyebrow: 'Faculty + content review',
+    headline: 'Who writes our',
+    headlineAccent: 'nursing-school content?',
+    subline:
+      "Not a content farm. Not an AI generator. Not a single overworked PhD. Every video and rationale is recorded by a current nursing-school faculty member with active clinical practice.",
+    stats: [
+      { value: '12', label: 'DNP / MSN / PhD faculty authors' },
+      { value: '4-step', label: 'review on every question' },
+      { value: 'Every 12 mo', label: 'evidence-based-practice refresh' },
+      { value: '380+', label: 'partner nursing programs' },
+    ],
+  },
+  testimonialsBlock: {
+    eyebrow: 'Reviews · 4.9 ★ across 4,800+ ratings',
+    headline: 'What our',
+    headlineAccent: 'nursing students',
+    headlineSuffix: 'say',
+    subline:
+      "Real Testavia nursing students. Real GPA lifts. Real classes saved.",
+    testimonials: [
+      {
+        id: 'ns-tst-1',
+        name: 'Reagan A.',
+        role: 'Junior, ABSN — Chicago, IL',
+        outcome: 'Pharm: C+ → A in 14 weeks',
+        rating: 5,
+        quote:
+          "Pharm clicked when I started using Testavia videos before lecture. Came in already knowing the drug classes — class became the review, not the cram.",
+      },
+      {
+        id: 'ns-tst-2',
+        name: 'Devon B.',
+        role: 'Sophomore, BSN — Denver, CO',
+        outcome: 'Med-Surg I: D → B+ in 16 weeks',
+        rating: 5,
+        quote:
+          "Was about to drop out of the program after Med-Surg I. Term Pass kept me in — the day-by-day planner gave me a structure my brain needed.",
+      },
+      {
+        id: 'ns-tst-3',
+        name: 'Lila R.',
+        role: 'Junior, BSN — Atlanta, GA',
+        outcome: 'OB: failed → A- in 12 weeks',
+        rating: 5,
+        quote:
+          "I failed Maternal first time. Repeated it with Sam Liu's videos. A-. Best instructor I've had — she teaches with full clinical scenarios, not slides.",
+      },
+      {
+        id: 'ns-tst-4',
+        name: 'Marcus T.',
+        role: 'Senior, BSN — Houston, TX',
+        outcome: '3.2 → 3.8 GPA by senior year',
+        rating: 5,
+        quote:
+          "Started Full Program in junior year. GPA jumped from 3.2 to 3.8 by the end of senior year, and the auto-bridge into NCLEX prep at graduation was the single best thing.",
+      },
+      {
+        id: 'ns-tst-5',
+        name: 'Aisha N.',
+        role: 'ABSN — Boston, MA',
+        outcome: 'ABSN completed with 3.7 GPA',
+        rating: 5,
+        quote:
+          "ABSN is brutal. 12 months. Worked 30 hours a week through it. The term planner was my entire study system — couldn't have finished without it.",
+      },
+      {
+        id: 'ns-tst-6',
+        name: 'Jordan K.',
+        role: 'LPN bridging to BSN — Phoenix, AZ',
+        outcome: 'Bridge program — 3.9 GPA',
+        rating: 5,
+        quote:
+          "LPN for 8 years, bridged to BSN. The bridge mode skipped what I already knew and focused on the gaps. Finished with 3.9 and the highest-rated clinicals in my cohort.",
+      },
+    ],
+  },
+  retakeCost: {
+    eyebrow: 'Cost of failing',
+    headline: "What does failing a nursing class actually cost?",
+    lead:
+      "About $4,200 and one semester delayed. Failing a core class isn't just the retake fee — it pushes graduation, costs you a semester of forfeit RN wages, and in some programs triggers dismissal review.",
+    items: [
+      { id: 'ns-cost-tuition', amount: '$1,800', label: '— typical course retake tuition at a US BSN program' },
+      { id: 'ns-cost-semester', amount: '1 semester', label: '— delayed graduation; some programs only let you retake the next year' },
+      { id: 'ns-cost-wages', amount: '~$5,400/mo', label: '— forfeit RN wages while graduation is pushed' },
+      { id: 'ns-cost-dismissal', amount: 'Program dismissal risk', label: '— some BSN programs cap retakes at 1 per cycle' },
+      { id: 'ns-cost-win', amount: 'Pass the class first try', label: 'and skip every line above', tone: 'success' },
+    ],
+  },
+  passFeedEvents: [
+    { name: 'Reagan', city: 'Chicago, IL', outcome: 'Pharm C+ → A in 14 weeks', time: '3 min ago' },
+    { name: 'Devon', city: 'Denver, CO', outcome: 'Med-Surg I D → B+ in 16 weeks', time: '11 min ago' },
+    { name: 'Lila', city: 'Atlanta, GA', outcome: 'OB failed → A- in 12 weeks', time: '18 min ago' },
+    { name: 'Marcus', city: 'Houston, TX', outcome: 'GPA 3.2 → 3.8 by senior year', time: '29 min ago' },
+  ],
 };
 
 const NCLEX_RN: Course = {
