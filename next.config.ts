@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Dev build dir: next dev uses .next-dev via NEXT_DIST_DIR so it does not
+  // clobber the .next that pm2 (next start) serves. See /var/www/README.md.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   serverExternalPackages: [],
 
   compiler: {
