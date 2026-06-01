@@ -16,8 +16,8 @@ export const GET_ALL_EXAMS_QUERY = /* GraphQL */ `
           code
           title
           meta
-          mockup
-          color
+          mockup { value }
+          color { value }
           features
         }
       }

@@ -20,6 +20,9 @@ const ServerEnvSchema = z.object({
   REVALIDATE_SECRET: z.string().min(1),
   STATAMIC_WEBHOOK_SECRET: z.string().min(1),
 
+  // Signup destination — the app subdomain that signup CTAs link out to.
+  NEXT_PUBLIC_SIGNUP_URL: z.url().optional().or(z.literal('')),
+
   // Optional analytics
   NEXT_PUBLIC_GA_MEASUREMENT_ID: z.string().optional(),
 
@@ -55,6 +58,16 @@ export const SITE_URL = trimSlash(
   typeof window === 'undefined'
     ? ENV.NEXT_PUBLIC_SITE_URL
     : process.env.NEXT_PUBLIC_SITE_URL ?? '',
+);
+
+/**
+ * Where signup CTAs send users — the app subdomain (no trailing slash).
+ * Safe on server + client; override with NEXT_PUBLIC_SIGNUP_URL.
+ */
+export const SIGNUP_URL = trimSlash(
+  (typeof window === 'undefined'
+    ? ENV.NEXT_PUBLIC_SIGNUP_URL
+    : process.env.NEXT_PUBLIC_SIGNUP_URL) || 'https://app.testavia.com',
 );
 
 /** Google Analytics measurement ID (empty string when unset). */

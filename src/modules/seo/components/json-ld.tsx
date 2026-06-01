@@ -7,7 +7,6 @@ function JsonLdScript({ schema }: { schema: object }) {
   return (
     <script
       type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
   );

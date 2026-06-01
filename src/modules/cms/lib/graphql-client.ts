@@ -70,7 +70,8 @@ export async function executeGraphQLQuery<TResult, TVariables = Record<string, u
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-API-Key': STATAMIC_API_TOKEN,
+          // Statamic 6 native GraphQL auth — STATAMIC_API_TOKEN holds the token value.
+          Authorization: `Bearer ${STATAMIC_API_TOKEN}`,
         },
         body: JSON.stringify({ query: queryString, variables: variables ?? {} }),
         cache: 'no-store',

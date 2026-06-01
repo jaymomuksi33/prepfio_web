@@ -1,41 +1,22 @@
 import { ArrowRight } from 'lucide-react';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
-
-const STEPS = [
-  {
-    n: '01',
-    title: 'Tell us your exam & date',
-    body: 'We build a study plan around the time you actually have — not a generic curriculum.',
-  },
-  {
-    n: '02',
-    title: 'Practice the real thing',
-    body: 'Adaptive practice mirrors how your exam actually scores — NCLEX CAT, TEAS scaled scoring, NP board adaptive. No fluff, no outdated content.',
-  },
-  {
-    n: '03',
-    title: 'Walk in confident',
-    body: "Our pass prediction tells you when you're ready — so you don't guess on the biggest test of your life.",
-  },
-] as const;
+import { fetchStepsSection } from '@/modules/sections/lib/api-client';
 
 /**
- * StepsSection — three-step flowchart, no card frames.
- *
- * Replaces the prior 3-col card grid. Each step is a vertical column with
- * a large numbered medallion at the top; a dashed SVG path connects the
- * medallions across the desktop layout, and a thin vertical line connects
- * them when the column stacks on mobile. The visual reads as a SEQUENCE,
- * not three independent things.
+ * StepsSection — three-step flowchart, no card frames. Copy sourced from the
+ * `sections/steps` CMS singleton; the connector SVG + medallion layout stay
+ * in code.
  */
-export function StepsSection() {
+export async function StepsSection() {
+  const content = await fetchStepsSection();
+
   return (
     <section className="section section-deep">
       <div className="container space-y-12">
         <header className="space-y-3 text-center">
-          <span className="eyebrow">How it works</span>
+          <span className="eyebrow">{content.eyebrow}</span>
           <h2 className="display-h2 mx-auto max-w-2xl">
-            Three steps to <span className="display-accent">exam-ready.</span>
+            {content.headline} <span className="display-accent">{content.headlineAccent}</span>
           </h2>
         </header>
 
@@ -58,10 +39,10 @@ export function StepsSection() {
           </svg>
 
           <ol className="relative grid gap-12 md:grid-cols-3 md:gap-10">
-            {STEPS.map((s, i) => (
+            {content.steps.map((s, i) => (
               <li key={s.n} className="relative flex flex-col items-center text-center">
                 {/* mobile vertical connector — visible only between items on small screens */}
-                {i < STEPS.length - 1 ? (
+                {i < content.steps.length - 1 ? (
                   <span
                     aria-hidden
                     className="absolute left-1/2 top-[5.5rem] h-12 w-px -translate-x-1/2 bg-accent/30 md:hidden"
@@ -100,11 +81,11 @@ export function StepsSection() {
 
         <div className="flex flex-col items-center gap-2 pt-4">
           <SignupTrigger size="lg" variant="primary">
-            Get started free
+            {content.ctaLabel}
             <ArrowRight size={18} />
           </SignupTrigger>
           <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
-            Free · No credit card · 60 seconds
+            {content.ctaNote}
           </p>
         </div>
       </div>

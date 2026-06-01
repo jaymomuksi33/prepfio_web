@@ -8,8 +8,6 @@ import { ThemeProvider } from '@/modules/core/components/theme/theme-provider';
 import { SiteHeader } from '@/modules/core/components/layout/site-header';
 import { SiteFooter } from '@/modules/core/components/layout/site-footer';
 import { MobileStickyCTA } from '@/modules/core/components/layout/mobile-sticky-cta';
-import { SignupModalProvider } from '@/modules/landing/components/signup-modal/signup-modal-context';
-import { SignupModal } from '@/modules/landing/components/signup-modal/signup-modal';
 import { SITE_URL } from '@/modules/core/lib/env';
 import './globals.css';
 
@@ -85,27 +83,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           enableSystem
           disableTransitionOnChange
         >
-          <SignupModalProvider>
-            <a href="#main" className="skip-to-content">
-              Skip to content
-            </a>
+          <a href="#main" className="skip-to-content">
+            Skip to content
+          </a>
 
-            <Suspense fallback={null}>
-              <SiteHeader />
-            </Suspense>
+          <Suspense fallback={null}>
+            <SiteHeader />
+          </Suspense>
 
-            <main id="main" className="relative z-[1]">
-              {children}
-            </main>
+          <main id="main" className="relative z-[1]">
+            {children}
+          </main>
 
-            <Suspense fallback={null}>
-              <SiteFooter />
-            </Suspense>
+          <Suspense fallback={null}>
+            <SiteFooter />
+          </Suspense>
 
-            <SignupModal />
-            <MobileStickyCTA />
-            <Toaster position="top-center" richColors closeButton />
-          </SignupModalProvider>
+          <MobileStickyCTA />
+          <Toaster position="top-center" richColors closeButton />
         </ThemeProvider>
 
         <SpeedInsights />

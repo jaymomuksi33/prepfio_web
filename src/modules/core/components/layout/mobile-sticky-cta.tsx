@@ -3,7 +3,7 @@
 import { ArrowRight } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/modules/core/components/ui/button';
-import { useSignupModal } from '@/modules/landing/components/signup-modal/signup-modal-context';
+import { SIGNUP_URL } from '@/modules/core/lib/env';
 
 /**
  * Course routes render their own responsive sticky CTA bar
@@ -28,7 +28,6 @@ function isCourseRoute(pathname: string | null): boolean {
 }
 
 export function MobileStickyCTA() {
-  const { openModal } = useSignupModal();
   const pathname = usePathname();
 
   if (isCourseRoute(pathname)) return null;
@@ -36,13 +35,15 @@ export function MobileStickyCTA() {
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
       <Button
-        onClick={openModal}
+        asChild
         variant="primary"
         size="md"
         className="pointer-events-auto w-full max-w-sm shadow-xl"
       >
-        Get started free
-        <ArrowRight size={16} />
+        <a href={SIGNUP_URL}>
+          Get started free
+          <ArrowRight size={16} />
+        </a>
       </Button>
     </div>
   );

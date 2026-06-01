@@ -1,22 +1,26 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Quote, ShieldCheck, Sparkles, Timer } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
+import { fetchFinalCtaSection } from '@/modules/sections/lib/api-client';
+import type { FinalCtaIcon } from '@/modules/sections/types';
 
-const FINAL_MICRO_QUOTE = {
-  text: 'The free practice test got me past the panic. Six weeks later I passed AANP on the first sit.',
-  name: 'Rosa P.',
-  outcome: 'FNP-BC, Phoenix, AZ',
+/**
+ * FinalCta — closing conversion block. Copy sourced from the
+ * `sections/final-cta` CMS singleton (reused on home, course pages, about);
+ * the portrait + grid backdrop layout stays in code.
+ */
+const TRUST_ICONS: Record<FinalCtaIcon, LucideIcon> = {
+  timer: Timer,
+  shield: ShieldCheck,
+  sparkles: Sparkles,
 };
 
-const TRUST_BULLETS = [
-  { Icon: Timer, label: '60-second start' },
-  { Icon: ShieldCheck, label: 'No card required' },
-  { Icon: Sparkles, label: 'Real exam questions' },
-] as const;
+export async function FinalCta() {
+  const content = await fetchFinalCtaSection();
 
-export function FinalCta() {
   return (
     <section className="section">
       <div className="container">
@@ -43,35 +47,35 @@ export function FinalCta() {
           <div className="relative grid items-end gap-10 p-8 md:p-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:p-16">
             {/* LEFT — copy + CTAs */}
             <div className="space-y-7">
-              <span className="eyebrow">Your license is closer than you think</span>
+              <span className="eyebrow">{content.eyebrow}</span>
               <h2 className="display-h2 max-w-2xl">
-                Start studying in{' '}
-                <span className="display-accent">the next 60 seconds.</span>
+                {content.headline}{' '}
+                <span className="display-accent">{content.headlineAccent}</span>
               </h2>
-              <p className="lead max-w-xl">
-                Free practice test. No credit card. Real questions from your exam. You&apos;ll
-                see for yourself why students switch.
-              </p>
+              <p className="lead max-w-xl">{content.lead}</p>
 
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                {TRUST_BULLETS.map(({ Icon, label }) => (
-                  <li
-                    key={label}
-                    className="inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground"
-                  >
-                    <Icon size={14} className="text-accent" aria-hidden="true" />
-                    {label}
-                  </li>
-                ))}
+                {content.trustBullets.map((b) => {
+                  const Icon = TRUST_ICONS[b.icon];
+                  return (
+                    <li
+                      key={b.label}
+                      className="inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground"
+                    >
+                      <Icon size={14} className="text-accent" aria-hidden="true" />
+                      {b.label}
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <SignupTrigger size="lg" variant="primary">
-                  Get started free
+                  {content.primaryLabel}
                   <ArrowRight size={18} />
                 </SignupTrigger>
                 <Button asChild size="lg" variant="ghost">
-                  <Link href="#pricing-catalog">See pricing</Link>
+                  <Link href={content.secondaryHref}>{content.secondaryLabel}</Link>
                 </Button>
               </div>
 
@@ -79,10 +83,10 @@ export function FinalCta() {
                 <Quote size={16} className="mt-1 shrink-0 text-accent" />
                 <div className="flex-1 text-sm leading-snug">
                   <blockquote className="italic text-foreground">
-                    &ldquo;{FINAL_MICRO_QUOTE.text}&rdquo;
+                    &ldquo;{content.quoteText}&rdquo;
                   </blockquote>
                   <figcaption className="mt-1 font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
-                    {FINAL_MICRO_QUOTE.name} · {FINAL_MICRO_QUOTE.outcome}
+                    {content.quoteName} · {content.quoteOutcome}
                   </figcaption>
                 </div>
               </figure>
@@ -103,24 +107,24 @@ export function FinalCta() {
               {/* Floating stat tags — flank the nurse, sm+ only */}
               <div className="absolute -left-2 top-8 hidden rounded-2xl border border-border bg-card/95 px-4 py-3 text-left shadow-lg backdrop-blur-sm sm:block">
                 <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-                  Pass rate
+                  {content.stat1Label}
                 </p>
                 <p className="font-display text-2xl tracking-tight text-foreground">
-                  94<span className="text-accent">%</span>
+                  {content.stat1Value}
                 </p>
               </div>
 
               <div className="absolute -right-2 top-32 hidden rounded-2xl border border-border bg-card/95 px-4 py-3 text-left shadow-lg backdrop-blur-sm sm:block">
                 <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-                  Students
+                  {content.stat2Label}
                 </p>
                 <p className="font-display text-2xl tracking-tight text-foreground">
-                  12k<span className="text-accent">+</span>
+                  {content.stat2Value}
                 </p>
               </div>
 
               <Image
-                src="/images/about/nursing.png"
+                src={content.image}
                 alt="Smiling nurse in blue scrubs holding a NURSING PREP card"
                 width={796}
                 height={1250}

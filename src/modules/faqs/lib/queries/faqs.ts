@@ -1,11 +1,11 @@
 export const GET_ALL_FAQS_QUERY = /* GraphQL */ `
   query GetAllFaqs {
-    entries(collection: "faqs", limit: 50, sort: "order asc") {
+    entries(collection: "faqs", limit: 100) {
       data {
         ... on Entry_Faqs_Faq {
-          id
-          question: title
-          answer
+          slug
+          question
+          answer(format: "markdown")
         }
       }
     }

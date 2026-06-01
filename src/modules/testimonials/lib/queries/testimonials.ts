@@ -3,15 +3,14 @@ export const GET_ALL_TESTIMONIALS_QUERY = /* GraphQL */ `
     entries(collection: "testimonials", limit: 50) {
       data {
         ... on Entry_Testimonials_Testimonial {
-          id
-          name: title
+          slug
+          name
+          role
           exam
           quote
           score
           initial
-          photo {
-            url
-          }
+          photo
         }
       }
     }

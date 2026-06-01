@@ -5,6 +5,8 @@ import {
   CalendarClock,
   CheckCircle2,
   CircleDollarSign,
+  Clock,
+  type LucideIcon,
   Mail,
   ShieldCheck,
   XCircle,
@@ -12,51 +14,30 @@ import {
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
+import { fetchRefundPage } from '@/modules/pages/lib/api-client';
+import type { RefundStepIcon } from '@/modules/pages/types';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Refund policy — 30-day money-back, no questions',
-  description:
-    'Every Testavia plan ships with a 30-day money-back guarantee. No forms, no retention calls, no "are you sure" screens. Email hello@testavia.com and we issue the refund.',
-  path: '/refund',
-});
+const PATH = '/refund';
 
-const STEPS = [
-  {
-    icon: Mail,
-    title: 'Email us once',
-    body:
-      "Send a one-line message to refunds@testavia.com from the email on your account. No subject template required. No reason required. \"I'd like a refund\" is enough.",
-  },
-  {
-    icon: CalendarClock,
-    title: 'We respond same business day',
-    body:
-      "A real human on the support team confirms the refund within one business day, usually within four hours. No bot. No drip campaign. No discount counter-offers.",
-  },
-  {
-    icon: CircleDollarSign,
-    title: 'Refund hits your card in 3–5 days',
-    body:
-      'Stripe processes the refund to the original payment method. Bank settlement typically takes 3–5 business days. We email you when the refund is sent and again when Stripe confirms it cleared.',
-  },
-] as const;
+/** Step icon keys (CMS-editable) → lucide components (layout stays in code). */
+const STEP_ICONS: Record<RefundStepIcon, LucideIcon> = {
+  mail: Mail,
+  calendar: CalendarClock,
+  dollar: CircleDollarSign,
+  shield: ShieldCheck,
+  check: CheckCircle2,
+  clock: Clock,
+};
 
-const COVERED = [
-  '30-day refund window from the date of purchase',
-  'Any single-course plan (TEAS, HESI, NCLEX-RN/PN, NP boards, CCRN)',
-  'Any plan duration (30, 60, 90, or 180-day)',
-  'Sure PASS guarantee plans — same window, separate from the pass guarantee itself',
-  'Bundle purchases and Nursing School bundles',
-] as const;
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await fetchRefundPage();
+  return buildMetadata({ title: page.meta.title, description: page.meta.description, path: PATH });
+}
 
-const NOT_COVERED = [
-  "Time outside the 30-day window — file before day 30, no exceptions to the date",
-  'Plans purchased via institutional / school bulk licensing (those follow the school contract)',
-  'Third-party purchases (Amazon, third-party resellers — we don\'t fulfill those)',
-  'Plans gifted to you by another account (the original payer requests the refund)',
-] as const;
+export default async function RefundPage() {
+  const page = await fetchRefundPage();
+  const { hero, how, fineprint, guarantee, final } = page;
 
-export default function RefundPage() {
   return (
     <>
       {/* HERO */}
@@ -70,31 +51,27 @@ export default function RefundPage() {
           }}
         />
         <div className="container max-w-4xl py-16 text-center md:py-24">
-          <span className="eyebrow">Refund policy · No questions asked</span>
+          <span className="eyebrow">{hero.eyebrow}</span>
           <h1 className="display-h1 mt-6">
-            30 days to change your mind.{' '}
-            <span className="display-accent">Every dollar back.</span>
+            {hero.h1}{' '}
+            <span className="display-accent">{hero.h1Accent}</span>
           </h1>
-          <p className="lead mx-auto mt-6 text-center">
-            We&apos;d rather refund a non-fit than keep someone unhappy. The full mechanics
-            are below — written in plain English, no &ldquo;subject to applicable terms&rdquo;
-            footnotes.
-          </p>
+          <p className="lead mx-auto mt-6 text-center">{hero.lead}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg" variant="primary">
-              <a href="mailto:refunds@testavia.com">
+              <a href={hero.primaryHref}>
                 <Mail size={16} aria-hidden="true" />
-                Request a refund
+                {hero.primaryLabel}
               </a>
             </Button>
             <Button asChild size="lg" variant="ghost">
-              <a href="#how-it-works">How it works</a>
+              <a href={hero.secondaryHref}>{hero.secondaryLabel}</a>
             </Button>
           </div>
 
           <p className="mt-6 inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-widest text-success">
             <ShieldCheck size={14} aria-hidden="true" />
-            120,000+ refunds processed · zero retention pressure
+            {hero.trustLine}
           </p>
         </div>
       </section>
@@ -103,30 +80,33 @@ export default function RefundPage() {
       <section id="how-it-works" className="section section-tint">
         <div className="container max-w-5xl space-y-12">
           <header className="space-y-3 text-center">
-            <span className="eyebrow">How it works · 3 steps</span>
+            <span className="eyebrow">{how.eyebrow}</span>
             <h2 className="display-h2 mx-auto max-w-3xl">
-              Three steps,{' '}
-              <span className="display-accent">no friction at any of them.</span>
+              {how.headline}{' '}
+              <span className="display-accent">{how.headlineAccent}</span>
             </h2>
           </header>
           <ol className="grid gap-4 md:grid-cols-3 md:gap-5">
-            {STEPS.map((s, idx) => (
-              <li
-                key={s.title}
-                className="flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 shadow-sm md:p-7"
-              >
-                <header className="flex items-center justify-between gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-accent">
-                    <s.icon size={20} aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-                    Step {`0${idx + 1}`.slice(-2)}
-                  </span>
-                </header>
-                <h3 className="font-display text-xl tracking-tight">{s.title}</h3>
-                <p className="text-base leading-relaxed text-ink-soft">{s.body}</p>
-              </li>
-            ))}
+            {how.steps.map((s, idx) => {
+              const Icon = STEP_ICONS[s.icon];
+              return (
+                <li
+                  key={s.title}
+                  className="flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 shadow-sm md:p-7"
+                >
+                  <header className="flex items-center justify-between gap-3">
+                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-accent">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+                      Step {`0${idx + 1}`.slice(-2)}
+                    </span>
+                  </header>
+                  <h3 className="font-display text-xl tracking-tight">{s.title}</h3>
+                  <p className="text-base leading-relaxed text-ink-soft">{s.body}</p>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>
@@ -135,15 +115,12 @@ export default function RefundPage() {
       <section className="section">
         <div className="container max-w-5xl space-y-10">
           <header className="space-y-3 text-center">
-            <span className="eyebrow">The fine print, plainly</span>
+            <span className="eyebrow">{fineprint.eyebrow}</span>
             <h2 className="display-h2 mx-auto max-w-3xl">
-              What&apos;s covered,{' '}
-              <span className="display-accent">what isn&apos;t.</span>
+              {fineprint.headline}{' '}
+              <span className="display-accent">{fineprint.headlineAccent}</span>
             </h2>
-            <p className="lead mx-auto text-center">
-              We try to be the prep platform that doesn&apos;t weaponize the fine print.
-              These two lists are the entire policy — no link to a 12-page legal page.
-            </p>
+            <p className="lead mx-auto text-center">{fineprint.lead}</p>
           </header>
 
           <div className="grid gap-4 md:grid-cols-2 md:gap-5">
@@ -155,7 +132,7 @@ export default function RefundPage() {
                 <h3 className="font-display text-xl tracking-tight">Refundable</h3>
               </header>
               <ul className="space-y-3 text-sm leading-relaxed text-foreground">
-                {COVERED.map((item) => (
+                {fineprint.covered.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2
                       size={14}
@@ -177,7 +154,7 @@ export default function RefundPage() {
                 <h3 className="font-display text-xl tracking-tight">Not refundable</h3>
               </header>
               <ul className="space-y-3 text-sm leading-relaxed text-ink-soft">
-                {NOT_COVERED.map((item) => (
+                {fineprint.notCovered.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <XCircle
                       size={14}
@@ -197,24 +174,18 @@ export default function RefundPage() {
       {/* PASS GUARANTEE NOTE */}
       <section className="section section-deep">
         <div className="container max-w-3xl space-y-6 text-center">
-          <span className="eyebrow">Separate from the Pass Guarantee</span>
+          <span className="eyebrow">{guarantee.eyebrow}</span>
           <h2 className="display-h2">
-            The refund and the Pass Guarantee{' '}
-            <span className="display-accent">are two different promises.</span>
+            {guarantee.headline}{' '}
+            <span className="display-accent">{guarantee.headlineAccent}</span>
           </h2>
-          <p className="text-base leading-relaxed text-ink-soft md:text-md">
-            The 30-day refund is for any reason — you don&apos;t need to have failed an exam,
-            you don&apos;t need to have finished the course. The Pass Guarantee (on Sure PASS
-            and Intense PREP plans) is a separate, longer-window refund that applies if you
-            sit the exam and don&apos;t pass. Conditions for the Pass Guarantee live on each
-            qualifying course page.
-          </p>
+          <p className="text-base leading-relaxed text-ink-soft md:text-md">{guarantee.body}</p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Button asChild size="md" variant="ghost">
-              <Link href="/nclex-rn#pricing">See Pass Guarantee terms</Link>
+              <Link href={guarantee.cta1Href}>{guarantee.cta1Label}</Link>
             </Button>
             <Button asChild size="md" variant="ghost">
-              <Link href="/pricing">See all plans</Link>
+              <Link href={guarantee.cta2Href}>{guarantee.cta2Label}</Link>
             </Button>
           </div>
         </div>
@@ -230,22 +201,19 @@ export default function RefundPage() {
             />
             <div className="relative space-y-5 text-center">
               <h2 className="display-h2 text-2xl md:text-3xl">
-                Still on the fence?{' '}
-                <span className="display-accent">Try the free practice exam first.</span>
+                {final.headline}{' '}
+                <span className="display-accent">{final.headlineAccent}</span>
               </h2>
-              <p className="mx-auto max-w-xl text-base text-ink-soft md:text-md">
-                Pull a sample of the question bank, see the rationales, see the CAT engine.
-                If it&apos;s not for you, you never paid in the first place.
-              </p>
+              <p className="mx-auto max-w-xl text-base text-ink-soft md:text-md">{final.body}</p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <SignupTrigger size="lg" variant="primary">
-                  Get started free
+                  {final.signupLabel}
                   <ArrowRight size={16} />
                 </SignupTrigger>
                 <Button asChild size="lg" variant="ghost">
-                  <a href="mailto:refunds@testavia.com">
+                  <a href={final.emailHref}>
                     <Mail size={16} aria-hidden="true" />
-                    refunds@testavia.com
+                    {final.emailLabel}
                   </a>
                 </Button>
               </div>

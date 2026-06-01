@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from 'react';
 import { fetchAllCourses } from '@/modules/courses/lib/api-client';
 import { fetchAllExams } from '@/modules/exams/lib/api-client';
 import { fetchAllFaqs } from '@/modules/faqs/lib/api-client';
@@ -5,6 +6,9 @@ import { fetchAllFeatures } from '@/modules/features/lib/api-client';
 import { fetchAllStats } from '@/modules/stats/lib/api-client';
 import { fetchAllTestimonials } from '@/modules/testimonials/lib/api-client';
 import { fetchSiteGlobals } from '@/modules/globals/lib/api-client';
+import { fetchHomeConfig } from '@/modules/pages/lib/api-client';
+import type { HomeHeroOverride, HomeSectionKey } from '@/modules/pages/types';
+import type { HeroContent } from '@/modules/globals/types';
 import { Hero } from '@/modules/landing/components/sections/hero';
 import { CredentialStrip } from '@/modules/landing/components/sections/credential-strip';
 import { ProblemStatement } from '@/modules/landing/components/sections/problem-statement';
@@ -22,8 +26,23 @@ import { FaqSection } from '@/modules/landing/components/sections/faq-section';
 import { FinalCta } from '@/modules/landing/components/sections/final-cta';
 import { FaqJsonLd, OrganizationJsonLd } from '@/modules/seo/components/json-ld';
 
+/** Apply non-empty homepage hero overrides onto the site-wide globals hero. */
+function mergeHero(base: HeroContent, override: HomeHeroOverride): HeroContent {
+  const pick = (value: string, fallback: string): string => (value.trim() ? value : fallback);
+  return {
+    ...base,
+    eyebrow: pick(override.eyebrow, base.eyebrow),
+    headline: pick(override.headline, base.headline),
+    headlineAccent: pick(override.headlineAccent, base.headlineAccent),
+    subheadline: pick(override.subheadline, base.subheadline),
+    primaryCta: pick(override.primaryCta, base.primaryCta),
+    secondaryCta: pick(override.secondaryCta, base.secondaryCta),
+    secondaryHref: pick(override.secondaryHref, base.secondaryHref),
+  };
+}
+
 export default async function HomePage() {
-  const [globals, exams, features, stats, testimonials, faqs, courses] = await Promise.all([
+  const [globals, exams, features, stats, testimonials, faqs, courses, home] = await Promise.all([
     fetchSiteGlobals(),
     fetchAllExams(),
     fetchAllFeatures(),
@@ -31,52 +50,41 @@ export default async function HomePage() {
     fetchAllTestimonials(),
     fetchAllFaqs(),
     fetchAllCourses(),
+    fetchHomeConfig(),
   ]);
   const catalog = buildPricingCatalog(courses);
+  const hero = mergeHero(globals.hero, home.heroOverride);
+
+  // Section components keyed by the CMS section key. The hero renders above the
+  // ladder; everything below is ordered + toggled by the `home` entry.
+  const sectionEls: Record<HomeSectionKey, ReactNode> = {
+    'credential-strip': <CredentialStrip />,
+    problem: <ProblemStatement />,
+    exams: <ExamsSection exams={exams} />,
+    steps: <StepsSection />,
+    outcomes: <OutcomeBenefits />,
+    testimonials: <TestimonialsSection testimonials={testimonials} />,
+    pricing: <CatalogTabs catalog={catalog} />,
+    'why-choose': <WhyChoose />,
+    features: <FeaturesSection features={features} />,
+    'pass-prediction': <PassPrediction />,
+    stats: <StatsSection stats={stats} />,
+    faq: <FaqSection faqs={faqs} />,
+    'final-cta': <FinalCta />,
+  };
 
   return (
     <>
       <OrganizationJsonLd brand={globals.brand} />
       <FaqJsonLd faqs={faqs} />
 
-      {/* Block 1 — Hero */}
-      <Hero hero={globals.hero} />
+      <Hero hero={hero} />
 
-      {/* Block 2 — Consolidated trust strip (replaces LiveTicker + LogosStrip + RatedStrip) */}
-      <CredentialStrip />
-
-      {/* Block 3 — Problem statement · Fear driver */}
-      <ProblemStatement />
-
-      {/* Block 4 — Solution reveal · Exams catalog
-          Placed directly after Problem so the reader moves fear → path. */}
-      <ExamsSection exams={exams} />
-
-      {/* Block 5 — Mechanism · How it works (answers "how do I pass?") */}
-      <StepsSection />
-
-      {/* Block 6 — Payoff · Outcome-led benefits (what life looks like after) */}
-      <OutcomeBenefits />
-
-      {/* Block 7 — Social proof · Real students who got those outcomes */}
-      <TestimonialsSection testimonials={testimonials} />
-
-      {/* Block 8 — Pricing · Scroll-driven vertical-tab catalog
-          (Reuses the pricing page's CatalogTabs for one behavior site-wide.
-          Placed directly under social proof — the high-commitment moment.) */}
-      <CatalogTabs catalog={catalog} />
-
-      {/* Block 9 — Competitive proof + product depth */}
-      <WhyChoose />
-      <FeaturesSection features={features} />
-      <PassPrediction />
-      <StatsSection stats={stats} />
-
-      {/* Block 10 — FAQ */}
-      <FaqSection faqs={faqs} />
-
-      {/* Block 11 — Final CTA */}
-      <FinalCta />
+      {home.sections
+        .filter((section) => section.enabled)
+        .map((section) => (
+          <Fragment key={section.key}>{sectionEls[section.key]}</Fragment>
+        ))}
     </>
   );
 }
