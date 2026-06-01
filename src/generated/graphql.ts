@@ -530,14 +530,16 @@ export type Entry_Features_FeatureLast_ModifiedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type Entry_Pages_AboutUs = EntryInterface & {
-  readonly __typename?: 'Entry_Pages_AboutUs';
+export type Entry_Legal_Legal = EntryInterface & {
+  readonly __typename?: 'Entry_Legal_Legal';
   readonly blueprint: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly date: Maybe<Scalars['String']['output']>;
   readonly edit_url: Scalars['String']['output'];
   readonly id: Scalars['ID']['output'];
   readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly last_updated: Maybe<Scalars['String']['output']>;
+  readonly legal_body: Scalars['String']['output'];
   readonly locale: Scalars['String']['output'];
   readonly parent: Maybe<EntryInterface>;
   readonly permalink: Maybe<Scalars['String']['output']>;
@@ -552,106 +554,355 @@ export type Entry_Pages_AboutUs = EntryInterface & {
 };
 
 
-export type Entry_Pages_AboutUsDateArgs = {
+export type Entry_Legal_LegalDateArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-export type Entry_Pages_AboutUsLast_ModifiedArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type Entry_Pages_ContactUs = EntryInterface & {
-  readonly __typename?: 'Entry_Pages_ContactUs';
-  readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly collection: Collection;
-  readonly date: Maybe<Scalars['String']['output']>;
-  readonly edit_url: Scalars['String']['output'];
-  readonly id: Scalars['ID']['output'];
-  readonly last_modified: Maybe<Scalars['String']['output']>;
-  readonly locale: Scalars['String']['output'];
-  readonly parent: Maybe<EntryInterface>;
-  readonly permalink: Maybe<Scalars['String']['output']>;
-  readonly private: Scalars['Boolean']['output'];
-  readonly published: Scalars['Boolean']['output'];
-  readonly site: Site;
-  readonly slug: Scalars['String']['output'];
-  readonly status: Scalars['String']['output'];
-  readonly title: Scalars['String']['output'];
-  readonly uri: Maybe<Scalars['String']['output']>;
-  readonly url: Maybe<Scalars['String']['output']>;
-};
-
-
-export type Entry_Pages_ContactUsDateArgs = {
+export type Entry_Legal_LegalLast_ModifiedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-export type Entry_Pages_ContactUsLast_ModifiedArgs = {
+export type Entry_Legal_LegalLast_UpdatedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type Entry_Pages_Link = EntryInterface & {
-  readonly __typename?: 'Entry_Pages_Link';
-  readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly collection: Collection;
-  readonly date: Maybe<Scalars['String']['output']>;
-  readonly edit_url: Scalars['String']['output'];
-  readonly id: Scalars['ID']['output'];
-  readonly last_modified: Maybe<Scalars['String']['output']>;
-  readonly locale: Scalars['String']['output'];
-  readonly parent: Maybe<EntryInterface>;
-  readonly permalink: Maybe<Scalars['String']['output']>;
-  readonly private: Scalars['Boolean']['output'];
-  readonly published: Scalars['Boolean']['output'];
-  readonly redirect: Group_Redirect;
-  readonly site: Site;
-  readonly slug: Scalars['String']['output'];
-  readonly status: Scalars['String']['output'];
-  readonly title: Scalars['String']['output'];
-  readonly uri: Maybe<Scalars['String']['output']>;
-  readonly url: Maybe<Scalars['String']['output']>;
-};
-
-
-export type Entry_Pages_LinkDateArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-
-export type Entry_Pages_LinkLast_ModifiedArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type Entry_Pages_Page = EntryInterface & {
-  readonly __typename?: 'Entry_Pages_Page';
-  readonly author: User;
+export type Entry_Pages_About = EntryInterface & {
+  readonly __typename?: 'Entry_Pages_About';
+  readonly ab_families: Maybe<ReadonlyArray<Maybe<GridItem_AbFamilies>>>;
+  readonly ab_faq: Maybe<ReadonlyArray<Maybe<GridItem_AbFaq>>>;
+  readonly ab_guarantee_bullets: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly ab_hero_micro: Maybe<ReadonlyArray<Maybe<GridItem_AbHeroMicro>>>;
+  readonly ab_letter_paras: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly ab_pipeline: Maybe<ReadonlyArray<Maybe<GridItem_AbPipeline>>>;
+  readonly ab_press_logos: Maybe<ReadonlyArray<Maybe<GridItem_AbPressLogos>>>;
+  readonly ab_principles: Maybe<ReadonlyArray<Maybe<GridItem_AbPrinciples>>>;
+  readonly ab_receipts: Maybe<ReadonlyArray<Maybe<GridItem_AbReceipts>>>;
+  readonly ab_story_acts: Maybe<ReadonlyArray<Maybe<GridItem_AbStoryActs>>>;
+  readonly ab_team: Maybe<ReadonlyArray<Maybe<GridItem_AbTeam>>>;
+  readonly ab_trust_props: ReadonlyArray<Maybe<Scalars['String']['output']>>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
   readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
-  readonly content: Maybe<ReadonlyArray<Maybe<Sets_Content>>>;
   readonly date: Maybe<Scalars['String']['output']>;
   readonly edit_url: Scalars['String']['output'];
-  readonly enable_structured_data: Maybe<Scalars['Boolean']['output']>;
-  readonly featured_image: Maybe<AssetInterface>;
+  readonly faq_aside_note: Maybe<Scalars['String']['output']>;
+  readonly faq_contact_email: Maybe<Scalars['String']['output']>;
+  readonly faq_eyebrow: Scalars['String']['output'];
+  readonly faq_headline: Scalars['String']['output'];
+  readonly faq_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly finalcta_eyebrow: Scalars['String']['output'];
+  readonly finalcta_headline: Scalars['String']['output'];
+  readonly finalcta_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly finalcta_image: Maybe<Scalars['String']['output']>;
+  readonly finalcta_lead: Maybe<Scalars['String']['output']>;
+  readonly finalcta_primary_label: Maybe<Scalars['String']['output']>;
+  readonly finalcta_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly finalcta_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly finalcta_tertiary_href: Maybe<Scalars['String']['output']>;
+  readonly finalcta_tertiary_label: Maybe<Scalars['String']['output']>;
+  readonly guarantee_eyebrow: Scalars['String']['output'];
+  readonly guarantee_footnote: Maybe<Scalars['String']['output']>;
+  readonly guarantee_headline: Scalars['String']['output'];
+  readonly guarantee_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly guarantee_seal_text: Maybe<Scalars['String']['output']>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_h1_post: Maybe<Scalars['String']['output']>;
+  readonly hero_h1_pre: Scalars['String']['output'];
+  readonly hero_image: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_quote_text: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly hero_stat_label: Maybe<Scalars['String']['output']>;
+  readonly hero_stat_value: Maybe<Scalars['String']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly letter_caption: Maybe<Scalars['String']['output']>;
+  readonly letter_eyebrow: Maybe<Scalars['String']['output']>;
+  readonly letter_headline: Maybe<Scalars['String']['output']>;
+  readonly letter_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly letter_location_date: Maybe<Scalars['String']['output']>;
+  readonly letter_portrait: Maybe<Scalars['String']['output']>;
+  readonly letter_signature_credentials: Maybe<Scalars['String']['output']>;
+  readonly letter_signature_names: Maybe<Scalars['String']['output']>;
+  readonly letter_stamp: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly methodology_eyebrow: Scalars['String']['output'];
+  readonly methodology_headline: Scalars['String']['output'];
+  readonly methodology_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly methodology_lead: Maybe<Scalars['String']['output']>;
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly press_eyebrow: Scalars['String']['output'];
+  readonly press_subline: Maybe<Scalars['String']['output']>;
+  readonly principles_eyebrow: Scalars['String']['output'];
+  readonly principles_headline: Scalars['String']['output'];
+  readonly principles_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly programs_body: Maybe<Scalars['String']['output']>;
+  readonly programs_cta_href: Maybe<Scalars['String']['output']>;
+  readonly programs_cta_label: Maybe<Scalars['String']['output']>;
+  readonly programs_eyebrow: Scalars['String']['output'];
+  readonly programs_headline: Scalars['String']['output'];
+  readonly programs_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly published: Scalars['Boolean']['output'];
+  readonly receipts_eyebrow: Scalars['String']['output'];
+  readonly receipts_footnote: Maybe<Scalars['String']['output']>;
+  readonly receipts_headline: Scalars['String']['output'];
+  readonly receipts_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly story_eyebrow: Scalars['String']['output'];
+  readonly story_headline: Scalars['String']['output'];
+  readonly story_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly team_eyebrow: Scalars['String']['output'];
+  readonly team_headline: Scalars['String']['output'];
+  readonly team_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly team_lead: Maybe<Scalars['String']['output']>;
+  readonly testimonials_eyebrow: Scalars['String']['output'];
+  readonly testimonials_headline: Scalars['String']['output'];
+  readonly testimonials_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly title: Scalars['String']['output'];
+  readonly trust_rating: Scalars['String']['output'];
+  readonly trust_rating_label: Maybe<Scalars['String']['output']>;
+  readonly trust_review_count: Maybe<Scalars['String']['output']>;
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly video_chapters: Maybe<Scalars['String']['output']>;
+  readonly video_duration: Maybe<Scalars['String']['output']>;
+  readonly video_eyebrow: Scalars['String']['output'];
+  readonly video_headline: Scalars['String']['output'];
+  readonly video_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly video_lead: Maybe<Scalars['String']['output']>;
+  readonly video_poster: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Pages_AboutDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Pages_AboutLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Pages_Affiliates = EntryInterface & {
+  readonly __typename?: 'Entry_Pages_Affiliates';
+  readonly af_fair: Maybe<ReadonlyArray<Maybe<GridItem_AfFair>>>;
+  readonly af_perks: Maybe<ReadonlyArray<Maybe<GridItem_AfPerks>>>;
+  readonly af_personas: Maybe<ReadonlyArray<Maybe<GridItem_AfPersonas>>>;
+  readonly af_steps: Maybe<ReadonlyArray<Maybe<GridItem_AfSteps>>>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly canonical_url: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly fairprint_heading: Scalars['String']['output'];
+  readonly final_body: Scalars['String']['output'];
+  readonly final_email_href: Maybe<Scalars['String']['output']>;
+  readonly final_email_label: Maybe<Scalars['String']['output']>;
+  readonly final_headline: Scalars['String']['output'];
+  readonly final_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly final_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly final_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_href: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_secondary_href: Scalars['String']['output'];
+  readonly hero_secondary_label: Scalars['String']['output'];
+  readonly how_eyebrow: Scalars['String']['output'];
+  readonly how_headline: Scalars['String']['output'];
+  readonly how_headline_accent: Maybe<Scalars['String']['output']>;
   readonly id: Scalars['ID']['output'];
   readonly last_modified: Maybe<Scalars['String']['output']>;
   readonly locale: Scalars['String']['output'];
   readonly meta_description: Scalars['String']['output'];
-  readonly og_description: Maybe<Scalars['String']['output']>;
-  readonly og_image: Maybe<AssetInterface>;
-  readonly og_image_alt: Maybe<Scalars['String']['output']>;
-  readonly og_title: Maybe<Scalars['String']['output']>;
-  readonly og_type: Maybe<LabeledValue>;
-  readonly og_url: Maybe<Scalars['String']['output']>;
   readonly parent: Maybe<EntryInterface>;
   readonly permalink: Maybe<Scalars['String']['output']>;
   readonly private: Scalars['Boolean']['output'];
   readonly published: Scalars['Boolean']['output'];
-  readonly robots_follow_links: Maybe<LabeledValue>;
-  readonly robots_indexing: Maybe<LabeledValue>;
-  readonly schema_type: Maybe<LabeledValue>;
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly whofor_eyebrow: Scalars['String']['output'];
+  readonly whofor_headline: Scalars['String']['output'];
+  readonly whofor_headline_accent: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Pages_AffiliatesDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Pages_AffiliatesLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Pages_ForSchools = EntryInterface & {
+  readonly __typename?: 'Entry_Pages_ForSchools';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly canonical_url: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly contact_body: Scalars['String']['output'];
+  readonly contact_email_href: Maybe<Scalars['String']['output']>;
+  readonly contact_email_label: Maybe<Scalars['String']['output']>;
+  readonly contact_eyebrow: Scalars['String']['output'];
+  readonly contact_footnote: Maybe<Scalars['String']['output']>;
+  readonly contact_headline: Scalars['String']['output'];
+  readonly contact_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly contact_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly contact_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly fs_stats: Maybe<ReadonlyArray<Maybe<GridItem_FsStats>>>;
+  readonly fs_steps: Maybe<ReadonlyArray<Maybe<GridItem_FsSteps>>>;
+  readonly fs_trust: Maybe<ReadonlyArray<Maybe<GridItem_FsTrust>>>;
+  readonly fs_values: Maybe<ReadonlyArray<Maybe<GridItem_FsValues>>>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_href: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_secondary_href: Scalars['String']['output'];
+  readonly hero_secondary_label: Scalars['String']['output'];
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly process_eyebrow: Scalars['String']['output'];
+  readonly process_headline: Scalars['String']['output'];
+  readonly process_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly process_lead: Maybe<Scalars['String']['output']>;
+  readonly published: Scalars['Boolean']['output'];
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly valueprops_eyebrow: Scalars['String']['output'];
+  readonly valueprops_headline: Scalars['String']['output'];
+  readonly valueprops_headline_accent: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Pages_ForSchoolsDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Pages_ForSchoolsLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Pages_Home = EntryInterface & {
+  readonly __typename?: 'Entry_Pages_Home';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly hero_eyebrow: Maybe<Scalars['String']['output']>;
+  readonly hero_headline: Maybe<Scalars['String']['output']>;
+  readonly hero_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_primary_cta: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_cta: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly hero_subheadline: Maybe<Scalars['String']['output']>;
+  readonly hm_sections: Maybe<ReadonlyArray<Maybe<GridItem_HmSections>>>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Pages_HomeDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Pages_HomeLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Pages_Refund = EntryInterface & {
+  readonly __typename?: 'Entry_Pages_Refund';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly canonical_url: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly covered: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly final_body: Scalars['String']['output'];
+  readonly final_email_href: Maybe<Scalars['String']['output']>;
+  readonly final_email_label: Maybe<Scalars['String']['output']>;
+  readonly final_headline: Scalars['String']['output'];
+  readonly final_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly final_signup_label: Scalars['String']['output'];
+  readonly fineprint_eyebrow: Scalars['String']['output'];
+  readonly fineprint_headline: Scalars['String']['output'];
+  readonly fineprint_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly fineprint_lead: Maybe<Scalars['String']['output']>;
+  readonly guarantee_body: Scalars['String']['output'];
+  readonly guarantee_cta_1_href: Maybe<Scalars['String']['output']>;
+  readonly guarantee_cta_1_label: Maybe<Scalars['String']['output']>;
+  readonly guarantee_cta_2_href: Maybe<Scalars['String']['output']>;
+  readonly guarantee_cta_2_label: Maybe<Scalars['String']['output']>;
+  readonly guarantee_eyebrow: Scalars['String']['output'];
+  readonly guarantee_headline: Scalars['String']['output'];
+  readonly guarantee_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_href: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_secondary_href: Scalars['String']['output'];
+  readonly hero_secondary_label: Scalars['String']['output'];
+  readonly hero_trust_line: Maybe<Scalars['String']['output']>;
+  readonly how_eyebrow: Scalars['String']['output'];
+  readonly how_headline: Scalars['String']['output'];
+  readonly how_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly how_steps: Maybe<ReadonlyArray<Maybe<GridItem_HowSteps>>>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly not_covered: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
   readonly seo_title: Scalars['String']['output'];
   readonly site: Site;
   readonly slug: Scalars['String']['output'];
@@ -662,12 +913,12 @@ export type Entry_Pages_Page = EntryInterface & {
 };
 
 
-export type Entry_Pages_PageDateArgs = {
+export type Entry_Pages_RefundDateArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-export type Entry_Pages_PageLast_ModifiedArgs = {
+export type Entry_Pages_RefundLast_ModifiedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -761,6 +1012,286 @@ export type Entry_Reviewers_ReviewerDateArgs = {
 
 
 export type Entry_Reviewers_ReviewerLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Sections_CredentialStrip = EntryInterface & {
+  readonly __typename?: 'Entry_Sections_CredentialStrip';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly cs_live_events: Maybe<ReadonlyArray<Maybe<GridItem_CsLiveEvents>>>;
+  readonly cs_platforms: Maybe<ReadonlyArray<Maybe<Scalars['String']['output']>>>;
+  readonly cs_schools: Maybe<ReadonlyArray<Maybe<GridItem_CsSchools>>>;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly rating: Scalars['String']['output'];
+  readonly rating_label: Maybe<Scalars['String']['output']>;
+  readonly review_count: Maybe<Scalars['String']['output']>;
+  readonly schools_label: Maybe<Scalars['String']['output']>;
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Sections_CredentialStripDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Sections_CredentialStripLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Sections_FinalCta = EntryInterface & {
+  readonly __typename?: 'Entry_Sections_FinalCta';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly eyebrow: Scalars['String']['output'];
+  readonly fc_trust_bullets: Maybe<ReadonlyArray<Maybe<GridItem_FcTrustBullets>>>;
+  readonly headline: Scalars['String']['output'];
+  readonly headline_accent: Maybe<Scalars['String']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly image: Maybe<Scalars['String']['output']>;
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly lead: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly primary_label: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly quote_name: Maybe<Scalars['String']['output']>;
+  readonly quote_outcome: Maybe<Scalars['String']['output']>;
+  readonly quote_text: Maybe<Scalars['String']['output']>;
+  readonly secondary_href: Maybe<Scalars['String']['output']>;
+  readonly secondary_label: Maybe<Scalars['String']['output']>;
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly stat1_label: Maybe<Scalars['String']['output']>;
+  readonly stat1_value: Maybe<Scalars['String']['output']>;
+  readonly stat2_label: Maybe<Scalars['String']['output']>;
+  readonly stat2_value: Maybe<Scalars['String']['output']>;
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Sections_FinalCtaDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Sections_FinalCtaLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Sections_Outcomes = EntryInterface & {
+  readonly __typename?: 'Entry_Sections_Outcomes';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly eyebrow: Scalars['String']['output'];
+  readonly headline: Scalars['String']['output'];
+  readonly headline_accent: Maybe<Scalars['String']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly lead: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly oc_items: Maybe<ReadonlyArray<Maybe<GridItem_OcItems>>>;
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Sections_OutcomesDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Sections_OutcomesLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Sections_PassPrediction = EntryInterface & {
+  readonly __typename?: 'Entry_Sections_PassPrediction';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly eyebrow: Scalars['String']['output'];
+  readonly focus_label: Maybe<Scalars['String']['output']>;
+  readonly headline: Scalars['String']['output'];
+  readonly headline_accent: Maybe<Scalars['String']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly lead: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly pp_bullets: Maybe<ReadonlyArray<Maybe<Scalars['String']['output']>>>;
+  readonly pp_focus: Maybe<ReadonlyArray<Maybe<GridItem_PpFocus>>>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly widget_band_caption: Maybe<Scalars['String']['output']>;
+  readonly widget_meta: Maybe<Scalars['String']['output']>;
+  readonly widget_score: Maybe<Scalars['Int']['output']>;
+  readonly widget_title: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Sections_PassPredictionDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Sections_PassPredictionLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Sections_Problem = EntryInterface & {
+  readonly __typename?: 'Entry_Sections_Problem';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly eyebrow: Scalars['String']['output'];
+  readonly fail_label: Maybe<Scalars['String']['output']>;
+  readonly fail_value: Maybe<Scalars['String']['output']>;
+  readonly headline: Scalars['String']['output'];
+  readonly headline_accent: Maybe<Scalars['String']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly image: Maybe<Scalars['String']['output']>;
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly lead: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly ps_pain_points: Maybe<ReadonlyArray<Maybe<GridItem_PsPainPoints>>>;
+  readonly published: Scalars['Boolean']['output'];
+  readonly retake_label: Maybe<Scalars['String']['output']>;
+  readonly retake_value: Maybe<Scalars['String']['output']>;
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly wait_label: Maybe<Scalars['String']['output']>;
+  readonly wait_value: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Sections_ProblemDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Sections_ProblemLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Sections_Steps = EntryInterface & {
+  readonly __typename?: 'Entry_Sections_Steps';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly cta_label: Maybe<Scalars['String']['output']>;
+  readonly cta_note: Maybe<Scalars['String']['output']>;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly eyebrow: Scalars['String']['output'];
+  readonly headline: Scalars['String']['output'];
+  readonly headline_accent: Maybe<Scalars['String']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly st_steps: Maybe<ReadonlyArray<Maybe<GridItem_StSteps>>>;
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Sections_StepsDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Sections_StepsLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Entry_Sections_WhyChoose = EntryInterface & {
+  readonly __typename?: 'Entry_Sections_WhyChoose';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly eyebrow: Scalars['String']['output'];
+  readonly footnote: Maybe<Scalars['String']['output']>;
+  readonly headline: Scalars['String']['output'];
+  readonly headline_accent: Maybe<Scalars['String']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly lead: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly wc_rows: Maybe<ReadonlyArray<Maybe<GridItem_WcRows>>>;
+};
+
+
+export type Entry_Sections_WhyChooseDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Sections_WhyChooseLast_ModifiedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -951,6 +1482,122 @@ export type GlobalSet_TrackingCodeManager = GlobalSetInterface & {
   readonly title: Scalars['String']['output'];
 };
 
+export type GridItem_AbFamilies = {
+  readonly __typename?: 'GridItem_AbFamilies';
+  readonly ab_products: Maybe<ReadonlyArray<Maybe<GridItem_AbFamilies_AbProducts>>>;
+  readonly body: Maybe<Scalars['String']['output']>;
+  readonly eyebrow: Maybe<Scalars['String']['output']>;
+  readonly family_id: Scalars['String']['output'];
+  readonly hub_href: Maybe<Scalars['String']['output']>;
+  readonly icon: LabeledValue;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly name: Scalars['String']['output'];
+  readonly photo: Maybe<Scalars['String']['output']>;
+};
+
+export type GridItem_AbFamilies_AbProducts = {
+  readonly __typename?: 'GridItem_AbFamilies_AbProducts';
+  readonly blurb: Maybe<Scalars['String']['output']>;
+  readonly href: Scalars['String']['output'];
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly name: Scalars['String']['output'];
+  readonly stat: Maybe<Scalars['String']['output']>;
+};
+
+export type GridItem_AbFaq = {
+  readonly __typename?: 'GridItem_AbFaq';
+  readonly a: Scalars['String']['output'];
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly q: Scalars['String']['output'];
+};
+
+export type GridItem_AbHeroMicro = {
+  readonly __typename?: 'GridItem_AbHeroMicro';
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly text: Scalars['String']['output'];
+  readonly tone: LabeledValue;
+};
+
+export type GridItem_AbPipeline = {
+  readonly __typename?: 'GridItem_AbPipeline';
+  readonly body: Maybe<Scalars['String']['output']>;
+  readonly icon: LabeledValue;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly step: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+};
+
+export type GridItem_AbPressLogos = {
+  readonly __typename?: 'GridItem_AbPressLogos';
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly name: Scalars['String']['output'];
+  readonly style: LabeledValue;
+};
+
+export type GridItem_AbPrinciples = {
+  readonly __typename?: 'GridItem_AbPrinciples';
+  readonly body: Scalars['String']['output'];
+  readonly icon: LabeledValue;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly title: Scalars['String']['output'];
+};
+
+export type GridItem_AbReceipts = {
+  readonly __typename?: 'GridItem_AbReceipts';
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly label: Scalars['String']['output'];
+  readonly note: Maybe<Scalars['String']['output']>;
+  readonly value: Scalars['String']['output'];
+};
+
+export type GridItem_AbStoryActs = {
+  readonly __typename?: 'GridItem_AbStoryActs';
+  readonly body: Scalars['String']['output'];
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly month: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly year: Scalars['String']['output'];
+};
+
+export type GridItem_AbTeam = {
+  readonly __typename?: 'GridItem_AbTeam';
+  readonly creds: Scalars['String']['output'];
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly photo: Maybe<Scalars['String']['output']>;
+  readonly role: Scalars['String']['output'];
+};
+
+export type GridItem_AfFair = {
+  readonly __typename?: 'GridItem_AfFair';
+  readonly body: Scalars['String']['output'];
+  readonly bold: Scalars['String']['output'];
+  readonly id: Maybe<Scalars['String']['output']>;
+};
+
+export type GridItem_AfPerks = {
+  readonly __typename?: 'GridItem_AfPerks';
+  readonly body: Scalars['String']['output'];
+  readonly icon: LabeledValue;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly label: Scalars['String']['output'];
+};
+
+export type GridItem_AfPersonas = {
+  readonly __typename?: 'GridItem_AfPersonas';
+  readonly body: Scalars['String']['output'];
+  readonly icon: LabeledValue;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly title: Scalars['String']['output'];
+};
+
+export type GridItem_AfSteps = {
+  readonly __typename?: 'GridItem_AfSteps';
+  readonly body: Scalars['String']['output'];
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly step: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+};
+
 export type GridItem_AuthorshipStats = {
   readonly __typename?: 'GridItem_AuthorshipStats';
   readonly emphasis: Maybe<Scalars['Boolean']['output']>;
@@ -1033,6 +1680,23 @@ export type GridItem_ComparisonRows_Cells = {
   readonly value: Scalars['String']['output'];
 };
 
+export type GridItem_CsLiveEvents = {
+  readonly __typename?: 'GridItem_CsLiveEvents';
+  readonly city: Maybe<Scalars['String']['output']>;
+  readonly exam: Maybe<Scalars['String']['output']>;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly name: Scalars['String']['output'];
+  readonly score: Maybe<Scalars['String']['output']>;
+  readonly time: Maybe<Scalars['String']['output']>;
+};
+
+export type GridItem_CsSchools = {
+  readonly __typename?: 'GridItem_CsSchools';
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly name: Scalars['String']['output'];
+  readonly sub: Maybe<Scalars['String']['output']>;
+};
+
 export type GridItem_Curriculum_Modules = {
   readonly __typename?: 'GridItem_Curriculum_Modules';
   readonly id: Maybe<Scalars['String']['output']>;
@@ -1059,6 +1723,13 @@ export type GridItem_Faq = {
   readonly question: Scalars['String']['output'];
 };
 
+export type GridItem_FcTrustBullets = {
+  readonly __typename?: 'GridItem_FcTrustBullets';
+  readonly icon: LabeledValue;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly label: Scalars['String']['output'];
+};
+
 export type GridItem_FeatureGridFeatures = {
   readonly __typename?: 'GridItem_FeatureGridFeatures';
   readonly description: Maybe<Scalars['String']['output']>;
@@ -1074,6 +1745,38 @@ export type GridItem_FooterColumns_Links = {
   readonly label: Scalars['String']['output'];
 };
 
+export type GridItem_FsStats = {
+  readonly __typename?: 'GridItem_FsStats';
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly label: Scalars['String']['output'];
+  readonly value: Scalars['String']['output'];
+};
+
+export type GridItem_FsSteps = {
+  readonly __typename?: 'GridItem_FsSteps';
+  readonly body: Scalars['String']['output'];
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly step: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+};
+
+export type GridItem_FsTrust = {
+  readonly __typename?: 'GridItem_FsTrust';
+  readonly body: Scalars['String']['output'];
+  readonly icon: LabeledValue;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly title: Scalars['String']['output'];
+  readonly tone: LabeledValue;
+};
+
+export type GridItem_FsValues = {
+  readonly __typename?: 'GridItem_FsValues';
+  readonly body: Scalars['String']['output'];
+  readonly icon: LabeledValue;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly title: Scalars['String']['output'];
+};
+
 export type GridItem_HeroTrust = {
   readonly __typename?: 'GridItem_HeroTrust';
   readonly icon: Scalars['String']['output'];
@@ -1081,11 +1784,26 @@ export type GridItem_HeroTrust = {
   readonly text: Scalars['String']['output'];
 };
 
+export type GridItem_HmSections = {
+  readonly __typename?: 'GridItem_HmSections';
+  readonly enabled: Maybe<Scalars['Boolean']['output']>;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly key: LabeledValue;
+};
+
 export type GridItem_HowItWorksSteps = {
   readonly __typename?: 'GridItem_HowItWorksSteps';
   readonly description: Maybe<Scalars['String']['output']>;
   readonly id: Maybe<Scalars['String']['output']>;
   readonly meta: Maybe<Scalars['String']['output']>;
+  readonly title: Scalars['String']['output'];
+};
+
+export type GridItem_HowSteps = {
+  readonly __typename?: 'GridItem_HowSteps';
+  readonly body: Scalars['String']['output'];
+  readonly icon: LabeledValue;
+  readonly id: Maybe<Scalars['String']['output']>;
   readonly title: Scalars['String']['output'];
 };
 
@@ -1107,6 +1825,16 @@ export type GridItem_Nav = {
   readonly label: Scalars['String']['output'];
 };
 
+export type GridItem_OcItems = {
+  readonly __typename?: 'GridItem_OcItems';
+  readonly body: Scalars['String']['output'];
+  readonly headline: Scalars['String']['output'];
+  readonly icon: LabeledValue;
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly stat: Scalars['String']['output'];
+  readonly stat_label: Maybe<Scalars['String']['output']>;
+};
+
 export type GridItem_PassFeedEvents = {
   readonly __typename?: 'GridItem_PassFeedEvents';
   readonly city: Scalars['String']['output'];
@@ -1114,6 +1842,13 @@ export type GridItem_PassFeedEvents = {
   readonly name: Scalars['String']['output'];
   readonly outcome: Scalars['String']['output'];
   readonly time: Scalars['String']['output'];
+};
+
+export type GridItem_PpFocus = {
+  readonly __typename?: 'GridItem_PpFocus';
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly label: Scalars['String']['output'];
+  readonly value: Scalars['Int']['output'];
 };
 
 export type GridItem_PricingTiers = {
@@ -1139,6 +1874,13 @@ export type GridItem_PricingTiers_Prices = {
   readonly id: Maybe<Scalars['String']['output']>;
   readonly original: Maybe<Scalars['Int']['output']>;
   readonly sale: Scalars['Int']['output'];
+};
+
+export type GridItem_PsPainPoints = {
+  readonly __typename?: 'GridItem_PsPainPoints';
+  readonly body: Scalars['String']['output'];
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly label: Scalars['String']['output'];
 };
 
 export type GridItem_RelatedCourses = {
@@ -1217,6 +1959,14 @@ export type GridItem_SpecialtyTabs_Stats = {
   readonly value: Scalars['String']['output'];
 };
 
+export type GridItem_StSteps = {
+  readonly __typename?: 'GridItem_StSteps';
+  readonly body: Scalars['String']['output'];
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly n: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+};
+
 export type GridItem_Stats = {
   readonly __typename?: 'GridItem_Stats';
   readonly id: Maybe<Scalars['String']['output']>;
@@ -1266,6 +2016,13 @@ export type GridItem_TestimonialsBlockItems = {
   readonly role: Scalars['String']['output'];
 };
 
+export type GridItem_WcRows = {
+  readonly __typename?: 'GridItem_WcRows';
+  readonly id: Maybe<Scalars['String']['output']>;
+  readonly label: Scalars['String']['output'];
+  readonly others: LabeledValue;
+};
+
 export type GridItem_WhoforPersonas = {
   readonly __typename?: 'GridItem_WhoforPersonas';
   readonly description: Maybe<Scalars['String']['output']>;
@@ -1282,12 +2039,6 @@ export type GridItem_WhyChooseBenefits = {
   readonly icon: LabeledValue;
   readonly id: Maybe<Scalars['String']['output']>;
   readonly outcome: Scalars['String']['output'];
-};
-
-export type Group_Redirect = {
-  readonly __typename?: 'Group_Redirect';
-  readonly status: LabeledValue;
-  readonly url: LinkValue;
 };
 
 export type LabeledValue = {
@@ -1322,136 +2073,351 @@ export type NavBasicPage_Header = NavPage_Header & PageInterface & {
   readonly url: Maybe<Scalars['String']['output']>;
 };
 
-export type NavEntryPage_Footer_Pages_AboutUs = EntryInterface & NavPage_Footer & PageInterface & {
-  readonly __typename?: 'NavEntryPage_Footer_Pages_AboutUs';
+export type NavEntryPage_Footer_Pages_About = EntryInterface & NavPage_Footer & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Footer_Pages_About';
   readonly _: Maybe<Scalars['String']['output']>;
-  readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly collection: Collection;
-  readonly date: Maybe<Scalars['String']['output']>;
-  readonly edit_url: Scalars['String']['output'];
-  readonly entry_id: Maybe<Scalars['ID']['output']>;
-  readonly id: Scalars['ID']['output'];
-  readonly last_modified: Maybe<Scalars['String']['output']>;
-  readonly locale: Scalars['String']['output'];
-  readonly parent: Maybe<EntryInterface>;
-  readonly permalink: Maybe<Scalars['String']['output']>;
-  readonly private: Scalars['Boolean']['output'];
-  readonly published: Scalars['Boolean']['output'];
-  readonly site: Site;
-  readonly slug: Scalars['String']['output'];
-  readonly status: Scalars['String']['output'];
-  readonly title: Scalars['String']['output'];
-  readonly uri: Maybe<Scalars['String']['output']>;
-  readonly url: Maybe<Scalars['String']['output']>;
-};
-
-
-export type NavEntryPage_Footer_Pages_AboutUsDateArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-
-export type NavEntryPage_Footer_Pages_AboutUsLast_ModifiedArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type NavEntryPage_Footer_Pages_ContactUs = EntryInterface & NavPage_Footer & PageInterface & {
-  readonly __typename?: 'NavEntryPage_Footer_Pages_ContactUs';
-  readonly _: Maybe<Scalars['String']['output']>;
-  readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly collection: Collection;
-  readonly date: Maybe<Scalars['String']['output']>;
-  readonly edit_url: Scalars['String']['output'];
-  readonly entry_id: Maybe<Scalars['ID']['output']>;
-  readonly id: Scalars['ID']['output'];
-  readonly last_modified: Maybe<Scalars['String']['output']>;
-  readonly locale: Scalars['String']['output'];
-  readonly parent: Maybe<EntryInterface>;
-  readonly permalink: Maybe<Scalars['String']['output']>;
-  readonly private: Scalars['Boolean']['output'];
-  readonly published: Scalars['Boolean']['output'];
-  readonly site: Site;
-  readonly slug: Scalars['String']['output'];
-  readonly status: Scalars['String']['output'];
-  readonly title: Scalars['String']['output'];
-  readonly uri: Maybe<Scalars['String']['output']>;
-  readonly url: Maybe<Scalars['String']['output']>;
-};
-
-
-export type NavEntryPage_Footer_Pages_ContactUsDateArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-
-export type NavEntryPage_Footer_Pages_ContactUsLast_ModifiedArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type NavEntryPage_Footer_Pages_Link = EntryInterface & NavPage_Footer & PageInterface & {
-  readonly __typename?: 'NavEntryPage_Footer_Pages_Link';
-  readonly _: Maybe<Scalars['String']['output']>;
-  readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly collection: Collection;
-  readonly date: Maybe<Scalars['String']['output']>;
-  readonly edit_url: Scalars['String']['output'];
-  readonly entry_id: Maybe<Scalars['ID']['output']>;
-  readonly id: Scalars['ID']['output'];
-  readonly last_modified: Maybe<Scalars['String']['output']>;
-  readonly locale: Scalars['String']['output'];
-  readonly parent: Maybe<EntryInterface>;
-  readonly permalink: Maybe<Scalars['String']['output']>;
-  readonly private: Scalars['Boolean']['output'];
-  readonly published: Scalars['Boolean']['output'];
-  readonly redirect: Group_Redirect;
-  readonly site: Site;
-  readonly slug: Scalars['String']['output'];
-  readonly status: Scalars['String']['output'];
-  readonly title: Scalars['String']['output'];
-  readonly uri: Maybe<Scalars['String']['output']>;
-  readonly url: Maybe<Scalars['String']['output']>;
-};
-
-
-export type NavEntryPage_Footer_Pages_LinkDateArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-
-export type NavEntryPage_Footer_Pages_LinkLast_ModifiedArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type NavEntryPage_Footer_Pages_Page = EntryInterface & NavPage_Footer & PageInterface & {
-  readonly __typename?: 'NavEntryPage_Footer_Pages_Page';
-  readonly _: Maybe<Scalars['String']['output']>;
-  readonly author: User;
+  readonly ab_families: Maybe<ReadonlyArray<Maybe<GridItem_AbFamilies>>>;
+  readonly ab_faq: Maybe<ReadonlyArray<Maybe<GridItem_AbFaq>>>;
+  readonly ab_guarantee_bullets: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly ab_hero_micro: Maybe<ReadonlyArray<Maybe<GridItem_AbHeroMicro>>>;
+  readonly ab_letter_paras: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly ab_pipeline: Maybe<ReadonlyArray<Maybe<GridItem_AbPipeline>>>;
+  readonly ab_press_logos: Maybe<ReadonlyArray<Maybe<GridItem_AbPressLogos>>>;
+  readonly ab_principles: Maybe<ReadonlyArray<Maybe<GridItem_AbPrinciples>>>;
+  readonly ab_receipts: Maybe<ReadonlyArray<Maybe<GridItem_AbReceipts>>>;
+  readonly ab_story_acts: Maybe<ReadonlyArray<Maybe<GridItem_AbStoryActs>>>;
+  readonly ab_team: Maybe<ReadonlyArray<Maybe<GridItem_AbTeam>>>;
+  readonly ab_trust_props: ReadonlyArray<Maybe<Scalars['String']['output']>>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
   readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
-  readonly content: Maybe<ReadonlyArray<Maybe<Sets_Content>>>;
   readonly date: Maybe<Scalars['String']['output']>;
   readonly edit_url: Scalars['String']['output'];
-  readonly enable_structured_data: Maybe<Scalars['Boolean']['output']>;
   readonly entry_id: Maybe<Scalars['ID']['output']>;
-  readonly featured_image: Maybe<AssetInterface>;
+  readonly faq_aside_note: Maybe<Scalars['String']['output']>;
+  readonly faq_contact_email: Maybe<Scalars['String']['output']>;
+  readonly faq_eyebrow: Scalars['String']['output'];
+  readonly faq_headline: Scalars['String']['output'];
+  readonly faq_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly finalcta_eyebrow: Scalars['String']['output'];
+  readonly finalcta_headline: Scalars['String']['output'];
+  readonly finalcta_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly finalcta_image: Maybe<Scalars['String']['output']>;
+  readonly finalcta_lead: Maybe<Scalars['String']['output']>;
+  readonly finalcta_primary_label: Maybe<Scalars['String']['output']>;
+  readonly finalcta_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly finalcta_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly finalcta_tertiary_href: Maybe<Scalars['String']['output']>;
+  readonly finalcta_tertiary_label: Maybe<Scalars['String']['output']>;
+  readonly guarantee_eyebrow: Scalars['String']['output'];
+  readonly guarantee_footnote: Maybe<Scalars['String']['output']>;
+  readonly guarantee_headline: Scalars['String']['output'];
+  readonly guarantee_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly guarantee_seal_text: Maybe<Scalars['String']['output']>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_h1_post: Maybe<Scalars['String']['output']>;
+  readonly hero_h1_pre: Scalars['String']['output'];
+  readonly hero_image: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_quote_text: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly hero_stat_label: Maybe<Scalars['String']['output']>;
+  readonly hero_stat_value: Maybe<Scalars['String']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly letter_caption: Maybe<Scalars['String']['output']>;
+  readonly letter_eyebrow: Maybe<Scalars['String']['output']>;
+  readonly letter_headline: Maybe<Scalars['String']['output']>;
+  readonly letter_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly letter_location_date: Maybe<Scalars['String']['output']>;
+  readonly letter_portrait: Maybe<Scalars['String']['output']>;
+  readonly letter_signature_credentials: Maybe<Scalars['String']['output']>;
+  readonly letter_signature_names: Maybe<Scalars['String']['output']>;
+  readonly letter_stamp: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly methodology_eyebrow: Scalars['String']['output'];
+  readonly methodology_headline: Scalars['String']['output'];
+  readonly methodology_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly methodology_lead: Maybe<Scalars['String']['output']>;
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly press_eyebrow: Scalars['String']['output'];
+  readonly press_subline: Maybe<Scalars['String']['output']>;
+  readonly principles_eyebrow: Scalars['String']['output'];
+  readonly principles_headline: Scalars['String']['output'];
+  readonly principles_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly programs_body: Maybe<Scalars['String']['output']>;
+  readonly programs_cta_href: Maybe<Scalars['String']['output']>;
+  readonly programs_cta_label: Maybe<Scalars['String']['output']>;
+  readonly programs_eyebrow: Scalars['String']['output'];
+  readonly programs_headline: Scalars['String']['output'];
+  readonly programs_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly published: Scalars['Boolean']['output'];
+  readonly receipts_eyebrow: Scalars['String']['output'];
+  readonly receipts_footnote: Maybe<Scalars['String']['output']>;
+  readonly receipts_headline: Scalars['String']['output'];
+  readonly receipts_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly story_eyebrow: Scalars['String']['output'];
+  readonly story_headline: Scalars['String']['output'];
+  readonly story_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly team_eyebrow: Scalars['String']['output'];
+  readonly team_headline: Scalars['String']['output'];
+  readonly team_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly team_lead: Maybe<Scalars['String']['output']>;
+  readonly testimonials_eyebrow: Scalars['String']['output'];
+  readonly testimonials_headline: Scalars['String']['output'];
+  readonly testimonials_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly title: Scalars['String']['output'];
+  readonly trust_rating: Scalars['String']['output'];
+  readonly trust_rating_label: Maybe<Scalars['String']['output']>;
+  readonly trust_review_count: Maybe<Scalars['String']['output']>;
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly video_chapters: Maybe<Scalars['String']['output']>;
+  readonly video_duration: Maybe<Scalars['String']['output']>;
+  readonly video_eyebrow: Scalars['String']['output'];
+  readonly video_headline: Scalars['String']['output'];
+  readonly video_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly video_lead: Maybe<Scalars['String']['output']>;
+  readonly video_poster: Maybe<Scalars['String']['output']>;
+};
+
+
+export type NavEntryPage_Footer_Pages_AboutDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type NavEntryPage_Footer_Pages_AboutLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type NavEntryPage_Footer_Pages_Affiliates = EntryInterface & NavPage_Footer & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates';
+  readonly _: Maybe<Scalars['String']['output']>;
+  readonly af_fair: Maybe<ReadonlyArray<Maybe<GridItem_AfFair>>>;
+  readonly af_perks: Maybe<ReadonlyArray<Maybe<GridItem_AfPerks>>>;
+  readonly af_personas: Maybe<ReadonlyArray<Maybe<GridItem_AfPersonas>>>;
+  readonly af_steps: Maybe<ReadonlyArray<Maybe<GridItem_AfSteps>>>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly canonical_url: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly entry_id: Maybe<Scalars['ID']['output']>;
+  readonly fairprint_heading: Scalars['String']['output'];
+  readonly final_body: Scalars['String']['output'];
+  readonly final_email_href: Maybe<Scalars['String']['output']>;
+  readonly final_email_label: Maybe<Scalars['String']['output']>;
+  readonly final_headline: Scalars['String']['output'];
+  readonly final_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly final_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly final_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_href: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_secondary_href: Scalars['String']['output'];
+  readonly hero_secondary_label: Scalars['String']['output'];
+  readonly how_eyebrow: Scalars['String']['output'];
+  readonly how_headline: Scalars['String']['output'];
+  readonly how_headline_accent: Maybe<Scalars['String']['output']>;
   readonly id: Scalars['ID']['output'];
   readonly last_modified: Maybe<Scalars['String']['output']>;
   readonly locale: Scalars['String']['output'];
   readonly meta_description: Scalars['String']['output'];
-  readonly og_description: Maybe<Scalars['String']['output']>;
-  readonly og_image: Maybe<AssetInterface>;
-  readonly og_image_alt: Maybe<Scalars['String']['output']>;
-  readonly og_title: Maybe<Scalars['String']['output']>;
-  readonly og_type: Maybe<LabeledValue>;
-  readonly og_url: Maybe<Scalars['String']['output']>;
   readonly parent: Maybe<EntryInterface>;
   readonly permalink: Maybe<Scalars['String']['output']>;
   readonly private: Scalars['Boolean']['output'];
   readonly published: Scalars['Boolean']['output'];
-  readonly robots_follow_links: Maybe<LabeledValue>;
-  readonly robots_indexing: Maybe<LabeledValue>;
-  readonly schema_type: Maybe<LabeledValue>;
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly whofor_eyebrow: Scalars['String']['output'];
+  readonly whofor_headline: Scalars['String']['output'];
+  readonly whofor_headline_accent: Maybe<Scalars['String']['output']>;
+};
+
+
+export type NavEntryPage_Footer_Pages_AffiliatesDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type NavEntryPage_Footer_Pages_AffiliatesLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type NavEntryPage_Footer_Pages_ForSchools = EntryInterface & NavPage_Footer & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools';
+  readonly _: Maybe<Scalars['String']['output']>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly canonical_url: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly contact_body: Scalars['String']['output'];
+  readonly contact_email_href: Maybe<Scalars['String']['output']>;
+  readonly contact_email_label: Maybe<Scalars['String']['output']>;
+  readonly contact_eyebrow: Scalars['String']['output'];
+  readonly contact_footnote: Maybe<Scalars['String']['output']>;
+  readonly contact_headline: Scalars['String']['output'];
+  readonly contact_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly contact_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly contact_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly entry_id: Maybe<Scalars['ID']['output']>;
+  readonly fs_stats: Maybe<ReadonlyArray<Maybe<GridItem_FsStats>>>;
+  readonly fs_steps: Maybe<ReadonlyArray<Maybe<GridItem_FsSteps>>>;
+  readonly fs_trust: Maybe<ReadonlyArray<Maybe<GridItem_FsTrust>>>;
+  readonly fs_values: Maybe<ReadonlyArray<Maybe<GridItem_FsValues>>>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_href: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_secondary_href: Scalars['String']['output'];
+  readonly hero_secondary_label: Scalars['String']['output'];
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly process_eyebrow: Scalars['String']['output'];
+  readonly process_headline: Scalars['String']['output'];
+  readonly process_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly process_lead: Maybe<Scalars['String']['output']>;
+  readonly published: Scalars['Boolean']['output'];
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly valueprops_eyebrow: Scalars['String']['output'];
+  readonly valueprops_headline: Scalars['String']['output'];
+  readonly valueprops_headline_accent: Maybe<Scalars['String']['output']>;
+};
+
+
+export type NavEntryPage_Footer_Pages_ForSchoolsDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type NavEntryPage_Footer_Pages_ForSchoolsLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type NavEntryPage_Footer_Pages_Home = EntryInterface & NavPage_Footer & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Footer_Pages_Home';
+  readonly _: Maybe<Scalars['String']['output']>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly entry_id: Maybe<Scalars['ID']['output']>;
+  readonly hero_eyebrow: Maybe<Scalars['String']['output']>;
+  readonly hero_headline: Maybe<Scalars['String']['output']>;
+  readonly hero_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_primary_cta: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_cta: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly hero_subheadline: Maybe<Scalars['String']['output']>;
+  readonly hm_sections: Maybe<ReadonlyArray<Maybe<GridItem_HmSections>>>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+};
+
+
+export type NavEntryPage_Footer_Pages_HomeDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type NavEntryPage_Footer_Pages_HomeLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type NavEntryPage_Footer_Pages_Refund = EntryInterface & NavPage_Footer & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Footer_Pages_Refund';
+  readonly _: Maybe<Scalars['String']['output']>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly canonical_url: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly covered: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly entry_id: Maybe<Scalars['ID']['output']>;
+  readonly final_body: Scalars['String']['output'];
+  readonly final_email_href: Maybe<Scalars['String']['output']>;
+  readonly final_email_label: Maybe<Scalars['String']['output']>;
+  readonly final_headline: Scalars['String']['output'];
+  readonly final_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly final_signup_label: Scalars['String']['output'];
+  readonly fineprint_eyebrow: Scalars['String']['output'];
+  readonly fineprint_headline: Scalars['String']['output'];
+  readonly fineprint_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly fineprint_lead: Maybe<Scalars['String']['output']>;
+  readonly guarantee_body: Scalars['String']['output'];
+  readonly guarantee_cta_1_href: Maybe<Scalars['String']['output']>;
+  readonly guarantee_cta_1_label: Maybe<Scalars['String']['output']>;
+  readonly guarantee_cta_2_href: Maybe<Scalars['String']['output']>;
+  readonly guarantee_cta_2_label: Maybe<Scalars['String']['output']>;
+  readonly guarantee_eyebrow: Scalars['String']['output'];
+  readonly guarantee_headline: Scalars['String']['output'];
+  readonly guarantee_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_href: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_secondary_href: Scalars['String']['output'];
+  readonly hero_secondary_label: Scalars['String']['output'];
+  readonly hero_trust_line: Maybe<Scalars['String']['output']>;
+  readonly how_eyebrow: Scalars['String']['output'];
+  readonly how_headline: Scalars['String']['output'];
+  readonly how_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly how_steps: Maybe<ReadonlyArray<Maybe<GridItem_HowSteps>>>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly not_covered: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
   readonly seo_title: Scalars['String']['output'];
   readonly site: Site;
   readonly slug: Scalars['String']['output'];
@@ -1462,12 +2428,12 @@ export type NavEntryPage_Footer_Pages_Page = EntryInterface & NavPage_Footer & P
 };
 
 
-export type NavEntryPage_Footer_Pages_PageDateArgs = {
+export type NavEntryPage_Footer_Pages_RefundDateArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-export type NavEntryPage_Footer_Pages_PageLast_ModifiedArgs = {
+export type NavEntryPage_Footer_Pages_RefundLast_ModifiedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -1635,136 +2601,351 @@ export type NavEntryPage_Header_Courses_CourseLast_ModifiedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type NavEntryPage_Header_Pages_AboutUs = EntryInterface & NavPage_Header & PageInterface & {
-  readonly __typename?: 'NavEntryPage_Header_Pages_AboutUs';
+export type NavEntryPage_Header_Pages_About = EntryInterface & NavPage_Header & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Header_Pages_About';
   readonly _: Maybe<Scalars['String']['output']>;
-  readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly collection: Collection;
-  readonly date: Maybe<Scalars['String']['output']>;
-  readonly edit_url: Scalars['String']['output'];
-  readonly entry_id: Maybe<Scalars['ID']['output']>;
-  readonly id: Scalars['ID']['output'];
-  readonly last_modified: Maybe<Scalars['String']['output']>;
-  readonly locale: Scalars['String']['output'];
-  readonly parent: Maybe<EntryInterface>;
-  readonly permalink: Maybe<Scalars['String']['output']>;
-  readonly private: Scalars['Boolean']['output'];
-  readonly published: Scalars['Boolean']['output'];
-  readonly site: Site;
-  readonly slug: Scalars['String']['output'];
-  readonly status: Scalars['String']['output'];
-  readonly title: Scalars['String']['output'];
-  readonly uri: Maybe<Scalars['String']['output']>;
-  readonly url: Maybe<Scalars['String']['output']>;
-};
-
-
-export type NavEntryPage_Header_Pages_AboutUsDateArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-
-export type NavEntryPage_Header_Pages_AboutUsLast_ModifiedArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type NavEntryPage_Header_Pages_ContactUs = EntryInterface & NavPage_Header & PageInterface & {
-  readonly __typename?: 'NavEntryPage_Header_Pages_ContactUs';
-  readonly _: Maybe<Scalars['String']['output']>;
-  readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly collection: Collection;
-  readonly date: Maybe<Scalars['String']['output']>;
-  readonly edit_url: Scalars['String']['output'];
-  readonly entry_id: Maybe<Scalars['ID']['output']>;
-  readonly id: Scalars['ID']['output'];
-  readonly last_modified: Maybe<Scalars['String']['output']>;
-  readonly locale: Scalars['String']['output'];
-  readonly parent: Maybe<EntryInterface>;
-  readonly permalink: Maybe<Scalars['String']['output']>;
-  readonly private: Scalars['Boolean']['output'];
-  readonly published: Scalars['Boolean']['output'];
-  readonly site: Site;
-  readonly slug: Scalars['String']['output'];
-  readonly status: Scalars['String']['output'];
-  readonly title: Scalars['String']['output'];
-  readonly uri: Maybe<Scalars['String']['output']>;
-  readonly url: Maybe<Scalars['String']['output']>;
-};
-
-
-export type NavEntryPage_Header_Pages_ContactUsDateArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-
-export type NavEntryPage_Header_Pages_ContactUsLast_ModifiedArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type NavEntryPage_Header_Pages_Link = EntryInterface & NavPage_Header & PageInterface & {
-  readonly __typename?: 'NavEntryPage_Header_Pages_Link';
-  readonly _: Maybe<Scalars['String']['output']>;
-  readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly collection: Collection;
-  readonly date: Maybe<Scalars['String']['output']>;
-  readonly edit_url: Scalars['String']['output'];
-  readonly entry_id: Maybe<Scalars['ID']['output']>;
-  readonly id: Scalars['ID']['output'];
-  readonly last_modified: Maybe<Scalars['String']['output']>;
-  readonly locale: Scalars['String']['output'];
-  readonly parent: Maybe<EntryInterface>;
-  readonly permalink: Maybe<Scalars['String']['output']>;
-  readonly private: Scalars['Boolean']['output'];
-  readonly published: Scalars['Boolean']['output'];
-  readonly redirect: Group_Redirect;
-  readonly site: Site;
-  readonly slug: Scalars['String']['output'];
-  readonly status: Scalars['String']['output'];
-  readonly title: Scalars['String']['output'];
-  readonly uri: Maybe<Scalars['String']['output']>;
-  readonly url: Maybe<Scalars['String']['output']>;
-};
-
-
-export type NavEntryPage_Header_Pages_LinkDateArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-
-export type NavEntryPage_Header_Pages_LinkLast_ModifiedArgs = {
-  format?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type NavEntryPage_Header_Pages_Page = EntryInterface & NavPage_Header & PageInterface & {
-  readonly __typename?: 'NavEntryPage_Header_Pages_Page';
-  readonly _: Maybe<Scalars['String']['output']>;
-  readonly author: User;
+  readonly ab_families: Maybe<ReadonlyArray<Maybe<GridItem_AbFamilies>>>;
+  readonly ab_faq: Maybe<ReadonlyArray<Maybe<GridItem_AbFaq>>>;
+  readonly ab_guarantee_bullets: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly ab_hero_micro: Maybe<ReadonlyArray<Maybe<GridItem_AbHeroMicro>>>;
+  readonly ab_letter_paras: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly ab_pipeline: Maybe<ReadonlyArray<Maybe<GridItem_AbPipeline>>>;
+  readonly ab_press_logos: Maybe<ReadonlyArray<Maybe<GridItem_AbPressLogos>>>;
+  readonly ab_principles: Maybe<ReadonlyArray<Maybe<GridItem_AbPrinciples>>>;
+  readonly ab_receipts: Maybe<ReadonlyArray<Maybe<GridItem_AbReceipts>>>;
+  readonly ab_story_acts: Maybe<ReadonlyArray<Maybe<GridItem_AbStoryActs>>>;
+  readonly ab_team: Maybe<ReadonlyArray<Maybe<GridItem_AbTeam>>>;
+  readonly ab_trust_props: ReadonlyArray<Maybe<Scalars['String']['output']>>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
   readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
-  readonly content: Maybe<ReadonlyArray<Maybe<Sets_Content>>>;
   readonly date: Maybe<Scalars['String']['output']>;
   readonly edit_url: Scalars['String']['output'];
-  readonly enable_structured_data: Maybe<Scalars['Boolean']['output']>;
   readonly entry_id: Maybe<Scalars['ID']['output']>;
-  readonly featured_image: Maybe<AssetInterface>;
+  readonly faq_aside_note: Maybe<Scalars['String']['output']>;
+  readonly faq_contact_email: Maybe<Scalars['String']['output']>;
+  readonly faq_eyebrow: Scalars['String']['output'];
+  readonly faq_headline: Scalars['String']['output'];
+  readonly faq_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly finalcta_eyebrow: Scalars['String']['output'];
+  readonly finalcta_headline: Scalars['String']['output'];
+  readonly finalcta_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly finalcta_image: Maybe<Scalars['String']['output']>;
+  readonly finalcta_lead: Maybe<Scalars['String']['output']>;
+  readonly finalcta_primary_label: Maybe<Scalars['String']['output']>;
+  readonly finalcta_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly finalcta_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly finalcta_tertiary_href: Maybe<Scalars['String']['output']>;
+  readonly finalcta_tertiary_label: Maybe<Scalars['String']['output']>;
+  readonly guarantee_eyebrow: Scalars['String']['output'];
+  readonly guarantee_footnote: Maybe<Scalars['String']['output']>;
+  readonly guarantee_headline: Scalars['String']['output'];
+  readonly guarantee_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly guarantee_seal_text: Maybe<Scalars['String']['output']>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_h1_post: Maybe<Scalars['String']['output']>;
+  readonly hero_h1_pre: Scalars['String']['output'];
+  readonly hero_image: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_quote_text: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly hero_stat_label: Maybe<Scalars['String']['output']>;
+  readonly hero_stat_value: Maybe<Scalars['String']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly letter_caption: Maybe<Scalars['String']['output']>;
+  readonly letter_eyebrow: Maybe<Scalars['String']['output']>;
+  readonly letter_headline: Maybe<Scalars['String']['output']>;
+  readonly letter_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly letter_location_date: Maybe<Scalars['String']['output']>;
+  readonly letter_portrait: Maybe<Scalars['String']['output']>;
+  readonly letter_signature_credentials: Maybe<Scalars['String']['output']>;
+  readonly letter_signature_names: Maybe<Scalars['String']['output']>;
+  readonly letter_stamp: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly methodology_eyebrow: Scalars['String']['output'];
+  readonly methodology_headline: Scalars['String']['output'];
+  readonly methodology_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly methodology_lead: Maybe<Scalars['String']['output']>;
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly press_eyebrow: Scalars['String']['output'];
+  readonly press_subline: Maybe<Scalars['String']['output']>;
+  readonly principles_eyebrow: Scalars['String']['output'];
+  readonly principles_headline: Scalars['String']['output'];
+  readonly principles_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly programs_body: Maybe<Scalars['String']['output']>;
+  readonly programs_cta_href: Maybe<Scalars['String']['output']>;
+  readonly programs_cta_label: Maybe<Scalars['String']['output']>;
+  readonly programs_eyebrow: Scalars['String']['output'];
+  readonly programs_headline: Scalars['String']['output'];
+  readonly programs_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly published: Scalars['Boolean']['output'];
+  readonly receipts_eyebrow: Scalars['String']['output'];
+  readonly receipts_footnote: Maybe<Scalars['String']['output']>;
+  readonly receipts_headline: Scalars['String']['output'];
+  readonly receipts_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly story_eyebrow: Scalars['String']['output'];
+  readonly story_headline: Scalars['String']['output'];
+  readonly story_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly team_eyebrow: Scalars['String']['output'];
+  readonly team_headline: Scalars['String']['output'];
+  readonly team_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly team_lead: Maybe<Scalars['String']['output']>;
+  readonly testimonials_eyebrow: Scalars['String']['output'];
+  readonly testimonials_headline: Scalars['String']['output'];
+  readonly testimonials_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly title: Scalars['String']['output'];
+  readonly trust_rating: Scalars['String']['output'];
+  readonly trust_rating_label: Maybe<Scalars['String']['output']>;
+  readonly trust_review_count: Maybe<Scalars['String']['output']>;
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly video_chapters: Maybe<Scalars['String']['output']>;
+  readonly video_duration: Maybe<Scalars['String']['output']>;
+  readonly video_eyebrow: Scalars['String']['output'];
+  readonly video_headline: Scalars['String']['output'];
+  readonly video_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly video_lead: Maybe<Scalars['String']['output']>;
+  readonly video_poster: Maybe<Scalars['String']['output']>;
+};
+
+
+export type NavEntryPage_Header_Pages_AboutDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type NavEntryPage_Header_Pages_AboutLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type NavEntryPage_Header_Pages_Affiliates = EntryInterface & NavPage_Header & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates';
+  readonly _: Maybe<Scalars['String']['output']>;
+  readonly af_fair: Maybe<ReadonlyArray<Maybe<GridItem_AfFair>>>;
+  readonly af_perks: Maybe<ReadonlyArray<Maybe<GridItem_AfPerks>>>;
+  readonly af_personas: Maybe<ReadonlyArray<Maybe<GridItem_AfPersonas>>>;
+  readonly af_steps: Maybe<ReadonlyArray<Maybe<GridItem_AfSteps>>>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly canonical_url: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly entry_id: Maybe<Scalars['ID']['output']>;
+  readonly fairprint_heading: Scalars['String']['output'];
+  readonly final_body: Scalars['String']['output'];
+  readonly final_email_href: Maybe<Scalars['String']['output']>;
+  readonly final_email_label: Maybe<Scalars['String']['output']>;
+  readonly final_headline: Scalars['String']['output'];
+  readonly final_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly final_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly final_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_href: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_secondary_href: Scalars['String']['output'];
+  readonly hero_secondary_label: Scalars['String']['output'];
+  readonly how_eyebrow: Scalars['String']['output'];
+  readonly how_headline: Scalars['String']['output'];
+  readonly how_headline_accent: Maybe<Scalars['String']['output']>;
   readonly id: Scalars['ID']['output'];
   readonly last_modified: Maybe<Scalars['String']['output']>;
   readonly locale: Scalars['String']['output'];
   readonly meta_description: Scalars['String']['output'];
-  readonly og_description: Maybe<Scalars['String']['output']>;
-  readonly og_image: Maybe<AssetInterface>;
-  readonly og_image_alt: Maybe<Scalars['String']['output']>;
-  readonly og_title: Maybe<Scalars['String']['output']>;
-  readonly og_type: Maybe<LabeledValue>;
-  readonly og_url: Maybe<Scalars['String']['output']>;
   readonly parent: Maybe<EntryInterface>;
   readonly permalink: Maybe<Scalars['String']['output']>;
   readonly private: Scalars['Boolean']['output'];
   readonly published: Scalars['Boolean']['output'];
-  readonly robots_follow_links: Maybe<LabeledValue>;
-  readonly robots_indexing: Maybe<LabeledValue>;
-  readonly schema_type: Maybe<LabeledValue>;
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly whofor_eyebrow: Scalars['String']['output'];
+  readonly whofor_headline: Scalars['String']['output'];
+  readonly whofor_headline_accent: Maybe<Scalars['String']['output']>;
+};
+
+
+export type NavEntryPage_Header_Pages_AffiliatesDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type NavEntryPage_Header_Pages_AffiliatesLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type NavEntryPage_Header_Pages_ForSchools = EntryInterface & NavPage_Header & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools';
+  readonly _: Maybe<Scalars['String']['output']>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly canonical_url: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly contact_body: Scalars['String']['output'];
+  readonly contact_email_href: Maybe<Scalars['String']['output']>;
+  readonly contact_email_label: Maybe<Scalars['String']['output']>;
+  readonly contact_eyebrow: Scalars['String']['output'];
+  readonly contact_footnote: Maybe<Scalars['String']['output']>;
+  readonly contact_headline: Scalars['String']['output'];
+  readonly contact_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly contact_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly contact_secondary_label: Maybe<Scalars['String']['output']>;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly entry_id: Maybe<Scalars['ID']['output']>;
+  readonly fs_stats: Maybe<ReadonlyArray<Maybe<GridItem_FsStats>>>;
+  readonly fs_steps: Maybe<ReadonlyArray<Maybe<GridItem_FsSteps>>>;
+  readonly fs_trust: Maybe<ReadonlyArray<Maybe<GridItem_FsTrust>>>;
+  readonly fs_values: Maybe<ReadonlyArray<Maybe<GridItem_FsValues>>>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_href: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_secondary_href: Scalars['String']['output'];
+  readonly hero_secondary_label: Scalars['String']['output'];
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly process_eyebrow: Scalars['String']['output'];
+  readonly process_headline: Scalars['String']['output'];
+  readonly process_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly process_lead: Maybe<Scalars['String']['output']>;
+  readonly published: Scalars['Boolean']['output'];
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+  readonly valueprops_eyebrow: Scalars['String']['output'];
+  readonly valueprops_headline: Scalars['String']['output'];
+  readonly valueprops_headline_accent: Maybe<Scalars['String']['output']>;
+};
+
+
+export type NavEntryPage_Header_Pages_ForSchoolsDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type NavEntryPage_Header_Pages_ForSchoolsLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type NavEntryPage_Header_Pages_Home = EntryInterface & NavPage_Header & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Header_Pages_Home';
+  readonly _: Maybe<Scalars['String']['output']>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly entry_id: Maybe<Scalars['ID']['output']>;
+  readonly hero_eyebrow: Maybe<Scalars['String']['output']>;
+  readonly hero_headline: Maybe<Scalars['String']['output']>;
+  readonly hero_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_primary_cta: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_cta: Maybe<Scalars['String']['output']>;
+  readonly hero_secondary_href: Maybe<Scalars['String']['output']>;
+  readonly hero_subheadline: Maybe<Scalars['String']['output']>;
+  readonly hm_sections: Maybe<ReadonlyArray<Maybe<GridItem_HmSections>>>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+};
+
+
+export type NavEntryPage_Header_Pages_HomeDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type NavEntryPage_Header_Pages_HomeLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type NavEntryPage_Header_Pages_Refund = EntryInterface & NavPage_Header & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Header_Pages_Refund';
+  readonly _: Maybe<Scalars['String']['output']>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly canonical_url: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly covered: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly entry_id: Maybe<Scalars['ID']['output']>;
+  readonly final_body: Scalars['String']['output'];
+  readonly final_email_href: Maybe<Scalars['String']['output']>;
+  readonly final_email_label: Maybe<Scalars['String']['output']>;
+  readonly final_headline: Scalars['String']['output'];
+  readonly final_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly final_signup_label: Scalars['String']['output'];
+  readonly fineprint_eyebrow: Scalars['String']['output'];
+  readonly fineprint_headline: Scalars['String']['output'];
+  readonly fineprint_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly fineprint_lead: Maybe<Scalars['String']['output']>;
+  readonly guarantee_body: Scalars['String']['output'];
+  readonly guarantee_cta_1_href: Maybe<Scalars['String']['output']>;
+  readonly guarantee_cta_1_label: Maybe<Scalars['String']['output']>;
+  readonly guarantee_cta_2_href: Maybe<Scalars['String']['output']>;
+  readonly guarantee_cta_2_label: Maybe<Scalars['String']['output']>;
+  readonly guarantee_eyebrow: Scalars['String']['output'];
+  readonly guarantee_headline: Scalars['String']['output'];
+  readonly guarantee_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_eyebrow: Scalars['String']['output'];
+  readonly hero_h1: Scalars['String']['output'];
+  readonly hero_h1_accent: Maybe<Scalars['String']['output']>;
+  readonly hero_lead: Scalars['String']['output'];
+  readonly hero_primary_href: Scalars['String']['output'];
+  readonly hero_primary_label: Scalars['String']['output'];
+  readonly hero_secondary_href: Scalars['String']['output'];
+  readonly hero_secondary_label: Scalars['String']['output'];
+  readonly hero_trust_line: Maybe<Scalars['String']['output']>;
+  readonly how_eyebrow: Scalars['String']['output'];
+  readonly how_headline: Scalars['String']['output'];
+  readonly how_headline_accent: Maybe<Scalars['String']['output']>;
+  readonly how_steps: Maybe<ReadonlyArray<Maybe<GridItem_HowSteps>>>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly not_covered: ReadonlyArray<Maybe<Scalars['String']['output']>>;
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
   readonly seo_title: Scalars['String']['output'];
   readonly site: Site;
   readonly slug: Scalars['String']['output'];
@@ -1775,12 +2956,12 @@ export type NavEntryPage_Header_Pages_Page = EntryInterface & NavPage_Header & P
 };
 
 
-export type NavEntryPage_Header_Pages_PageDateArgs = {
+export type NavEntryPage_Header_Pages_RefundDateArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-export type NavEntryPage_Header_Pages_PageLast_ModifiedArgs = {
+export type NavEntryPage_Header_Pages_RefundLast_ModifiedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -2258,42 +3439,6 @@ export type Set_Body_Video = {
   readonly type: Scalars['String']['output'];
 };
 
-export type Set_Content_AffiliateStory = {
-  readonly __typename?: 'Set_Content_AffiliateStory';
-  readonly affiliate_story_link: LinkValue;
-  readonly affiliate_story_link_text: Scalars['String']['output'];
-  readonly affiliate_story_text: Scalars['String']['output'];
-  readonly affiliate_story_title: Scalars['String']['output'];
-  readonly id: Maybe<Scalars['String']['output']>;
-  readonly type: Scalars['String']['output'];
-};
-
-export type Set_Content_Image = {
-  readonly __typename?: 'Set_Content_Image';
-  readonly id: Maybe<Scalars['String']['output']>;
-  readonly image: Maybe<AssetInterface>;
-  readonly type: Scalars['String']['output'];
-};
-
-export type Set_Content_IntroCta = {
-  readonly __typename?: 'Set_Content_IntroCta';
-  readonly id: Maybe<Scalars['String']['output']>;
-  readonly intro_cta_link: LinkValue;
-  readonly intro_cta_link_text: Maybe<Scalars['String']['output']>;
-  readonly intro_cta_logo: Maybe<AssetInterface>;
-  readonly intro_cta_text: Scalars['String']['output'];
-  readonly intro_cta_title: Scalars['String']['output'];
-  readonly type: Scalars['String']['output'];
-};
-
-export type Set_Content_SaveOnPinterest = {
-  readonly __typename?: 'Set_Content_SaveOnPinterest';
-  readonly id: Maybe<Scalars['String']['output']>;
-  readonly pin_description: Scalars['String']['output'];
-  readonly pin_image: Maybe<AssetInterface>;
-  readonly type: Scalars['String']['output'];
-};
-
 export type Set_Curriculum_Section = {
   readonly __typename?: 'Set_Curriculum_Section';
   readonly bundle_price: Maybe<Scalars['Int']['output']>;
@@ -2318,15 +3463,11 @@ export type Sets_Bio = BardText;
 
 export type Sets_Body = BardText | Set_Body_CatBand | Set_Body_Checklist | Set_Body_ClinicalCase | Set_Body_CohortUrgency | Set_Body_Comparison | Set_Body_Diagnostic | Set_Body_DrugCard | Set_Body_ExamCountdown | Set_Body_InstructorSpotlight | Set_Body_LabPanel | Set_Body_Newsletter | Set_Body_Offer | Set_Body_PassGuarantee | Set_Body_PriceTier | Set_Body_PriorityFramework | Set_Body_Pullquote | Set_Body_Quote | Set_Body_RetakerSupport | Set_Body_Roadmap | Set_Body_Stat | Set_Body_Video;
 
-export type Sets_Content = BardText | Set_Content_AffiliateStory | Set_Content_Image | Set_Content_IntroCta | Set_Content_SaveOnPinterest;
-
-export type Sets_Content_AffiliateStoryText = BardText;
-
-export type Sets_Content_IntroCtaText = BardText;
-
 export type Sets_Curriculum = Set_Curriculum_Section;
 
 export type Sets_FooterColumns = Set_FooterColumns_Column;
+
+export type Sets_LegalBody = BardText;
 
 export type Site = {
   readonly __typename?: 'Site';
@@ -2526,23 +3667,34 @@ export type GetAllExamsQuery = { readonly __typename?: 'Query', readonly entries
       | { readonly __typename?: 'Entry_Exams_Exam', readonly id: string, readonly slug: string, readonly code: string, readonly title: string, readonly meta: string, readonly features: ReadonlyArray<string | null>, readonly mockup: { readonly __typename?: 'LabeledValue', readonly value: string | null }, readonly color: { readonly __typename?: 'LabeledValue', readonly value: string | null } }
       | { readonly __typename?: 'Entry_Faqs_Faq' }
       | { readonly __typename?: 'Entry_Features_Feature' }
-      | { readonly __typename?: 'Entry_Pages_AboutUs' }
-      | { readonly __typename?: 'Entry_Pages_ContactUs' }
-      | { readonly __typename?: 'Entry_Pages_Link' }
-      | { readonly __typename?: 'Entry_Pages_Page' }
+      | { readonly __typename?: 'Entry_Legal_Legal' }
+      | { readonly __typename?: 'Entry_Pages_About' }
+      | { readonly __typename?: 'Entry_Pages_Affiliates' }
+      | { readonly __typename?: 'Entry_Pages_ForSchools' }
+      | { readonly __typename?: 'Entry_Pages_Home' }
+      | { readonly __typename?: 'Entry_Pages_Refund' }
       | { readonly __typename?: 'Entry_Posts_Post' }
       | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+      | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+      | { readonly __typename?: 'Entry_Sections_FinalCta' }
+      | { readonly __typename?: 'Entry_Sections_Outcomes' }
+      | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+      | { readonly __typename?: 'Entry_Sections_Problem' }
+      | { readonly __typename?: 'Entry_Sections_Steps' }
+      | { readonly __typename?: 'Entry_Sections_WhyChoose' }
       | { readonly __typename?: 'Entry_Stats_Stat' }
       | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_AboutUs' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_ContactUs' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Link' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Page' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_AboutUs' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_ContactUs' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_Link' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_Page' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
     > } | null };
 
@@ -2555,23 +3707,34 @@ export type GetAllFaqsQuery = { readonly __typename?: 'Query', readonly entries:
       | { readonly __typename?: 'Entry_Exams_Exam' }
       | { readonly __typename?: 'Entry_Faqs_Faq', readonly slug: string, readonly question: string, readonly answer: string }
       | { readonly __typename?: 'Entry_Features_Feature' }
-      | { readonly __typename?: 'Entry_Pages_AboutUs' }
-      | { readonly __typename?: 'Entry_Pages_ContactUs' }
-      | { readonly __typename?: 'Entry_Pages_Link' }
-      | { readonly __typename?: 'Entry_Pages_Page' }
+      | { readonly __typename?: 'Entry_Legal_Legal' }
+      | { readonly __typename?: 'Entry_Pages_About' }
+      | { readonly __typename?: 'Entry_Pages_Affiliates' }
+      | { readonly __typename?: 'Entry_Pages_ForSchools' }
+      | { readonly __typename?: 'Entry_Pages_Home' }
+      | { readonly __typename?: 'Entry_Pages_Refund' }
       | { readonly __typename?: 'Entry_Posts_Post' }
       | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+      | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+      | { readonly __typename?: 'Entry_Sections_FinalCta' }
+      | { readonly __typename?: 'Entry_Sections_Outcomes' }
+      | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+      | { readonly __typename?: 'Entry_Sections_Problem' }
+      | { readonly __typename?: 'Entry_Sections_Steps' }
+      | { readonly __typename?: 'Entry_Sections_WhyChoose' }
       | { readonly __typename?: 'Entry_Stats_Stat' }
       | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_AboutUs' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_ContactUs' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Link' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Page' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_AboutUs' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_ContactUs' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_Link' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_Page' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
     > } | null };
 
@@ -2584,23 +3747,34 @@ export type GetAllFeaturesQuery = { readonly __typename?: 'Query', readonly entr
       | { readonly __typename?: 'Entry_Exams_Exam' }
       | { readonly __typename?: 'Entry_Faqs_Faq' }
       | { readonly __typename?: 'Entry_Features_Feature', readonly id: string, readonly title: string, readonly body: string, readonly icon: { readonly __typename?: 'LabeledValue', readonly value: string | null } }
-      | { readonly __typename?: 'Entry_Pages_AboutUs' }
-      | { readonly __typename?: 'Entry_Pages_ContactUs' }
-      | { readonly __typename?: 'Entry_Pages_Link' }
-      | { readonly __typename?: 'Entry_Pages_Page' }
+      | { readonly __typename?: 'Entry_Legal_Legal' }
+      | { readonly __typename?: 'Entry_Pages_About' }
+      | { readonly __typename?: 'Entry_Pages_Affiliates' }
+      | { readonly __typename?: 'Entry_Pages_ForSchools' }
+      | { readonly __typename?: 'Entry_Pages_Home' }
+      | { readonly __typename?: 'Entry_Pages_Refund' }
       | { readonly __typename?: 'Entry_Posts_Post' }
       | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+      | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+      | { readonly __typename?: 'Entry_Sections_FinalCta' }
+      | { readonly __typename?: 'Entry_Sections_Outcomes' }
+      | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+      | { readonly __typename?: 'Entry_Sections_Problem' }
+      | { readonly __typename?: 'Entry_Sections_Steps' }
+      | { readonly __typename?: 'Entry_Sections_WhyChoose' }
       | { readonly __typename?: 'Entry_Stats_Stat' }
       | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_AboutUs' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_ContactUs' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Link' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Page' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_AboutUs' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_ContactUs' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_Link' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_Page' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
     > } | null };
 
@@ -2614,6 +3788,328 @@ export type GetSiteGlobalsQuery = { readonly __typename?: 'Query', readonly glob
     | { readonly __typename?: 'GlobalSet_TrackingCodeManager' }
    | null };
 
+export type GetLegalPageBySlugQueryVariables = Exact<{
+  slug: Scalars['String']['input'];
+}>;
+
+
+export type GetLegalPageBySlugQuery = { readonly __typename?: 'Query', readonly entry:
+    | { readonly __typename?: 'Entry_Authors_Author' }
+    | { readonly __typename?: 'Entry_Courses_Course' }
+    | { readonly __typename?: 'Entry_Exams_Exam' }
+    | { readonly __typename?: 'Entry_Faqs_Faq' }
+    | { readonly __typename?: 'Entry_Features_Feature' }
+    | { readonly __typename?: 'Entry_Legal_Legal', readonly slug: string, readonly title: string, readonly last_updated: string | null, readonly legal_body: string }
+    | { readonly __typename?: 'Entry_Pages_About' }
+    | { readonly __typename?: 'Entry_Pages_Affiliates' }
+    | { readonly __typename?: 'Entry_Pages_ForSchools' }
+    | { readonly __typename?: 'Entry_Pages_Home' }
+    | { readonly __typename?: 'Entry_Pages_Refund' }
+    | { readonly __typename?: 'Entry_Posts_Post' }
+    | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+    | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+    | { readonly __typename?: 'Entry_Sections_FinalCta' }
+    | { readonly __typename?: 'Entry_Sections_Outcomes' }
+    | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+    | { readonly __typename?: 'Entry_Sections_Problem' }
+    | { readonly __typename?: 'Entry_Sections_Steps' }
+    | { readonly __typename?: 'Entry_Sections_WhyChoose' }
+    | { readonly __typename?: 'Entry_Stats_Stat' }
+    | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
+   | null };
+
+export type GetProblemSectionQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetProblemSectionQuery = { readonly __typename?: 'Query', readonly entry:
+    | { readonly __typename?: 'Entry_Authors_Author' }
+    | { readonly __typename?: 'Entry_Courses_Course' }
+    | { readonly __typename?: 'Entry_Exams_Exam' }
+    | { readonly __typename?: 'Entry_Faqs_Faq' }
+    | { readonly __typename?: 'Entry_Features_Feature' }
+    | { readonly __typename?: 'Entry_Legal_Legal' }
+    | { readonly __typename?: 'Entry_Pages_About' }
+    | { readonly __typename?: 'Entry_Pages_Affiliates' }
+    | { readonly __typename?: 'Entry_Pages_ForSchools' }
+    | { readonly __typename?: 'Entry_Pages_Home' }
+    | { readonly __typename?: 'Entry_Pages_Refund' }
+    | { readonly __typename?: 'Entry_Posts_Post' }
+    | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+    | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+    | { readonly __typename?: 'Entry_Sections_FinalCta' }
+    | { readonly __typename?: 'Entry_Sections_Outcomes' }
+    | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+    | { readonly __typename?: 'Entry_Sections_Problem', readonly eyebrow: string, readonly headline: string, readonly headline_accent: string | null, readonly lead: string | null, readonly image: string | null, readonly fail_value: string | null, readonly fail_label: string | null, readonly retake_value: string | null, readonly retake_label: string | null, readonly wait_value: string | null, readonly wait_label: string | null, readonly ps_pain_points: ReadonlyArray<{ readonly __typename?: 'GridItem_PsPainPoints', readonly label: string, readonly body: string } | null> | null }
+    | { readonly __typename?: 'Entry_Sections_Steps' }
+    | { readonly __typename?: 'Entry_Sections_WhyChoose' }
+    | { readonly __typename?: 'Entry_Stats_Stat' }
+    | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
+   | null };
+
+export type GetStepsSectionQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetStepsSectionQuery = { readonly __typename?: 'Query', readonly entry:
+    | { readonly __typename?: 'Entry_Authors_Author' }
+    | { readonly __typename?: 'Entry_Courses_Course' }
+    | { readonly __typename?: 'Entry_Exams_Exam' }
+    | { readonly __typename?: 'Entry_Faqs_Faq' }
+    | { readonly __typename?: 'Entry_Features_Feature' }
+    | { readonly __typename?: 'Entry_Legal_Legal' }
+    | { readonly __typename?: 'Entry_Pages_About' }
+    | { readonly __typename?: 'Entry_Pages_Affiliates' }
+    | { readonly __typename?: 'Entry_Pages_ForSchools' }
+    | { readonly __typename?: 'Entry_Pages_Home' }
+    | { readonly __typename?: 'Entry_Pages_Refund' }
+    | { readonly __typename?: 'Entry_Posts_Post' }
+    | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+    | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+    | { readonly __typename?: 'Entry_Sections_FinalCta' }
+    | { readonly __typename?: 'Entry_Sections_Outcomes' }
+    | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+    | { readonly __typename?: 'Entry_Sections_Problem' }
+    | { readonly __typename?: 'Entry_Sections_Steps', readonly eyebrow: string, readonly headline: string, readonly headline_accent: string | null, readonly cta_label: string | null, readonly cta_note: string | null, readonly st_steps: ReadonlyArray<{ readonly __typename?: 'GridItem_StSteps', readonly n: string, readonly title: string, readonly body: string } | null> | null }
+    | { readonly __typename?: 'Entry_Sections_WhyChoose' }
+    | { readonly __typename?: 'Entry_Stats_Stat' }
+    | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
+   | null };
+
+export type GetOutcomesSectionQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetOutcomesSectionQuery = { readonly __typename?: 'Query', readonly entry:
+    | { readonly __typename?: 'Entry_Authors_Author' }
+    | { readonly __typename?: 'Entry_Courses_Course' }
+    | { readonly __typename?: 'Entry_Exams_Exam' }
+    | { readonly __typename?: 'Entry_Faqs_Faq' }
+    | { readonly __typename?: 'Entry_Features_Feature' }
+    | { readonly __typename?: 'Entry_Legal_Legal' }
+    | { readonly __typename?: 'Entry_Pages_About' }
+    | { readonly __typename?: 'Entry_Pages_Affiliates' }
+    | { readonly __typename?: 'Entry_Pages_ForSchools' }
+    | { readonly __typename?: 'Entry_Pages_Home' }
+    | { readonly __typename?: 'Entry_Pages_Refund' }
+    | { readonly __typename?: 'Entry_Posts_Post' }
+    | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+    | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+    | { readonly __typename?: 'Entry_Sections_FinalCta' }
+    | { readonly __typename?: 'Entry_Sections_Outcomes', readonly eyebrow: string, readonly headline: string, readonly headline_accent: string | null, readonly lead: string | null, readonly oc_items: ReadonlyArray<{ readonly __typename?: 'GridItem_OcItems', readonly stat: string, readonly stat_label: string | null, readonly headline: string, readonly body: string, readonly icon: { readonly __typename?: 'LabeledValue', readonly value: string | null } } | null> | null }
+    | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+    | { readonly __typename?: 'Entry_Sections_Problem' }
+    | { readonly __typename?: 'Entry_Sections_Steps' }
+    | { readonly __typename?: 'Entry_Sections_WhyChoose' }
+    | { readonly __typename?: 'Entry_Stats_Stat' }
+    | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
+   | null };
+
+export type GetWhyChooseSectionQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetWhyChooseSectionQuery = { readonly __typename?: 'Query', readonly entry:
+    | { readonly __typename?: 'Entry_Authors_Author' }
+    | { readonly __typename?: 'Entry_Courses_Course' }
+    | { readonly __typename?: 'Entry_Exams_Exam' }
+    | { readonly __typename?: 'Entry_Faqs_Faq' }
+    | { readonly __typename?: 'Entry_Features_Feature' }
+    | { readonly __typename?: 'Entry_Legal_Legal' }
+    | { readonly __typename?: 'Entry_Pages_About' }
+    | { readonly __typename?: 'Entry_Pages_Affiliates' }
+    | { readonly __typename?: 'Entry_Pages_ForSchools' }
+    | { readonly __typename?: 'Entry_Pages_Home' }
+    | { readonly __typename?: 'Entry_Pages_Refund' }
+    | { readonly __typename?: 'Entry_Posts_Post' }
+    | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+    | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+    | { readonly __typename?: 'Entry_Sections_FinalCta' }
+    | { readonly __typename?: 'Entry_Sections_Outcomes' }
+    | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+    | { readonly __typename?: 'Entry_Sections_Problem' }
+    | { readonly __typename?: 'Entry_Sections_Steps' }
+    | { readonly __typename?: 'Entry_Sections_WhyChoose', readonly eyebrow: string, readonly headline: string, readonly headline_accent: string | null, readonly lead: string | null, readonly footnote: string | null, readonly wc_rows: ReadonlyArray<{ readonly __typename?: 'GridItem_WcRows', readonly label: string, readonly others: { readonly __typename?: 'LabeledValue', readonly value: string | null } } | null> | null }
+    | { readonly __typename?: 'Entry_Stats_Stat' }
+    | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
+   | null };
+
+export type GetFinalCtaSectionQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetFinalCtaSectionQuery = { readonly __typename?: 'Query', readonly entry:
+    | { readonly __typename?: 'Entry_Authors_Author' }
+    | { readonly __typename?: 'Entry_Courses_Course' }
+    | { readonly __typename?: 'Entry_Exams_Exam' }
+    | { readonly __typename?: 'Entry_Faqs_Faq' }
+    | { readonly __typename?: 'Entry_Features_Feature' }
+    | { readonly __typename?: 'Entry_Legal_Legal' }
+    | { readonly __typename?: 'Entry_Pages_About' }
+    | { readonly __typename?: 'Entry_Pages_Affiliates' }
+    | { readonly __typename?: 'Entry_Pages_ForSchools' }
+    | { readonly __typename?: 'Entry_Pages_Home' }
+    | { readonly __typename?: 'Entry_Pages_Refund' }
+    | { readonly __typename?: 'Entry_Posts_Post' }
+    | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+    | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+    | { readonly __typename?: 'Entry_Sections_FinalCta', readonly eyebrow: string, readonly headline: string, readonly headline_accent: string | null, readonly lead: string | null, readonly primary_label: string | null, readonly secondary_label: string | null, readonly secondary_href: string | null, readonly quote_text: string | null, readonly quote_name: string | null, readonly quote_outcome: string | null, readonly image: string | null, readonly stat1_label: string | null, readonly stat1_value: string | null, readonly stat2_label: string | null, readonly stat2_value: string | null, readonly fc_trust_bullets: ReadonlyArray<{ readonly __typename?: 'GridItem_FcTrustBullets', readonly label: string, readonly icon: { readonly __typename?: 'LabeledValue', readonly value: string | null } } | null> | null }
+    | { readonly __typename?: 'Entry_Sections_Outcomes' }
+    | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+    | { readonly __typename?: 'Entry_Sections_Problem' }
+    | { readonly __typename?: 'Entry_Sections_Steps' }
+    | { readonly __typename?: 'Entry_Sections_WhyChoose' }
+    | { readonly __typename?: 'Entry_Stats_Stat' }
+    | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
+   | null };
+
+export type GetCredentialStripSectionQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetCredentialStripSectionQuery = { readonly __typename?: 'Query', readonly entry:
+    | { readonly __typename?: 'Entry_Authors_Author' }
+    | { readonly __typename?: 'Entry_Courses_Course' }
+    | { readonly __typename?: 'Entry_Exams_Exam' }
+    | { readonly __typename?: 'Entry_Faqs_Faq' }
+    | { readonly __typename?: 'Entry_Features_Feature' }
+    | { readonly __typename?: 'Entry_Legal_Legal' }
+    | { readonly __typename?: 'Entry_Pages_About' }
+    | { readonly __typename?: 'Entry_Pages_Affiliates' }
+    | { readonly __typename?: 'Entry_Pages_ForSchools' }
+    | { readonly __typename?: 'Entry_Pages_Home' }
+    | { readonly __typename?: 'Entry_Pages_Refund' }
+    | { readonly __typename?: 'Entry_Posts_Post' }
+    | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+    | { readonly __typename?: 'Entry_Sections_CredentialStrip', readonly rating: string, readonly rating_label: string | null, readonly review_count: string | null, readonly cs_platforms: ReadonlyArray<string | null> | null, readonly schools_label: string | null, readonly cs_live_events: ReadonlyArray<{ readonly __typename?: 'GridItem_CsLiveEvents', readonly name: string, readonly city: string | null, readonly exam: string | null, readonly score: string | null, readonly time: string | null } | null> | null, readonly cs_schools: ReadonlyArray<{ readonly __typename?: 'GridItem_CsSchools', readonly name: string, readonly sub: string | null } | null> | null }
+    | { readonly __typename?: 'Entry_Sections_FinalCta' }
+    | { readonly __typename?: 'Entry_Sections_Outcomes' }
+    | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+    | { readonly __typename?: 'Entry_Sections_Problem' }
+    | { readonly __typename?: 'Entry_Sections_Steps' }
+    | { readonly __typename?: 'Entry_Sections_WhyChoose' }
+    | { readonly __typename?: 'Entry_Stats_Stat' }
+    | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
+   | null };
+
+export type GetPassPredictionSectionQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetPassPredictionSectionQuery = { readonly __typename?: 'Query', readonly entry:
+    | { readonly __typename?: 'Entry_Authors_Author' }
+    | { readonly __typename?: 'Entry_Courses_Course' }
+    | { readonly __typename?: 'Entry_Exams_Exam' }
+    | { readonly __typename?: 'Entry_Faqs_Faq' }
+    | { readonly __typename?: 'Entry_Features_Feature' }
+    | { readonly __typename?: 'Entry_Legal_Legal' }
+    | { readonly __typename?: 'Entry_Pages_About' }
+    | { readonly __typename?: 'Entry_Pages_Affiliates' }
+    | { readonly __typename?: 'Entry_Pages_ForSchools' }
+    | { readonly __typename?: 'Entry_Pages_Home' }
+    | { readonly __typename?: 'Entry_Pages_Refund' }
+    | { readonly __typename?: 'Entry_Posts_Post' }
+    | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+    | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+    | { readonly __typename?: 'Entry_Sections_FinalCta' }
+    | { readonly __typename?: 'Entry_Sections_Outcomes' }
+    | { readonly __typename?: 'Entry_Sections_PassPrediction', readonly eyebrow: string, readonly headline: string, readonly headline_accent: string | null, readonly lead: string | null, readonly pp_bullets: ReadonlyArray<string | null> | null, readonly widget_title: string | null, readonly widget_meta: string | null, readonly widget_score: number | null, readonly widget_band_caption: string | null, readonly focus_label: string | null, readonly pp_focus: ReadonlyArray<{ readonly __typename?: 'GridItem_PpFocus', readonly label: string, readonly value: number } | null> | null }
+    | { readonly __typename?: 'Entry_Sections_Problem' }
+    | { readonly __typename?: 'Entry_Sections_Steps' }
+    | { readonly __typename?: 'Entry_Sections_WhyChoose' }
+    | { readonly __typename?: 'Entry_Stats_Stat' }
+    | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
+   | null };
+
 export type GetAllStatsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
@@ -2623,23 +4119,34 @@ export type GetAllStatsQuery = { readonly __typename?: 'Query', readonly entries
       | { readonly __typename?: 'Entry_Exams_Exam' }
       | { readonly __typename?: 'Entry_Faqs_Faq' }
       | { readonly __typename?: 'Entry_Features_Feature' }
-      | { readonly __typename?: 'Entry_Pages_AboutUs' }
-      | { readonly __typename?: 'Entry_Pages_ContactUs' }
-      | { readonly __typename?: 'Entry_Pages_Link' }
-      | { readonly __typename?: 'Entry_Pages_Page' }
+      | { readonly __typename?: 'Entry_Legal_Legal' }
+      | { readonly __typename?: 'Entry_Pages_About' }
+      | { readonly __typename?: 'Entry_Pages_Affiliates' }
+      | { readonly __typename?: 'Entry_Pages_ForSchools' }
+      | { readonly __typename?: 'Entry_Pages_Home' }
+      | { readonly __typename?: 'Entry_Pages_Refund' }
       | { readonly __typename?: 'Entry_Posts_Post' }
       | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+      | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+      | { readonly __typename?: 'Entry_Sections_FinalCta' }
+      | { readonly __typename?: 'Entry_Sections_Outcomes' }
+      | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+      | { readonly __typename?: 'Entry_Sections_Problem' }
+      | { readonly __typename?: 'Entry_Sections_Steps' }
+      | { readonly __typename?: 'Entry_Sections_WhyChoose' }
       | { readonly __typename?: 'Entry_Stats_Stat', readonly id: string, readonly value: number, readonly suffix: string | null, readonly label: string, readonly format: { readonly __typename?: 'LabeledValue', readonly value: string | null } }
       | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_AboutUs' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_ContactUs' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Link' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Page' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_AboutUs' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_ContactUs' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_Link' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_Page' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
     > } | null };
 
@@ -2652,23 +4159,34 @@ export type GetAllTestimonialsQuery = { readonly __typename?: 'Query', readonly 
       | { readonly __typename?: 'Entry_Exams_Exam' }
       | { readonly __typename?: 'Entry_Faqs_Faq' }
       | { readonly __typename?: 'Entry_Features_Feature' }
-      | { readonly __typename?: 'Entry_Pages_AboutUs' }
-      | { readonly __typename?: 'Entry_Pages_ContactUs' }
-      | { readonly __typename?: 'Entry_Pages_Link' }
-      | { readonly __typename?: 'Entry_Pages_Page' }
+      | { readonly __typename?: 'Entry_Legal_Legal' }
+      | { readonly __typename?: 'Entry_Pages_About' }
+      | { readonly __typename?: 'Entry_Pages_Affiliates' }
+      | { readonly __typename?: 'Entry_Pages_ForSchools' }
+      | { readonly __typename?: 'Entry_Pages_Home' }
+      | { readonly __typename?: 'Entry_Pages_Refund' }
       | { readonly __typename?: 'Entry_Posts_Post' }
       | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+      | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+      | { readonly __typename?: 'Entry_Sections_FinalCta' }
+      | { readonly __typename?: 'Entry_Sections_Outcomes' }
+      | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+      | { readonly __typename?: 'Entry_Sections_Problem' }
+      | { readonly __typename?: 'Entry_Sections_Steps' }
+      | { readonly __typename?: 'Entry_Sections_WhyChoose' }
       | { readonly __typename?: 'Entry_Stats_Stat' }
       | { readonly __typename?: 'Entry_Testimonials_Testimonial', readonly slug: string, readonly name: string, readonly role: string | null, readonly exam: string, readonly quote: string, readonly score: string, readonly initial: string, readonly photo: string | null }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_AboutUs' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_ContactUs' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Link' }
-      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Page' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_AboutUs' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_ContactUs' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_Link' }
-      | { readonly __typename?: 'NavEntryPage_Header_Pages_Page' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
     > } | null };
 
@@ -2677,5 +4195,13 @@ export const GetAllExamsDocument = {"kind":"Document","definitions":[{"kind":"Op
 export const GetAllFaqsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetAllFaqs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entries"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"faqs","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"100"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Faqs_Faq"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"question"}},{"kind":"Field","name":{"kind":"Name","value":"answer"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"format"},"value":{"kind":"StringValue","value":"markdown","block":false}}]}]}}]}}]}}]}}]} as unknown as DocumentNode<GetAllFaqsQuery, GetAllFaqsQueryVariables>;
 export const GetAllFeaturesDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetAllFeatures"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entries"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"features","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"50"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Features_Feature"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"icon"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}}]}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"body"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetAllFeaturesQuery, GetAllFeaturesQueryVariables>;
 export const GetSiteGlobalsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSiteGlobals"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"globalSet"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"handle"},"value":{"kind":"StringValue","value":"settings","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"GlobalSet_Settings"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"brand_name"}},{"kind":"Field","name":{"kind":"Name","value":"brand_mark"}},{"kind":"Field","name":{"kind":"Name","value":"brand_tagline"}},{"kind":"Field","name":{"kind":"Name","value":"brand_contact_email"}},{"kind":"Field","name":{"kind":"Name","value":"nav"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}},{"kind":"Field","name":{"kind":"Name","value":"hero_eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"hero_headline"}},{"kind":"Field","name":{"kind":"Name","value":"hero_headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"hero_subheadline"}},{"kind":"Field","name":{"kind":"Name","value":"hero_primary_cta"}},{"kind":"Field","name":{"kind":"Name","value":"hero_secondary_cta"}},{"kind":"Field","name":{"kind":"Name","value":"hero_secondary_href"}},{"kind":"Field","name":{"kind":"Name","value":"hero_trust"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"icon"}},{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"footer_description"}},{"kind":"Field","name":{"kind":"Name","value":"footer_legal"}},{"kind":"Field","name":{"kind":"Name","value":"footer_columns"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Set_FooterColumns_Column"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"links"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetSiteGlobalsQuery, GetSiteGlobalsQueryVariables>;
+export const GetLegalPageBySlugDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetLegalPageBySlug"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"slug"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"legal","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"Variable","name":{"kind":"Name","value":"slug"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Legal_Legal"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"last_updated"}},{"kind":"Field","name":{"kind":"Name","value":"legal_body"}}]}}]}}]}}]} as unknown as DocumentNode<GetLegalPageBySlugQuery, GetLegalPageBySlugQueryVariables>;
+export const GetProblemSectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetProblemSection"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"sections","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"StringValue","value":"problem","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Sections_Problem"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"lead"}},{"kind":"Field","name":{"kind":"Name","value":"ps_pain_points"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"body"}}]}},{"kind":"Field","name":{"kind":"Name","value":"image"}},{"kind":"Field","name":{"kind":"Name","value":"fail_value"}},{"kind":"Field","name":{"kind":"Name","value":"fail_label"}},{"kind":"Field","name":{"kind":"Name","value":"retake_value"}},{"kind":"Field","name":{"kind":"Name","value":"retake_label"}},{"kind":"Field","name":{"kind":"Name","value":"wait_value"}},{"kind":"Field","name":{"kind":"Name","value":"wait_label"}}]}}]}}]}}]} as unknown as DocumentNode<GetProblemSectionQuery, GetProblemSectionQueryVariables>;
+export const GetStepsSectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetStepsSection"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"sections","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"StringValue","value":"steps","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Sections_Steps"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"st_steps"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"n"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"body"}}]}},{"kind":"Field","name":{"kind":"Name","value":"cta_label"}},{"kind":"Field","name":{"kind":"Name","value":"cta_note"}}]}}]}}]}}]} as unknown as DocumentNode<GetStepsSectionQuery, GetStepsSectionQueryVariables>;
+export const GetOutcomesSectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetOutcomesSection"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"sections","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"StringValue","value":"outcomes","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Sections_Outcomes"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"lead"}},{"kind":"Field","name":{"kind":"Name","value":"oc_items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"icon"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}}]}},{"kind":"Field","name":{"kind":"Name","value":"stat"}},{"kind":"Field","name":{"kind":"Name","value":"stat_label"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"body"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetOutcomesSectionQuery, GetOutcomesSectionQueryVariables>;
+export const GetWhyChooseSectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetWhyChooseSection"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"sections","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"StringValue","value":"why-choose","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Sections_WhyChoose"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"lead"}},{"kind":"Field","name":{"kind":"Name","value":"wc_rows"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"others"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"footnote"}}]}}]}}]}}]} as unknown as DocumentNode<GetWhyChooseSectionQuery, GetWhyChooseSectionQueryVariables>;
+export const GetFinalCtaSectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetFinalCtaSection"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"sections","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"StringValue","value":"final-cta","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Sections_FinalCta"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"lead"}},{"kind":"Field","name":{"kind":"Name","value":"fc_trust_bullets"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"icon"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}}]}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"primary_label"}},{"kind":"Field","name":{"kind":"Name","value":"secondary_label"}},{"kind":"Field","name":{"kind":"Name","value":"secondary_href"}},{"kind":"Field","name":{"kind":"Name","value":"quote_text"}},{"kind":"Field","name":{"kind":"Name","value":"quote_name"}},{"kind":"Field","name":{"kind":"Name","value":"quote_outcome"}},{"kind":"Field","name":{"kind":"Name","value":"image"}},{"kind":"Field","name":{"kind":"Name","value":"stat1_label"}},{"kind":"Field","name":{"kind":"Name","value":"stat1_value"}},{"kind":"Field","name":{"kind":"Name","value":"stat2_label"}},{"kind":"Field","name":{"kind":"Name","value":"stat2_value"}}]}}]}}]}}]} as unknown as DocumentNode<GetFinalCtaSectionQuery, GetFinalCtaSectionQueryVariables>;
+export const GetCredentialStripSectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetCredentialStripSection"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"sections","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"StringValue","value":"credential-strip","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Sections_CredentialStrip"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"rating"}},{"kind":"Field","name":{"kind":"Name","value":"rating_label"}},{"kind":"Field","name":{"kind":"Name","value":"review_count"}},{"kind":"Field","name":{"kind":"Name","value":"cs_platforms"}},{"kind":"Field","name":{"kind":"Name","value":"cs_live_events"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"city"}},{"kind":"Field","name":{"kind":"Name","value":"exam"}},{"kind":"Field","name":{"kind":"Name","value":"score"}},{"kind":"Field","name":{"kind":"Name","value":"time"}}]}},{"kind":"Field","name":{"kind":"Name","value":"schools_label"}},{"kind":"Field","name":{"kind":"Name","value":"cs_schools"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"sub"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetCredentialStripSectionQuery, GetCredentialStripSectionQueryVariables>;
+export const GetPassPredictionSectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetPassPredictionSection"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"sections","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"StringValue","value":"pass-prediction","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Sections_PassPrediction"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"lead"}},{"kind":"Field","name":{"kind":"Name","value":"pp_bullets"}},{"kind":"Field","name":{"kind":"Name","value":"widget_title"}},{"kind":"Field","name":{"kind":"Name","value":"widget_meta"}},{"kind":"Field","name":{"kind":"Name","value":"widget_score"}},{"kind":"Field","name":{"kind":"Name","value":"widget_band_caption"}},{"kind":"Field","name":{"kind":"Name","value":"focus_label"}},{"kind":"Field","name":{"kind":"Name","value":"pp_focus"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"value"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetPassPredictionSectionQuery, GetPassPredictionSectionQueryVariables>;
 export const GetAllStatsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetAllStats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entries"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"stats","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"20"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Stats_Stat"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"suffix"}},{"kind":"Field","name":{"kind":"Name","value":"format"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}}]}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetAllStatsQuery, GetAllStatsQueryVariables>;
 export const GetAllTestimonialsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetAllTestimonials"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entries"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"testimonials","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"50"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Testimonials_Testimonial"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"exam"}},{"kind":"Field","name":{"kind":"Name","value":"quote"}},{"kind":"Field","name":{"kind":"Name","value":"score"}},{"kind":"Field","name":{"kind":"Name","value":"initial"}},{"kind":"Field","name":{"kind":"Name","value":"photo"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetAllTestimonialsQuery, GetAllTestimonialsQueryVariables>;
