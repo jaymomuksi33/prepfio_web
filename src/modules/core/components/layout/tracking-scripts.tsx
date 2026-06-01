@@ -11,9 +11,23 @@ import { fetchSiteGlobals } from '@/modules/globals/lib/api-client';
  * browsers refuse to run). Google Tag Manager alone can drive every other tag
  * from its own dashboard once its container ID is set here.
  */
+/**
+ * Strict ID formats. The values come from the CP (trusted-admin), but a VA
+ * could still paste a malformed string — these snippets interpolate the ID
+ * straight into inline script bodies and an iframe `src`, so an unvalidated
+ * value is a script-injection vector. We refuse to emit a tag whose ID doesn't
+ * match its provider's real format, which both blocks injection and avoids
+ * shipping a broken pixel.
+ */
+const GTM_RE = /^GTM-[A-Z0-9]{4,12}$/;
+const GA4_RE = /^G-[A-Z0-9]{6,15}$/;
+const META_PIXEL_RE = /^[0-9]{6,20}$/;
+
 export async function TrackingScripts() {
   const { tracking } = await fetchSiteGlobals();
-  const { gtmId, ga4Id, metaPixelId } = tracking;
+  const gtmId = GTM_RE.test(tracking.gtmId) ? tracking.gtmId : '';
+  const ga4Id = GA4_RE.test(tracking.ga4Id) ? tracking.ga4Id : '';
+  const metaPixelId = META_PIXEL_RE.test(tracking.metaPixelId) ? tracking.metaPixelId : '';
 
   if (!gtmId && !ga4Id && !metaPixelId) return null;
 
