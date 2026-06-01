@@ -1,16 +1,25 @@
 import Link from 'next/link';
-import { Facebook, Instagram, Linkedin, X, Youtube, type LucideIcon } from 'lucide-react';
+import { Facebook, Globe, Instagram, Linkedin, X, Youtube, type LucideIcon } from 'lucide-react';
 import { fetchSiteGlobals } from '@/modules/globals/lib/api-client';
 import { BrandMark } from './brand-mark';
 import { ThemeToggle } from '@/modules/core/components/theme/theme-toggle';
 
-const SOCIAL_LINKS: ReadonlyArray<{ label: string; href: string; Icon: LucideIcon }> = [
-  { label: 'Instagram', href: 'https://instagram.com/testavia', Icon: Instagram },
-  { label: 'YouTube', href: 'https://youtube.com/@testavia', Icon: Youtube },
-  { label: 'X (Twitter)', href: 'https://x.com/testavia', Icon: X },
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/testavia', Icon: Linkedin },
-  { label: 'Facebook', href: 'https://facebook.com/testavia', Icon: Facebook },
-];
+/**
+ * Platform key (from the CP `footer_social` select) → icon + accessible label.
+ * Lucide has no TikTok/Threads glyph, so those fall back to a generic globe;
+ * the CP still lets a VA add the URL. Unknown keys also resolve to the globe.
+ */
+const SOCIAL_META: Record<string, { label: string; Icon: LucideIcon }> = {
+  instagram: { label: 'Instagram', Icon: Instagram },
+  youtube: { label: 'YouTube', Icon: Youtube },
+  x: { label: 'X (Twitter)', Icon: X },
+  linkedin: { label: 'LinkedIn', Icon: Linkedin },
+  facebook: { label: 'Facebook', Icon: Facebook },
+};
+
+function socialMeta(platform: string): { label: string; Icon: LucideIcon } {
+  return SOCIAL_META[platform] ?? { label: platform, Icon: Globe };
+}
 
 export async function SiteFooter() {
   const globals = await fetchSiteGlobals();
@@ -35,19 +44,22 @@ export async function SiteFooter() {
                 screen readers, target="_blank" + rel="noopener noreferrer"
                 so the external nav doesn't share the opener's window. */}
             <ul className="flex flex-wrap items-center gap-1 pt-2">
-              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Testavia on ${label}`}
-                    className="grid h-11 w-11 place-items-center rounded-full text-ink-soft transition-colors hover:bg-card hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <Icon size={18} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
+              {globals.footer.social.map(({ platform, href }) => {
+                const { label, Icon } = socialMeta(platform);
+                return (
+                  <li key={platform}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${globals.brand.name} on ${label}`}
+                      className="grid h-11 w-11 place-items-center rounded-full text-ink-soft transition-colors hover:bg-card hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <Icon size={18} aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
           {globals.footer.columns.map((col) => (

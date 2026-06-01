@@ -9,15 +9,11 @@ import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 import { CoursesMegaPanel } from './courses-mega-panel';
 import { cn } from '@/modules/core/lib/cn';
-
-const FLAT_LINKS: readonly { label: string; href: string }[] = [
-  { label: 'Nursing School', href: '/nursing-school' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'About', href: '/about' },
-];
+import type { CourseMenu, NavLink } from '@/modules/globals/types';
 
 interface MobileNavDrawerProps {
+  readonly nav: readonly NavLink[];
+  readonly courseMenu: CourseMenu;
   className?: string;
 }
 
@@ -38,7 +34,7 @@ interface MobileNavDrawerProps {
  * the header bar) and Drawer.Portal (renders the popup outside the header
  * DOM tree — avoids z-index battles with the sticky header).
  */
-export function MobileNavDrawer({ className }: MobileNavDrawerProps) {
+export function MobileNavDrawer({ nav, courseMenu, className }: MobileNavDrawerProps) {
   const [open, setOpen] = useState(false);
   // Used to mark the active link; the drawer closes via each link's onClick
   // (and Base UI's ESC / backdrop / swipe dismissal), so no route-change effect
@@ -87,7 +83,7 @@ export function MobileNavDrawer({ className }: MobileNavDrawerProps) {
                   Browse
                 </p>
                 <ul className="space-y-0.5">
-                  {FLAT_LINKS.map((l) => {
+                  {nav.map((l) => {
                     const isActive = pathname === l.href;
                     return (
                       <li key={l.href}>
@@ -117,6 +113,8 @@ export function MobileNavDrawer({ className }: MobileNavDrawerProps) {
                 </p>
                 <CoursesMegaPanel
                   variant="mobile"
+                  groups={courseMenu.groups}
+                  featured={courseMenu.featured}
                   onLinkClick={() => setOpen(false)}
                 />
               </div>

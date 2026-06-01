@@ -1,0 +1,55 @@
+import Script from 'next/script';
+import { fetchSiteGlobals } from '@/modules/globals/lib/api-client';
+
+/**
+ * Injects analytics/pixel snippets whose IDs are entered in the Statamic CP
+ * (`settings` global → Tracking tab). Each block is gated on a non-empty ID,
+ * so a VA enables a tool simply by pasting its ID — no code change, no deploy.
+ *
+ * Scripts use `next/script` with the default `afterInteractive` strategy, which
+ * guarantees execution (unlike raw `<script>` tags injected via innerHTML, which
+ * browsers refuse to run). Google Tag Manager alone can drive every other tag
+ * from its own dashboard once its container ID is set here.
+ */
+export async function TrackingScripts() {
+  const { tracking } = await fetchSiteGlobals();
+  const { gtmId, ga4Id, metaPixelId } = tracking;
+
+  if (!gtmId && !ga4Id && !metaPixelId) return null;
+
+  return (
+    <>
+      {gtmId ? (
+        <>
+          <Script id="gtm-init">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
+          </Script>
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: 'none', visibility: 'hidden' }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        </>
+      ) : null}
+
+      {ga4Id ? (
+        <>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
+          <Script id="ga4-init">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4Id}');`}
+          </Script>
+        </>
+      ) : null}
+
+      {metaPixelId ? (
+        <Script id="meta-pixel">
+          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`}
+        </Script>
+      ) : null}
+    </>
+  );
+}

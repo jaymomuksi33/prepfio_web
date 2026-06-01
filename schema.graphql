@@ -1278,9 +1278,19 @@ type GlobalSet_Settings implements GlobalSetInterface {
   brand_mark: String!
   brand_name: String!
   brand_tagline: String
+  course_menu: [Sets_CourseMenu]
+  featured_cta_label: String
+  featured_description: String
+  featured_eyebrow: String
+  featured_href: String
+  featured_title: String
+  featured_title_accent: String
   footer_columns: [Sets_FooterColumns]
   footer_description: String
   footer_legal: String
+  footer_social: [GridItem_FooterSocial]
+  ga4_id: String
+  gtm_id: String
   handle: String!
   hero_eyebrow: String
   hero_headline: String!
@@ -1291,6 +1301,7 @@ type GlobalSet_Settings implements GlobalSetInterface {
   hero_subheadline: String
   hero_trust: [GridItem_HeroTrust]
   logo: AssetInterface
+  meta_pixel_id: String
   nav: [GridItem_Nav]
   site: Site!
   site_icon: AssetInterface
@@ -1492,6 +1503,13 @@ type GridItem_ComparisonRows_Cells {
   value: String!
 }
 
+type GridItem_CourseMenu_Links {
+  href: String!
+  id: String
+  label: String!
+  meta: String
+}
+
 type GridItem_CsLiveEvents {
   city: String
   exam: String
@@ -1554,6 +1572,12 @@ type GridItem_FooterColumns_Links {
   href: String!
   id: String
   label: String!
+}
+
+type GridItem_FooterSocial {
+  href: String!
+  id: String
+  platform: LabeledValue!
 }
 
 type GridItem_FsStats {
@@ -3264,6 +3288,15 @@ type Set_Body_Video {
   type: String!
 }
 
+type Set_CourseMenu_Group {
+  hub_href: String
+  icon: LabeledValue!
+  id: String
+  label: String!
+  links: [GridItem_CourseMenu_Links]
+  type: String!
+}
+
 type Set_Curriculum_Section {
   bundle_price: Int
   bundle_savings: Int
@@ -3285,6 +3318,8 @@ type Set_FooterColumns_Column {
 union Sets_Bio = BardText
 
 union Sets_Body = BardText | Set_Body_CatBand | Set_Body_Checklist | Set_Body_ClinicalCase | Set_Body_CohortUrgency | Set_Body_Comparison | Set_Body_Diagnostic | Set_Body_DrugCard | Set_Body_ExamCountdown | Set_Body_InstructorSpotlight | Set_Body_LabPanel | Set_Body_Newsletter | Set_Body_Offer | Set_Body_PassGuarantee | Set_Body_PriceTier | Set_Body_PriorityFramework | Set_Body_Pullquote | Set_Body_Quote | Set_Body_RetakerSupport | Set_Body_Roadmap | Set_Body_Stat | Set_Body_Video
+
+union Sets_CourseMenu = Set_CourseMenu_Group
 
 union Sets_Curriculum = Set_Curriculum_Section
 

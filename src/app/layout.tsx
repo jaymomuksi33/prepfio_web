@@ -8,6 +8,7 @@ import { ThemeProvider } from '@/modules/core/components/theme/theme-provider';
 import { SiteHeader } from '@/modules/core/components/layout/site-header';
 import { SiteFooter } from '@/modules/core/components/layout/site-footer';
 import { MobileStickyCTA } from '@/modules/core/components/layout/mobile-sticky-cta';
+import { TrackingScripts } from '@/modules/core/components/layout/tracking-scripts';
 import { SITE_URL } from '@/modules/core/lib/env';
 import './globals.css';
 
@@ -105,6 +106,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <SpeedInsights />
         <Analytics />
+
+        <Suspense fallback={null}>
+          <TrackingScripts />
+        </Suspense>
       </body>
     </html>
   );

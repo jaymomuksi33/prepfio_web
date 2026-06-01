@@ -11,22 +11,22 @@ import {
 } from '@/modules/core/components/ui/navigation-menu';
 import { CoursesMegaPanel } from './courses-mega-panel';
 import { cn } from '@/modules/core/lib/cn';
+import type { CourseMenu, NavLink } from '@/modules/globals/types';
 
 /**
- * Desktop top-bar navigation. The mobile drawer lives in
- * `<MobileNavDrawer />` — both files share `<CoursesMegaPanel />` for the
- * actual link data, so the desktop mega-menu and the mobile accordion
- * never drift out of sync.
+ * Desktop top-bar navigation. The flat links and the grouped "Courses"
+ * dropdown both come from the `settings` global (CP-editable), threaded in
+ * as props by the server `<SiteHeader />`. The mobile drawer lives in
+ * `<MobileNavDrawer />`; both share `<CoursesMegaPanel />` for the actual
+ * link data, so the desktop mega-menu and the mobile accordion never drift.
  */
 
-const FLAT_LINKS: readonly { label: string; href: string }[] = [
-  { label: 'Nursing School', href: '/nursing-school' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'About', href: '/about' },
-];
+interface HeaderNavProps {
+  readonly nav: readonly NavLink[];
+  readonly courseMenu: CourseMenu;
+}
 
-export function HeaderNav() {
+export function HeaderNav({ nav, courseMenu }: HeaderNavProps) {
   const pathname = usePathname();
 
   return (
@@ -35,10 +35,14 @@ export function HeaderNav() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Courses</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <CoursesMegaPanel variant="desktop" />
+            <CoursesMegaPanel
+              variant="desktop"
+              groups={courseMenu.groups}
+              featured={courseMenu.featured}
+            />
           </NavigationMenuContent>
         </NavigationMenuItem>
-        {FLAT_LINKS.map((l) => (
+        {nav.map((l) => (
           <NavigationMenuItem key={l.href}>
             <Link
               href={l.href}

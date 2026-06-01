@@ -2,7 +2,7 @@ import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { GET_SITE_GLOBALS_QUERY } from './queries/globals';
-import type { SiteGlobals } from '../types';
+import type { CourseMenuGroup, SiteGlobals } from '../types';
 
 interface NavLinkResponse {
   readonly label: string;
@@ -12,12 +12,38 @@ interface FooterColumnResponse {
   readonly title: string;
   readonly links: ReadonlyArray<NavLinkResponse | null> | null;
 }
+/** Statamic select fields resolve to a LabeledValue object, not a scalar. */
+interface LabeledValueResponse {
+  readonly value: string;
+}
+interface CourseMenuLinkResponse {
+  readonly label: string;
+  readonly href: string;
+  readonly meta: string | null;
+}
+interface CourseMenuGroupResponse {
+  readonly label: string;
+  readonly icon: LabeledValueResponse | null;
+  readonly hub_href: string | null;
+  readonly links: ReadonlyArray<CourseMenuLinkResponse | null> | null;
+}
+interface SocialLinkResponse {
+  readonly platform: LabeledValueResponse | null;
+  readonly href: string;
+}
 interface SettingsResponse {
   readonly brand_name: string;
   readonly brand_mark: string;
   readonly brand_tagline: string | null;
   readonly brand_contact_email: string | null;
   readonly nav: ReadonlyArray<NavLinkResponse | null> | null;
+  readonly course_menu: ReadonlyArray<CourseMenuGroupResponse | null> | null;
+  readonly featured_eyebrow: string | null;
+  readonly featured_href: string | null;
+  readonly featured_title: string | null;
+  readonly featured_title_accent: string | null;
+  readonly featured_description: string | null;
+  readonly featured_cta_label: string | null;
   readonly hero_eyebrow: string | null;
   readonly hero_headline: string;
   readonly hero_headline_accent: string | null;
@@ -29,10 +55,29 @@ interface SettingsResponse {
   readonly footer_description: string | null;
   readonly footer_legal: string | null;
   readonly footer_columns: ReadonlyArray<FooterColumnResponse | null> | null;
+  readonly footer_social: ReadonlyArray<SocialLinkResponse | null> | null;
+  readonly gtm_id: string | null;
+  readonly ga4_id: string | null;
+  readonly meta_pixel_id: string | null;
 }
 
 function links(list: ReadonlyArray<NavLinkResponse | null> | null): readonly NavLinkResponse[] {
   return (list ?? []).filter((l): l is NavLinkResponse => l !== null).map((l) => ({ label: l.label, href: l.href }));
+}
+
+function courseGroups(
+  list: ReadonlyArray<CourseMenuGroupResponse | null> | null,
+): readonly CourseMenuGroup[] {
+  return (list ?? [])
+    .filter((g): g is CourseMenuGroupResponse => g !== null)
+    .map((g) => ({
+      label: g.label,
+      icon: g.icon?.value ?? 'book',
+      hubHref: g.hub_href ?? '',
+      links: (g.links ?? [])
+        .filter((l): l is CourseMenuLinkResponse => l !== null)
+        .map((l) => ({ label: l.label, href: l.href, meta: l.meta ?? '' })),
+    }));
 }
 
 function mapGlobals(s: SettingsResponse): SiteGlobals {
@@ -44,6 +89,17 @@ function mapGlobals(s: SettingsResponse): SiteGlobals {
       contactEmail: s.brand_contact_email ?? '',
     },
     nav: links(s.nav),
+    courseMenu: {
+      groups: courseGroups(s.course_menu),
+      featured: {
+        eyebrow: s.featured_eyebrow ?? '',
+        href: s.featured_href ?? '',
+        title: s.featured_title ?? '',
+        titleAccent: s.featured_title_accent ?? '',
+        description: s.featured_description ?? '',
+        ctaLabel: s.featured_cta_label ?? '',
+      },
+    },
     hero: {
       eyebrow: s.hero_eyebrow ?? '',
       headline: s.hero_headline,
@@ -62,6 +118,14 @@ function mapGlobals(s: SettingsResponse): SiteGlobals {
       columns: (s.footer_columns ?? [])
         .filter((c): c is FooterColumnResponse => c !== null)
         .map((c) => ({ title: c.title, links: links(c.links) })),
+      social: (s.footer_social ?? [])
+        .filter((x): x is SocialLinkResponse => x !== null && x.platform !== null)
+        .map((x) => ({ platform: x.platform?.value ?? '', href: x.href })),
+    },
+    tracking: {
+      gtmId: s.gtm_id ?? '',
+      ga4Id: s.ga4_id ?? '',
+      metaPixelId: s.meta_pixel_id ?? '',
     },
   };
 }
