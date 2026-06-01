@@ -20,7 +20,7 @@ export async function SiteHeader() {
           <span className="sr-only">{globals.brand.name} home</span>
         </Link>
 
-        <HeaderNav />
+        <HeaderNav nav={globals.nav} courseMenu={globals.courseMenu} />
 
         <div className="flex items-center gap-2 md:gap-3">
           <Link
@@ -33,7 +33,11 @@ export async function SiteHeader() {
             Get started free
             <ArrowRight size={14} aria-hidden="true" />
           </SignupTrigger>
-          <MobileNavDrawer className="md:hidden" />
+          <MobileNavDrawer
+            nav={globals.nav}
+            courseMenu={globals.courseMenu}
+            className="md:hidden"
+          />
         </div>
       </div>
     </header>
