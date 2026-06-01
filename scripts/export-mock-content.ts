@@ -24,6 +24,15 @@ import { MOCK_REVIEWERS } from '@/modules/blog/lib/mock-reviewers';
 import { MOCK_CATEGORIES } from '@/modules/blog/lib/mock-categories';
 import { MOCK_ABOUT_PAGE, MOCK_AFFILIATES_PAGE, MOCK_FOR_SCHOOLS_PAGE, MOCK_HOME_CONFIG, MOCK_REFUND_PAGE } from '@/modules/pages/lib/mock-data';
 import { MOCK_LEGAL_PAGES } from '@/modules/legal/lib/mock-data';
+import {
+  MOCK_CREDENTIAL_STRIP,
+  MOCK_FINAL_CTA,
+  MOCK_OUTCOMES,
+  MOCK_PASS_PREDICTION,
+  MOCK_PROBLEM,
+  MOCK_STEPS,
+  MOCK_WHY_CHOOSE,
+} from '@/modules/sections/lib/mock-data';
 import type { Course, CourseCta } from '@/modules/courses/types';
 import type { Block } from '@/modules/blog/types/blocks';
 import type { BannerBlock } from '@/modules/blog/types/banners';
@@ -859,6 +868,130 @@ const legal = (): PageRow[] =>
     },
   }));
 
+/* ─── sections (shared landing-section singletons) ────────────────────── */
+
+const sections = (): PageRow[] => [
+  {
+    slug: 'problem',
+    blueprint: 'problem',
+    published: true,
+    data: {
+      title: 'Problem Statement',
+      eyebrow: MOCK_PROBLEM.eyebrow,
+      headline: MOCK_PROBLEM.headline,
+      headline_accent: MOCK_PROBLEM.headlineAccent,
+      lead: MOCK_PROBLEM.lead,
+      ps_pain_points: MOCK_PROBLEM.painPoints.map((p) => ({ label: p.label, body: p.body })),
+      image: MOCK_PROBLEM.image,
+      fail_value: MOCK_PROBLEM.failValue,
+      fail_label: MOCK_PROBLEM.failLabel,
+      retake_value: MOCK_PROBLEM.retakeValue,
+      retake_label: MOCK_PROBLEM.retakeLabel,
+      wait_value: MOCK_PROBLEM.waitValue,
+      wait_label: MOCK_PROBLEM.waitLabel,
+    },
+  },
+  {
+    slug: 'steps',
+    blueprint: 'steps',
+    published: true,
+    data: {
+      title: 'Steps',
+      eyebrow: MOCK_STEPS.eyebrow,
+      headline: MOCK_STEPS.headline,
+      headline_accent: MOCK_STEPS.headlineAccent,
+      st_steps: MOCK_STEPS.steps.map((s) => ({ n: s.n, title: s.title, body: s.body })),
+      cta_label: MOCK_STEPS.ctaLabel,
+      cta_note: MOCK_STEPS.ctaNote,
+    },
+  },
+  {
+    slug: 'outcomes',
+    blueprint: 'outcomes',
+    published: true,
+    data: {
+      title: 'Outcome Benefits',
+      eyebrow: MOCK_OUTCOMES.eyebrow,
+      headline: MOCK_OUTCOMES.headline,
+      headline_accent: MOCK_OUTCOMES.headlineAccent,
+      lead: MOCK_OUTCOMES.lead,
+      oc_items: MOCK_OUTCOMES.items.map((o) => ({ icon: o.icon, stat: o.stat, stat_label: o.statLabel, headline: o.headline, body: o.body })),
+    },
+  },
+  {
+    slug: 'why-choose',
+    blueprint: 'why_choose',
+    published: true,
+    data: {
+      title: 'Why Choose',
+      eyebrow: MOCK_WHY_CHOOSE.eyebrow,
+      headline: MOCK_WHY_CHOOSE.headline,
+      headline_accent: MOCK_WHY_CHOOSE.headlineAccent,
+      lead: MOCK_WHY_CHOOSE.lead,
+      wc_rows: MOCK_WHY_CHOOSE.rows.map((r) => ({ label: r.label, others: r.others === true ? 'yes' : r.others })),
+      footnote: MOCK_WHY_CHOOSE.footnote,
+    },
+  },
+  {
+    slug: 'final-cta',
+    blueprint: 'final_cta',
+    published: true,
+    data: {
+      title: 'Final CTA',
+      eyebrow: MOCK_FINAL_CTA.eyebrow,
+      headline: MOCK_FINAL_CTA.headline,
+      headline_accent: MOCK_FINAL_CTA.headlineAccent,
+      lead: MOCK_FINAL_CTA.lead,
+      fc_trust_bullets: MOCK_FINAL_CTA.trustBullets.map((b) => ({ icon: b.icon, label: b.label })),
+      primary_label: MOCK_FINAL_CTA.primaryLabel,
+      secondary_label: MOCK_FINAL_CTA.secondaryLabel,
+      secondary_href: MOCK_FINAL_CTA.secondaryHref,
+      quote_text: MOCK_FINAL_CTA.quoteText,
+      quote_name: MOCK_FINAL_CTA.quoteName,
+      quote_outcome: MOCK_FINAL_CTA.quoteOutcome,
+      image: MOCK_FINAL_CTA.image,
+      stat1_label: MOCK_FINAL_CTA.stat1Label,
+      stat1_value: MOCK_FINAL_CTA.stat1Value,
+      stat2_label: MOCK_FINAL_CTA.stat2Label,
+      stat2_value: MOCK_FINAL_CTA.stat2Value,
+    },
+  },
+  {
+    slug: 'credential-strip',
+    blueprint: 'credential_strip',
+    published: true,
+    data: {
+      title: 'Credential Strip',
+      rating: MOCK_CREDENTIAL_STRIP.rating,
+      rating_label: MOCK_CREDENTIAL_STRIP.ratingLabel,
+      review_count: MOCK_CREDENTIAL_STRIP.reviewCount,
+      cs_platforms: MOCK_CREDENTIAL_STRIP.platforms,
+      cs_live_events: MOCK_CREDENTIAL_STRIP.liveEvents.map((l) => ({ name: l.name, city: l.city, exam: l.exam, score: l.score, time: l.time })),
+      schools_label: MOCK_CREDENTIAL_STRIP.schoolsLabel,
+      cs_schools: MOCK_CREDENTIAL_STRIP.schools.map((s) => ({ name: s.name, sub: s.sub })),
+    },
+  },
+  {
+    slug: 'pass-prediction',
+    blueprint: 'pass_prediction',
+    published: true,
+    data: {
+      title: 'Pass Prediction',
+      eyebrow: MOCK_PASS_PREDICTION.eyebrow,
+      headline: MOCK_PASS_PREDICTION.headline,
+      headline_accent: MOCK_PASS_PREDICTION.headlineAccent,
+      lead: MOCK_PASS_PREDICTION.lead,
+      pp_bullets: MOCK_PASS_PREDICTION.bullets,
+      widget_title: MOCK_PASS_PREDICTION.widgetTitle,
+      widget_meta: MOCK_PASS_PREDICTION.widgetMeta,
+      widget_score: MOCK_PASS_PREDICTION.widgetScore,
+      widget_band_caption: MOCK_PASS_PREDICTION.widgetBandCaption,
+      focus_label: MOCK_PASS_PREDICTION.focusLabel,
+      pp_focus: MOCK_PASS_PREDICTION.focus.map((f) => ({ label: f.label, value: f.value })),
+    },
+  },
+];
+
 /* ─── write ───────────────────────────────────────────────────────────── */
 
 mkdirSync(OUT, { recursive: true });
@@ -882,4 +1015,5 @@ write('categories', categories());
 write('globals', globals());
 write('pages', pages());
 write('legal', legal());
+write('sections', sections());
 console.log('Done.');

@@ -16,7 +16,8 @@ export type Collection =
   | 'globals'
   | 'courses'
   | 'pages'
-  | 'legal';
+  | 'legal'
+  | 'sections';
 
 /**
  * Course slug → on-disk route. Top-level courses live at `/<slug>` while
@@ -64,6 +65,9 @@ const PATHS_PER_COLLECTION: Record<Collection, readonly string[]> = {
   courses: ['/', '/courses'],
   pages: [],
   legal: [],
+  // Section singletons are reused across home, course pages, and about; the
+  // shared 'sections' cache tag busts every embed, and '/' covers the home ISR.
+  sections: ['/'],
 };
 
 function coursePathsFor(slug: string): readonly string[] {

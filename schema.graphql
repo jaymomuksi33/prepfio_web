@@ -817,6 +817,209 @@ type Entry_Reviewers_Reviewer implements EntryInterface {
   url: String
 }
 
+type Entry_Sections_CredentialStrip implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  cs_live_events: [GridItem_CsLiveEvents]
+  cs_platforms: [String]
+  cs_schools: [GridItem_CsSchools]
+  date(format: String): String
+  edit_url: String!
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  rating: String!
+  rating_label: String
+  review_count: String
+  schools_label: String
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Sections_FinalCta implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  eyebrow: String!
+  fc_trust_bullets: [GridItem_FcTrustBullets]
+  headline: String!
+  headline_accent: String
+  id: ID!
+  image: String
+  last_modified(format: String): String
+  lead: String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  primary_label: String
+  private: Boolean!
+  published: Boolean!
+  quote_name: String
+  quote_outcome: String
+  quote_text: String
+  secondary_href: String
+  secondary_label: String
+  site: Site!
+  slug: String!
+  stat1_label: String
+  stat1_value: String
+  stat2_label: String
+  stat2_value: String
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Sections_Outcomes implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  eyebrow: String!
+  headline: String!
+  headline_accent: String
+  id: ID!
+  last_modified(format: String): String
+  lead: String
+  locale: String!
+  oc_items: [GridItem_OcItems]
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Sections_PassPrediction implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  eyebrow: String!
+  focus_label: String
+  headline: String!
+  headline_accent: String
+  id: ID!
+  last_modified(format: String): String
+  lead: String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  pp_bullets: [String]
+  pp_focus: [GridItem_PpFocus]
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+  widget_band_caption: String
+  widget_meta: String
+  widget_score: Int
+  widget_title: String
+}
+
+type Entry_Sections_Problem implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  eyebrow: String!
+  fail_label: String
+  fail_value: String
+  headline: String!
+  headline_accent: String
+  id: ID!
+  image: String
+  last_modified(format: String): String
+  lead: String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  ps_pain_points: [GridItem_PsPainPoints]
+  published: Boolean!
+  retake_label: String
+  retake_value: String
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+  wait_label: String
+  wait_value: String
+}
+
+type Entry_Sections_Steps implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  cta_label: String
+  cta_note: String
+  date(format: String): String
+  edit_url: String!
+  eyebrow: String!
+  headline: String!
+  headline_accent: String
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  st_steps: [GridItem_StSteps]
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Sections_WhyChoose implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  eyebrow: String!
+  footnote: String
+  headline: String!
+  headline_accent: String
+  id: ID!
+  last_modified(format: String): String
+  lead: String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+  wc_rows: [GridItem_WcRows]
+}
+
 type Entry_Stats_Stat implements EntryInterface {
   blueprint: String
   collection: Collection!
@@ -1150,6 +1353,21 @@ type GridItem_ComparisonRows_Cells {
   value: String!
 }
 
+type GridItem_CsLiveEvents {
+  city: String
+  exam: String
+  id: String
+  name: String!
+  score: String
+  time: String
+}
+
+type GridItem_CsSchools {
+  id: String
+  name: String!
+  sub: String
+}
+
 type GridItem_Curriculum_Modules {
   id: String
   name: String!
@@ -1171,6 +1389,12 @@ type GridItem_Faq {
   answer: String!
   id: String
   question: String!
+}
+
+type GridItem_FcTrustBullets {
+  icon: LabeledValue!
+  id: String
+  label: String!
 }
 
 type GridItem_FeatureGridFeatures {
@@ -1256,12 +1480,27 @@ type GridItem_Nav {
   label: String!
 }
 
+type GridItem_OcItems {
+  body: String!
+  headline: String!
+  icon: LabeledValue!
+  id: String
+  stat: String!
+  stat_label: String
+}
+
 type GridItem_PassFeedEvents {
   city: String!
   id: String
   name: String!
   outcome: String!
   time: String!
+}
+
+type GridItem_PpFocus {
+  id: String
+  label: String!
+  value: Int!
 }
 
 type GridItem_PricingTiers {
@@ -1285,6 +1524,12 @@ type GridItem_PricingTiers_Prices {
   id: String
   original: Int
   sale: Int!
+}
+
+type GridItem_PsPainPoints {
+  body: String!
+  id: String
+  label: String!
 }
 
 type GridItem_RelatedCourses {
@@ -1350,6 +1595,13 @@ type GridItem_SpecialtyTabs_Stats {
   value: String!
 }
 
+type GridItem_StSteps {
+  body: String!
+  id: String
+  n: String!
+  title: String!
+}
+
 type GridItem_Stats {
   id: String
   label: String!
@@ -1392,6 +1644,12 @@ type GridItem_TestimonialsBlockItems {
   quote: String!
   rating: Int
   role: String!
+}
+
+type GridItem_WcRows {
+  id: String
+  label: String!
+  others: LabeledValue!
 }
 
 type GridItem_WhoforPersonas {

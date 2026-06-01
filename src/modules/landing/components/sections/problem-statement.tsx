@@ -1,54 +1,30 @@
 import Image from 'next/image';
+import { fetchProblemSection } from '@/modules/sections/lib/api-client';
 
 /**
  * Block 3 (per landing-page-blueprint.md) — Problem Statement.
- * Fear-driver block. Mirrors the reader's pain so they think "this page is
- * for me," then sets up the next section as the answer.
- *
- * Split layout: numbered editorial rows on the left, a stressed-student
- * photo with overlaid fear-stats on the right. Mobile stacks the photo
- * above the rows (image first → emotional hook → reasons).
+ * Fear-driver block. Copy is sourced from the `sections/problem` CMS singleton;
+ * layout, SVG flourishes, and the photo treatment stay in code.
  */
+export async function ProblemStatement() {
+  const content = await fetchProblemSection();
 
-const PAIN_POINTS = [
-  {
-    label: 'Your practice scores are lying.',
-    body:
-      'Your review book grades easy and your real exam doesn’t. You walk in feeling ready, sit through 75 questions, walk out wondering what happened. The 27% who fail had the same false confidence the day before.',
-  },
-  {
-    label: 'Half your prep is the wrong test.',
-    body:
-      'TEAS 7 dropped in 2022. NGN NCLEX in 2023. NP boards refresh every cycle. Most question banks were last rewritten in 2018 — every minute you spend on them is rehearsing for an exam that doesn’t exist anymore.',
-  },
-  {
-    label: 'Generic study plans don’t survive your real week.',
-    body:
-      'You work nights. You raise a kid. You skip three days, scramble the last week, and sit the exam half-prepared. Then you pay another $200 to retake — and wait 45 days for the next attempt.',
-  },
-] as const;
-
-export function ProblemStatement() {
   return (
     <section className="section section-tint" aria-labelledby="problem-statement-title">
       <div className="container">
         <header className="mx-auto mb-12 max-w-3xl space-y-4 text-center">
-          <span className="eyebrow">The gap nobody admits</span>
+          <span className="eyebrow">{content.eyebrow}</span>
           <h2 id="problem-statement-title" className="display-h2">
-            3 reasons you will fail{' '}
-            <span className="display-accent">your nursing exam.</span>
+            {content.headline}{' '}
+            <span className="display-accent">{content.headlineAccent}</span>
           </h2>
-          <p className="lead mx-auto text-center">
-            Most students think they&apos;re ready, sit the exam, then pay another $200 to retake.
-            Here&apos;s exactly why that keeps happening — and what we&apos;ve built so it
-            doesn&apos;t happen to you.
-          </p>
+          <p className="lead mx-auto text-center">{content.lead}</p>
         </header>
 
         <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           {/* LEFT — numbered editorial rows */}
           <ol className="order-2 overflow-hidden rounded-3xl border border-border bg-card/40 lg:order-1">
-            {PAIN_POINTS.map((p, i) => (
+            {content.painPoints.map((p, i) => (
               <li
                 key={p.label}
                 className="relative grid items-center gap-5 border-b border-border px-5 py-7 last:border-b-0 sm:px-7 md:grid-cols-[auto_1fr] md:gap-8 md:px-8 md:py-9"
@@ -96,7 +72,7 @@ export function ProblemStatement() {
                 }}
               />
               <Image
-                src="/images/about/stressed-student.jpg"
+                src={content.image}
                 alt="A stressed nursing student with hands on their head, staring at a laptop"
                 fill
                 sizes="(min-width: 1024px) 540px, 90vw"
@@ -122,44 +98,44 @@ export function ProblemStatement() {
                 }}
               />
 
-              {/* FAIL stamp — rotated top-right. Smaller on phone so it doesn't eat 30%+ of the image width. */}
+              {/* FAIL stamp — rotated top-right. */}
               <div className="absolute right-3 top-3 grid h-16 w-16 rotate-[10deg] place-items-center rounded-full border-2 border-destructive/70 bg-card/90 p-1.5 text-center font-mono text-[0.5rem] uppercase tracking-widest text-destructive shadow-lg backdrop-blur sm:right-4 sm:top-4 sm:h-20 sm:w-20 sm:p-2 sm:text-[0.55rem] md:right-6 md:top-6 md:h-24 md:w-24 md:text-[0.6rem]">
                 <div className="grid h-full w-full place-items-center rounded-full border border-dashed border-destructive/40">
                   <div className="leading-tight">
-                    Fail
+                    {content.failLabel.split(' ')[0]}
                     <br />
-                    rate
+                    {content.failLabel.split(' ').slice(1).join(' ')}
                     <br />
                     <span className="font-display text-sm text-foreground sm:text-base md:text-lg">
-                      27%
+                      {content.failValue}
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* $200 retake-fee badge — bottom-left. Compact on phone. */}
+              {/* retake-fee badge — bottom-left. */}
               <div className="absolute bottom-3 left-3 -rotate-2 rounded-xl border border-border bg-card/95 px-3 py-2 shadow-xl backdrop-blur sm:bottom-4 sm:left-4 sm:rounded-2xl sm:px-4 sm:py-3 md:bottom-6 md:left-6">
                 <p className="font-display text-xl leading-none tracking-tight tabular-nums text-destructive sm:text-2xl md:text-3xl">
-                  $200
+                  {content.retakeValue}
                 </p>
                 <p className="mt-1 font-mono text-[0.55rem] uppercase tracking-widest text-ink-soft sm:text-[0.6rem]">
-                  retake fee
+                  {content.retakeLabel}
                 </p>
               </div>
 
-              {/* 45 days badge — bottom-right. Compact on phone. */}
+              {/* waiting-period badge — bottom-right. */}
               <div className="absolute bottom-3 right-3 rotate-2 rounded-xl border border-border bg-card/95 px-3 py-2 shadow-xl backdrop-blur sm:bottom-4 sm:right-4 sm:rounded-2xl sm:px-4 sm:py-3 md:bottom-6 md:right-6">
                 <p className="font-display text-xl leading-none tracking-tight tabular-nums text-warning sm:text-2xl md:text-3xl">
-                  45 d
+                  {content.waitValue}
                 </p>
                 <p className="mt-1 font-mono text-[0.55rem] uppercase tracking-widest text-ink-soft sm:text-[0.6rem]">
-                  waiting period
+                  {content.waitLabel}
                 </p>
               </div>
             </div>
             <figcaption className="sr-only">
-              The cost of not preparing properly: 27% fail rate, $200 retake fee, 45-day waiting
-              period.
+              The cost of not preparing properly: {content.failValue} fail rate, {content.retakeValue} retake fee,
+              {' '}{content.waitValue} waiting period.
             </figcaption>
           </figure>
         </div>

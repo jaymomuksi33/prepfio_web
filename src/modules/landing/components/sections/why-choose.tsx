@@ -1,24 +1,13 @@
 import { Check } from 'lucide-react';
+import { fetchWhyChooseSection } from '@/modules/sections/lib/api-client';
+import type { WhyOthers } from '@/modules/sections/types';
 
-interface ComparisonRow {
-  label: string;
-  us: true;
-  others: true | 'No' | 'Partial' | 'Mixed' | 'Some' | 'Limited' | 'Unknown' | 'Text only';
-}
-
-const ROWS: readonly ComparisonRow[] = [
-  { label: 'Covers TEAS, HESI, NCLEX, NP boards & CCRN', us: true, others: 'Partial' },
-  { label: 'NGN item types for NCLEX (bowtie, matrix, trend)', us: true, others: 'Partial' },
-  { label: 'Adaptive practice modeled on each exam', us: true, others: 'Mixed' },
-  { label: 'Pass prediction with confidence band', us: true, others: 'No' },
-  { label: 'Written by practicing US RNs/NPs', us: true, others: 'Mixed' },
-  { label: 'Video rationales for every question', us: true, others: 'Limited' },
-  { label: 'Pass-or-money-back guarantee', us: true, others: 'No' },
-  { label: 'Free practice test before you pay', us: true, others: 'Limited' },
-  { label: 'Works on phone, tablet & desktop', us: true, others: true },
-];
-
-function Cell({ value }: { value: ComparisonRow['us'] | ComparisonRow['others'] }) {
+/**
+ * WhyChoose — competitor comparison table. Copy + rows sourced from the
+ * `sections/why-choose` CMS singleton (reused on home, course pages, about);
+ * the table/card layout stays in code. The Testavia column is always a check.
+ */
+function Cell({ value }: { value: true | WhyOthers }) {
   if (value === true) {
     return (
       <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-success/15 text-success">
@@ -36,21 +25,19 @@ function Cell({ value }: { value: ComparisonRow['us'] | ComparisonRow['others'] 
   );
 }
 
-export function WhyChoose() {
+export async function WhyChoose() {
+  const content = await fetchWhyChooseSection();
+
   return (
     <section className="section section-tint" id="why">
       <div className="container space-y-10">
         <div className="space-y-3 text-center">
-          <span className="eyebrow">Why Testavia</span>
+          <span className="eyebrow">{content.eyebrow}</span>
           <h2 className="display-h2 mx-auto max-w-3xl">
-            Built by US RNs,{' '}
-            <span className="display-accent">for every nursing exam.</span>
+            {content.headline}{' '}
+            <span className="display-accent">{content.headlineAccent}</span>
           </h2>
-          <p className="lead mx-auto text-center">
-            We rebuilt from scratch when NCSBN released the NGN, when TEAS rolled out v7, and when
-            NP boards last refreshed. Most prep providers are still patching 10-year-old content
-            on one exam, let alone all of them.
-          </p>
+          <p className="lead mx-auto text-center">{content.lead}</p>
         </div>
 
         {/* Desktop: comparison table. Mobile: stacked card list (below). */}
@@ -73,11 +60,11 @@ export function WhyChoose() {
               </tr>
             </thead>
             <tbody>
-              {ROWS.map((r, i) => (
+              {content.rows.map((r, i) => (
                 <tr key={r.label} className={i % 2 === 0 ? 'bg-card' : 'bg-secondary/20'}>
                   <td className="px-6 py-4 text-sm text-foreground">{r.label}</td>
                   <td className="px-6 py-4 text-center">
-                    <Cell value={r.us} />
+                    <Cell value={true} />
                   </td>
                   <td className="px-6 py-4 text-center">
                     <Cell value={r.others} />
@@ -88,13 +75,9 @@ export function WhyChoose() {
           </table>
         </div>
 
-        {/*
-          Mobile fallback. Each feature becomes a row with two side-by-side
-          columns (Testavia vs. Others) — preserves the comparison without
-          forcing a horizontal scroll. Hidden at md+ where the table renders.
-        */}
+        {/* Mobile fallback. */}
         <ul className="space-y-3 md:hidden">
-          {ROWS.map((r) => (
+          {content.rows.map((r) => (
             <li
               key={`${r.label}-card`}
               className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
@@ -106,7 +89,7 @@ export function WhyChoose() {
                     Testavia
                   </dt>
                   <dd className="ml-auto">
-                    <Cell value={r.us} />
+                    <Cell value={true} />
                   </dd>
                 </div>
                 <div className="flex items-center gap-3 bg-secondary/40 px-4 py-3">
@@ -122,10 +105,7 @@ export function WhyChoose() {
           ))}
         </ul>
 
-        <p className="text-center text-xs text-muted-foreground">
-          Based on publicly-available feature pages of leading nursing-exam prep providers
-          (NCLEX, TEAS, HESI, NP, CCRN) as of 2025.
-        </p>
+        <p className="text-center text-xs text-muted-foreground">{content.footnote}</p>
       </div>
     </section>
   );
