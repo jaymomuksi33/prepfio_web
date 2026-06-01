@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
     webVitalsAttribution: ['FCP', 'LCP', 'CLS', 'TTFB', 'INP'],
   },
 
-  allowedDevOrigins: ['http://localhost:4062', 'http://testavia-web.test'],
+  allowedDevOrigins: ['http://localhost:4062', 'http://testavia-cms-web.test'],
 
   async headers() {
     return [
