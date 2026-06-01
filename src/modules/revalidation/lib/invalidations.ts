@@ -15,7 +15,8 @@ export type Collection =
   | 'posts'
   | 'globals'
   | 'courses'
-  | 'pages';
+  | 'pages'
+  | 'legal';
 
 /**
  * Course slug → on-disk route. Top-level courses live at `/<slug>` while
@@ -62,6 +63,7 @@ const PATHS_PER_COLLECTION: Record<Collection, readonly string[]> = {
   globals: ['/'],
   courses: ['/', '/courses'],
   pages: [],
+  legal: [],
 };
 
 function coursePathsFor(slug: string): readonly string[] {
@@ -86,6 +88,8 @@ export function computeInvalidations({
     const path = PAGE_PATH_OF[slug];
     if (path) paths.push(path);
   }
+  // Legal docs live at a flat route matching their slug (/privacy, /terms, …).
+  if (collection === 'legal' && slug) paths.push(`/${slug}`);
 
   return { tags, paths };
 }

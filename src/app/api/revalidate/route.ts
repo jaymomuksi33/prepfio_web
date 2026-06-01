@@ -17,6 +17,7 @@ const VALID_COLLECTIONS: readonly Collection[] = [
   'globals',
   'courses',
   'pages',
+  'legal',
 ];
 
 function isCollection(value: string): value is Collection {

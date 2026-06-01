@@ -23,6 +23,7 @@ import { MOCK_AUTHORS } from '@/modules/blog/lib/mock-authors';
 import { MOCK_REVIEWERS } from '@/modules/blog/lib/mock-reviewers';
 import { MOCK_CATEGORIES } from '@/modules/blog/lib/mock-categories';
 import { MOCK_ABOUT_PAGE, MOCK_AFFILIATES_PAGE, MOCK_FOR_SCHOOLS_PAGE, MOCK_HOME_CONFIG, MOCK_REFUND_PAGE } from '@/modules/pages/lib/mock-data';
+import { MOCK_LEGAL_PAGES } from '@/modules/legal/lib/mock-data';
 import type { Course, CourseCta } from '@/modules/courses/types';
 import type { Block } from '@/modules/blog/types/blocks';
 import type { BannerBlock } from '@/modules/blog/types/banners';
@@ -844,6 +845,20 @@ function homePage(): PageRow {
 
 const pages = (): PageRow[] => [refundPage(), affiliatesPage(), forSchoolsPage(), aboutPage(), homePage()];
 
+/* ─── legal (reusable rich-text policy docs) ──────────────────────────── */
+
+const legal = (): PageRow[] =>
+  Object.values(MOCK_LEGAL_PAGES).map((p) => ({
+    slug: p.slug,
+    blueprint: 'legal',
+    published: true,
+    data: {
+      title: p.title,
+      last_updated: p.lastUpdated,
+      legal_body: blocksToBard(p.slug, p.blocks),
+    },
+  }));
+
 /* ─── write ───────────────────────────────────────────────────────────── */
 
 mkdirSync(OUT, { recursive: true });
@@ -866,4 +881,5 @@ write('stats', stats());
 write('categories', categories());
 write('globals', globals());
 write('pages', pages());
+write('legal', legal());
 console.log('Done.');

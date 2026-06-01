@@ -71,6 +71,16 @@ export const MOCK_GLOBALS: SiteGlobals = {
           { label: 'Blog', href: '/blog' },
         ],
       },
+      {
+        title: 'Legal',
+        links: [
+          { label: 'Privacy Policy', href: '/privacy' },
+          { label: 'Terms of Service', href: '/terms' },
+          { label: 'Cookie Policy', href: '/cookie-policy' },
+          { label: 'Accessibility', href: '/accessibility' },
+          { label: 'Refund Policy', href: '/refund' },
+        ],
+      },
     ],
     legal: '© 2026 Testavia, Inc. Not affiliated with the NCSBN, ATI, or Elsevier.',
   },
