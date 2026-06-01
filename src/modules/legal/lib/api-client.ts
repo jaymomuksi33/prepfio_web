@@ -1,11 +1,9 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
-import { IS_CMS_MOCK } from '@/modules/cms/lib/mock-mode';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import type { EntryResult } from '@/modules/cms/lib/map';
 import { bardToBlocks, type PostBodyNode } from '@/modules/blog/lib/bard-to-blocks';
 import { GET_LEGAL_PAGE_BY_SLUG_QUERY } from './queries';
-import { MOCK_LEGAL_PAGES } from './mock-data';
 import type { LegalPage, LegalSlug } from '../types';
 
 interface LegalResponse {
@@ -35,8 +33,8 @@ export async function fetchLegalPage(slug: LegalSlug): Promise<LegalPage | null>
   cacheTag(`legal:${slug}`);
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return MOCK_LEGAL_PAGES[slug] ?? null;
-
   const result = await executeGraphQLQuery<EntryResult<LegalResponse>>(GET_LEGAL_PAGE_BY_SLUG_QUERY, { slug });
-  return result.entry ? mapLegal(result.entry) : (MOCK_LEGAL_PAGES[slug] ?? null);
+  // A missing legal page is a legitimate 404 (caller renders notFound), not a
+  // silent failure — a failed query already throws inside executeGraphQLQuery.
+  return result.entry ? mapLegal(result.entry) : null;
 }

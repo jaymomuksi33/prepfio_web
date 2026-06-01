@@ -1,12 +1,9 @@
 import type { Block } from '../types';
 
 /**
- * Editorial discipline checks for a post's body.
- *
- * Runs at module-init time over `MOCK_BLOG_POSTS` so violations throw
- * the moment the file is imported — well before any page renders. When
- * Statamic Bard is wired, the same checks can run inside the
- * `bardToBlocks` adapter so editor mistakes surface at fetch time.
+ * Editorial discipline checks for a post's body. Call from the
+ * `bardToBlocks` adapter (or a test) so editor mistakes surface loudly at
+ * fetch time, before any page renders.
  *
  * Current rules:
  *

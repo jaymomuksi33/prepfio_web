@@ -7,7 +7,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/'],
+        // /blog/banner-kits is an internal editorial reference + deploy
+        // smoke-test (rendered with fixtures), not public content — also
+        // noindex'd at the page level.
+        disallow: ['/api/', '/blog/banner-kits'],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

@@ -2,16 +2,17 @@
  * Environment variable schema. Server-side reads use the validated `ENV` object;
  * client-side reads use the build-time-replaced `NEXT_PUBLIC_*` constants.
  *
- * Statamic keys are OPTIONAL during early development — when absent, content
- * fetchers fall back to typed mock data (see `@/modules/cms/lib/mock-mode`).
+ * Statamic keys are REQUIRED: the CP is the single source of truth for all
+ * content and there is no mock fallback, so a missing endpoint or token fails
+ * loudly here at boot rather than serving stale placeholder copy.
  */
 import * as z from 'zod';
 
 const ServerEnvSchema = z.object({
-  // Statamic CMS endpoints — optional during mock-mode bootstrap
-  STATAMIC_BASE: z.url().optional().or(z.literal('')),
-  NEXT_PUBLIC_STATAMIC_BASE: z.url().optional().or(z.literal('')),
-  STATAMIC_API_TOKEN: z.string().optional(),
+  // Statamic CMS endpoints — required; the app reads all content live.
+  STATAMIC_BASE: z.url(),
+  NEXT_PUBLIC_STATAMIC_BASE: z.url(),
+  STATAMIC_API_TOKEN: z.string().min(1),
 
   // Public site origin used for canonicals, sitemap, OG
   NEXT_PUBLIC_SITE_URL: z.url(),

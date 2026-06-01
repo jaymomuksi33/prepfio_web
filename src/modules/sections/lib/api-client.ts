@@ -1,6 +1,5 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
-import { IS_CMS_MOCK } from '@/modules/cms/lib/mock-mode';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { type EntryResult, type LabeledValue, lv, oneOf } from '@/modules/cms/lib/map';
 import {
@@ -8,23 +7,20 @@ import {
   GET_FINAL_CTA_SECTION_QUERY,
   GET_OUTCOMES_SECTION_QUERY,
   GET_PASS_PREDICTION_SECTION_QUERY,
+  GET_NGN_DEMO_SECTION_QUERY,
   GET_PROBLEM_SECTION_QUERY,
   GET_STEPS_SECTION_QUERY,
   GET_WHY_CHOOSE_SECTION_QUERY,
 } from './queries';
-import {
-  MOCK_CREDENTIAL_STRIP,
-  MOCK_FINAL_CTA,
-  MOCK_OUTCOMES,
-  MOCK_PASS_PREDICTION,
-  MOCK_PROBLEM,
-  MOCK_STEPS,
-  MOCK_WHY_CHOOSE,
-} from './mock-data';
+import { NGN_LAYOUTS } from '../types';
+import type {
+  CourseNgnDemoCard,
+} from '@/modules/courses/components/sections/course-ngn-demo-grid';
 import type {
   CredentialStripContent,
   FinalCtaContent,
   FinalCtaIcon,
+  NgnDemoContent,
   OutcomeIcon,
   OutcomesContent,
   PassPredictionContent,
@@ -61,9 +57,9 @@ export async function fetchProblemSection(): Promise<ProblemContent> {
   'use cache';
   cacheTag('sections', 'section:problem');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-  if (IS_CMS_MOCK) return MOCK_PROBLEM;
   const result = await executeGraphQLQuery<EntryResult<ProblemRes>>(GET_PROBLEM_SECTION_QUERY);
-  return result.entry ? mapProblem(result.entry) : MOCK_PROBLEM;
+  if (!result.entry) throw new Error('Missing CP content: sections/problem singleton not found.');
+  return mapProblem(result.entry);
 }
 
 /* steps */
@@ -83,9 +79,9 @@ export async function fetchStepsSection(): Promise<StepsContent> {
   'use cache';
   cacheTag('sections', 'section:steps');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-  if (IS_CMS_MOCK) return MOCK_STEPS;
   const result = await executeGraphQLQuery<EntryResult<StepsRes>>(GET_STEPS_SECTION_QUERY);
-  return result.entry ? mapSteps(result.entry) : MOCK_STEPS;
+  if (!result.entry) throw new Error('Missing CP content: sections/steps singleton not found.');
+  return mapSteps(result.entry);
 }
 
 /* outcomes */
@@ -107,9 +103,9 @@ export async function fetchOutcomesSection(): Promise<OutcomesContent> {
   'use cache';
   cacheTag('sections', 'section:outcomes');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-  if (IS_CMS_MOCK) return MOCK_OUTCOMES;
   const result = await executeGraphQLQuery<EntryResult<OutcomesRes>>(GET_OUTCOMES_SECTION_QUERY);
-  return result.entry ? mapOutcomes(result.entry) : MOCK_OUTCOMES;
+  if (!result.entry) throw new Error('Missing CP content: sections/outcomes singleton not found.');
+  return mapOutcomes(result.entry);
 }
 
 /* why-choose */
@@ -135,9 +131,9 @@ export async function fetchWhyChooseSection(): Promise<WhyChooseContent> {
   'use cache';
   cacheTag('sections', 'section:why-choose');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-  if (IS_CMS_MOCK) return MOCK_WHY_CHOOSE;
   const result = await executeGraphQLQuery<EntryResult<WhyChooseRes>>(GET_WHY_CHOOSE_SECTION_QUERY);
-  return result.entry ? mapWhyChoose(result.entry) : MOCK_WHY_CHOOSE;
+  if (!result.entry) throw new Error('Missing CP content: sections/why-choose singleton not found.');
+  return mapWhyChoose(result.entry);
 }
 
 /* final-cta */
@@ -163,9 +159,9 @@ export async function fetchFinalCtaSection(): Promise<FinalCtaContent> {
   'use cache';
   cacheTag('sections', 'section:final-cta');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-  if (IS_CMS_MOCK) return MOCK_FINAL_CTA;
   const result = await executeGraphQLQuery<EntryResult<FinalCtaRes>>(GET_FINAL_CTA_SECTION_QUERY);
-  return result.entry ? mapFinalCta(result.entry) : MOCK_FINAL_CTA;
+  if (!result.entry) throw new Error('Missing CP content: sections/final-cta singleton not found.');
+  return mapFinalCta(result.entry);
 }
 
 /* credential-strip */
@@ -190,9 +186,9 @@ export async function fetchCredentialStripSection(): Promise<CredentialStripCont
   'use cache';
   cacheTag('sections', 'section:credential-strip');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-  if (IS_CMS_MOCK) return MOCK_CREDENTIAL_STRIP;
   const result = await executeGraphQLQuery<EntryResult<CredentialStripRes>>(GET_CREDENTIAL_STRIP_SECTION_QUERY);
-  return result.entry ? mapCredentialStrip(result.entry) : MOCK_CREDENTIAL_STRIP;
+  if (!result.entry) throw new Error('Missing CP content: sections/credential-strip singleton not found.');
+  return mapCredentialStrip(result.entry);
 }
 
 /* pass-prediction */
@@ -216,7 +212,97 @@ export async function fetchPassPredictionSection(): Promise<PassPredictionConten
   'use cache';
   cacheTag('sections', 'section:pass-prediction');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-  if (IS_CMS_MOCK) return MOCK_PASS_PREDICTION;
   const result = await executeGraphQLQuery<EntryResult<PassPredictionRes>>(GET_PASS_PREDICTION_SECTION_QUERY);
-  return result.entry ? mapPassPrediction(result.entry) : MOCK_PASS_PREDICTION;
+  if (!result.entry) throw new Error('Missing CP content: sections/pass-prediction singleton not found.');
+  return mapPassPrediction(result.entry);
+}
+
+/* ngn-demo */
+interface NgnOptionRes { readonly text: string; readonly correct: boolean | null }
+interface NgnMatrixRowRes { readonly label: string; readonly correct_column: number | null }
+interface NgnTrendRes { readonly time: string; readonly value: string; readonly flag: boolean | null }
+interface NgnClusterStepRes { readonly label: string; readonly outcome: string | null }
+interface NgnCardRes {
+  readonly layout: LV;
+  readonly item_type_label: string;
+  readonly bank_count: string | null;
+  readonly category: string | null;
+  readonly stem: string;
+  readonly rationale: string;
+  readonly bowtie_condition: string | null;
+  readonly options: ReadonlyArray<NgnOptionRes | null> | null;
+  readonly cloze_sentence: string | null;
+  readonly cloze_blanks: ReadonlyArray<string | null> | null;
+  readonly cloze_chips: ReadonlyArray<string | null> | null;
+  readonly matrix_columns: ReadonlyArray<string | null> | null;
+  readonly matrix_rows: ReadonlyArray<NgnMatrixRowRes | null> | null;
+  readonly trend_series: ReadonlyArray<NgnTrendRes | null> | null;
+  readonly highlight_text: string | null;
+  readonly cluster_steps: ReadonlyArray<NgnClusterStepRes | null> | null;
+}
+interface NgnDemoRes {
+  readonly eyebrow: string | null;
+  readonly headline: string;
+  readonly headline_accent: string | null;
+  readonly headline_suffix: string | null;
+  readonly subline: string | null;
+  readonly ngn_cards: ReadonlyArray<NgnCardRes | null> | null;
+}
+function mapNgnCard(c: NgnCardRes, i: number): CourseNgnDemoCard {
+  const options = (c.options ?? [])
+    .filter((o): o is NgnOptionRes => o !== null)
+    .map((o) => ({ text: o.text, correct: o.correct ?? false }));
+  const matrixRows = (c.matrix_rows ?? [])
+    .filter((r): r is NgnMatrixRowRes => r !== null)
+    .map((r) => ({ label: r.label, correctColumn: num(r.correct_column) }));
+  const trendSeries = (c.trend_series ?? [])
+    .filter((t): t is NgnTrendRes => t !== null)
+    .map((t) => ({ time: t.time, value: t.value, ...(t.flag ? { flag: true } : {}) }));
+  const clusterSteps = (c.cluster_steps ?? [])
+    .filter((s): s is NgnClusterStepRes => s !== null)
+    .map((s) => ({ label: s.label, outcome: str(s.outcome) }));
+  const clozeBlanks = strs(c.cloze_blanks);
+  const clozeChips = strs(c.cloze_chips);
+  const matrixColumns = strs(c.matrix_columns);
+  return {
+    id: `ngn-${i}`,
+    layout: oneOf(NGN_LAYOUTS, lv(c.layout), 'multi-select'),
+    itemTypeLabel: c.item_type_label,
+    bankCount: str(c.bank_count),
+    category: str(c.category),
+    stem: c.stem,
+    rationale: c.rationale,
+    ...(options.length ? { options } : {}),
+    ...(c.bowtie_condition ? { bowtieCondition: c.bowtie_condition } : {}),
+    ...(c.cloze_sentence ? { clozeSentence: c.cloze_sentence } : {}),
+    ...(clozeBlanks.length ? { clozeBlanks } : {}),
+    ...(clozeChips.length ? { clozeChips } : {}),
+    ...(matrixColumns.length ? { matrixColumns } : {}),
+    ...(matrixRows.length ? { matrixRows } : {}),
+    ...(trendSeries.length ? { trendSeries } : {}),
+    ...(c.highlight_text ? { highlightText: c.highlight_text } : {}),
+    ...(clusterSteps.length ? { clusterSteps } : {}),
+  };
+}
+function mapNgnDemo(e: NgnDemoRes): NgnDemoContent {
+  return {
+    eyebrow: str(e.eyebrow),
+    headline: e.headline,
+    headlineAccent: str(e.headline_accent),
+    headlineSuffix: str(e.headline_suffix),
+    subline: str(e.subline),
+    cards: (e.ngn_cards ?? [])
+      .filter((c): c is NgnCardRes => c !== null)
+      .map(mapNgnCard),
+  };
+}
+export async function fetchNgnDemoSection(): Promise<NgnDemoContent> {
+  'use cache';
+  cacheTag('sections', 'section:ngn-demo');
+  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  const result = await executeGraphQLQuery<EntryResult<NgnDemoRes>>(GET_NGN_DEMO_SECTION_QUERY);
+  if (!result.entry) {
+    throw new Error('Missing CP content: sections/ngn-demo singleton not found.');
+  }
+  return mapNgnDemo(result.entry);
 }

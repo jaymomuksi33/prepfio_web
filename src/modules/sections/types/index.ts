@@ -5,6 +5,40 @@
  * course pages, about). Layout/SVGs/icons stay in the components; the CMS owns
  * the copy + icon keys.
  */
+import type {
+  CourseNgnDemoCard,
+  CourseNgnLayout,
+} from '@/modules/courses/components/sections/course-ngn-demo-grid';
+
+/* ngn-demo */
+
+/**
+ * The seven NGN item-type layouts, in option order. Used to narrow the GraphQL
+ * `layout` select value to {@link CourseNgnLayout} without an `as` cast.
+ */
+export const NGN_LAYOUTS: readonly CourseNgnLayout[] = [
+  'multi-select',
+  'bowtie',
+  'cloze',
+  'matrix',
+  'trend',
+  'highlight',
+  'cluster',
+];
+
+/**
+ * The shared NGN demo grid singleton (`sections/ngn-demo`). The worked-example
+ * cards are family-wide reference material reused on `/nclex` and `/nclex-rn`;
+ * the per-page section header is sourced separately (page entry / singleton).
+ */
+export interface NgnDemoContent {
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly headlineAccent: string;
+  readonly headlineSuffix: string;
+  readonly subline: string;
+  readonly cards: readonly CourseNgnDemoCard[];
+}
 
 /* problem */
 export interface ProblemPoint {

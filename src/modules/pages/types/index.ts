@@ -7,6 +7,96 @@
  * Mirrors the structured-entry pattern used by `courses` — see
  * `@/modules/courses/types`.
  */
+import type {
+  CourseFaqItem,
+  CourseFeatureGrid,
+  CourseHowItWorksSection,
+  CourseTestimonialsBlock,
+  CourseWhyChooseSection,
+} from '@/modules/courses/types';
+import type { SubExamCard } from '@/modules/exams/components/sections/sub-exam-grid';
+
+/* ------------------------------------------------------------------
+ * NCLEX hub (`pages/nclex-hub`) — the only landing page without its own
+ * course entry; it composes live NCLEX-RN/PN pricing with its own bespoke
+ * sections. Every word is CP-owned; layout + price interpolation stay in code.
+ * ------------------------------------------------------------------ */
+
+export interface NclexHubStat {
+  readonly value: string;
+  readonly label: string;
+  readonly emphasis: boolean;
+}
+export interface NclexHubHero {
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly headlineAccent: string;
+  readonly lead: string;
+  readonly ctaCaption: string;
+  readonly ratingValue: string;
+  readonly ratingCaption: string;
+  readonly stats: readonly NclexHubStat[];
+}
+export interface NclexHubPassEvent {
+  readonly name: string;
+  readonly city: string;
+  readonly outcome: string;
+  readonly time: string;
+}
+export interface NclexHubSubExamSection {
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly subline: string;
+  readonly cards: readonly SubExamCard[];
+}
+/** Section header for the shared NGN demo grid (cards live in `sections/ngn-demo`). */
+export interface NclexHubNgnHeader {
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly headlineAccent: string;
+  readonly headlineSuffix: string;
+  readonly subline: string;
+}
+export interface NclexHubCostCard {
+  readonly exam: string;
+  readonly total: string;
+  readonly rows: readonly { readonly value: string; readonly label: string }[];
+}
+export interface NclexHubCostOfFailing {
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly headlineAccent: string;
+  readonly lead: string;
+  readonly cards: readonly NclexHubCostCard[];
+}
+/** A final-CTA routing card. The live `From $X/90 days` price is prepended in code. */
+export interface NclexHubCtaCard {
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly statsSuffix: string;
+}
+export interface NclexHubFinalCta {
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly headlineAccent: string;
+  readonly lead: string;
+  readonly footnote: string;
+  readonly rnCard: NclexHubCtaCard;
+  readonly pnCard: NclexHubCtaCard;
+}
+export interface NclexHubContent {
+  readonly hero: NclexHubHero;
+  readonly passFeed: readonly NclexHubPassEvent[];
+  readonly subExam: NclexHubSubExamSection;
+  readonly featureGrid: CourseFeatureGrid;
+  readonly ngnHeader: NclexHubNgnHeader;
+  readonly whyChoose: CourseWhyChooseSection;
+  readonly howItWorks: CourseHowItWorksSection;
+  readonly testimonials: CourseTestimonialsBlock;
+  readonly costOfFailing: NclexHubCostOfFailing;
+  readonly faq: readonly CourseFaqItem[];
+  readonly finalCta: NclexHubFinalCta;
+}
 
 /** SEO metadata shared by every structured page (from the `seo_metadata` fieldset). */
 export interface PageMeta {

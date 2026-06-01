@@ -1,10 +1,8 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
-import { IS_CMS_MOCK } from '@/modules/cms/lib/mock-mode';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { type EntriesResult, type EntryResult, type LabeledValue, lv, oneOf, rows } from '@/modules/cms/lib/map';
 import { GET_ALL_COURSES_QUERY, GET_COURSE_BY_SLUG_QUERY } from './queries/courses';
-import { MOCK_COURSES } from './mock-data';
 import type {
   Course, CourseCta, CourseColor, CoursePricingDuration, CoursePriceMatrix, CoursePricingTier,
   CourseSlug, TrustBadgeId, CtaAction, CourseWhoForIcon, CourseFeatureIcon, CourseWhyChooseIcon,
@@ -422,8 +420,6 @@ export async function fetchAllCourses(): Promise<readonly Course[]> {
   cacheTag('courses');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return MOCK_COURSES;
-
   const result = await executeGraphQLQuery<EntriesResult<CourseResponse>>(GET_ALL_COURSES_QUERY);
   return rows(result).map(mapCourse);
 }
@@ -433,8 +429,6 @@ export async function fetchCourseBySlug(slug: CourseSlug): Promise<Course | null
   cacheTag('courses');
   cacheTag(`course:${slug}`);
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-
-  if (IS_CMS_MOCK) return MOCK_COURSES.find((course) => course.slug === slug) ?? null;
 
   const result = await executeGraphQLQuery<EntryResult<CourseResponse>>(GET_COURSE_BY_SLUG_QUERY, { slug });
   return result.entry ? mapCourse(result.entry) : null;

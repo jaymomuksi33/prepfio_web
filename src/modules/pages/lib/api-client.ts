@@ -1,6 +1,5 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
-import { IS_CMS_MOCK } from '@/modules/cms/lib/mock-mode';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { type EntryResult, type LabeledValue, lv, oneOf } from '@/modules/cms/lib/map';
 import { GET_REFUND_PAGE_QUERY } from './queries/refund';
@@ -8,7 +7,13 @@ import { GET_AFFILIATES_PAGE_QUERY } from './queries/affiliates';
 import { GET_FOR_SCHOOLS_PAGE_QUERY } from './queries/for-schools';
 import { GET_ABOUT_PAGE_QUERY } from './queries/about';
 import { GET_HOME_CONFIG_QUERY } from './queries/home';
-import { MOCK_ABOUT_PAGE, MOCK_AFFILIATES_PAGE, MOCK_FOR_SCHOOLS_PAGE, MOCK_HOME_CONFIG, MOCK_REFUND_PAGE } from './mock-data';
+import { GET_NCLEX_HUB_QUERY } from './queries/nclex-hub';
+import type {
+  CourseFeatureIcon,
+  CourseTestimonialRating,
+  CourseWhyChooseIcon,
+} from '@/modules/courses/types';
+import type { SubExamCard } from '@/modules/exams/components/sections/sub-exam-grid';
 import type {
   AboutIcon,
   AboutMicroTone,
@@ -18,6 +23,7 @@ import type {
   ForSchoolsPage,
   HomeConfig,
   HomeSectionKey,
+  NclexHubContent,
   PressLogoStyle,
   RefundPage,
   RefundStepIcon,
@@ -137,10 +143,9 @@ export async function fetchRefundPage(): Promise<RefundPage> {
   cacheTag('page:refund');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return MOCK_REFUND_PAGE;
-
   const result = await executeGraphQLQuery<EntryResult<RefundResponse>>(GET_REFUND_PAGE_QUERY);
-  return result.entry ? mapRefund(result.entry) : MOCK_REFUND_PAGE;
+  if (!result.entry) throw new Error('Missing CP content: pages/refund entry not found.');
+  return mapRefund(result.entry);
 }
 
 /* ─── Affiliates ──────────────────────────────────────────────────────── */
@@ -250,10 +255,9 @@ export async function fetchAffiliatesPage(): Promise<AffiliatesPage> {
   cacheTag('page:affiliates');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return MOCK_AFFILIATES_PAGE;
-
   const result = await executeGraphQLQuery<EntryResult<AffiliatesResponse>>(GET_AFFILIATES_PAGE_QUERY);
-  return result.entry ? mapAffiliates(result.entry) : MOCK_AFFILIATES_PAGE;
+  if (!result.entry) throw new Error('Missing CP content: pages/affiliates entry not found.');
+  return mapAffiliates(result.entry);
 }
 
 /* ─── For Schools ─────────────────────────────────────────────────────── */
@@ -378,10 +382,9 @@ export async function fetchForSchoolsPage(): Promise<ForSchoolsPage> {
   cacheTag('page:for-schools');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return MOCK_FOR_SCHOOLS_PAGE;
-
   const result = await executeGraphQLQuery<EntryResult<ForSchoolsResponse>>(GET_FOR_SCHOOLS_PAGE_QUERY);
-  return result.entry ? mapForSchools(result.entry) : MOCK_FOR_SCHOOLS_PAGE;
+  if (!result.entry) throw new Error('Missing CP content: pages/for-schools entry not found.');
+  return mapForSchools(result.entry);
 }
 
 /* ─── About ───────────────────────────────────────────────────────────── */
@@ -671,10 +674,9 @@ export async function fetchAboutPage(): Promise<AboutPage> {
   cacheTag('page:about');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return MOCK_ABOUT_PAGE;
-
   const result = await executeGraphQLQuery<EntryResult<AboutResponse>>(GET_ABOUT_PAGE_QUERY);
-  return result.entry ? mapAbout(result.entry) : MOCK_ABOUT_PAGE;
+  if (!result.entry) throw new Error('Missing CP content: pages/about entry not found.');
+  return mapAbout(result.entry);
 }
 
 /* ─── Home overlay ────────────────────────────────────────────────────── */
@@ -713,9 +715,9 @@ function mapHome(e: HomeResponse): HomeConfig {
       secondaryCta: e.hero_secondary_cta ?? '',
       secondaryHref: e.hero_secondary_href ?? '',
     },
-    // An empty/absent section list falls back to the shipped default ladder so
-    // the homepage can never render with zero sections.
-    sections: sections.length ? sections : MOCK_HOME_CONFIG.sections,
+    // The CP `pages/home` entry is the single source of truth for the section
+    // ladder. An empty list is a content error surfaced loudly by the fetcher.
+    sections,
   };
 }
 
@@ -725,8 +727,187 @@ export async function fetchHomeConfig(): Promise<HomeConfig> {
   cacheTag('page:home');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return MOCK_HOME_CONFIG;
-
   const result = await executeGraphQLQuery<EntryResult<HomeResponse>>(GET_HOME_CONFIG_QUERY);
-  return result.entry ? mapHome(result.entry) : MOCK_HOME_CONFIG;
+  if (!result.entry) throw new Error('Missing CP content: pages/home entry not found.');
+  const config = mapHome(result.entry);
+  if (config.sections.length === 0) {
+    throw new Error('Missing CP content: pages/home has no enabled sections.');
+  }
+  return config;
+}
+
+/* ------------------------------------------------------------------
+ * NCLEX hub (`pages/nclex-hub`).
+ * ------------------------------------------------------------------ */
+
+const FEATURE_ICONS: readonly CourseFeatureIcon[] = [
+  'qbank', 'simulator', 'assessment', 'video', 'dashboard', 'guarantee', 'coaching',
+  'community', 'predictor', 'mobile', 'study-plan', 'exit-exam', 'flashcards', 'notebook', 'rationales',
+];
+const WHYCHOOSE_ICONS: readonly CourseWhyChooseIcon[] = ['target', 'clock', 'shield', 'sparkles', 'brain', 'compass'];
+const RATINGS: readonly CourseTestimonialRating[] = [1, 2, 3, 4, 5];
+
+const s = (v: string | null | undefined): string => v ?? '';
+const list = (a: ReadonlyArray<string | null> | null | undefined): string[] =>
+  (a ?? []).filter((x): x is string => typeof x === 'string');
+
+interface HubStatRes { readonly value: string; readonly label: string; readonly emphasis: boolean | null }
+interface HubPassEventRes { readonly name: string; readonly city: string | null; readonly outcome: string; readonly time: string | null }
+interface HubCardStatRes { readonly value: string; readonly label: string }
+interface HubSubExamCardRes {
+  readonly eyebrow: string | null; readonly title: string; readonly badge: string | null;
+  readonly href: string; readonly image: string | null; readonly image_alt: string | null;
+  readonly description: string | null; readonly cta_label: string | null;
+  readonly card_stats: ReadonlyArray<HubCardStatRes | null> | null;
+  readonly bullets: ReadonlyArray<string | null> | null;
+}
+interface HubFeatureRes { readonly icon: LV; readonly headline: string; readonly description: string | null }
+interface HubBenefitRes { readonly icon: LV; readonly outcome: string; readonly explainer: string | null }
+interface HubStepRes { readonly title: string; readonly description: string | null; readonly meta: string | null }
+interface HubTestimonialRes { readonly name: string; readonly role: string | null; readonly outcome: string | null; readonly rating: number | null; readonly quote: string }
+interface HubCostRowRes { readonly value: string; readonly label: string }
+interface HubCostCardRes { readonly exam: string; readonly total: string; readonly rows: ReadonlyArray<HubCostRowRes | null> | null }
+interface HubFaqRes { readonly question: string; readonly answer: string }
+interface NclexHubResponse {
+  readonly hero_eyebrow: string | null; readonly hero_h: string; readonly hero_h_accent: string | null;
+  readonly hero_lead: string | null; readonly hero_cta_caption: string | null;
+  readonly hero_rating_value: string | null; readonly hero_rating_caption: string | null;
+  readonly hero_stats: ReadonlyArray<HubStatRes | null> | null;
+  readonly pf_events: ReadonlyArray<HubPassEventRes | null> | null;
+  readonly se_eyebrow: string | null; readonly se_headline: string; readonly se_subline: string | null;
+  readonly se_cards: ReadonlyArray<HubSubExamCardRes | null> | null;
+  readonly fg_eyebrow: string | null; readonly fg_headline: string; readonly fg_headline_accent: string | null; readonly fg_subline: string | null;
+  readonly fg_features: ReadonlyArray<HubFeatureRes | null> | null;
+  readonly ngn_eyebrow: string | null; readonly ngn_headline: string | null; readonly ngn_headline_accent: string | null; readonly ngn_headline_suffix: string | null; readonly ngn_subline: string | null;
+  readonly wc_eyebrow: string | null; readonly wc_headline: string; readonly wc_headline_accent: string | null; readonly wc_headline_suffix: string | null; readonly wc_subline: string | null;
+  readonly wc_benefits: ReadonlyArray<HubBenefitRes | null> | null;
+  readonly hiw_eyebrow: string | null; readonly hiw_headline: string; readonly hiw_headline_accent: string | null; readonly hiw_headline_suffix: string | null; readonly hiw_subline: string | null;
+  readonly hiw_steps: ReadonlyArray<HubStepRes | null> | null;
+  readonly tst_eyebrow: string | null; readonly tst_headline: string; readonly tst_headline_accent: string | null; readonly tst_headline_suffix: string | null; readonly tst_subline: string | null;
+  readonly tst_items: ReadonlyArray<HubTestimonialRes | null> | null;
+  readonly cof_eyebrow: string | null; readonly cof_headline: string; readonly cof_headline_accent: string | null; readonly cof_lead: string | null;
+  readonly cof_cards: ReadonlyArray<HubCostCardRes | null> | null;
+  readonly faq: ReadonlyArray<HubFaqRes | null> | null;
+  readonly cta_eyebrow: string | null; readonly cta_headline: string; readonly cta_headline_accent: string | null; readonly cta_lead: string | null; readonly cta_footnote: string | null;
+  readonly cta_rn_eyebrow: string | null; readonly cta_rn_title: string | null; readonly cta_rn_stats_suffix: string | null;
+  readonly cta_pn_eyebrow: string | null; readonly cta_pn_title: string | null; readonly cta_pn_stats_suffix: string | null;
+}
+
+function mapSubExamCard(c: HubSubExamCardRes): SubExamCard {
+  const stats = (c.card_stats ?? []).filter((x): x is HubCardStatRes => x !== null).map((x) => ({ value: x.value, label: x.label }));
+  const bullets = list(c.bullets);
+  return {
+    eyebrow: s(c.eyebrow),
+    title: c.title,
+    description: s(c.description),
+    href: c.href,
+    ...(bullets.length ? { bullets } : {}),
+    ...(c.image ? { imageSrc: c.image } : {}),
+    ...(c.image_alt ? { imageAlt: c.image_alt } : {}),
+    ...(c.badge ? { badge: c.badge } : {}),
+    ...(stats.length ? { stats } : {}),
+    ...(c.cta_label ? { ctaLabel: c.cta_label } : {}),
+  };
+}
+
+function mapNclexHub(e: NclexHubResponse): NclexHubContent {
+  return {
+    hero: {
+      eyebrow: s(e.hero_eyebrow),
+      headline: e.hero_h,
+      headlineAccent: s(e.hero_h_accent),
+      lead: s(e.hero_lead),
+      ctaCaption: s(e.hero_cta_caption),
+      ratingValue: s(e.hero_rating_value),
+      ratingCaption: s(e.hero_rating_caption),
+      stats: (e.hero_stats ?? []).filter((x): x is HubStatRes => x !== null).map((x) => ({ value: x.value, label: x.label, emphasis: x.emphasis ?? false })),
+    },
+    passFeed: (e.pf_events ?? []).filter((x): x is HubPassEventRes => x !== null).map((x) => ({ name: x.name, city: s(x.city), outcome: x.outcome, time: s(x.time) })),
+    subExam: {
+      eyebrow: s(e.se_eyebrow),
+      headline: e.se_headline,
+      subline: s(e.se_subline),
+      cards: (e.se_cards ?? []).filter((c): c is HubSubExamCardRes => c !== null).map(mapSubExamCard),
+    },
+    featureGrid: {
+      eyebrow: s(e.fg_eyebrow),
+      headline: e.fg_headline,
+      ...(e.fg_headline_accent ? { headlineAccent: e.fg_headline_accent } : {}),
+      ...(e.fg_subline ? { subline: e.fg_subline } : {}),
+      features: (e.fg_features ?? []).filter((f): f is HubFeatureRes => f !== null).map((f, i) => ({
+        id: `hub-feat-${i}`, icon: oneOf(FEATURE_ICONS, lv(f.icon), 'qbank'), headline: f.headline, description: s(f.description),
+      })),
+    },
+    ngnHeader: {
+      eyebrow: s(e.ngn_eyebrow),
+      headline: s(e.ngn_headline),
+      headlineAccent: s(e.ngn_headline_accent),
+      headlineSuffix: s(e.ngn_headline_suffix),
+      subline: s(e.ngn_subline),
+    },
+    whyChoose: {
+      ...(e.wc_eyebrow ? { eyebrow: e.wc_eyebrow } : {}),
+      headline: e.wc_headline,
+      ...(e.wc_headline_accent ? { headlineAccent: e.wc_headline_accent } : {}),
+      ...(e.wc_headline_suffix ? { headlineSuffix: e.wc_headline_suffix } : {}),
+      ...(e.wc_subline ? { subline: e.wc_subline } : {}),
+      benefits: (e.wc_benefits ?? []).filter((b): b is HubBenefitRes => b !== null).map((b, i) => ({
+        id: `hub-why-${i}`, icon: oneOf(WHYCHOOSE_ICONS, lv(b.icon), 'target'), outcome: b.outcome, explainer: s(b.explainer),
+      })),
+    },
+    howItWorks: {
+      ...(e.hiw_eyebrow ? { eyebrow: e.hiw_eyebrow } : {}),
+      headline: e.hiw_headline,
+      ...(e.hiw_headline_accent ? { headlineAccent: e.hiw_headline_accent } : {}),
+      ...(e.hiw_headline_suffix ? { headlineSuffix: e.hiw_headline_suffix } : {}),
+      ...(e.hiw_subline ? { subline: e.hiw_subline } : {}),
+      steps: (e.hiw_steps ?? []).filter((st): st is HubStepRes => st !== null).map((st, i) => ({
+        id: `hub-step-${i}`, title: st.title, description: s(st.description), ...(st.meta ? { meta: st.meta } : {}),
+      })),
+    },
+    testimonials: {
+      ...(e.tst_eyebrow ? { eyebrow: e.tst_eyebrow } : {}),
+      headline: e.tst_headline,
+      ...(e.tst_headline_accent ? { headlineAccent: e.tst_headline_accent } : {}),
+      ...(e.tst_headline_suffix ? { headlineSuffix: e.tst_headline_suffix } : {}),
+      ...(e.tst_subline ? { subline: e.tst_subline } : {}),
+      testimonials: (e.tst_items ?? []).filter((t): t is HubTestimonialRes => t !== null).map((t, i) => ({
+        id: `hub-tst-${i}`, name: t.name, role: s(t.role), outcome: s(t.outcome), quote: t.quote,
+        ...(t.rating ? { rating: RATINGS.find((r) => r === t.rating) ?? 5 } : {}),
+      })),
+    },
+    costOfFailing: {
+      eyebrow: s(e.cof_eyebrow),
+      headline: e.cof_headline,
+      headlineAccent: s(e.cof_headline_accent),
+      lead: s(e.cof_lead),
+      cards: (e.cof_cards ?? []).filter((c): c is HubCostCardRes => c !== null).map((c) => ({
+        exam: c.exam, total: c.total,
+        rows: (c.rows ?? []).filter((r): r is HubCostRowRes => r !== null).map((r) => ({ value: r.value, label: r.label })),
+      })),
+    },
+    faq: (e.faq ?? []).filter((f): f is HubFaqRes => f !== null).map((f, i) => ({ id: `nclex-hub-${i}`, question: f.question, answer: f.answer })),
+    finalCta: {
+      eyebrow: s(e.cta_eyebrow),
+      headline: e.cta_headline,
+      headlineAccent: s(e.cta_headline_accent),
+      lead: s(e.cta_lead),
+      footnote: s(e.cta_footnote),
+      rnCard: { eyebrow: s(e.cta_rn_eyebrow), title: s(e.cta_rn_title), statsSuffix: s(e.cta_rn_stats_suffix) },
+      pnCard: { eyebrow: s(e.cta_pn_eyebrow), title: s(e.cta_pn_title), statsSuffix: s(e.cta_pn_stats_suffix) },
+    },
+  };
+}
+
+export async function fetchNclexHub(): Promise<NclexHubContent> {
+  'use cache';
+  cacheTag('pages');
+  cacheTag('page:nclex-hub');
+  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+
+  const result = await executeGraphQLQuery<EntryResult<NclexHubResponse>>(GET_NCLEX_HUB_QUERY);
+  if (!result.entry) {
+    throw new Error('Missing CP content: pages/nclex-hub entry not found.');
+  }
+  return mapNclexHub(result.entry);
 }

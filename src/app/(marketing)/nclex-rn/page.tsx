@@ -22,7 +22,7 @@ import { CourseRetakeCost } from '@/modules/courses/components/sections/course-r
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
 import { CourseNgnDemoGrid } from '@/modules/courses/components/sections/course-ngn-demo-grid';
-import { NGN_DEMO_CARDS } from '@/modules/courses/lib/ngn-demo-cards';
+import { fetchNgnDemoSection } from '@/modules/sections/lib/api-client';
 import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed';
 import { FinalCta } from '@/modules/landing/components/sections/final-cta';
 
@@ -54,7 +54,10 @@ export async function generateMetadata(): Promise<Metadata> {
  * licensure is binary).
  */
 export default async function NclexRnPage() {
-  const course = await fetchCourseBySlug(SLUG);
+  const [course, ngn] = await Promise.all([
+    fetchCourseBySlug(SLUG),
+    fetchNgnDemoSection(),
+  ]);
   if (!course) notFound();
 
   return (
@@ -77,14 +80,15 @@ export default async function NclexRnPage() {
       {/* Signature section — placed high so visitors see what NGN actually
           looks like before any pricing or feature pitch. */}
       <CourseNgnDemoGrid
-        eyebrow="See the test, not just hear about it"
+        eyebrow={ngn.eyebrow}
         headline={
           <>
-            Every NGN item type — <span className="display-accent">demoed</span>.
+            {ngn.headline} <span className="display-accent">{ngn.headlineAccent}</span>
+            {ngn.headlineSuffix}
           </>
         }
-        subline="The April 2026 NCLEX-RN includes 7 distinct NGN formats. Each card below is a worked example with the correct answer marked and the clinical-judgment rationale beneath."
-        cards={NGN_DEMO_CARDS}
+        subline={ngn.subline}
+        cards={ngn.cards}
       />
 
       {course.hero.heroVideoUrl && course.hero.heroVideoPoster ? (
