@@ -239,12 +239,16 @@ function TrendDemo() {
   );
 }
 
-function DropdownDemo() {
-  const Sel = ({ children }: { children: React.ReactNode }) => (
+/** Inline "selected dropdown answer" pill used by the DropdownDemo prose. */
+function Sel({ children }: { children: React.ReactNode }) {
+  return (
     <span className="rounded-md bg-accent-soft px-2 py-0.5 font-medium text-accent-soft-foreground underline decoration-accent decoration-2 underline-offset-4">
       {children}
     </span>
   );
+}
+
+function DropdownDemo() {
   return (
     <div className="space-y-5">
       <p className="text-base leading-relaxed">

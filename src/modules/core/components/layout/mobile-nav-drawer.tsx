@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Drawer } from '@base-ui/react/drawer';
 import { Button } from '@/modules/core/components/ui/button';
@@ -40,12 +40,10 @@ interface MobileNavDrawerProps {
  */
 export function MobileNavDrawer({ className }: MobileNavDrawerProps) {
   const [open, setOpen] = useState(false);
+  // Used to mark the active link; the drawer closes via each link's onClick
+  // (and Base UI's ESC / backdrop / swipe dismissal), so no route-change effect
+  // is needed.
   const pathname = usePathname();
-
-  // Auto-close on route change (e.g. user taps a link inside the drawer).
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   return (
     <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection="right">

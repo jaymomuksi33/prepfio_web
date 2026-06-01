@@ -1,7 +1,7 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { Moon, Sun, Monitor } from 'lucide-react';
 import { cn } from '@/modules/core/lib/cn';
 
@@ -11,11 +11,14 @@ const OPTIONS = [
   { value: 'system', label: 'Auto', Icon: Monitor },
 ] as const;
 
+/** Effect-free client-mount detection: false during SSR + first paint, true after hydration. */
+const noopSubscribe = () => () => {};
+
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  // Avoids a hydration mismatch on the active-state highlight without a
+  // setState-in-effect (which the React Compiler lint forbids).
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   return (
     <div
