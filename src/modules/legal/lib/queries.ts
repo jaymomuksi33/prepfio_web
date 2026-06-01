@@ -9,6 +9,8 @@ export const GET_LEGAL_PAGE_BY_SLUG_QUERY = /* GraphQL */ `
       ... on Entry_Legal_Legal {
         slug
         title
+        seo_title
+        meta_description
         last_updated
         legal_body
       }

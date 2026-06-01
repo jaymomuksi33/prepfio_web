@@ -1,30 +1,12 @@
 /**
  * Pricing types.
  *
- * - `PricingPlan` / `PricingTerm`: legacy shape used by the landing-page
- *   `PricingSection` (flat 4-plan grid). Kept for backwards-compat on the
- *   home page; the marketing `/pricing` route does NOT use these.
- * - `PricingCatalogEntry`: derived per-course summary for the redesigned
- *   `/pricing` catalog hub. Built off `Course[]`, so the CMS source of
- *   truth stays in the `courses` module.
+ * - `PricingCatalogEntry`: derived per-course summary for the `/pricing`
+ *   catalog hub. Built off `Course[]`, so the CMS source of truth stays in
+ *   the `courses` module.
  */
 
 import type { CourseColor, CoursePricingDuration, CourseSlug } from '@/modules/courses/types';
-
-/* ---------- Legacy (landing page) ---------- */
-
-export type PricingTerm = '30' | '90';
-
-export interface PricingPlan {
-  readonly id: string;
-  readonly term: PricingTerm;
-  readonly name: string;
-  readonly price: number;
-  readonly description: string;
-  readonly popular: boolean;
-  readonly highlight: string | null;
-  readonly features: readonly string[];
-}
 
 /* ---------- Catalog hub (marketing /pricing) ---------- */
 

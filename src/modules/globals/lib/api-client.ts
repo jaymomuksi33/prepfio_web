@@ -1,9 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
-import { IS_CMS_MOCK } from '@/modules/cms/lib/mock-mode';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { GET_SITE_GLOBALS_QUERY } from './queries/globals';
-import { MOCK_GLOBALS } from './mock-data';
 import type { SiteGlobals } from '../types';
 
 interface NavLinkResponse {
@@ -73,8 +71,7 @@ export async function fetchSiteGlobals(): Promise<SiteGlobals> {
   cacheTag('globals');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return MOCK_GLOBALS;
-
   const result = await executeGraphQLQuery<{ globalSet: SettingsResponse | null }>(GET_SITE_GLOBALS_QUERY);
-  return result.globalSet ? mapGlobals(result.globalSet) : MOCK_GLOBALS;
+  if (!result.globalSet) throw new Error('Missing CP content: site globals (settings) not found.');
+  return mapGlobals(result.globalSet);
 }

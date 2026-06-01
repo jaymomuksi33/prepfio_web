@@ -209,7 +209,6 @@ type Entry_Courses_Course implements EntryInterface {
   blueprint: String
   board_comparator_headline: String
   board_comparator_rows: [GridItem_BoardComparatorRows]
-  canonical_url: String
   career_avg_salary_lift: String
   career_bullets: [String]
   career_description: String
@@ -435,10 +434,12 @@ type Entry_Legal_Legal implements EntryInterface {
   last_updated(format: String): String
   legal_body: String!
   locale: String!
+  meta_description: String!
   parent: EntryInterface
   permalink: String
   private: Boolean!
   published: Boolean!
+  seo_title: String!
   site: Site!
   slug: String!
   status: String!
@@ -461,7 +462,6 @@ type Entry_Pages_About implements EntryInterface {
   ab_team: [GridItem_AbTeam]
   ab_trust_props: [String]!
   blueprint: String
-  canonical_url: String
   collection: Collection!
   date(format: String): String
   edit_url: String!
@@ -568,7 +568,6 @@ type Entry_Pages_Affiliates implements EntryInterface {
   af_personas: [GridItem_AfPersonas]
   af_steps: [GridItem_AfSteps]
   blueprint: String
-  canonical_url: String
   collection: Collection!
   date(format: String): String
   edit_url: String!
@@ -613,7 +612,6 @@ type Entry_Pages_Affiliates implements EntryInterface {
 
 type Entry_Pages_ForSchools implements EntryInterface {
   blueprint: String
-  canonical_url: String
   collection: Collection!
   contact_body: String!
   contact_email_href: String
@@ -678,10 +676,114 @@ type Entry_Pages_Home implements EntryInterface {
   id: ID!
   last_modified(format: String): String
   locale: String!
+  meta_description: String!
   parent: EntryInterface
   permalink: String
   private: Boolean!
   published: Boolean!
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Pages_NclexHub implements EntryInterface {
+  blueprint: String
+  cof_cards: [GridItem_CofCards]
+  cof_eyebrow: String
+  cof_headline: String!
+  cof_headline_accent: String
+  cof_lead: String
+  collection: Collection!
+  cta_eyebrow: String
+  cta_footnote: String
+  cta_headline: String!
+  cta_headline_accent: String
+  cta_lead: String
+  cta_pn_eyebrow: String
+  cta_pn_stats_suffix: String
+  cta_pn_title: String
+  cta_rn_eyebrow: String
+  cta_rn_stats_suffix: String
+  cta_rn_title: String
+  date(format: String): String
+  edit_url: String!
+  faq: [GridItem_Faq]
+  fg_eyebrow: String
+  fg_features: [GridItem_FgFeatures]
+  fg_headline: String!
+  fg_headline_accent: String
+  fg_subline: String
+  hero_cta_caption: String
+  hero_eyebrow: String
+  hero_h: String!
+  hero_h_accent: String
+  hero_lead: String
+  hero_rating_caption: String
+  hero_rating_value: String
+  hero_stats: [GridItem_HeroStats]
+  hiw_eyebrow: String
+  hiw_headline: String
+  hiw_headline_accent: String
+  hiw_headline_suffix: String
+  hiw_steps: [GridItem_HiwSteps]
+  hiw_subline: String
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  ngn_eyebrow: String
+  ngn_headline: String
+  ngn_headline_accent: String
+  ngn_headline_suffix: String
+  ngn_subline: String
+  parent: EntryInterface
+  permalink: String
+  pf_events: [GridItem_PfEvents]
+  private: Boolean!
+  published: Boolean!
+  se_cards: [GridItem_SeCards]
+  se_eyebrow: String
+  se_headline: String!
+  se_subline: String
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  tst_eyebrow: String
+  tst_headline: String
+  tst_headline_accent: String
+  tst_headline_suffix: String
+  tst_items: [GridItem_TstItems]
+  tst_subline: String
+  uri: String
+  url: String
+  wc_benefits: [GridItem_WcBenefits]
+  wc_eyebrow: String
+  wc_headline: String
+  wc_headline_accent: String
+  wc_headline_suffix: String
+  wc_subline: String
+}
+
+type Entry_Pages_PageSeo implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  seo_title: String!
   site: Site!
   slug: String!
   status: String!
@@ -692,7 +794,6 @@ type Entry_Pages_Home implements EntryInterface {
 
 type Entry_Pages_Refund implements EntryInterface {
   blueprint: String
-  canonical_url: String
   collection: Collection!
   covered: [String]!
   date(format: String): String
@@ -750,7 +851,6 @@ type Entry_Posts_Post implements EntryInterface {
   author: EntryInterface!
   blueprint: String
   body: [Sets_Body]
-  canonical_url: String
   categories: [TermInterface]
   category: TermInterface!
   collection: Collection!
@@ -875,6 +975,32 @@ type Entry_Sections_FinalCta implements EntryInterface {
   stat2_label: String
   stat2_value: String
   status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Sections_NgnDemo implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  eyebrow: String
+  headline: String!
+  headline_accent: String
+  headline_suffix: String
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  ngn_cards: [GridItem_NgnCards]
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  subline: String
   title: String!
   uri: String
   url: String
@@ -1341,6 +1467,19 @@ type GridItem_CaseStudies {
   weeks: Int!
 }
 
+type GridItem_CofCards {
+  exam: String!
+  id: String
+  rows: [GridItem_CofCards_Rows]
+  total: String!
+}
+
+type GridItem_CofCards_Rows {
+  id: String
+  label: String!
+  value: String!
+}
+
 type GridItem_ComparisonRows {
   cells: [GridItem_ComparisonRows_Cells]
   id: String
@@ -1404,6 +1543,13 @@ type GridItem_FeatureGridFeatures {
   id: String
 }
 
+type GridItem_FgFeatures {
+  description: String
+  headline: String!
+  icon: LabeledValue!
+  id: String
+}
+
 type GridItem_FooterColumns_Links {
   href: String!
   id: String
@@ -1438,10 +1584,24 @@ type GridItem_FsValues {
   title: String!
 }
 
+type GridItem_HeroStats {
+  emphasis: Boolean
+  id: String
+  label: String!
+  value: String!
+}
+
 type GridItem_HeroTrust {
   icon: String!
   id: String
   text: String!
+}
+
+type GridItem_HiwSteps {
+  description: String
+  id: String
+  meta: String
+  title: String!
 }
 
 type GridItem_HmSections {
@@ -1480,6 +1640,51 @@ type GridItem_Nav {
   label: String!
 }
 
+type GridItem_NgnCards {
+  bank_count: String
+  bowtie_condition: String
+  category: String
+  cloze_blanks: [String]
+  cloze_chips: [String]
+  cloze_sentence: String
+  cluster_steps: [GridItem_NgnCards_ClusterSteps]
+  highlight_text: String
+  id: String
+  item_type_label: String!
+  layout: LabeledValue!
+  matrix_columns: [String]
+  matrix_rows: [GridItem_NgnCards_MatrixRows]
+  options: [GridItem_NgnCards_Options]
+  rationale: String!
+  stem: String!
+  trend_series: [GridItem_NgnCards_TrendSeries]
+}
+
+type GridItem_NgnCards_ClusterSteps {
+  id: String
+  label: String!
+  outcome: String
+}
+
+type GridItem_NgnCards_MatrixRows {
+  correct_column: Int
+  id: String
+  label: String!
+}
+
+type GridItem_NgnCards_Options {
+  correct: Boolean
+  id: String
+  text: String!
+}
+
+type GridItem_NgnCards_TrendSeries {
+  flag: Boolean
+  id: String
+  time: String!
+  value: String!
+}
+
 type GridItem_OcItems {
   body: String!
   headline: String!
@@ -1495,6 +1700,14 @@ type GridItem_PassFeedEvents {
   name: String!
   outcome: String!
   time: String!
+}
+
+type GridItem_PfEvents {
+  city: String
+  id: String
+  name: String!
+  outcome: String!
+  time: String
 }
 
 type GridItem_PpFocus {
@@ -1567,6 +1780,26 @@ type GridItem_Scripts {
   name: String!
   position: LabeledValue!
   script: Code!
+}
+
+type GridItem_SeCards {
+  badge: String
+  bullets: [String]
+  card_stats: [GridItem_SeCards_CardStats]
+  cta_label: String
+  description: String
+  eyebrow: String
+  href: String!
+  id: String
+  image: String
+  image_alt: String
+  title: String!
+}
+
+type GridItem_SeCards_CardStats {
+  id: String
+  label: String!
+  value: String!
 }
 
 type GridItem_SocialLinks {
@@ -1646,6 +1879,22 @@ type GridItem_TestimonialsBlockItems {
   role: String!
 }
 
+type GridItem_TstItems {
+  id: String
+  name: String!
+  outcome: String
+  quote: String!
+  rating: Int
+  role: String
+}
+
+type GridItem_WcBenefits {
+  explainer: String
+  icon: LabeledValue!
+  id: String
+  outcome: String!
+}
+
 type GridItem_WcRows {
   id: String
   label: String!
@@ -1713,7 +1962,6 @@ type NavEntryPage_Footer_Pages_About implements EntryInterface & NavPage_Footer 
   ab_team: [GridItem_AbTeam]
   ab_trust_props: [String]!
   blueprint: String
-  canonical_url: String
   collection: Collection!
   date(format: String): String
   edit_url: String!
@@ -1822,7 +2070,6 @@ type NavEntryPage_Footer_Pages_Affiliates implements EntryInterface & NavPage_Fo
   af_personas: [GridItem_AfPersonas]
   af_steps: [GridItem_AfSteps]
   blueprint: String
-  canonical_url: String
   collection: Collection!
   date(format: String): String
   edit_url: String!
@@ -1869,7 +2116,6 @@ type NavEntryPage_Footer_Pages_Affiliates implements EntryInterface & NavPage_Fo
 type NavEntryPage_Footer_Pages_ForSchools implements EntryInterface & NavPage_Footer & PageInterface {
   _: String
   blueprint: String
-  canonical_url: String
   collection: Collection!
   contact_body: String!
   contact_email_href: String
@@ -1937,10 +2183,118 @@ type NavEntryPage_Footer_Pages_Home implements EntryInterface & NavPage_Footer &
   id: ID!
   last_modified(format: String): String
   locale: String!
+  meta_description: String!
   parent: EntryInterface
   permalink: String
   private: Boolean!
   published: Boolean!
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type NavEntryPage_Footer_Pages_NclexHub implements EntryInterface & NavPage_Footer & PageInterface {
+  _: String
+  blueprint: String
+  cof_cards: [GridItem_CofCards]
+  cof_eyebrow: String
+  cof_headline: String!
+  cof_headline_accent: String
+  cof_lead: String
+  collection: Collection!
+  cta_eyebrow: String
+  cta_footnote: String
+  cta_headline: String!
+  cta_headline_accent: String
+  cta_lead: String
+  cta_pn_eyebrow: String
+  cta_pn_stats_suffix: String
+  cta_pn_title: String
+  cta_rn_eyebrow: String
+  cta_rn_stats_suffix: String
+  cta_rn_title: String
+  date(format: String): String
+  edit_url: String!
+  entry_id: ID
+  faq: [GridItem_Faq]
+  fg_eyebrow: String
+  fg_features: [GridItem_FgFeatures]
+  fg_headline: String!
+  fg_headline_accent: String
+  fg_subline: String
+  hero_cta_caption: String
+  hero_eyebrow: String
+  hero_h: String!
+  hero_h_accent: String
+  hero_lead: String
+  hero_rating_caption: String
+  hero_rating_value: String
+  hero_stats: [GridItem_HeroStats]
+  hiw_eyebrow: String
+  hiw_headline: String
+  hiw_headline_accent: String
+  hiw_headline_suffix: String
+  hiw_steps: [GridItem_HiwSteps]
+  hiw_subline: String
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  ngn_eyebrow: String
+  ngn_headline: String
+  ngn_headline_accent: String
+  ngn_headline_suffix: String
+  ngn_subline: String
+  parent: EntryInterface
+  permalink: String
+  pf_events: [GridItem_PfEvents]
+  private: Boolean!
+  published: Boolean!
+  se_cards: [GridItem_SeCards]
+  se_eyebrow: String
+  se_headline: String!
+  se_subline: String
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  tst_eyebrow: String
+  tst_headline: String
+  tst_headline_accent: String
+  tst_headline_suffix: String
+  tst_items: [GridItem_TstItems]
+  tst_subline: String
+  uri: String
+  url: String
+  wc_benefits: [GridItem_WcBenefits]
+  wc_eyebrow: String
+  wc_headline: String
+  wc_headline_accent: String
+  wc_headline_suffix: String
+  wc_subline: String
+}
+
+type NavEntryPage_Footer_Pages_PageSeo implements EntryInterface & NavPage_Footer & PageInterface {
+  _: String
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  entry_id: ID
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  seo_title: String!
   site: Site!
   slug: String!
   status: String!
@@ -1952,7 +2306,6 @@ type NavEntryPage_Footer_Pages_Home implements EntryInterface & NavPage_Footer &
 type NavEntryPage_Footer_Pages_Refund implements EntryInterface & NavPage_Footer & PageInterface {
   _: String
   blueprint: String
-  canonical_url: String
   collection: Collection!
   covered: [String]!
   date(format: String): String
@@ -2019,7 +2372,6 @@ type NavEntryPage_Header_Courses_Course implements EntryInterface & NavPage_Head
   blueprint: String
   board_comparator_headline: String
   board_comparator_rows: [GridItem_BoardComparatorRows]
-  canonical_url: String
   career_avg_salary_lift: String
   career_bullets: [String]
   career_description: String
@@ -2175,7 +2527,6 @@ type NavEntryPage_Header_Pages_About implements EntryInterface & NavPage_Header 
   ab_team: [GridItem_AbTeam]
   ab_trust_props: [String]!
   blueprint: String
-  canonical_url: String
   collection: Collection!
   date(format: String): String
   edit_url: String!
@@ -2284,7 +2635,6 @@ type NavEntryPage_Header_Pages_Affiliates implements EntryInterface & NavPage_He
   af_personas: [GridItem_AfPersonas]
   af_steps: [GridItem_AfSteps]
   blueprint: String
-  canonical_url: String
   collection: Collection!
   date(format: String): String
   edit_url: String!
@@ -2331,7 +2681,6 @@ type NavEntryPage_Header_Pages_Affiliates implements EntryInterface & NavPage_He
 type NavEntryPage_Header_Pages_ForSchools implements EntryInterface & NavPage_Header & PageInterface {
   _: String
   blueprint: String
-  canonical_url: String
   collection: Collection!
   contact_body: String!
   contact_email_href: String
@@ -2399,10 +2748,118 @@ type NavEntryPage_Header_Pages_Home implements EntryInterface & NavPage_Header &
   id: ID!
   last_modified(format: String): String
   locale: String!
+  meta_description: String!
   parent: EntryInterface
   permalink: String
   private: Boolean!
   published: Boolean!
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type NavEntryPage_Header_Pages_NclexHub implements EntryInterface & NavPage_Header & PageInterface {
+  _: String
+  blueprint: String
+  cof_cards: [GridItem_CofCards]
+  cof_eyebrow: String
+  cof_headline: String!
+  cof_headline_accent: String
+  cof_lead: String
+  collection: Collection!
+  cta_eyebrow: String
+  cta_footnote: String
+  cta_headline: String!
+  cta_headline_accent: String
+  cta_lead: String
+  cta_pn_eyebrow: String
+  cta_pn_stats_suffix: String
+  cta_pn_title: String
+  cta_rn_eyebrow: String
+  cta_rn_stats_suffix: String
+  cta_rn_title: String
+  date(format: String): String
+  edit_url: String!
+  entry_id: ID
+  faq: [GridItem_Faq]
+  fg_eyebrow: String
+  fg_features: [GridItem_FgFeatures]
+  fg_headline: String!
+  fg_headline_accent: String
+  fg_subline: String
+  hero_cta_caption: String
+  hero_eyebrow: String
+  hero_h: String!
+  hero_h_accent: String
+  hero_lead: String
+  hero_rating_caption: String
+  hero_rating_value: String
+  hero_stats: [GridItem_HeroStats]
+  hiw_eyebrow: String
+  hiw_headline: String
+  hiw_headline_accent: String
+  hiw_headline_suffix: String
+  hiw_steps: [GridItem_HiwSteps]
+  hiw_subline: String
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  ngn_eyebrow: String
+  ngn_headline: String
+  ngn_headline_accent: String
+  ngn_headline_suffix: String
+  ngn_subline: String
+  parent: EntryInterface
+  permalink: String
+  pf_events: [GridItem_PfEvents]
+  private: Boolean!
+  published: Boolean!
+  se_cards: [GridItem_SeCards]
+  se_eyebrow: String
+  se_headline: String!
+  se_subline: String
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  tst_eyebrow: String
+  tst_headline: String
+  tst_headline_accent: String
+  tst_headline_suffix: String
+  tst_items: [GridItem_TstItems]
+  tst_subline: String
+  uri: String
+  url: String
+  wc_benefits: [GridItem_WcBenefits]
+  wc_eyebrow: String
+  wc_headline: String
+  wc_headline_accent: String
+  wc_headline_suffix: String
+  wc_subline: String
+}
+
+type NavEntryPage_Header_Pages_PageSeo implements EntryInterface & NavPage_Header & PageInterface {
+  _: String
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  entry_id: ID
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  seo_title: String!
   site: Site!
   slug: String!
   status: String!
@@ -2414,7 +2871,6 @@ type NavEntryPage_Header_Pages_Home implements EntryInterface & NavPage_Header &
 type NavEntryPage_Header_Pages_Refund implements EntryInterface & NavPage_Header & PageInterface {
   _: String
   blueprint: String
-  canonical_url: String
   collection: Collection!
   covered: [String]!
   date(format: String): String
@@ -2474,7 +2930,6 @@ type NavEntryPage_Header_Posts_Post implements EntryInterface & NavPage_Header &
   author: EntryInterface!
   blueprint: String
   body: [Sets_Body]
-  canonical_url: String
   categories: [TermInterface]
   category: TermInterface!
   collection: Collection!
@@ -2941,7 +3396,6 @@ type TermInterfacePagination {
 }
 
 type Term_Categories_Category implements TermInterface {
-  canonical_url: String
   description: String!
   edit_url: String!
   id: ID!

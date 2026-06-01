@@ -8,6 +8,9 @@ import type { Block } from '@/modules/blog/types/blocks';
 export interface LegalPage {
   readonly slug: string;
   readonly title: string;
+  /** CP-owned SEO title + meta description (from the seo_metadata fieldset). */
+  readonly seoTitle: string;
+  readonly metaDescription: string;
   /** ISO date string of the last revision, or '' if unset. */
   readonly lastUpdated: string;
   readonly blocks: readonly Block[];

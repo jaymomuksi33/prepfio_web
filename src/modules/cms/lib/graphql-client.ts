@@ -47,8 +47,9 @@ async function delay(ms: number): Promise<void> {
  * `cacheTag(...)` and `cacheLife(...)`, and the entire result is cached
  * by Next at the function boundary.
  *
- * Throws if STATAMIC_BASE / STATAMIC_API_TOKEN are missing — callers in
- * mock mode must short-circuit before reaching this function.
+ * Throws if STATAMIC_BASE / STATAMIC_API_TOKEN are missing. The CP is the
+ * single source of truth — there is no mock fallback, so a misconfigured
+ * environment fails loudly here rather than serving stale placeholder copy.
  */
 export async function executeGraphQLQuery<TResult, TVariables = Record<string, unknown>>(
   query: TypedDocumentNode<TResult, TVariables> | string,
@@ -56,7 +57,7 @@ export async function executeGraphQLQuery<TResult, TVariables = Record<string, u
 ): Promise<TResult> {
   if (!STATAMIC_BASE || !STATAMIC_API_TOKEN) {
     throw new Error(
-      'Missing STATAMIC_BASE or STATAMIC_API_TOKEN. Set them in .env.local, or have the caller short-circuit on IS_CMS_MOCK.',
+      'Missing STATAMIC_BASE or STATAMIC_API_TOKEN. Set them in .env.local — the app reads all content live from the Statamic CP.',
     );
   }
 

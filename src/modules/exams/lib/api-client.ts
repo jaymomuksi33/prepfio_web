@@ -1,10 +1,8 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
-import { IS_CMS_MOCK } from '@/modules/cms/lib/mock-mode';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { type EntriesResult, type LabeledValue, lv, oneOf, rows } from '@/modules/cms/lib/map';
 import { GET_ALL_EXAMS_QUERY } from './queries/exams';
-import { MOCK_EXAMS } from './mock-data';
 import type { Exam, ExamColor, ExamMockupVariant } from '../types';
 
 const EXAM_COLORS = ['cyan', 'violet', 'emerald', 'amber', 'rose', 'sky'] as const;
@@ -39,8 +37,6 @@ export async function fetchAllExams(): Promise<readonly Exam[]> {
   'use cache';
   cacheTag('exams');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-
-  if (IS_CMS_MOCK) return MOCK_EXAMS;
 
   const result = await executeGraphQLQuery<EntriesResult<ExamResponse>>(GET_ALL_EXAMS_QUERY);
   return rows(result).map(mapExam);

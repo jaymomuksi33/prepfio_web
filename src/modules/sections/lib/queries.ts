@@ -85,3 +85,25 @@ export const GET_PASS_PREDICTION_SECTION_QUERY = /* GraphQL */ `
     }
   }
 `;
+
+export const GET_NGN_DEMO_SECTION_QUERY = /* GraphQL */ `
+  query GetNgnDemoSection {
+    entry(collection: "sections", slug: "ngn-demo") {
+      ... on Entry_Sections_NgnDemo {
+        eyebrow headline headline_accent headline_suffix subline
+        ngn_cards {
+          layout { value }
+          item_type_label bank_count category stem rationale
+          bowtie_condition
+          options { text correct }
+          cloze_sentence cloze_blanks cloze_chips
+          matrix_columns
+          matrix_rows { label correct_column }
+          trend_series { time value flag }
+          highlight_text
+          cluster_steps { label outcome }
+        }
+      }
+    }
+  }
+`;

@@ -1,6 +1,5 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
-import { IS_CMS_MOCK } from '@/modules/cms/lib/mock-mode';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { type EntriesResult, type EntryResult, rows } from '@/modules/cms/lib/map';
 import { bardToBlocks, type PostBodyNode } from './bard-to-blocks';
@@ -8,10 +7,6 @@ import {
   GET_ALL_POSTS_QUERY, GET_POST_BY_SLUG_QUERY, GET_ALL_POST_SLUGS_QUERY,
   GET_ALL_CATEGORIES_QUERY, GET_ALL_AUTHORS_QUERY, GET_ALL_REVIEWERS_QUERY,
 } from './queries/posts';
-import { MOCK_BLOG_CARDS, MOCK_BLOG_POSTS } from './mock-data';
-import { MOCK_CATEGORIES } from './mock-categories';
-import { MOCK_AUTHORS } from './mock-authors';
-import { MOCK_REVIEWERS } from './mock-reviewers';
 import type { Author, BlogPost, BlogPostCard, Category, Reviewer } from '../types';
 
 interface CardResponse {
@@ -103,8 +98,6 @@ export async function fetchAllPosts(): Promise<readonly BlogPostCard[]> {
   cacheTag('posts', 'posts:directory');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return sortByPublishedDesc(MOCK_BLOG_CARDS);
-
   const result = await executeGraphQLQuery<EntriesResult<CardResponse>>(GET_ALL_POSTS_QUERY);
   return sortByPublishedDesc(rows(result).map(mapCard));
 }
@@ -123,8 +116,6 @@ export async function fetchPostBySlug(slug: string): Promise<BlogPost | null> {
   cacheTag('posts', `posts:${slug}`);
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return MOCK_BLOG_POSTS.find((p) => p.slug === slug) ?? null;
-
   const result = await executeGraphQLQuery<EntryResult<PostResponse>>(GET_POST_BY_SLUG_QUERY, { slug });
   return result.entry ? mapPost(result.entry) : null;
 }
@@ -133,8 +124,6 @@ export async function fetchAllPostSlugs(): Promise<readonly string[]> {
   'use cache';
   cacheTag('posts');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-
-  if (IS_CMS_MOCK) return MOCK_BLOG_POSTS.map((p) => p.slug);
 
   const result = await executeGraphQLQuery<EntriesResult<{ slug: string }>>(GET_ALL_POST_SLUGS_QUERY);
   return rows(result).map((e) => e.slug);
@@ -159,8 +148,6 @@ export async function fetchAllCategories(): Promise<readonly Category[]> {
   'use cache';
   cacheTag('categories', 'categories:directory');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-
-  if (IS_CMS_MOCK) return MOCK_CATEGORIES;
 
   const result = await executeGraphQLQuery<TermsResult<CategoryResponse>>(GET_ALL_CATEGORIES_QUERY);
   return mapTerms(result).map(mapCategory);
@@ -200,8 +187,6 @@ export async function fetchAllAuthors(): Promise<readonly Author[]> {
   cacheTag('authors', 'authors:directory');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  if (IS_CMS_MOCK) return MOCK_AUTHORS;
-
   const result = await executeGraphQLQuery<EntriesResult<AuthorResponse>>(GET_ALL_AUTHORS_QUERY);
   return rows(result).map(mapAuthor);
 }
@@ -239,8 +224,6 @@ export async function fetchAllReviewers(): Promise<readonly Reviewer[]> {
   'use cache';
   cacheTag('reviewers', 'reviewers:directory');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-
-  if (IS_CMS_MOCK) return MOCK_REVIEWERS;
 
   const result = await executeGraphQLQuery<EntriesResult<ReviewerResponse>>(GET_ALL_REVIEWERS_QUERY);
   return rows(result).map(mapReviewer);
