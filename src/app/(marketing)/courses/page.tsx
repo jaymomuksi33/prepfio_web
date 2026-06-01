@@ -2,16 +2,15 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { fetchAllCourses } from '@/modules/courses/lib/api-client';
+import { fetchPageSeo } from '@/modules/pages/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { BreadcrumbJsonLd } from '@/modules/seo/components/json-ld';
 import { CourseBadge } from '@/modules/courses/components/ui/course-badge';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Testavia Courses — TEAS, NCLEX, NP, CCRN',
-  description:
-    'Every Testavia program in one place. Pre-nursing, nursing school, NCLEX-RN/PN, NP boards, and CCRN. Pick your exam and start free.',
-  path: '/courses',
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await fetchPageSeo('courses-index');
+  return buildMetadata({ title: seo.title, description: seo.description, path: '/courses' });
+}
 
 export default async function CoursesIndexPage() {
   const courses = await fetchAllCourses();

@@ -11,8 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = await fetchLegalPage(SLUG);
   if (!page) return {};
   return buildMetadata({
-    title: page.title,
-    description: `${page.title} for Testavia — our WCAG commitment and how to report a barrier.`,
+    title: page.seoTitle,
+    description: page.metaDescription,
     path: PATH,
   });
 }

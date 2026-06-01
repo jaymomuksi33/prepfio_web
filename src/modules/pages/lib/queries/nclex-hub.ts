@@ -1,6 +1,8 @@
 /** Field selection for the NCLEX hub entry (blueprint `nclex_hub`). */
 const NCLEX_HUB_FRAGMENT = /* GraphQL */ `
   ... on Entry_Pages_NclexHub {
+    seo_title
+    meta_description
     hero_eyebrow
     hero_h
     hero_h_accent

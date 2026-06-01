@@ -271,7 +271,6 @@ export type Entry_Courses_Course = EntryInterface & {
   readonly blueprint: Maybe<Scalars['String']['output']>;
   readonly board_comparator_headline: Maybe<Scalars['String']['output']>;
   readonly board_comparator_rows: Maybe<ReadonlyArray<Maybe<GridItem_BoardComparatorRows>>>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly career_avg_salary_lift: Maybe<Scalars['String']['output']>;
   readonly career_bullets: Maybe<ReadonlyArray<Maybe<Scalars['String']['output']>>>;
   readonly career_description: Maybe<Scalars['String']['output']>;
@@ -541,10 +540,12 @@ export type Entry_Legal_Legal = EntryInterface & {
   readonly last_updated: Maybe<Scalars['String']['output']>;
   readonly legal_body: Scalars['String']['output'];
   readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
   readonly parent: Maybe<EntryInterface>;
   readonly permalink: Maybe<Scalars['String']['output']>;
   readonly private: Scalars['Boolean']['output'];
   readonly published: Scalars['Boolean']['output'];
+  readonly seo_title: Scalars['String']['output'];
   readonly site: Site;
   readonly slug: Scalars['String']['output'];
   readonly status: Scalars['String']['output'];
@@ -583,7 +584,6 @@ export type Entry_Pages_About = EntryInterface & {
   readonly ab_team: Maybe<ReadonlyArray<Maybe<GridItem_AbTeam>>>;
   readonly ab_trust_props: ReadonlyArray<Maybe<Scalars['String']['output']>>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly date: Maybe<Scalars['String']['output']>;
   readonly edit_url: Scalars['String']['output'];
@@ -701,7 +701,6 @@ export type Entry_Pages_Affiliates = EntryInterface & {
   readonly af_personas: Maybe<ReadonlyArray<Maybe<GridItem_AfPersonas>>>;
   readonly af_steps: Maybe<ReadonlyArray<Maybe<GridItem_AfSteps>>>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly date: Maybe<Scalars['String']['output']>;
   readonly edit_url: Scalars['String']['output'];
@@ -757,7 +756,6 @@ export type Entry_Pages_AffiliatesLast_ModifiedArgs = {
 export type Entry_Pages_ForSchools = EntryInterface & {
   readonly __typename?: 'Entry_Pages_ForSchools';
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly contact_body: Scalars['String']['output'];
   readonly contact_email_href: Maybe<Scalars['String']['output']>;
@@ -833,10 +831,12 @@ export type Entry_Pages_Home = EntryInterface & {
   readonly id: Scalars['ID']['output'];
   readonly last_modified: Maybe<Scalars['String']['output']>;
   readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
   readonly parent: Maybe<EntryInterface>;
   readonly permalink: Maybe<Scalars['String']['output']>;
   readonly private: Scalars['Boolean']['output'];
   readonly published: Scalars['Boolean']['output'];
+  readonly seo_title: Scalars['String']['output'];
   readonly site: Site;
   readonly slug: Scalars['String']['output'];
   readonly status: Scalars['String']['output'];
@@ -900,6 +900,7 @@ export type Entry_Pages_NclexHub = EntryInterface & {
   readonly id: Scalars['ID']['output'];
   readonly last_modified: Maybe<Scalars['String']['output']>;
   readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
   readonly ngn_eyebrow: Maybe<Scalars['String']['output']>;
   readonly ngn_headline: Maybe<Scalars['String']['output']>;
   readonly ngn_headline_accent: Maybe<Scalars['String']['output']>;
@@ -914,6 +915,7 @@ export type Entry_Pages_NclexHub = EntryInterface & {
   readonly se_eyebrow: Maybe<Scalars['String']['output']>;
   readonly se_headline: Scalars['String']['output'];
   readonly se_subline: Maybe<Scalars['String']['output']>;
+  readonly seo_title: Scalars['String']['output'];
   readonly site: Site;
   readonly slug: Scalars['String']['output'];
   readonly status: Scalars['String']['output'];
@@ -944,10 +946,42 @@ export type Entry_Pages_NclexHubLast_ModifiedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type Entry_Pages_PageSeo = EntryInterface & {
+  readonly __typename?: 'Entry_Pages_PageSeo';
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+};
+
+
+export type Entry_Pages_PageSeoDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type Entry_Pages_PageSeoLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type Entry_Pages_Refund = EntryInterface & {
   readonly __typename?: 'Entry_Pages_Refund';
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly covered: ReadonlyArray<Maybe<Scalars['String']['output']>>;
   readonly date: Maybe<Scalars['String']['output']>;
@@ -1016,7 +1050,6 @@ export type Entry_Posts_Post = EntryInterface & {
   readonly author: EntryInterface;
   readonly blueprint: Maybe<Scalars['String']['output']>;
   readonly body: Maybe<ReadonlyArray<Maybe<Sets_Body>>>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly categories: Maybe<ReadonlyArray<Maybe<TermInterface>>>;
   readonly category: TermInterface;
   readonly collection: Collection;
@@ -2353,7 +2386,6 @@ export type NavEntryPage_Footer_Pages_About = EntryInterface & NavPage_Footer & 
   readonly ab_team: Maybe<ReadonlyArray<Maybe<GridItem_AbTeam>>>;
   readonly ab_trust_props: ReadonlyArray<Maybe<Scalars['String']['output']>>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly date: Maybe<Scalars['String']['output']>;
   readonly edit_url: Scalars['String']['output'];
@@ -2473,7 +2505,6 @@ export type NavEntryPage_Footer_Pages_Affiliates = EntryInterface & NavPage_Foot
   readonly af_personas: Maybe<ReadonlyArray<Maybe<GridItem_AfPersonas>>>;
   readonly af_steps: Maybe<ReadonlyArray<Maybe<GridItem_AfSteps>>>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly date: Maybe<Scalars['String']['output']>;
   readonly edit_url: Scalars['String']['output'];
@@ -2531,7 +2562,6 @@ export type NavEntryPage_Footer_Pages_ForSchools = EntryInterface & NavPage_Foot
   readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools';
   readonly _: Maybe<Scalars['String']['output']>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly contact_body: Scalars['String']['output'];
   readonly contact_email_href: Maybe<Scalars['String']['output']>;
@@ -2610,10 +2640,12 @@ export type NavEntryPage_Footer_Pages_Home = EntryInterface & NavPage_Footer & P
   readonly id: Scalars['ID']['output'];
   readonly last_modified: Maybe<Scalars['String']['output']>;
   readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
   readonly parent: Maybe<EntryInterface>;
   readonly permalink: Maybe<Scalars['String']['output']>;
   readonly private: Scalars['Boolean']['output'];
   readonly published: Scalars['Boolean']['output'];
+  readonly seo_title: Scalars['String']['output'];
   readonly site: Site;
   readonly slug: Scalars['String']['output'];
   readonly status: Scalars['String']['output'];
@@ -2679,6 +2711,7 @@ export type NavEntryPage_Footer_Pages_NclexHub = EntryInterface & NavPage_Footer
   readonly id: Scalars['ID']['output'];
   readonly last_modified: Maybe<Scalars['String']['output']>;
   readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
   readonly ngn_eyebrow: Maybe<Scalars['String']['output']>;
   readonly ngn_headline: Maybe<Scalars['String']['output']>;
   readonly ngn_headline_accent: Maybe<Scalars['String']['output']>;
@@ -2693,6 +2726,7 @@ export type NavEntryPage_Footer_Pages_NclexHub = EntryInterface & NavPage_Footer
   readonly se_eyebrow: Maybe<Scalars['String']['output']>;
   readonly se_headline: Scalars['String']['output'];
   readonly se_subline: Maybe<Scalars['String']['output']>;
+  readonly seo_title: Scalars['String']['output'];
   readonly site: Site;
   readonly slug: Scalars['String']['output'];
   readonly status: Scalars['String']['output'];
@@ -2723,11 +2757,45 @@ export type NavEntryPage_Footer_Pages_NclexHubLast_ModifiedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type NavEntryPage_Footer_Pages_PageSeo = EntryInterface & NavPage_Footer & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo';
+  readonly _: Maybe<Scalars['String']['output']>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly entry_id: Maybe<Scalars['ID']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+};
+
+
+export type NavEntryPage_Footer_Pages_PageSeoDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type NavEntryPage_Footer_Pages_PageSeoLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type NavEntryPage_Footer_Pages_Refund = EntryInterface & NavPage_Footer & PageInterface & {
   readonly __typename?: 'NavEntryPage_Footer_Pages_Refund';
   readonly _: Maybe<Scalars['String']['output']>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly covered: ReadonlyArray<Maybe<Scalars['String']['output']>>;
   readonly date: Maybe<Scalars['String']['output']>;
@@ -2805,7 +2873,6 @@ export type NavEntryPage_Header_Courses_Course = EntryInterface & NavPage_Header
   readonly blueprint: Maybe<Scalars['String']['output']>;
   readonly board_comparator_headline: Maybe<Scalars['String']['output']>;
   readonly board_comparator_rows: Maybe<ReadonlyArray<Maybe<GridItem_BoardComparatorRows>>>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly career_avg_salary_lift: Maybe<Scalars['String']['output']>;
   readonly career_bullets: Maybe<ReadonlyArray<Maybe<Scalars['String']['output']>>>;
   readonly career_description: Maybe<Scalars['String']['output']>;
@@ -2972,7 +3039,6 @@ export type NavEntryPage_Header_Pages_About = EntryInterface & NavPage_Header & 
   readonly ab_team: Maybe<ReadonlyArray<Maybe<GridItem_AbTeam>>>;
   readonly ab_trust_props: ReadonlyArray<Maybe<Scalars['String']['output']>>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly date: Maybe<Scalars['String']['output']>;
   readonly edit_url: Scalars['String']['output'];
@@ -3092,7 +3158,6 @@ export type NavEntryPage_Header_Pages_Affiliates = EntryInterface & NavPage_Head
   readonly af_personas: Maybe<ReadonlyArray<Maybe<GridItem_AfPersonas>>>;
   readonly af_steps: Maybe<ReadonlyArray<Maybe<GridItem_AfSteps>>>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly date: Maybe<Scalars['String']['output']>;
   readonly edit_url: Scalars['String']['output'];
@@ -3150,7 +3215,6 @@ export type NavEntryPage_Header_Pages_ForSchools = EntryInterface & NavPage_Head
   readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools';
   readonly _: Maybe<Scalars['String']['output']>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly contact_body: Scalars['String']['output'];
   readonly contact_email_href: Maybe<Scalars['String']['output']>;
@@ -3229,10 +3293,12 @@ export type NavEntryPage_Header_Pages_Home = EntryInterface & NavPage_Header & P
   readonly id: Scalars['ID']['output'];
   readonly last_modified: Maybe<Scalars['String']['output']>;
   readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
   readonly parent: Maybe<EntryInterface>;
   readonly permalink: Maybe<Scalars['String']['output']>;
   readonly private: Scalars['Boolean']['output'];
   readonly published: Scalars['Boolean']['output'];
+  readonly seo_title: Scalars['String']['output'];
   readonly site: Site;
   readonly slug: Scalars['String']['output'];
   readonly status: Scalars['String']['output'];
@@ -3298,6 +3364,7 @@ export type NavEntryPage_Header_Pages_NclexHub = EntryInterface & NavPage_Header
   readonly id: Scalars['ID']['output'];
   readonly last_modified: Maybe<Scalars['String']['output']>;
   readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
   readonly ngn_eyebrow: Maybe<Scalars['String']['output']>;
   readonly ngn_headline: Maybe<Scalars['String']['output']>;
   readonly ngn_headline_accent: Maybe<Scalars['String']['output']>;
@@ -3312,6 +3379,7 @@ export type NavEntryPage_Header_Pages_NclexHub = EntryInterface & NavPage_Header
   readonly se_eyebrow: Maybe<Scalars['String']['output']>;
   readonly se_headline: Scalars['String']['output'];
   readonly se_subline: Maybe<Scalars['String']['output']>;
+  readonly seo_title: Scalars['String']['output'];
   readonly site: Site;
   readonly slug: Scalars['String']['output'];
   readonly status: Scalars['String']['output'];
@@ -3342,11 +3410,45 @@ export type NavEntryPage_Header_Pages_NclexHubLast_ModifiedArgs = {
   format?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type NavEntryPage_Header_Pages_PageSeo = EntryInterface & NavPage_Header & PageInterface & {
+  readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo';
+  readonly _: Maybe<Scalars['String']['output']>;
+  readonly blueprint: Maybe<Scalars['String']['output']>;
+  readonly collection: Collection;
+  readonly date: Maybe<Scalars['String']['output']>;
+  readonly edit_url: Scalars['String']['output'];
+  readonly entry_id: Maybe<Scalars['ID']['output']>;
+  readonly id: Scalars['ID']['output'];
+  readonly last_modified: Maybe<Scalars['String']['output']>;
+  readonly locale: Scalars['String']['output'];
+  readonly meta_description: Scalars['String']['output'];
+  readonly parent: Maybe<EntryInterface>;
+  readonly permalink: Maybe<Scalars['String']['output']>;
+  readonly private: Scalars['Boolean']['output'];
+  readonly published: Scalars['Boolean']['output'];
+  readonly seo_title: Scalars['String']['output'];
+  readonly site: Site;
+  readonly slug: Scalars['String']['output'];
+  readonly status: Scalars['String']['output'];
+  readonly title: Scalars['String']['output'];
+  readonly uri: Maybe<Scalars['String']['output']>;
+  readonly url: Maybe<Scalars['String']['output']>;
+};
+
+
+export type NavEntryPage_Header_Pages_PageSeoDateArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type NavEntryPage_Header_Pages_PageSeoLast_ModifiedArgs = {
+  format?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type NavEntryPage_Header_Pages_Refund = EntryInterface & NavPage_Header & PageInterface & {
   readonly __typename?: 'NavEntryPage_Header_Pages_Refund';
   readonly _: Maybe<Scalars['String']['output']>;
   readonly blueprint: Maybe<Scalars['String']['output']>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly collection: Collection;
   readonly covered: ReadonlyArray<Maybe<Scalars['String']['output']>>;
   readonly date: Maybe<Scalars['String']['output']>;
@@ -3417,7 +3519,6 @@ export type NavEntryPage_Header_Posts_Post = EntryInterface & NavPage_Header & P
   readonly author: EntryInterface;
   readonly blueprint: Maybe<Scalars['String']['output']>;
   readonly body: Maybe<ReadonlyArray<Maybe<Sets_Body>>>;
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly categories: Maybe<ReadonlyArray<Maybe<TermInterface>>>;
   readonly category: TermInterface;
   readonly collection: Collection;
@@ -4027,7 +4128,6 @@ export type TermInterfacePagination = {
 
 export type Term_Categories_Category = TermInterface & {
   readonly __typename?: 'Term_Categories_Category';
-  readonly canonical_url: Maybe<Scalars['String']['output']>;
   readonly description: Scalars['String']['output'];
   readonly edit_url: Scalars['String']['output'];
   readonly id: Scalars['ID']['output'];
@@ -4119,6 +4219,7 @@ export type GetAllExamsQuery = { readonly __typename?: 'Query', readonly entries
       | { readonly __typename?: 'Entry_Pages_ForSchools' }
       | { readonly __typename?: 'Entry_Pages_Home' }
       | { readonly __typename?: 'Entry_Pages_NclexHub' }
+      | { readonly __typename?: 'Entry_Pages_PageSeo' }
       | { readonly __typename?: 'Entry_Pages_Refund' }
       | { readonly __typename?: 'Entry_Posts_Post' }
       | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4137,6 +4238,7 @@ export type GetAllExamsQuery = { readonly __typename?: 'Query', readonly entries
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4144,6 +4246,7 @@ export type GetAllExamsQuery = { readonly __typename?: 'Query', readonly entries
       | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
     > } | null };
@@ -4163,6 +4266,7 @@ export type GetAllFaqsQuery = { readonly __typename?: 'Query', readonly entries:
       | { readonly __typename?: 'Entry_Pages_ForSchools' }
       | { readonly __typename?: 'Entry_Pages_Home' }
       | { readonly __typename?: 'Entry_Pages_NclexHub' }
+      | { readonly __typename?: 'Entry_Pages_PageSeo' }
       | { readonly __typename?: 'Entry_Pages_Refund' }
       | { readonly __typename?: 'Entry_Posts_Post' }
       | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4181,6 +4285,7 @@ export type GetAllFaqsQuery = { readonly __typename?: 'Query', readonly entries:
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4188,6 +4293,7 @@ export type GetAllFaqsQuery = { readonly __typename?: 'Query', readonly entries:
       | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
     > } | null };
@@ -4207,6 +4313,7 @@ export type GetAllFeaturesQuery = { readonly __typename?: 'Query', readonly entr
       | { readonly __typename?: 'Entry_Pages_ForSchools' }
       | { readonly __typename?: 'Entry_Pages_Home' }
       | { readonly __typename?: 'Entry_Pages_NclexHub' }
+      | { readonly __typename?: 'Entry_Pages_PageSeo' }
       | { readonly __typename?: 'Entry_Pages_Refund' }
       | { readonly __typename?: 'Entry_Posts_Post' }
       | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4225,6 +4332,7 @@ export type GetAllFeaturesQuery = { readonly __typename?: 'Query', readonly entr
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4232,6 +4340,7 @@ export type GetAllFeaturesQuery = { readonly __typename?: 'Query', readonly entr
       | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
     > } | null };
@@ -4257,12 +4366,13 @@ export type GetLegalPageBySlugQuery = { readonly __typename?: 'Query', readonly 
     | { readonly __typename?: 'Entry_Exams_Exam' }
     | { readonly __typename?: 'Entry_Faqs_Faq' }
     | { readonly __typename?: 'Entry_Features_Feature' }
-    | { readonly __typename?: 'Entry_Legal_Legal', readonly slug: string, readonly title: string, readonly last_updated: string | null, readonly legal_body: string }
+    | { readonly __typename?: 'Entry_Legal_Legal', readonly slug: string, readonly title: string, readonly seo_title: string, readonly meta_description: string, readonly last_updated: string | null, readonly legal_body: string }
     | { readonly __typename?: 'Entry_Pages_About' }
     | { readonly __typename?: 'Entry_Pages_Affiliates' }
     | { readonly __typename?: 'Entry_Pages_ForSchools' }
     | { readonly __typename?: 'Entry_Pages_Home' }
     | { readonly __typename?: 'Entry_Pages_NclexHub' }
+    | { readonly __typename?: 'Entry_Pages_PageSeo' }
     | { readonly __typename?: 'Entry_Pages_Refund' }
     | { readonly __typename?: 'Entry_Posts_Post' }
     | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4281,6 +4391,7 @@ export type GetLegalPageBySlugQuery = { readonly __typename?: 'Query', readonly 
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4288,6 +4399,56 @@ export type GetLegalPageBySlugQuery = { readonly __typename?: 'Query', readonly 
     | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
+   | null };
+
+export type GetPageSeoQueryVariables = Exact<{
+  slug: Scalars['String']['input'];
+}>;
+
+
+export type GetPageSeoQuery = { readonly __typename?: 'Query', readonly entry:
+    | { readonly __typename?: 'Entry_Authors_Author' }
+    | { readonly __typename?: 'Entry_Courses_Course' }
+    | { readonly __typename?: 'Entry_Exams_Exam' }
+    | { readonly __typename?: 'Entry_Faqs_Faq' }
+    | { readonly __typename?: 'Entry_Features_Feature' }
+    | { readonly __typename?: 'Entry_Legal_Legal' }
+    | { readonly __typename?: 'Entry_Pages_About' }
+    | { readonly __typename?: 'Entry_Pages_Affiliates' }
+    | { readonly __typename?: 'Entry_Pages_ForSchools' }
+    | { readonly __typename?: 'Entry_Pages_Home' }
+    | { readonly __typename?: 'Entry_Pages_NclexHub' }
+    | { readonly __typename?: 'Entry_Pages_PageSeo', readonly seo_title: string, readonly meta_description: string }
+    | { readonly __typename?: 'Entry_Pages_Refund' }
+    | { readonly __typename?: 'Entry_Posts_Post' }
+    | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
+    | { readonly __typename?: 'Entry_Sections_CredentialStrip' }
+    | { readonly __typename?: 'Entry_Sections_FinalCta' }
+    | { readonly __typename?: 'Entry_Sections_NgnDemo' }
+    | { readonly __typename?: 'Entry_Sections_Outcomes' }
+    | { readonly __typename?: 'Entry_Sections_PassPrediction' }
+    | { readonly __typename?: 'Entry_Sections_Problem' }
+    | { readonly __typename?: 'Entry_Sections_Steps' }
+    | { readonly __typename?: 'Entry_Sections_WhyChoose' }
+    | { readonly __typename?: 'Entry_Stats_Stat' }
+    | { readonly __typename?: 'Entry_Testimonials_Testimonial' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
+    | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Affiliates' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
    | null };
@@ -4307,6 +4468,7 @@ export type GetProblemSectionQuery = { readonly __typename?: 'Query', readonly e
     | { readonly __typename?: 'Entry_Pages_ForSchools' }
     | { readonly __typename?: 'Entry_Pages_Home' }
     | { readonly __typename?: 'Entry_Pages_NclexHub' }
+    | { readonly __typename?: 'Entry_Pages_PageSeo' }
     | { readonly __typename?: 'Entry_Pages_Refund' }
     | { readonly __typename?: 'Entry_Posts_Post' }
     | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4325,6 +4487,7 @@ export type GetProblemSectionQuery = { readonly __typename?: 'Query', readonly e
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4332,6 +4495,7 @@ export type GetProblemSectionQuery = { readonly __typename?: 'Query', readonly e
     | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
    | null };
@@ -4351,6 +4515,7 @@ export type GetStepsSectionQuery = { readonly __typename?: 'Query', readonly ent
     | { readonly __typename?: 'Entry_Pages_ForSchools' }
     | { readonly __typename?: 'Entry_Pages_Home' }
     | { readonly __typename?: 'Entry_Pages_NclexHub' }
+    | { readonly __typename?: 'Entry_Pages_PageSeo' }
     | { readonly __typename?: 'Entry_Pages_Refund' }
     | { readonly __typename?: 'Entry_Posts_Post' }
     | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4369,6 +4534,7 @@ export type GetStepsSectionQuery = { readonly __typename?: 'Query', readonly ent
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4376,6 +4542,7 @@ export type GetStepsSectionQuery = { readonly __typename?: 'Query', readonly ent
     | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
    | null };
@@ -4395,6 +4562,7 @@ export type GetOutcomesSectionQuery = { readonly __typename?: 'Query', readonly 
     | { readonly __typename?: 'Entry_Pages_ForSchools' }
     | { readonly __typename?: 'Entry_Pages_Home' }
     | { readonly __typename?: 'Entry_Pages_NclexHub' }
+    | { readonly __typename?: 'Entry_Pages_PageSeo' }
     | { readonly __typename?: 'Entry_Pages_Refund' }
     | { readonly __typename?: 'Entry_Posts_Post' }
     | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4413,6 +4581,7 @@ export type GetOutcomesSectionQuery = { readonly __typename?: 'Query', readonly 
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4420,6 +4589,7 @@ export type GetOutcomesSectionQuery = { readonly __typename?: 'Query', readonly 
     | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
    | null };
@@ -4439,6 +4609,7 @@ export type GetWhyChooseSectionQuery = { readonly __typename?: 'Query', readonly
     | { readonly __typename?: 'Entry_Pages_ForSchools' }
     | { readonly __typename?: 'Entry_Pages_Home' }
     | { readonly __typename?: 'Entry_Pages_NclexHub' }
+    | { readonly __typename?: 'Entry_Pages_PageSeo' }
     | { readonly __typename?: 'Entry_Pages_Refund' }
     | { readonly __typename?: 'Entry_Posts_Post' }
     | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4457,6 +4628,7 @@ export type GetWhyChooseSectionQuery = { readonly __typename?: 'Query', readonly
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4464,6 +4636,7 @@ export type GetWhyChooseSectionQuery = { readonly __typename?: 'Query', readonly
     | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
    | null };
@@ -4483,6 +4656,7 @@ export type GetFinalCtaSectionQuery = { readonly __typename?: 'Query', readonly 
     | { readonly __typename?: 'Entry_Pages_ForSchools' }
     | { readonly __typename?: 'Entry_Pages_Home' }
     | { readonly __typename?: 'Entry_Pages_NclexHub' }
+    | { readonly __typename?: 'Entry_Pages_PageSeo' }
     | { readonly __typename?: 'Entry_Pages_Refund' }
     | { readonly __typename?: 'Entry_Posts_Post' }
     | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4501,6 +4675,7 @@ export type GetFinalCtaSectionQuery = { readonly __typename?: 'Query', readonly 
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4508,6 +4683,7 @@ export type GetFinalCtaSectionQuery = { readonly __typename?: 'Query', readonly 
     | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
    | null };
@@ -4527,6 +4703,7 @@ export type GetCredentialStripSectionQuery = { readonly __typename?: 'Query', re
     | { readonly __typename?: 'Entry_Pages_ForSchools' }
     | { readonly __typename?: 'Entry_Pages_Home' }
     | { readonly __typename?: 'Entry_Pages_NclexHub' }
+    | { readonly __typename?: 'Entry_Pages_PageSeo' }
     | { readonly __typename?: 'Entry_Pages_Refund' }
     | { readonly __typename?: 'Entry_Posts_Post' }
     | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4545,6 +4722,7 @@ export type GetCredentialStripSectionQuery = { readonly __typename?: 'Query', re
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4552,6 +4730,7 @@ export type GetCredentialStripSectionQuery = { readonly __typename?: 'Query', re
     | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
    | null };
@@ -4571,6 +4750,7 @@ export type GetPassPredictionSectionQuery = { readonly __typename?: 'Query', rea
     | { readonly __typename?: 'Entry_Pages_ForSchools' }
     | { readonly __typename?: 'Entry_Pages_Home' }
     | { readonly __typename?: 'Entry_Pages_NclexHub' }
+    | { readonly __typename?: 'Entry_Pages_PageSeo' }
     | { readonly __typename?: 'Entry_Pages_Refund' }
     | { readonly __typename?: 'Entry_Posts_Post' }
     | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4589,6 +4769,7 @@ export type GetPassPredictionSectionQuery = { readonly __typename?: 'Query', rea
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4596,6 +4777,7 @@ export type GetPassPredictionSectionQuery = { readonly __typename?: 'Query', rea
     | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
    | null };
@@ -4615,6 +4797,7 @@ export type GetNgnDemoSectionQuery = { readonly __typename?: 'Query', readonly e
     | { readonly __typename?: 'Entry_Pages_ForSchools' }
     | { readonly __typename?: 'Entry_Pages_Home' }
     | { readonly __typename?: 'Entry_Pages_NclexHub' }
+    | { readonly __typename?: 'Entry_Pages_PageSeo' }
     | { readonly __typename?: 'Entry_Pages_Refund' }
     | { readonly __typename?: 'Entry_Posts_Post' }
     | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4633,6 +4816,7 @@ export type GetNgnDemoSectionQuery = { readonly __typename?: 'Query', readonly e
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4640,6 +4824,7 @@ export type GetNgnDemoSectionQuery = { readonly __typename?: 'Query', readonly e
     | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+    | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
     | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
     | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
    | null };
@@ -4659,6 +4844,7 @@ export type GetAllStatsQuery = { readonly __typename?: 'Query', readonly entries
       | { readonly __typename?: 'Entry_Pages_ForSchools' }
       | { readonly __typename?: 'Entry_Pages_Home' }
       | { readonly __typename?: 'Entry_Pages_NclexHub' }
+      | { readonly __typename?: 'Entry_Pages_PageSeo' }
       | { readonly __typename?: 'Entry_Pages_Refund' }
       | { readonly __typename?: 'Entry_Posts_Post' }
       | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4677,6 +4863,7 @@ export type GetAllStatsQuery = { readonly __typename?: 'Query', readonly entries
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4684,6 +4871,7 @@ export type GetAllStatsQuery = { readonly __typename?: 'Query', readonly entries
       | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
     > } | null };
@@ -4703,6 +4891,7 @@ export type GetAllTestimonialsQuery = { readonly __typename?: 'Query', readonly 
       | { readonly __typename?: 'Entry_Pages_ForSchools' }
       | { readonly __typename?: 'Entry_Pages_Home' }
       | { readonly __typename?: 'Entry_Pages_NclexHub' }
+      | { readonly __typename?: 'Entry_Pages_PageSeo' }
       | { readonly __typename?: 'Entry_Pages_Refund' }
       | { readonly __typename?: 'Entry_Posts_Post' }
       | { readonly __typename?: 'Entry_Reviewers_Reviewer' }
@@ -4721,6 +4910,7 @@ export type GetAllTestimonialsQuery = { readonly __typename?: 'Query', readonly 
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_ForSchools' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_Home' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_NclexHub' }
+      | { readonly __typename?: 'NavEntryPage_Footer_Pages_PageSeo' }
       | { readonly __typename?: 'NavEntryPage_Footer_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Courses_Course' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_About' }
@@ -4728,6 +4918,7 @@ export type GetAllTestimonialsQuery = { readonly __typename?: 'Query', readonly 
       | { readonly __typename?: 'NavEntryPage_Header_Pages_ForSchools' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_Home' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_NclexHub' }
+      | { readonly __typename?: 'NavEntryPage_Header_Pages_PageSeo' }
       | { readonly __typename?: 'NavEntryPage_Header_Pages_Refund' }
       | { readonly __typename?: 'NavEntryPage_Header_Posts_Post' }
     > } | null };
@@ -4737,7 +4928,8 @@ export const GetAllExamsDocument = {"kind":"Document","definitions":[{"kind":"Op
 export const GetAllFaqsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetAllFaqs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entries"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"faqs","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"100"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Faqs_Faq"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"question"}},{"kind":"Field","name":{"kind":"Name","value":"answer"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"format"},"value":{"kind":"StringValue","value":"markdown","block":false}}]}]}}]}}]}}]}}]} as unknown as DocumentNode<GetAllFaqsQuery, GetAllFaqsQueryVariables>;
 export const GetAllFeaturesDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetAllFeatures"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entries"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"features","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"50"}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Features_Feature"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"icon"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}}]}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"body"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetAllFeaturesQuery, GetAllFeaturesQueryVariables>;
 export const GetSiteGlobalsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetSiteGlobals"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"globalSet"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"handle"},"value":{"kind":"StringValue","value":"settings","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"GlobalSet_Settings"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"brand_name"}},{"kind":"Field","name":{"kind":"Name","value":"brand_mark"}},{"kind":"Field","name":{"kind":"Name","value":"brand_tagline"}},{"kind":"Field","name":{"kind":"Name","value":"brand_contact_email"}},{"kind":"Field","name":{"kind":"Name","value":"nav"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}},{"kind":"Field","name":{"kind":"Name","value":"hero_eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"hero_headline"}},{"kind":"Field","name":{"kind":"Name","value":"hero_headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"hero_subheadline"}},{"kind":"Field","name":{"kind":"Name","value":"hero_primary_cta"}},{"kind":"Field","name":{"kind":"Name","value":"hero_secondary_cta"}},{"kind":"Field","name":{"kind":"Name","value":"hero_secondary_href"}},{"kind":"Field","name":{"kind":"Name","value":"hero_trust"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"icon"}},{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"footer_description"}},{"kind":"Field","name":{"kind":"Name","value":"footer_legal"}},{"kind":"Field","name":{"kind":"Name","value":"footer_columns"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Set_FooterColumns_Column"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"links"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetSiteGlobalsQuery, GetSiteGlobalsQueryVariables>;
-export const GetLegalPageBySlugDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetLegalPageBySlug"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"slug"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"legal","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"Variable","name":{"kind":"Name","value":"slug"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Legal_Legal"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"last_updated"}},{"kind":"Field","name":{"kind":"Name","value":"legal_body"}}]}}]}}]}}]} as unknown as DocumentNode<GetLegalPageBySlugQuery, GetLegalPageBySlugQueryVariables>;
+export const GetLegalPageBySlugDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetLegalPageBySlug"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"slug"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"legal","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"Variable","name":{"kind":"Name","value":"slug"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Legal_Legal"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"seo_title"}},{"kind":"Field","name":{"kind":"Name","value":"meta_description"}},{"kind":"Field","name":{"kind":"Name","value":"last_updated"}},{"kind":"Field","name":{"kind":"Name","value":"legal_body"}}]}}]}}]}}]} as unknown as DocumentNode<GetLegalPageBySlugQuery, GetLegalPageBySlugQueryVariables>;
+export const GetPageSeoDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetPageSeo"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"slug"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"pages","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"Variable","name":{"kind":"Name","value":"slug"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Pages_PageSeo"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"seo_title"}},{"kind":"Field","name":{"kind":"Name","value":"meta_description"}}]}}]}}]}}]} as unknown as DocumentNode<GetPageSeoQuery, GetPageSeoQueryVariables>;
 export const GetProblemSectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetProblemSection"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"sections","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"StringValue","value":"problem","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Sections_Problem"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"lead"}},{"kind":"Field","name":{"kind":"Name","value":"ps_pain_points"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"body"}}]}},{"kind":"Field","name":{"kind":"Name","value":"image"}},{"kind":"Field","name":{"kind":"Name","value":"fail_value"}},{"kind":"Field","name":{"kind":"Name","value":"fail_label"}},{"kind":"Field","name":{"kind":"Name","value":"retake_value"}},{"kind":"Field","name":{"kind":"Name","value":"retake_label"}},{"kind":"Field","name":{"kind":"Name","value":"wait_value"}},{"kind":"Field","name":{"kind":"Name","value":"wait_label"}}]}}]}}]}}]} as unknown as DocumentNode<GetProblemSectionQuery, GetProblemSectionQueryVariables>;
 export const GetStepsSectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetStepsSection"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"sections","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"StringValue","value":"steps","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Sections_Steps"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"st_steps"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"n"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"body"}}]}},{"kind":"Field","name":{"kind":"Name","value":"cta_label"}},{"kind":"Field","name":{"kind":"Name","value":"cta_note"}}]}}]}}]}}]} as unknown as DocumentNode<GetStepsSectionQuery, GetStepsSectionQueryVariables>;
 export const GetOutcomesSectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetOutcomesSection"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"entry"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"collection"},"value":{"kind":"StringValue","value":"sections","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"StringValue","value":"outcomes","block":false}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Entry_Sections_Outcomes"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"headline_accent"}},{"kind":"Field","name":{"kind":"Name","value":"lead"}},{"kind":"Field","name":{"kind":"Name","value":"oc_items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"icon"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}}]}},{"kind":"Field","name":{"kind":"Name","value":"stat"}},{"kind":"Field","name":{"kind":"Name","value":"stat_label"}},{"kind":"Field","name":{"kind":"Name","value":"headline"}},{"kind":"Field","name":{"kind":"Name","value":"body"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetOutcomesSectionQuery, GetOutcomesSectionQueryVariables>;

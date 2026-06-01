@@ -85,6 +85,7 @@ export interface NclexHubFinalCta {
   readonly pnCard: NclexHubCtaCard;
 }
 export interface NclexHubContent {
+  readonly meta: PageMeta;
   readonly hero: NclexHubHero;
   readonly passFeed: readonly NclexHubPassEvent[];
   readonly subExam: NclexHubSubExamSection;
@@ -552,6 +553,7 @@ export interface HomeHeroOverride {
 }
 
 export interface HomeConfig {
+  readonly meta: PageMeta;
   readonly heroOverride: HomeHeroOverride;
   readonly sections: readonly HomeSection[];
 }

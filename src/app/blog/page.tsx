@@ -5,6 +5,7 @@ import {
   fetchAllPosts,
   fetchFeaturedPosts,
 } from '@/modules/blog/lib/api-client';
+import { fetchPageSeo } from '@/modules/pages/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { BlogIndexHero } from '@/modules/blog/components/index/blog-index-hero';
 import { CategoryStrip } from '@/modules/blog/components/index/category-strip';
@@ -15,12 +16,10 @@ import type { Author, Category } from '@/modules/blog/types';
 import Link from 'next/link';
 import { LayoutTemplate } from 'lucide-react';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Blog',
-  description:
-    'Strategy, study plans, and pass stories from the Testavia content team — written by practising nurses.',
-  path: '/blog',
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await fetchPageSeo('blog-index');
+  return buildMetadata({ title: seo.title, description: seo.description, path: '/blog' });
+}
 
 /**
  * Build slug → entity lookup maps from a list. Used to resolve

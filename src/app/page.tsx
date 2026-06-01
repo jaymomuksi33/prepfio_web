@@ -1,4 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
+import type { Metadata } from 'next';
+import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { fetchAllCourses } from '@/modules/courses/lib/api-client';
 import { fetchAllExams } from '@/modules/exams/lib/api-client';
 import { fetchAllFaqs } from '@/modules/faqs/lib/api-client';
@@ -39,6 +41,14 @@ function mergeHero(base: HeroContent, override: HomeHeroOverride): HeroContent {
     secondaryCta: pick(override.secondaryCta, base.secondaryCta),
     secondaryHref: pick(override.secondaryHref, base.secondaryHref),
   };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const home = await fetchHomeConfig();
+  const base = buildMetadata({ title: home.meta.title, description: home.meta.description, path: '/' });
+  // Home keeps its full title verbatim (no "· Testavia" template suffix), so
+  // override with an absolute title; reuse buildMetadata for OG/Twitter/canonical.
+  return { ...base, title: { absolute: home.meta.title } };
 }
 
 export default async function HomePage() {

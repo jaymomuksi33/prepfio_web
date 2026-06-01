@@ -9,6 +9,8 @@ import type { LegalPage, LegalSlug } from '../types';
 interface LegalResponse {
   readonly slug: string;
   readonly title: string;
+  readonly seo_title: string | null;
+  readonly meta_description: string | null;
   readonly last_updated: string | null;
   // A set-less Bard field is exposed by Statamic GraphQL as a single HTML
   // string (not a node union), so we wrap it as one BardText node and reuse
@@ -22,6 +24,8 @@ function mapLegal(e: LegalResponse): LegalPage {
   return {
     slug: e.slug,
     title: e.title,
+    seoTitle: e.seo_title ?? '',
+    metaDescription: e.meta_description ?? '',
     lastUpdated: e.last_updated ?? '',
     blocks: bardToBlocks(nodes),
   };

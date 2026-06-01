@@ -8,6 +8,7 @@ import { GET_FOR_SCHOOLS_PAGE_QUERY } from './queries/for-schools';
 import { GET_ABOUT_PAGE_QUERY } from './queries/about';
 import { GET_HOME_CONFIG_QUERY } from './queries/home';
 import { GET_NCLEX_HUB_QUERY } from './queries/nclex-hub';
+import { GET_PAGE_SEO_QUERY } from './queries/page-seo';
 import type {
   CourseFeatureIcon,
   CourseTestimonialRating,
@@ -24,6 +25,7 @@ import type {
   HomeConfig,
   HomeSectionKey,
   NclexHubContent,
+  PageMeta,
   PressLogoStyle,
   RefundPage,
   RefundStepIcon,
@@ -688,6 +690,8 @@ const HOME_SECTION_KEYS = [
 
 interface HomeSectionResponse { readonly key: LV; readonly enabled: boolean | null }
 interface HomeResponse {
+  readonly seo_title: string | null;
+  readonly meta_description: string | null;
   readonly hero_eyebrow: string | null;
   readonly hero_headline: string | null;
   readonly hero_headline_accent: string | null;
@@ -706,6 +710,7 @@ function mapHome(e: HomeResponse): HomeConfig {
       enabled: s.enabled ?? true,
     }));
   return {
+    meta: { title: e.seo_title ?? '', description: e.meta_description ?? '' },
     heroOverride: {
       eyebrow: e.hero_eyebrow ?? '',
       headline: e.hero_headline ?? '',
@@ -769,6 +774,7 @@ interface HubCostRowRes { readonly value: string; readonly label: string }
 interface HubCostCardRes { readonly exam: string; readonly total: string; readonly rows: ReadonlyArray<HubCostRowRes | null> | null }
 interface HubFaqRes { readonly question: string; readonly answer: string }
 interface NclexHubResponse {
+  readonly seo_title: string | null; readonly meta_description: string | null;
   readonly hero_eyebrow: string | null; readonly hero_h: string; readonly hero_h_accent: string | null;
   readonly hero_lead: string | null; readonly hero_cta_caption: string | null;
   readonly hero_rating_value: string | null; readonly hero_rating_caption: string | null;
@@ -812,6 +818,7 @@ function mapSubExamCard(c: HubSubExamCardRes): SubExamCard {
 
 function mapNclexHub(e: NclexHubResponse): NclexHubContent {
   return {
+    meta: { title: s(e.seo_title), description: s(e.meta_description) },
     hero: {
       eyebrow: s(e.hero_eyebrow),
       headline: e.hero_h,
@@ -910,4 +917,26 @@ export async function fetchNclexHub(): Promise<NclexHubContent> {
     throw new Error('Missing CP content: pages/nclex-hub entry not found.');
   }
   return mapNclexHub(result.entry);
+}
+
+/* ------------------------------------------------------------------
+ * SEO-only index pages (pricing, courses, blog) — body composed elsewhere,
+ * metadata owned by a `page_seo` entry in the pages collection.
+ * ------------------------------------------------------------------ */
+
+interface PageSeoResponse {
+  readonly seo_title: string | null;
+  readonly meta_description: string | null;
+}
+
+export async function fetchPageSeo(slug: string): Promise<PageMeta> {
+  'use cache';
+  cacheTag('pages', `page:${slug}`);
+  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+
+  const result = await executeGraphQLQuery<EntryResult<PageSeoResponse>>(GET_PAGE_SEO_QUERY, { slug });
+  if (!result.entry) {
+    throw new Error(`Missing CP content: pages/${slug} SEO entry not found.`);
+  }
+  return { title: result.entry.seo_title ?? '', description: result.entry.meta_description ?? '' };
 }

@@ -1,6 +1,8 @@
 /** Field selection for the Home overlay entry (blueprint `home`). */
 const HOME_FRAGMENT = /* GraphQL */ `
   ... on Entry_Pages_Home {
+    seo_title
+    meta_description
     hero_eyebrow
     hero_headline
     hero_headline_accent

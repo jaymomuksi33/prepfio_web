@@ -21,12 +21,10 @@ import { BreadcrumbJsonLd } from '@/modules/seo/components/json-ld';
 
 const PATH = '/nclex';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'NCLEX Prep Course & Review with Practice Questions | Testavia',
-  description:
-    'NCLEX prep course with 5,200+ NGN-aligned practice questions, full CAT review simulator, and US-licensed RN and PN authors. NCLEX-RN and NCLEX-PN tracks, plans from $29.',
-  path: PATH,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const hub = await fetchNclexHub();
+  return buildMetadata({ title: hub.meta.title, description: hub.meta.description, path: PATH });
+}
 
 /**
  * NCLEX hub. Unlike the per-exam course pages, the hub has no single course
