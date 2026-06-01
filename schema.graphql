@@ -1,0 +1,2019 @@
+schema {
+  query: Query
+}
+
+scalar Array
+
+type AssetContainer {
+  handle: String!
+  title: String!
+}
+
+interface AssetInterface {
+  blueprint: String
+  container: AssetContainer!
+  duration: Float
+  edit_url: String
+  extension: String!
+  focus_css: String
+  folder: String
+  height: Float
+  id: String!
+  is_audio: Boolean
+  is_image: Boolean
+  is_video: Boolean
+  last_modified: String
+  orientation: String
+  path: String!
+  permalink: String
+  ratio: Float
+  size: String
+  size_b: Int
+  size_bytes: Int
+  size_gb: Float
+  size_gigabytes: Float
+  size_kb: Float
+  size_kilobytes: Float
+  size_mb: Float
+  size_megabytes: Float
+  url: String
+  width: Float
+}
+
+type AssetInterfacePagination {
+  """Current page of the cursor"""
+  current_page: Int!
+  """List of items on the current page"""
+  data: [AssetInterface!]!
+  """Number of the first item returned"""
+  from: Int
+  """Determines if cursor has more pages after the current page"""
+  has_more_pages: Boolean!
+  """The last page (number of pages)"""
+  last_page: Int!
+  """Number of items returned per page"""
+  per_page: Int!
+  """Number of the last item returned"""
+  to: Int
+  """Number of total items selected by the query"""
+  total: Int!
+}
+
+type Asset_Assets implements AssetInterface {
+  alt: String
+  blueprint: String
+  container: AssetContainer!
+  duration: Float
+  edit_url: String
+  extension: String!
+  focus_css: String
+  folder: String
+  height: Float
+  id: String!
+  is_audio: Boolean
+  is_image: Boolean
+  is_video: Boolean
+  last_modified: String
+  orientation: String
+  path: String!
+  permalink: String
+  ratio: Float
+  size: String
+  size_b: Int
+  size_bytes: Int
+  size_gb: Float
+  size_gigabytes: Float
+  size_kb: Float
+  size_kilobytes: Float
+  size_mb: Float
+  size_megabytes: Float
+  url: String
+  width: Float
+}
+
+type BardText {
+  text: String
+  type: String!
+}
+
+type Code {
+  code: String!
+  mode: String!
+}
+
+type Collection {
+  handle: String!
+  mount: EntryInterface
+  structure: CollectionStructure
+  title: String!
+}
+
+type CollectionStructure {
+  expects_root: Boolean!
+  handle: String!
+  max_depth: Int
+  title: String!
+  tree(site: String): [CollectionTreeBranch]
+}
+
+type CollectionTreeBranch {
+  children: [CollectionTreeBranch]
+  depth: Int!
+  entry: EntryInterface
+  page: EntryInterface @deprecated(reason: "Replaced by `entry`")
+}
+
+type DateRange {
+  end(format: String): String
+  start(format: String): String
+}
+
+interface EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type EntryInterfacePagination {
+  """Current page of the cursor"""
+  current_page: Int!
+  """List of items on the current page"""
+  data: [EntryInterface!]!
+  """Number of the first item returned"""
+  from: Int
+  """Determines if cursor has more pages after the current page"""
+  has_more_pages: Boolean!
+  """The last page (number of pages)"""
+  last_page: Int!
+  """Number of items returned per page"""
+  per_page: Int!
+  """Number of the last item returned"""
+  to: Int
+  """Number of total items selected by the query"""
+  total: Int!
+}
+
+type Entry_Authors_Author implements EntryInterface {
+  avatar_src: String
+  bio(
+    """
+    How the value should be formatted. Either "markdown" or "html". Defaults to "html".
+    """
+    format: String = "html"
+  ): String
+  blueprint: String
+  collection: Collection!
+  credentials: String
+  date(format: String): String
+  edit_url: String!
+  id: ID!
+  last_modified(format: String): String
+  linkedin_url: String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  role: String
+  site: Site!
+  slug: String!
+  stats: [GridItem_Stats]
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Courses_Course implements EntryInterface {
+  authorship_eyebrow: String
+  authorship_headline: String
+  authorship_headline_accent: String
+  authorship_headline_suffix: String
+  authorship_qc_steps: [String]
+  authorship_stats: [GridItem_AuthorshipStats]
+  authorship_subline: String
+  blueprint: String
+  board_comparator_headline: String
+  board_comparator_rows: [GridItem_BoardComparatorRows]
+  canonical_url: String
+  career_avg_salary_lift: String
+  career_bullets: [String]
+  career_description: String
+  career_headline: String
+  case_studies: [GridItem_CaseStudies]
+  ce_accreditation: String
+  ce_badge_image_alt: String
+  ce_contact_hours: Float
+  collection: Collection!
+  color: LabeledValue!
+  comparison_rows: [GridItem_ComparisonRows]
+  curriculum: [Sets_Curriculum]
+  date(format: String): String
+  edit_url: String!
+  employer_bullets: [String]
+  employer_description: String
+  employer_download_href: String
+  employer_download_label: String
+  employer_headline: String
+  enable_structured_data: Boolean
+  exam_diff_a_name: String
+  exam_diff_b_name: String
+  exam_diff_headline: String
+  exam_diff_rows: [GridItem_ExamDiffRows]
+  exit_disclaimer: String
+  exit_discount_pct: Int
+  exit_headline: String
+  exit_offer_label: String
+  faq: [GridItem_Faq]
+  feature_grid_eyebrow: String
+  feature_grid_features: [GridItem_FeatureGridFeatures]
+  feature_grid_headline: String
+  feature_grid_headline_accent: String
+  feature_grid_headline_suffix: String
+  feature_grid_subline: String
+  guarantee_badge_text: String
+  guarantee_bullets: [String]
+  guarantee_eligibility: [String]
+  guarantee_headline: String
+  hero_badges: [String]
+  hero_credibility_subline: String!
+  hero_eyebrow: String
+  hero_free_trial_headline: String
+  hero_free_trial_sublabel: String
+  hero_h1: String!
+  hero_h1_accent: String
+  hero_primary_action: LabeledValue!
+  hero_primary_href: String
+  hero_primary_label: String!
+  hero_secondary_action: LabeledValue!
+  hero_secondary_href: String
+  hero_secondary_label: String!
+  hero_video_poster: String
+  hero_video_url: String
+  how_it_works_cta_label: String
+  how_it_works_eyebrow: String
+  how_it_works_headline: String
+  how_it_works_headline_accent: String
+  how_it_works_headline_suffix: String
+  how_it_works_steps: [GridItem_HowItWorksSteps]
+  how_it_works_subline: String
+  id: ID!
+  instructors: [GridItem_Instructors]
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  og_description: String
+  og_image: AssetInterface
+  og_image_alt: String
+  og_title: String
+  og_type: LabeledValue
+  og_url: String
+  parent: EntryInterface
+  parent_course: EntryInterface
+  pass_feed_events: [GridItem_PassFeedEvents]
+  permalink: String
+  pricing_tiers: [GridItem_PricingTiers]
+  private: Boolean!
+  published: Boolean!
+  related_courses: [GridItem_RelatedCourses]
+  retake_eyebrow: String
+  retake_headline: String
+  retake_items: [GridItem_RetakeItems]
+  retake_lead: String
+  robots_follow_links: LabeledValue
+  robots_indexing: LabeledValue
+  schema_type: LabeledValue
+  school_cutoffs_eyebrow: String
+  school_cutoffs_headline: String
+  school_cutoffs_headline_accent: String
+  school_cutoffs_headline_suffix: String
+  school_cutoffs_schools: [GridItem_SchoolCutoffsSchools]
+  school_cutoffs_subline: String
+  school_cutoffs_suffix: String
+  seo_title: String!
+  site: Site!
+  slug: String!
+  social_bold_label: String
+  social_bold_value: String
+  social_passrate_label: String
+  social_passrate_value: String
+  social_quote_credentials: String
+  social_quote_name: String
+  social_quote_photo: String
+  social_quote_text: String
+  social_quote_title: String
+  specialty_tabs: [GridItem_SpecialtyTabs]
+  stats_strip: [GridItem_StatsStrip]
+  status: String!
+  sub_product_cards: [GridItem_SubProductCards]
+  subject_matrix_eyebrow: String
+  subject_matrix_headline: String
+  subject_matrix_headline_accent: String
+  subject_matrix_headline_suffix: String
+  subject_matrix_subjects: [GridItem_SubjectMatrixSubjects]
+  subject_matrix_subline: String
+  testimonials_block_eyebrow: String
+  testimonials_block_headline: String
+  testimonials_block_headline_accent: String
+  testimonials_block_headline_suffix: String
+  testimonials_block_items: [GridItem_TestimonialsBlockItems]
+  testimonials_block_subline: String
+  title: String!
+  uri: String
+  url: String
+  whofor_eyebrow: String
+  whofor_headline: String
+  whofor_headline_accent: String
+  whofor_headline_suffix: String
+  whofor_personas: [GridItem_WhoforPersonas]
+  whofor_subline: String
+  why_choose_benefits: [GridItem_WhyChooseBenefits]
+  why_choose_eyebrow: String
+  why_choose_headline: String
+  why_choose_headline_accent: String
+  why_choose_headline_suffix: String
+  why_choose_subline: String
+}
+
+type Entry_Exams_Exam implements EntryInterface {
+  blueprint: String
+  code: String!
+  collection: Collection!
+  color: LabeledValue!
+  date(format: String): String
+  edit_url: String!
+  features: [String]!
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta: String!
+  mockup: LabeledValue!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Faqs_Faq implements EntryInterface {
+  answer(
+    """
+    How the value should be formatted. Either "markdown" or "html". Defaults to "html".
+    """
+    format: String = "html"
+  ): String!
+  blueprint: String
+  collection: Collection!
+  course: EntryInterface
+  date(format: String): String
+  edit_url: String!
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  question: String!
+  scope: LabeledValue!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Features_Feature implements EntryInterface {
+  blueprint: String
+  body: String!
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  icon: LabeledValue!
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Pages_AboutUs implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Pages_ContactUs implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Pages_Link implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  redirect: Group_Redirect!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Pages_Page implements EntryInterface {
+  author: User!
+  blueprint: String
+  canonical_url: String
+  collection: Collection!
+  content: [Sets_Content]
+  date(format: String): String
+  edit_url: String!
+  enable_structured_data: Boolean
+  featured_image: AssetInterface
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  og_description: String
+  og_image: AssetInterface
+  og_image_alt: String
+  og_title: String
+  og_type: LabeledValue
+  og_url: String
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  robots_follow_links: LabeledValue
+  robots_indexing: LabeledValue
+  schema_type: LabeledValue
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Posts_Post implements EntryInterface {
+  author: EntryInterface!
+  blueprint: String
+  body: [Sets_Body]
+  canonical_url: String
+  categories: [TermInterface]
+  category: TermInterface!
+  collection: Collection!
+  cover_image: String
+  date(format: String): String
+  edit_url: String!
+  enable_structured_data: Boolean
+  excerpt: String!
+  featured: Boolean
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  og_description: String
+  og_image: AssetInterface
+  og_image_alt: String
+  og_title: String
+  og_type: LabeledValue
+  og_url: String
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  reading_minutes: Int!
+  reviewers: [GridItem_Reviewers]
+  robots_follow_links: LabeledValue
+  robots_indexing: LabeledValue
+  schema_type: LabeledValue
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Reviewers_Reviewer implements EntryInterface {
+  bio(
+    """
+    How the value should be formatted. Either "markdown" or "html". Defaults to "html".
+    """
+    format: String = "html"
+  ): String
+  blueprint: String
+  collection: Collection!
+  credentials: String!
+  date(format: String): String
+  edit_url: String!
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  role: String
+  site: Site!
+  slug: String!
+  specialty: String
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Entry_Stats_Stat implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  format: LabeledValue!
+  id: ID!
+  label: String!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  suffix: String
+  title: String!
+  uri: String
+  url: String
+  value: Float!
+}
+
+type Entry_Testimonials_Testimonial implements EntryInterface {
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  exam: String!
+  id: ID!
+  initial: String!
+  last_modified(format: String): String
+  locale: String!
+  name: String!
+  parent: EntryInterface
+  permalink: String
+  photo: String
+  private: Boolean!
+  published: Boolean!
+  quote: String!
+  role: String
+  score: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type Field {
+  config: Array
+  display: String!
+  handle: String!
+  if: Array
+  instructions: String
+  type: String!
+  unless: Array
+  width: Int
+}
+
+type Form {
+  fields: [Field]
+  handle: String!
+  honeypot: String
+  rules: Array
+  sections: [Section]
+  title: String!
+}
+
+interface GlobalSetInterface {
+  handle: String!
+  site: Site!
+  title: String!
+}
+
+type GlobalSet_Footer implements GlobalSetInterface {
+  amazon_disclaimer: String
+  handle: String!
+  personal_disclaimer: String
+  site: Site!
+  title: String!
+}
+
+type GlobalSet_Seo implements GlobalSetInterface {
+  additional_info: String
+  contact_page: String
+  default_social_image: AssetInterface
+  facebook: String
+  handle: String!
+  instagram: String
+  linkedin: String
+  meta_description: String
+  og_description: String
+  og_image: AssetInterface
+  og_image_alt: String
+  og_title: String
+  og_type: LabeledValue
+  og_url: String
+  organization_address: String
+  organization_email: String
+  organization_logo: AssetInterface
+  organization_name: String
+  organization_phone: String
+  organization_type: String
+  pinterest: String
+  seo_author: User
+  seo_keywords: String
+  seo_locale: String
+  seo_title: String
+  site: Site!
+  site_name: String
+  social_links: [GridItem_SocialLinks]
+  structured_data_enabled: Boolean
+  title: String!
+  twitter_card_type: LabeledValue
+  twitter_creator_handle: String
+  twitter_description: String
+  twitter_image: AssetInterface
+  twitter_image_alt: String
+  twitter_site_handle: String
+  twitter_title: String
+  x: String
+  youtube: String
+}
+
+type GlobalSet_Settings implements GlobalSetInterface {
+  brand_contact_email: String
+  brand_mark: String!
+  brand_name: String!
+  brand_tagline: String
+  footer_columns: [Sets_FooterColumns]
+  footer_description: String
+  footer_legal: String
+  handle: String!
+  hero_eyebrow: String
+  hero_headline: String!
+  hero_headline_accent: String
+  hero_primary_cta: String
+  hero_secondary_cta: String
+  hero_secondary_href: String
+  hero_subheadline: String
+  hero_trust: [GridItem_HeroTrust]
+  logo: AssetInterface
+  nav: [GridItem_Nav]
+  site: Site!
+  site_icon: AssetInterface
+  title: String!
+}
+
+type GlobalSet_TrackingCodeManager implements GlobalSetInterface {
+  enabled: Boolean
+  handle: String!
+  scripts: [GridItem_Scripts]
+  site: Site!
+  title: String!
+}
+
+type GridItem_AuthorshipStats {
+  emphasis: Boolean
+  id: String
+  label: String!
+  value: String!
+}
+
+type GridItem_BoardComparatorRows {
+  aanp: String!
+  ancc: String!
+  attribute: String!
+  id: String
+}
+
+type GridItem_Body_Cohorts {
+  id: String
+  label: String!
+  start_date: String!
+  status: LabeledValue!
+}
+
+type GridItem_Body_Levels {
+  id: String
+  label: String!
+  note: String!
+}
+
+type GridItem_Body_Rows {
+  critical: String!
+  id: String
+  label: String!
+  normal: String!
+}
+
+type GridItem_Body_Steps {
+  id: String
+  label: String!
+  note: String!
+  week: String!
+}
+
+type GridItem_Body_Tiers {
+  features: [String]!
+  highlight: Boolean
+  id: String
+  name: String!
+  price: String!
+  tagline: String!
+}
+
+type GridItem_CaseStudies {
+  after_score: String!
+  before_score: String!
+  id: String
+  photo: String
+  quote: String
+  student_name: String!
+  weeks: Int!
+}
+
+type GridItem_ComparisonRows {
+  cells: [GridItem_ComparisonRows_Cells]
+  id: String
+  label: String!
+}
+
+type GridItem_ComparisonRows_Cells {
+  id: String
+  tier_id: String!
+  value: String!
+}
+
+type GridItem_Curriculum_Modules {
+  id: String
+  name: String!
+  outcome_proof: String
+  price: Int
+  question_count: Int
+  slug: String!
+  video_count: Int
+}
+
+type GridItem_ExamDiffRows {
+  attribute: String!
+  exam_a: String!
+  exam_b: String!
+  id: String
+}
+
+type GridItem_Faq {
+  answer: String!
+  id: String
+  question: String!
+}
+
+type GridItem_FeatureGridFeatures {
+  description: String
+  headline: String!
+  icon: LabeledValue!
+  id: String
+}
+
+type GridItem_FooterColumns_Links {
+  href: String!
+  id: String
+  label: String!
+}
+
+type GridItem_HeroTrust {
+  icon: String!
+  id: String
+  text: String!
+}
+
+type GridItem_HowItWorksSteps {
+  description: String
+  id: String
+  meta: String
+  title: String!
+}
+
+type GridItem_Instructors {
+  bio: String
+  credentials: String
+  id: String
+  name: String!
+  photo: String
+  profile_href: String
+  specialty: String
+}
+
+type GridItem_Nav {
+  href: String!
+  id: String
+  label: String!
+}
+
+type GridItem_PassFeedEvents {
+  city: String!
+  id: String
+  name: String!
+  outcome: String!
+  time: String!
+}
+
+type GridItem_PricingTiers {
+  badge: LabeledValue
+  cta_action: LabeledValue!
+  cta_href: String
+  cta_label: String!
+  description: String
+  features: [String]!
+  id: String
+  name: String!
+  prices: [GridItem_PricingTiers_Prices]
+  recommended_duration: LabeledValue!
+  recommended_for: String
+  tier_id: String!
+  trust_badges: [LabeledValue]
+}
+
+type GridItem_PricingTiers_Prices {
+  duration: LabeledValue!
+  id: String
+  original: Int
+  sale: Int!
+}
+
+type GridItem_RelatedCourses {
+  blurb: String
+  course: EntryInterface!
+  id: String
+}
+
+type GridItem_RetakeItems {
+  amount: String!
+  id: String
+  label: String!
+  tone: LabeledValue
+}
+
+type GridItem_Reviewers {
+  id: String
+  reviewed_at(format: String): String!
+  reviewer: EntryInterface!
+}
+
+type GridItem_SchoolCutoffsSchools {
+  cutoff: Int!
+  id: String
+  location: String!
+  note: String
+  program_label: String!
+  school: String!
+  tier: LabeledValue!
+}
+
+type GridItem_Scripts {
+  enabled: Boolean!
+  id: String
+  name: String!
+  position: LabeledValue!
+  script: Code!
+}
+
+type GridItem_SocialLinks {
+  id: String
+  platform: String
+  platform_url: String
+}
+
+type GridItem_SpecialtyTabs {
+  board: LabeledValue!
+  course: EntryInterface!
+  description: String
+  href: String
+  id: String
+  label: String!
+  price_from: Int
+  questions_count: Int
+  stats: [GridItem_SpecialtyTabs_Stats]
+  tab_id: LabeledValue!
+}
+
+type GridItem_SpecialtyTabs_Stats {
+  emphasis: Boolean
+  id: String
+  label: String!
+  value: String!
+}
+
+type GridItem_Stats {
+  id: String
+  label: String!
+  value: String!
+}
+
+type GridItem_StatsStrip {
+  emphasis: Boolean
+  id: String
+  label: String!
+  value: String!
+}
+
+type GridItem_SubProductCards {
+  course: EntryInterface!
+  description: String
+  features: [String]
+  highlight: String
+  href: String
+  id: String
+  price_from: Int
+  title: String!
+}
+
+type GridItem_SubjectMatrixSubjects {
+  icon: LabeledValue!
+  id: String
+  meta: String!
+  name: String!
+  question_count: String!
+  school_note: String
+  tested: String!
+  video_hours: String!
+}
+
+type GridItem_TestimonialsBlockItems {
+  id: String
+  name: String!
+  outcome: String!
+  quote: String!
+  rating: Int
+  role: String!
+}
+
+type GridItem_WhoforPersonas {
+  description: String
+  headline: String!
+  icon: LabeledValue!
+  id: String
+  recommended_label: String!
+  recommended_tier_id: String!
+}
+
+type GridItem_WhyChooseBenefits {
+  explainer: String
+  icon: LabeledValue!
+  id: String
+  outcome: String!
+}
+
+type Group_Redirect {
+  status: LabeledValue!
+  url: LinkValue!
+}
+
+scalar JsonArgument
+
+type LabeledValue {
+  label: String
+  value: String
+}
+
+type LinkValue {
+  title: String
+  url: String
+}
+
+type NavBasicPage_Footer implements NavPage_Footer & PageInterface {
+  _: String
+  entry_id: ID
+  id: ID!
+  permalink: String
+  title: String
+  url: String
+}
+
+type NavBasicPage_Header implements NavPage_Header & PageInterface {
+  _: String
+  entry_id: ID
+  id: ID!
+  permalink: String
+  title: String
+  url: String
+}
+
+type NavEntryPage_Footer_Pages_AboutUs implements EntryInterface & NavPage_Footer & PageInterface {
+  _: String
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  entry_id: ID
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type NavEntryPage_Footer_Pages_ContactUs implements EntryInterface & NavPage_Footer & PageInterface {
+  _: String
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  entry_id: ID
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type NavEntryPage_Footer_Pages_Link implements EntryInterface & NavPage_Footer & PageInterface {
+  _: String
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  entry_id: ID
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  redirect: Group_Redirect!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type NavEntryPage_Footer_Pages_Page implements EntryInterface & NavPage_Footer & PageInterface {
+  _: String
+  author: User!
+  blueprint: String
+  canonical_url: String
+  collection: Collection!
+  content: [Sets_Content]
+  date(format: String): String
+  edit_url: String!
+  enable_structured_data: Boolean
+  entry_id: ID
+  featured_image: AssetInterface
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  og_description: String
+  og_image: AssetInterface
+  og_image_alt: String
+  og_title: String
+  og_type: LabeledValue
+  og_url: String
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  robots_follow_links: LabeledValue
+  robots_indexing: LabeledValue
+  schema_type: LabeledValue
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type NavEntryPage_Header_Courses_Course implements EntryInterface & NavPage_Header & PageInterface {
+  _: String
+  authorship_eyebrow: String
+  authorship_headline: String
+  authorship_headline_accent: String
+  authorship_headline_suffix: String
+  authorship_qc_steps: [String]
+  authorship_stats: [GridItem_AuthorshipStats]
+  authorship_subline: String
+  blueprint: String
+  board_comparator_headline: String
+  board_comparator_rows: [GridItem_BoardComparatorRows]
+  canonical_url: String
+  career_avg_salary_lift: String
+  career_bullets: [String]
+  career_description: String
+  career_headline: String
+  case_studies: [GridItem_CaseStudies]
+  ce_accreditation: String
+  ce_badge_image_alt: String
+  ce_contact_hours: Float
+  collection: Collection!
+  color: LabeledValue!
+  comparison_rows: [GridItem_ComparisonRows]
+  curriculum: [Sets_Curriculum]
+  date(format: String): String
+  edit_url: String!
+  employer_bullets: [String]
+  employer_description: String
+  employer_download_href: String
+  employer_download_label: String
+  employer_headline: String
+  enable_structured_data: Boolean
+  entry_id: ID
+  exam_diff_a_name: String
+  exam_diff_b_name: String
+  exam_diff_headline: String
+  exam_diff_rows: [GridItem_ExamDiffRows]
+  exit_disclaimer: String
+  exit_discount_pct: Int
+  exit_headline: String
+  exit_offer_label: String
+  faq: [GridItem_Faq]
+  feature_grid_eyebrow: String
+  feature_grid_features: [GridItem_FeatureGridFeatures]
+  feature_grid_headline: String
+  feature_grid_headline_accent: String
+  feature_grid_headline_suffix: String
+  feature_grid_subline: String
+  guarantee_badge_text: String
+  guarantee_bullets: [String]
+  guarantee_eligibility: [String]
+  guarantee_headline: String
+  hero_badges: [String]
+  hero_credibility_subline: String!
+  hero_eyebrow: String
+  hero_free_trial_headline: String
+  hero_free_trial_sublabel: String
+  hero_h1: String!
+  hero_h1_accent: String
+  hero_primary_action: LabeledValue!
+  hero_primary_href: String
+  hero_primary_label: String!
+  hero_secondary_action: LabeledValue!
+  hero_secondary_href: String
+  hero_secondary_label: String!
+  hero_video_poster: String
+  hero_video_url: String
+  how_it_works_cta_label: String
+  how_it_works_eyebrow: String
+  how_it_works_headline: String
+  how_it_works_headline_accent: String
+  how_it_works_headline_suffix: String
+  how_it_works_steps: [GridItem_HowItWorksSteps]
+  how_it_works_subline: String
+  id: ID!
+  instructors: [GridItem_Instructors]
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  og_description: String
+  og_image: AssetInterface
+  og_image_alt: String
+  og_title: String
+  og_type: LabeledValue
+  og_url: String
+  parent: EntryInterface
+  parent_course: EntryInterface
+  pass_feed_events: [GridItem_PassFeedEvents]
+  permalink: String
+  pricing_tiers: [GridItem_PricingTiers]
+  private: Boolean!
+  published: Boolean!
+  related_courses: [GridItem_RelatedCourses]
+  retake_eyebrow: String
+  retake_headline: String
+  retake_items: [GridItem_RetakeItems]
+  retake_lead: String
+  robots_follow_links: LabeledValue
+  robots_indexing: LabeledValue
+  schema_type: LabeledValue
+  school_cutoffs_eyebrow: String
+  school_cutoffs_headline: String
+  school_cutoffs_headline_accent: String
+  school_cutoffs_headline_suffix: String
+  school_cutoffs_schools: [GridItem_SchoolCutoffsSchools]
+  school_cutoffs_subline: String
+  school_cutoffs_suffix: String
+  seo_title: String!
+  site: Site!
+  slug: String!
+  social_bold_label: String
+  social_bold_value: String
+  social_passrate_label: String
+  social_passrate_value: String
+  social_quote_credentials: String
+  social_quote_name: String
+  social_quote_photo: String
+  social_quote_text: String
+  social_quote_title: String
+  specialty_tabs: [GridItem_SpecialtyTabs]
+  stats_strip: [GridItem_StatsStrip]
+  status: String!
+  sub_product_cards: [GridItem_SubProductCards]
+  subject_matrix_eyebrow: String
+  subject_matrix_headline: String
+  subject_matrix_headline_accent: String
+  subject_matrix_headline_suffix: String
+  subject_matrix_subjects: [GridItem_SubjectMatrixSubjects]
+  subject_matrix_subline: String
+  testimonials_block_eyebrow: String
+  testimonials_block_headline: String
+  testimonials_block_headline_accent: String
+  testimonials_block_headline_suffix: String
+  testimonials_block_items: [GridItem_TestimonialsBlockItems]
+  testimonials_block_subline: String
+  title: String!
+  uri: String
+  url: String
+  whofor_eyebrow: String
+  whofor_headline: String
+  whofor_headline_accent: String
+  whofor_headline_suffix: String
+  whofor_personas: [GridItem_WhoforPersonas]
+  whofor_subline: String
+  why_choose_benefits: [GridItem_WhyChooseBenefits]
+  why_choose_eyebrow: String
+  why_choose_headline: String
+  why_choose_headline_accent: String
+  why_choose_headline_suffix: String
+  why_choose_subline: String
+}
+
+type NavEntryPage_Header_Pages_AboutUs implements EntryInterface & NavPage_Header & PageInterface {
+  _: String
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  entry_id: ID
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type NavEntryPage_Header_Pages_ContactUs implements EntryInterface & NavPage_Header & PageInterface {
+  _: String
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  entry_id: ID
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type NavEntryPage_Header_Pages_Link implements EntryInterface & NavPage_Header & PageInterface {
+  _: String
+  blueprint: String
+  collection: Collection!
+  date(format: String): String
+  edit_url: String!
+  entry_id: ID
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  redirect: Group_Redirect!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type NavEntryPage_Header_Pages_Page implements EntryInterface & NavPage_Header & PageInterface {
+  _: String
+  author: User!
+  blueprint: String
+  canonical_url: String
+  collection: Collection!
+  content: [Sets_Content]
+  date(format: String): String
+  edit_url: String!
+  enable_structured_data: Boolean
+  entry_id: ID
+  featured_image: AssetInterface
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  og_description: String
+  og_image: AssetInterface
+  og_image_alt: String
+  og_title: String
+  og_type: LabeledValue
+  og_url: String
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  robots_follow_links: LabeledValue
+  robots_indexing: LabeledValue
+  schema_type: LabeledValue
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+type NavEntryPage_Header_Posts_Post implements EntryInterface & NavPage_Header & PageInterface {
+  _: String
+  author: EntryInterface!
+  blueprint: String
+  body: [Sets_Body]
+  canonical_url: String
+  categories: [TermInterface]
+  category: TermInterface!
+  collection: Collection!
+  cover_image: String
+  date(format: String): String
+  edit_url: String!
+  enable_structured_data: Boolean
+  entry_id: ID
+  excerpt: String!
+  featured: Boolean
+  id: ID!
+  last_modified(format: String): String
+  locale: String!
+  meta_description: String!
+  og_description: String
+  og_image: AssetInterface
+  og_image_alt: String
+  og_title: String
+  og_type: LabeledValue
+  og_url: String
+  parent: EntryInterface
+  permalink: String
+  private: Boolean!
+  published: Boolean!
+  reading_minutes: Int!
+  reviewers: [GridItem_Reviewers]
+  robots_follow_links: LabeledValue
+  robots_indexing: LabeledValue
+  schema_type: LabeledValue
+  seo_title: String!
+  site: Site!
+  slug: String!
+  status: String!
+  title: String!
+  uri: String
+  url: String
+}
+
+interface NavPage_Footer {
+  _: String
+}
+
+interface NavPage_Header {
+  _: String
+}
+
+type NavTreeBranch {
+  children: [NavTreeBranch]
+  depth: Int!
+  page: PageInterface
+}
+
+type Navigation {
+  expects_root: Boolean!
+  handle: String!
+  max_depth: Int
+  title: String!
+  tree(site: String): [NavTreeBranch]
+}
+
+interface PageInterface {
+  entry_id: ID
+  id: ID!
+  permalink: String
+  title: String
+  url: String
+}
+
+type Query {
+  asset(container: String, id: String, path: String): AssetInterface
+  assetContainer(handle: String!): AssetContainer
+  assetContainers: [AssetContainer]
+  assets(container: String!, filter: JsonArgument, limit: Int, page: Int, sort: [String]): AssetInterfacePagination
+  collection(handle: String): Collection
+  collections: [Collection]
+  entries(collection: [String], filter: JsonArgument, limit: Int, page: Int, query_scope: JsonArgument, site: String, sort: [String]): EntryInterfacePagination
+  entry(collection: String, filter: JsonArgument, id: String, site: String, slug: String, uri: String): EntryInterface
+  globalSet(handle: String, site: String): GlobalSetInterface
+  globalSets: [GlobalSetInterface]
+  nav(handle: String): Navigation
+  navs: [Navigation]
+  ping: String
+  taxonomies: [Taxonomy]
+  taxonomy(handle: String): Taxonomy
+  term(id: String): TermInterface
+  terms(filter: JsonArgument, limit: Int, page: Int, site: String, sort: [String], taxonomy: [String]): TermInterfacePagination
+  user(email: String, id: String): User
+  users(filter: JsonArgument, limit: Int, page: Int, sort: [String]): UserPagination
+}
+
+type Role {
+  handle: String
+  title: String
+}
+
+type Section {
+  display: String
+  fields: [Field]
+  instructions: String
+}
+
+type Set_Body_CatBand {
+  cta_href: String!
+  cta_label: String!
+  current_band: Int!
+  id: String
+  marker_caption: String!
+  passing_line: Int!
+  subline: String!
+  title: String!
+  type: String!
+}
+
+type Set_Body_Checklist {
+  cta_href: String!
+  cta_label: String!
+  eyebrow: String
+  id: String
+  items: [String]!
+  title: String!
+  type: String!
+}
+
+type Set_Body_ClinicalCase {
+  case_title: String!
+  correct_index: Int!
+  cta_href: String!
+  cta_label: String!
+  eyebrow: String
+  id: String
+  options: [String]!
+  rationale: String!
+  stem: String!
+  type: String!
+}
+
+type Set_Body_CohortUrgency {
+  cohorts: [GridItem_Body_Cohorts]
+  cta_href: String!
+  cta_label: String!
+  headline: String!
+  id: String
+  subline: String!
+  type: String!
+}
+
+type Set_Body_Comparison {
+  cta_href: String!
+  cta_label: String!
+  id: String
+  them_items: [String]!
+  them_label: String!
+  title: String!
+  type: String!
+  us_items: [String]!
+  us_label: String!
+}
+
+type Set_Body_Diagnostic {
+  badge: String!
+  bullets: [String]!
+  cta_href: String!
+  cta_label: String!
+  disclaimer: String
+  headline: String!
+  id: String
+  italic_accent: String
+  type: String!
+}
+
+type Set_Body_DrugCard {
+  cta_href: String!
+  cta_label: String!
+  drug: String!
+  drug_class: String!
+  id: String
+  key_teaching: [String]!
+  mechanism: String!
+  type: String!
+  watch_for: [String]!
+}
+
+type Set_Body_ExamCountdown {
+  body: String!
+  cta_href: String!
+  cta_label: String!
+  days_out: Int!
+  exam_date: String!
+  exam_label: String!
+  headline: String!
+  id: String
+  italic_accent: String
+  type: String!
+}
+
+type Set_Body_InstructorSpotlight {
+  author: EntryInterface
+  credentials: String!
+  cta_href: String!
+  cta_label: String!
+  eyebrow: String
+  id: String
+  name: String!
+  quote: String!
+  role: String!
+  specialty: String!
+  type: String!
+}
+
+type Set_Body_LabPanel {
+  cta_href: String!
+  cta_label: String!
+  id: String
+  rows: [GridItem_Body_Rows]
+  subline: String
+  title: String!
+  type: String!
+}
+
+type Set_Body_Newsletter {
+  eyebrow: String
+  headline: String!
+  id: String
+  italic_accent: String
+  submit_label: String!
+  type: String!
+  value_props: [String]!
+}
+
+type Set_Body_Offer {
+  body: String!
+  cta_href: String!
+  cta_label: String!
+  eyebrow: String
+  headline: String!
+  id: String
+  italic_accent: String
+  type: String!
+}
+
+type Set_Body_PassGuarantee {
+  body: String!
+  cta_href: String!
+  cta_label: String!
+  headline: String!
+  id: String
+  italic_accent: String
+  proof_points: [String]!
+  type: String!
+}
+
+type Set_Body_PriceTier {
+  cta_href: String!
+  cta_label: String!
+  headline: String!
+  id: String
+  subline: String
+  tiers: [GridItem_Body_Tiers]
+  type: String!
+}
+
+type Set_Body_PriorityFramework {
+  cta_href: String!
+  cta_label: String!
+  id: String
+  levels: [GridItem_Body_Levels]
+  subline: String
+  title: String!
+  type: String!
+}
+
+type Set_Body_Pullquote {
+  attribution: String
+  id: String
+  text: String!
+  type: String!
+}
+
+type Set_Body_Quote {
+  avatar_initials: String
+  credentials: String
+  cta_href: String!
+  cta_label: String!
+  exam_score: String
+  id: String
+  name: String!
+  quote: String!
+  type: String!
+}
+
+type Set_Body_RetakerSupport {
+  body: String!
+  cta_href: String!
+  cta_label: String!
+  eyebrow: String
+  headline: String!
+  id: String
+  italic_accent: String
+  steps: [String]!
+  type: String!
+}
+
+type Set_Body_Roadmap {
+  cta_href: String!
+  cta_label: String!
+  id: String
+  steps: [GridItem_Body_Steps]
+  subline: String
+  title: String!
+  type: String!
+}
+
+type Set_Body_Stat {
+  caption: String!
+  cta_href: String!
+  cta_label: String!
+  eyebrow: String
+  id: String
+  label: String!
+  type: String!
+  value: String!
+}
+
+type Set_Body_Video {
+  cta_href: String!
+  duration: String!
+  eyebrow: String
+  id: String
+  subject: String!
+  thumbnail_src: String
+  title: String!
+  type: String!
+}
+
+type Set_Content_AffiliateStory {
+  affiliate_story_link: LinkValue!
+  affiliate_story_link_text: String!
+  affiliate_story_text: String!
+  affiliate_story_title: String!
+  id: String
+  type: String!
+}
+
+type Set_Content_Image {
+  id: String
+  image: AssetInterface
+  type: String!
+}
+
+type Set_Content_IntroCta {
+  id: String
+  intro_cta_link: LinkValue!
+  intro_cta_link_text: String
+  intro_cta_logo: AssetInterface
+  intro_cta_text: String!
+  intro_cta_title: String!
+  type: String!
+}
+
+type Set_Content_SaveOnPinterest {
+  id: String
+  pin_description: String!
+  pin_image: AssetInterface
+  type: String!
+}
+
+type Set_Curriculum_Section {
+  bundle_price: Int
+  bundle_savings: Int
+  description: String
+  group: LabeledValue!
+  id: String
+  modules: [GridItem_Curriculum_Modules]
+  title: String!
+  type: String!
+}
+
+type Set_FooterColumns_Column {
+  id: String
+  links: [GridItem_FooterColumns_Links]
+  title: String!
+  type: String!
+}
+
+union Sets_Bio = BardText
+
+union Sets_Body = BardText | Set_Body_CatBand | Set_Body_Checklist | Set_Body_ClinicalCase | Set_Body_CohortUrgency | Set_Body_Comparison | Set_Body_Diagnostic | Set_Body_DrugCard | Set_Body_ExamCountdown | Set_Body_InstructorSpotlight | Set_Body_LabPanel | Set_Body_Newsletter | Set_Body_Offer | Set_Body_PassGuarantee | Set_Body_PriceTier | Set_Body_PriorityFramework | Set_Body_Pullquote | Set_Body_Quote | Set_Body_RetakerSupport | Set_Body_Roadmap | Set_Body_Stat | Set_Body_Video
+
+union Sets_Content = BardText | Set_Content_AffiliateStory | Set_Content_Image | Set_Content_IntroCta | Set_Content_SaveOnPinterest
+
+union Sets_Content_AffiliateStoryText = BardText
+
+union Sets_Content_IntroCtaText = BardText
+
+union Sets_Curriculum = Set_Curriculum_Section
+
+union Sets_FooterColumns = Set_FooterColumns_Column
+
+type Site {
+  handle: String!
+  locale: String!
+  name: String!
+  short_locale: String!
+  url: String!
+}
+
+"""A comment on a Statamic entry"""
+type StatamicComment {
+  """Comment author"""
+  author: StatamicCommenter
+  """Comment body (raw markdown)"""
+  body: String!
+  """Comment body rendered as HTML"""
+  body_formatted: String
+  """Creation timestamp"""
+  created_at: String
+  """The Statamic entry this comment belongs to"""
+  entry: EntryInterface
+  """Entry ID this comment belongs to"""
+  entry_id: String!
+  """Unique comment ID"""
+  id: ID!
+  """Whether the comment is published"""
+  is_published: Boolean
+  """Whether the comment is marked as spam"""
+  is_spam: Boolean
+  """Parent comment ID for nested comments"""
+  parent_id: String
+  """Reaction counts for this comment"""
+  reactions: StatamicCommentReactions
+  """Nested replies to this comment"""
+  replies: [StatamicComment]
+  """Last update timestamp"""
+  updated_at: String
+}
+
+"""Reaction counts for a comment"""
+type StatamicCommentReactions {
+  """Number of dislikes"""
+  dislikes: Int
+  """Number of likes"""
+  likes: Int
+  """Total reactions"""
+  total: Int
+}
+
+"""A person who posts comments (guest or registered user)"""
+type StatamicCommenter {
+  """Avatar URL (Gravatar)"""
+  avatar: String
+  """Account creation timestamp"""
+  created_at: String
+  """Email (only visible to authorized users)"""
+  email: String
+  """Unique commenter ID"""
+  id: ID!
+  """Whether this is a guest commenter"""
+  is_guest: Boolean
+  """Commenter display name"""
+  name: String!
+}
+
+type TableRow {
+  cells: [String]
+}
+
+type Taxonomy {
+  handle: String!
+  title: String!
+}
+
+interface TermInterface {
+  edit_url: String!
+  id: ID!
+  permalink: String
+  slug: String!
+  taxonomy: Taxonomy!
+  title: String!
+  uri: String
+  url: String
+}
+
+type TermInterfacePagination {
+  """Current page of the cursor"""
+  current_page: Int!
+  """List of items on the current page"""
+  data: [TermInterface!]!
+  """Number of the first item returned"""
+  from: Int
+  """Determines if cursor has more pages after the current page"""
+  has_more_pages: Boolean!
+  """The last page (number of pages)"""
+  last_page: Int!
+  """Number of items returned per page"""
+  per_page: Int!
+  """Number of the last item returned"""
+  to: Int
+  """Number of total items selected by the query"""
+  total: Int!
+}
+
+type Term_Categories_Category implements TermInterface {
+  canonical_url: String
+  description: String!
+  edit_url: String!
+  id: ID!
+  last_modified(format: String): String
+  meta_description: String!
+  og_description: String
+  og_image: AssetInterface
+  og_image_alt: String
+  og_title: String
+  og_type: LabeledValue
+  og_url: String
+  permalink: String
+  robots_follow_links: LabeledValue
+  robots_indexing: LabeledValue
+  seo_title: String!
+  slug: String!
+  tagline: String!
+  taxonomy: Taxonomy!
+  title: String!
+  uri: String
+  url: String
+}
+
+type User {
+  avatar: AssetInterface
+  bio: String!
+  bio_title: String!
+  edit_url: String
+  email: String
+  facebook: LinkValue
+  groups: [UserGroup]
+  id: String
+  initials: String
+  instagram: LinkValue
+  linkedin: LinkValue
+  main: Boolean
+  name: String
+  pinterest: LinkValue
+  roles: [Role]
+  twitter: LinkValue
+  username: String!
+  youtube: LinkValue
+}
+
+type UserGroup {
+  handle: String
+  title: String
+}
+
+type UserPagination {
+  """Current page of the cursor"""
+  current_page: Int!
+  """List of items on the current page"""
+  data: [User!]!
+  """Number of the first item returned"""
+  from: Int
+  """Determines if cursor has more pages after the current page"""
+  has_more_pages: Boolean!
+  """The last page (number of pages)"""
+  last_page: Int!
+  """Number of items returned per page"""
+  per_page: Int!
+  """Number of the last item returned"""
+  to: Int
+  """Number of total items selected by the query"""
+  total: Int!
+}

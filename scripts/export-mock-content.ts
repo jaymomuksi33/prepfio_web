@@ -131,6 +131,12 @@ function bannerValues(b: BannerBlock): Record<string, Json> {
     v.cta_href = c.href;
   }
   for (const [k, val] of Object.entries(rest)) v[snake(k)] = deepSnake(val);
+  // priority-framework's grid handle is `levels` in the blueprint (renamed to
+  // avoid a GraphQL type collision with price-tier's `tiers` grid).
+  if (v.type === 'priority_framework' && 'tiers' in v) {
+    v.levels = v.tiers;
+    delete v.tiers;
+  }
   return v;
 }
 
