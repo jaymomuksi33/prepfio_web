@@ -14,7 +14,8 @@ export type Collection =
   | 'stats'
   | 'posts'
   | 'globals'
-  | 'courses';
+  | 'courses'
+  | 'pages';
 
 /**
  * Course slug → on-disk route. Top-level courses live at `/<slug>` while
@@ -26,6 +27,18 @@ const COURSE_PARENT_OF: Record<string, string> = {
   fnp: 'nurse-practitioner',
   agnp: 'nurse-practitioner',
   pmhnp: 'nurse-practitioner',
+};
+
+/**
+ * Structured `pages` entry slug → on-disk route. The home page is assembled
+ * from globals + collections, so it lives at `/`; the rest are flat routes.
+ */
+const PAGE_PATH_OF: Record<string, string> = {
+  home: '/',
+  about: '/about',
+  affiliates: '/affiliates',
+  'for-schools': '/for-schools',
+  refund: '/refund',
 };
 
 export interface InvalidationInput {
@@ -48,6 +61,7 @@ const PATHS_PER_COLLECTION: Record<Collection, readonly string[]> = {
   posts: ['/blog'],
   globals: ['/'],
   courses: ['/', '/courses'],
+  pages: [],
 };
 
 function coursePathsFor(slug: string): readonly string[] {
@@ -67,6 +81,10 @@ export function computeInvalidations({
   if (collection === 'posts' && slug) paths.push(`/blog/${slug}`);
   if (collection === 'courses' && slug) {
     for (const p of coursePathsFor(slug)) paths.push(p);
+  }
+  if (collection === 'pages' && slug) {
+    const path = PAGE_PATH_OF[slug];
+    if (path) paths.push(path);
   }
 
   return { tags, paths };

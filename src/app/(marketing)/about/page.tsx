@@ -8,6 +8,7 @@ import {
   FlaskConical,
   GraduationCap,
   HeartPulse,
+  type LucideIcon,
   Microscope,
   PenLine,
   PlayCircle,
@@ -25,366 +26,53 @@ import { Avatar, AvatarFallback } from '@/modules/core/components/ui/avatar';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 import { WhyChoose } from '@/modules/landing/components/sections/why-choose';
-import { MOCK_TESTIMONIALS } from '@/modules/testimonials/lib/mock-data';
+import { fetchAllTestimonials } from '@/modules/testimonials/lib/api-client';
 import { getInitials } from '@/modules/testimonials/lib/initials';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { fetchAboutPage } from '@/modules/pages/lib/api-client';
+import type { AboutIcon, AboutMicroTone, PressLogoStyle } from '@/modules/pages/types';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'About Testavia',
-  description:
-    'Testavia is built by practicing US RNs and NPs for the next generation of nurses preparing for the NCLEX, TEAS, HESI, NP boards, and CCRN. 94% first-try pass, 120k+ students.',
-  path: '/about',
-});
+const PATH = '/about';
 
-/* ---------------------------------------------------------------------------
- * About page — editorial redesign.
- *
- * Aesthetic direction: editorial-clinical. Big serif moments (Fraunces via
- * .display-h1/.display-h2), asymmetric photo collages, rotated stamp-style
- * badges, hand-drawn SVG flourishes between sections, polaroid-style team
- * avatars, drop caps, and grain overlays. Photography is treated as a design
- * object — not decoration.
- *
- * Server-rendered. No hooks, no client state. CSS-only motion.
- * Engineering rules: no `any`, no `as` (other than `as const`), no inline
- * lint disables, no `!`. Lucide icon components stored directly on tuples.
- * ------------------------------------------------------------------------- */
+/** Icon keys (CMS-editable) → lucide components (layout stays in code). */
+const ABOUT_ICONS: Record<AboutIcon, LucideIcon> = {
+  graduation: GraduationCap,
+  clipboard: ClipboardCheck,
+  trophy: Trophy,
+  microscope: Microscope,
+  heartpulse: HeartPulse,
+  stethoscope: Stethoscope,
+  pen: PenLine,
+  flask: FlaskConical,
+  shield: ShieldCheck,
+};
 
-/**
- * PLACEHOLDER press logos. Real wordmarks + legal sign-off required before
- * launch. Each entry pairs a publication name with a deliberately distinct
- * type treatment so the row reads as a logo wall, not a list. Replace with
- * SVG wordmarks once partnerships are confirmed.
- */
-const PRESS_LOGOS = [
-  { name: 'NurseWise', className: 'font-serif italic text-xl sm:text-2xl' },
-  {
-    name: 'ALLIED HEALTH WEEKLY',
-    className: 'font-display font-black text-[0.7rem] sm:text-sm tracking-widest leading-tight',
-  },
-  { name: 'Clinical · Edge', className: 'font-mono text-sm sm:text-base tracking-wider' },
-  { name: 'RN Today', className: 'font-serif font-bold text-xl sm:text-2xl tracking-tight' },
-  { name: 'Bedside', className: 'font-serif italic font-light text-2xl sm:text-3xl' },
-  {
-    name: 'THE MEDICAL STUDENT',
-    className: 'font-display text-[0.65rem] sm:text-xs font-semibold tracking-[0.25em] leading-tight',
-  },
-] as const;
-
-const TRUST_PROPS = [
-  'Built by practicing US RNs',
-  'NGN-aligned from question 1',
-  'Pass-first or full refund',
-  '120k+ first-try passes',
-] as const;
-
-const STORY_ACTS = [
-  {
-    year: '2023',
-    month: 'April',
-    title: 'The exam everyone studied for stopped existing.',
-    body:
-      'NCSBN replaced the NCLEX with the Next Generation NCLEX — case-based items, bowtie matrices, drag-and-drop sequences, an entirely new clinical-judgment scoring model. Every legacy provider patched. Bolted a new chapter on. Called it done.',
-  },
-  {
-    year: '2023',
-    month: 'May → July',
-    title: 'Students kept failing on the wrong item types.',
-    body:
-      'Our founders were practicing RNs precepting new grads on the floor. We watched bright students sit a test they had not actually prepared for, because the prep banks they paid for were drilling them on a 2014 exam. The break point was a friend failing for the second time on a bowtie she had never seen modeled.',
-  },
-  {
-    year: '2026',
-    month: 'August 2023 → today',
-    title: 'So we rebuilt the question bank from scratch.',
-    body:
-      "Every item authored by a currently-licensed US RN, NP, or specialty-cert clinician. Every clinical-judgment scenario field-tested against a live student cohort before it ships. Three years later, 120,000+ first-try passes and we're still the only major prep platform that didn't retrofit old content.",
-  },
-] as const;
+/** Micro-credibility dot tone → bg-color utility class. */
+const MICRO_TONE_CLASS: Record<AboutMicroTone, string> = {
+  success: 'bg-success',
+  accent: 'bg-accent',
+  warning: 'bg-warning',
+};
 
 /**
- * PLACEHOLDER identifiers per the codebase convention (see
- * `credential-strip.tsx`, `testimonials/lib/mock-data.ts`). Replace with
- * verified bios + consent before launch.
+ * Press-logo type treatments. The wordmark text is CMS-editable; the
+ * deliberately-distinct type styling per variant lives here so the row reads
+ * as a logo wall, not a list. Replace with SVG wordmarks once partnerships
+ * are confirmed.
  */
-const FOUNDER_SIGNATURE = {
-  names: 'Mara, Priya & Sam',
-  credentials: 'Co-founders · all currently licensed RNs · all sat the NGN',
-  portrait: '/images/about/sarah.png',
-} as const;
+const PRESS_STYLE_CLASS: Record<PressLogoStyle, string> = {
+  'serif-italic': 'font-serif italic text-xl sm:text-2xl',
+  'display-black': 'font-display font-black text-[0.7rem] sm:text-sm tracking-widest leading-tight',
+  mono: 'font-mono text-sm sm:text-base tracking-wider',
+  'serif-bold': 'font-serif font-bold text-xl sm:text-2xl tracking-tight',
+  'serif-light': 'font-serif italic font-light text-2xl sm:text-3xl',
+  'display-caps': 'font-display text-[0.65rem] sm:text-xs font-semibold tracking-[0.25em] leading-tight',
+};
 
-const QUESTION_PIPELINE = [
-  {
-    icon: PenLine,
-    step: '01',
-    title: 'Draft',
-    body: 'A practicing RN writes the item against the current NCSBN test plan.',
-  },
-  {
-    icon: Stethoscope,
-    step: '02',
-    title: 'Clinical review',
-    body: 'A specialty-board-certified clinician audits accuracy, distractors, rationale.',
-  },
-  {
-    icon: Microscope,
-    step: '03',
-    title: 'NGN format edit',
-    body: 'Editor maps to the right item type — bowtie, case study, drop-down rationale.',
-  },
-  {
-    icon: FlaskConical,
-    step: '04',
-    title: 'Field test',
-    body: 'Live 200-student cohort. Items below 0.20 discrimination index get dropped, not patched.',
-  },
-] as const;
-
-const PRINCIPLES = [
-  {
-    icon: Trophy,
-    title: 'Pass rate is the only metric.',
-    body:
-      'Not enrollments. Not minutes-in-app. Not testimonials. The single number we tune against is what percentage of our students pass on their first attempt.',
-  },
-  {
-    icon: Stethoscope,
-    title: 'Written by people who took the exam.',
-    body:
-      "Every question authored or audited by a practicing US RN, NP, or specialty-board-certified clinician. We don't license third-party banks.",
-  },
-  {
-    icon: Microscope,
-    title: 'Rebuilt for the new NGN.',
-    body:
-      "When NCSBN released the Next Generation NCLEX in 2023, we rewrote the bank from scratch. Most providers retrofitted ten-year-old content.",
-  },
-  {
-    icon: ShieldCheck,
-    title: 'The guarantee is the product.',
-    body:
-      'Pass-first or full refund on qualifying plans. Eligibility conditions in plain English on every course page.',
-  },
-] as const;
-
-/**
- * PLACEHOLDER team — credentials + specialty only, portrait reuses existing
- * student photography until product fills in real bios. Photos rotate
- * polaroid-style; the rotation values are part of the layout, not data, so
- * they live in the JSX, not here.
- */
-const TEAM_ROLES = [
-  {
-    photo: '/images/students/student-1.jpg',
-    role: 'Med-Surg curriculum lead',
-    creds: 'RN, MSN · 12 yrs ICU',
-  },
-  {
-    photo: '/images/students/student-2.jpg',
-    role: 'NCLEX content director',
-    creds: 'RN, BSN, MEd · 9 yrs prep',
-  },
-  {
-    photo: '/images/students/student-3.jpg',
-    role: 'Pharmacology editor',
-    creds: 'RN, PharmD · oncology',
-  },
-  {
-    photo: '/images/students/student-4.jpg',
-    role: 'NGN clinical-judgment author',
-    creds: 'RN, DNP · simulation',
-  },
-  {
-    photo: '/images/about/sarah.png',
-    role: 'TEAS / HESI lead',
-    creds: 'RN, BSN, NCSN · pre-licensure',
-  },
-  {
-    photo: '/images/students/student-1.jpg',
-    role: 'CCRN content',
-    creds: 'RN, CCRN, MICN · trauma ICU',
-  },
-] as const;
-
-/**
- * Program families with every leaf product. Hrefs match the live routes
- * under `src/app/(marketing)/`. Hardcoded rather than `fetchAllCourses()`
- * to keep the About page render-static; swap to the fetched payload when
- * the catalog stabilises.
- *
- * Layout contract: 1-product families render as a wide single card on
- * the right; 2-3 product families render as a row of cards. Family-level
- * "Explore" link routes to the hub page when one exists.
- */
-const PROGRAM_FAMILIES = [
-  {
-    id: 'pre-nursing',
-    eyebrow: 'Pre-licensure',
-    name: 'Pre-Nursing',
-    body: 'The entrance exam standing between you and your seat. Pick by what your school requires.',
-    hubHref: '/pre-nursing',
-    photo: '/images/about/nursing.png',
-    icon: GraduationCap,
-    products: [
-      {
-        href: '/pre-nursing/teas-7',
-        name: 'TEAS 7',
-        stat: '92% pass · 1,900 items',
-        blurb: 'Required by most US BSN/ADN programs.',
-      },
-      {
-        href: '/pre-nursing/hesi-a2',
-        name: 'HESI A2',
-        stat: '89% pass · 1,400 items',
-        blurb: 'For schools that require HESI instead of TEAS.',
-      },
-    ],
-  },
-  {
-    id: 'nursing-school',
-    eyebrow: 'In-program',
-    name: 'Nursing School',
-    body: "Subject-by-subject companion for the courses you're sitting right now.",
-    hubHref: '/nursing-school',
-    photo: null,
-    icon: ClipboardCheck,
-    products: [
-      {
-        href: '/nursing-school',
-        name: 'Full program',
-        stat: '+0.7 avg GPA lift',
-        blurb: 'Anatomy · Pharm · Fundamentals · Med-Surg · Mental Health · Peds · Maternal · Community.',
-      },
-    ],
-  },
-  {
-    id: 'nclex',
-    eyebrow: 'Licensure exam',
-    name: 'NCLEX',
-    body: 'The licensure test itself. Rebuilt from scratch when NCSBN released the NGN in 2023.',
-    hubHref: '/nclex',
-    photo: '/images/about/nclex.png',
-    icon: Trophy,
-    products: [
-      {
-        href: '/nclex-rn',
-        name: 'NCLEX-RN',
-        stat: '97% first-try pass · 4,200 items',
-        blurb: 'For BSN and ADN graduates. NGN bowties, case studies, video rationales.',
-      },
-      {
-        href: '/nclex-pn',
-        name: 'NCLEX-PN',
-        stat: '94% first-try pass · 2,800 items',
-        blurb: 'PN/LPN-specific scope, items by practicing LPN/LVN educators.',
-      },
-    ],
-  },
-  {
-    id: 'np',
-    eyebrow: 'Specialty boards',
-    name: 'Nurse Practitioner',
-    body: 'AANP- and ANCC-aligned question banks. Authored entirely by board-certified NPs in each specialty.',
-    hubHref: '/nurse-practitioner',
-    photo: '/images/about/teas.png',
-    icon: Microscope,
-    products: [
-      {
-        href: '/nurse-practitioner/fnp',
-        name: 'FNP-BC',
-        stat: '93% first-sit',
-        blurb: 'Family Nurse Practitioner — AANP and ANCC routes.',
-      },
-      {
-        href: '/nurse-practitioner/agnp',
-        name: 'AGNP',
-        stat: '92% first-sit',
-        blurb: 'Adult-Gerontology Primary Care, ANCC-aligned.',
-      },
-      {
-        href: '/nurse-practitioner/pmhnp',
-        name: 'PMHNP',
-        stat: '91% first-sit',
-        blurb: 'Psychiatric Mental Health, written by board-cert PMHNPs.',
-      },
-    ],
-  },
-  {
-    id: 'ccrn',
-    eyebrow: 'Specialty cert',
-    name: 'CCRN',
-    body: 'Adult critical care certification — hemodynamics, vasoactives, ventilator weaning.',
-    hubHref: '/ccrn',
-    photo: null,
-    icon: HeartPulse,
-    products: [
-      {
-        href: '/ccrn',
-        name: 'Adult CCRN',
-        stat: '91% first-try · 1,500 items',
-        blurb: 'Authored by trauma and medical-ICU RNs with active CCRN certification.',
-      },
-    ],
-  },
-  {
-    id: 'for-schools',
-    eyebrow: 'B2B · Institutional',
-    name: 'For Schools',
-    body: 'Bulk licensing for nursing programs. Cohort analytics, custom integrations, student support included.',
-    hubHref: '/for-schools',
-    photo: null,
-    icon: Stethoscope,
-    products: [
-      {
-        href: '/for-schools',
-        name: 'Institutional partnerships',
-        stat: 'Custom pricing',
-        blurb: 'Talk to our partnerships team about cohort licensing and analytics.',
-      },
-    ],
-  },
-] as const;
-
-const RECEIPTS = [
-  { value: '2023', label: 'Founded', note: 'Launched alongside the NGN rollout.' },
-  { value: '120k+', label: 'First-try passes', note: 'NCLEX, TEAS, HESI, NP, CCRN.' },
-  { value: '94%', label: 'Pass rate', note: '2024–25 cohort. n = 12,847 score reports.' },
-  { value: '18', label: 'Nurses on staff', note: 'All currently US-licensed.' },
-] as const;
-
-const GUARANTEE_BULLETS = [
-  'Finish 90% of the assigned question bank.',
-  'Sit the real exam within 30 days of your readiness score landing green.',
-  "Don't pass on the first attempt? Email your score report — full refund in 5 business days.",
-] as const;
-
-const FAQ_ITEMS = [
-  {
-    id: 'who-writes',
-    q: 'Who actually writes the questions?',
-    a: 'Currently-licensed US RNs and NPs on our payroll, plus a small bench of specialty-certified clinicians (CCRN, FNP-BC, PMHNP-BC, AGACNP) for cert-specific banks. We do not license third-party item banks and we do not use AI to generate clinical content.',
-  },
-  {
-    id: 'vs-uworld',
-    q: 'How are you different from UWorld, Kaplan, or Mometrix?',
-    a: 'Two things. (1) We rebuilt the bank from scratch for the Next Generation NCLEX in 2023 instead of patching legacy content. (2) Our guarantee is plain-English: pass-first or full refund on qualifying plans, with the eligibility written on every course page.',
-  },
-  {
-    id: 'accredited',
-    q: 'Are you accredited?',
-    a: 'Testavia is a prep platform, not a nursing program — there is no accrediting body for exam-prep companies. What matters is alignment with the current NCSBN test plan, which we publish per exam on each course page.',
-  },
-  {
-    id: 'refunds',
-    q: 'How does the pass-first refund actually work?',
-    a: 'Complete 90% of your assigned bank, sit the exam within 30 days of your readiness score going green, and if you do not pass on the first attempt email support your official score report. Full refund in 5 business days. No retention call.',
-  },
-  {
-    id: 'contact',
-    q: 'How do I get in touch with a real human?',
-    a: 'Every plan ships with email support staffed by RNs during weekday business hours, and our content team takes question-quality feedback directly. Flag a clinically-wrong item and it goes to a nurse editor within 24 hours.',
-  },
-] as const;
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await fetchAboutPage();
+  return buildMetadata({ title: page.meta.title, description: page.meta.description, path: PATH });
+}
 
 /**
  * Reusable hand-drawn SVG scribble used as a section-separator flourish.
@@ -408,11 +96,20 @@ function Scribble({ className }: { className?: string }) {
 
 /**
  * AboutPage — Testavia's editorial about surface.
- * Server component, no client state, CSS-only motion.
+ *
+ * Aesthetic direction: editorial-clinical. Big serif moments, asymmetric photo
+ * collages, rotated stamp-style badges, hand-drawn SVG flourishes, polaroid
+ * team avatars, drop caps, grain overlays. Server-rendered, CSS-only motion.
+ *
+ * All copy is sourced from the `pages/about` CMS entry; the layout, SVGs,
+ * rotation values, and icon components stay in code. Testimonials are pulled
+ * live from the Testimonials collection.
  */
-export default function AboutPage() {
-  const testimonialCut = MOCK_TESTIMONIALS.slice(0, 3);
-  const heroQuote = MOCK_TESTIMONIALS[0];
+export default async function AboutPage() {
+  const [page, testimonials] = await Promise.all([fetchAboutPage(), fetchAllTestimonials()]);
+  const { hero, trustRibbon, press, story, programs, letter, video, methodology, principles, team, receipts, guarantee, finalCta } = page;
+  const testimonialCut = testimonials.slice(0, 3);
+  const heroQuote = testimonials[0];
 
   return (
     <>
@@ -431,12 +128,12 @@ export default function AboutPage() {
         <div className="container grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           {/* LEFT — words */}
           <div className="relative space-y-7">
-            <span className="eyebrow">Est. 2023 · Brooklyn / Lagos / remote</span>
+            <span className="eyebrow">{hero.eyebrow}</span>
             <h1 className="display-h1">
-              Built by nurses{' '}
-              <span className="display-accent">who passed the exam</span>{' '}
+              {hero.h1Pre}{' '}
+              <span className="display-accent">{hero.h1Accent}</span>{' '}
               <span className="relative inline-block">
-                you&apos;re about to take.
+                {hero.h1Post}
                 <svg
                   aria-hidden
                   viewBox="0 0 220 12"
@@ -450,35 +147,28 @@ export default function AboutPage() {
                 </svg>
               </span>
             </h1>
-            <p className="lead max-w-xl">
-              Testavia exists because the night before the NCLEX, our founders couldn&apos;t find
-              a single prep platform that felt like it was written by someone who&apos;d
-              actually sat the test. So we built one.
-            </p>
+            <p className="lead max-w-xl">{hero.lead}</p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <SignupTrigger size="lg" variant="primary" className="w-full sm:w-auto">
-                Try a free practice exam
+                {hero.primaryLabel}
                 <ArrowRight size={16} />
               </SignupTrigger>
               <Button asChild size="lg" variant="ghost" className="w-full sm:w-auto">
-                <Link href="#methodology">How a question is built →</Link>
+                <Link href={hero.secondaryHref}>{hero.secondaryLabel}</Link>
               </Button>
             </div>
 
             {/* in-line micro-credibility */}
             <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
-              <li className="flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-widest text-ink-soft">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-success" />
-                94% first-try pass
-              </li>
-              <li className="flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-widest text-ink-soft">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
-                18 RNs / NPs on staff
-              </li>
-              <li className="flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-widest text-ink-soft">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-warning" />
-                4.9 ★ · 3,284 reviews
-              </li>
+              {hero.micro.map((m) => (
+                <li
+                  key={m.text}
+                  className="flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-widest text-ink-soft"
+                >
+                  <span className={`inline-block h-1.5 w-1.5 rounded-full ${MICRO_TONE_CLASS[m.tone]}`} />
+                  {m.text}
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -498,7 +188,7 @@ export default function AboutPage() {
             {/* primary photo card */}
             <div className="absolute inset-0 overflow-hidden rounded-[2rem] border border-border bg-card shadow-2xl">
               <Image
-                src="/images/about/hero.png"
+                src={hero.image}
                 alt="Three Testavia nurses in scrubs"
                 fill
                 priority
@@ -542,27 +232,29 @@ export default function AboutPage() {
             {/* floating stat pill — top-left */}
             <div className="absolute -left-3 top-20 -rotate-2 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-lg backdrop-blur md:-left-8">
               <p className="font-display text-3xl leading-none tracking-tight tabular-nums text-accent md:text-4xl">
-                94%
+                {hero.statValue}
               </p>
               <p className="mt-1 font-mono text-[0.65rem] uppercase tracking-widest text-ink-soft">
-                first-try pass
+                {hero.statLabel}
               </p>
             </div>
 
             {/* floating quote bubble — bottom */}
-            <div className="absolute -bottom-4 -left-2 flex max-w-[260px] items-start gap-3 rounded-2xl border border-border bg-card/95 p-3 shadow-xl backdrop-blur md:-bottom-6 md:-left-10">
-              <Avatar>
-                <AvatarFallback>{getInitials(heroQuote.name)}</AvatarFallback>
-              </Avatar>
-              <div className="min-w-0">
-                <p className="text-xs leading-snug text-foreground">
-                  &ldquo;Felt identical to the real thing.&rdquo;
-                </p>
-                <p className="mt-0.5 truncate font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-                  {heroQuote.name} · {heroQuote.exam}
-                </p>
+            {heroQuote ? (
+              <div className="absolute -bottom-4 -left-2 flex max-w-[260px] items-start gap-3 rounded-2xl border border-border bg-card/95 p-3 shadow-xl backdrop-blur md:-bottom-6 md:-left-10">
+                <Avatar>
+                  <AvatarFallback>{getInitials(heroQuote.name)}</AvatarFallback>
+                </Avatar>
+                <div className="min-w-0">
+                  <p className="text-xs leading-snug text-foreground">
+                    &ldquo;{hero.quoteText}&rdquo;
+                  </p>
+                  <p className="mt-0.5 truncate font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+                    {heroQuote.name} · {heroQuote.exam}
+                  </p>
+                </div>
               </div>
-            </div>
+            ) : null}
 
             {/* scattered decorative dots */}
             <svg
@@ -593,16 +285,16 @@ export default function AboutPage() {
               />
               <div className="leading-tight">
                 <p className="font-display text-base tracking-tight">
-                  <strong>4.9 / 5</strong>{' '}
-                  <span className="text-ink-soft">— Excellent</span>
+                  <strong>{trustRibbon.rating}</strong>{' '}
+                  <span className="text-ink-soft">— {trustRibbon.ratingLabel}</span>
                 </p>
                 <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-                  3,284 verified student reviews
+                  {trustRibbon.reviewCount}
                 </p>
               </div>
             </div>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
-              {TRUST_PROPS.map((p) => (
+              {trustRibbon.props.map((p) => (
                 <li
                   key={p}
                   className="font-mono text-[0.7rem] uppercase tracking-widest text-ink-soft"
@@ -621,16 +313,16 @@ export default function AboutPage() {
       <section className="relative border-b border-border">
         <div className="container space-y-6 py-12 md:py-16">
           <header className="space-y-2 text-center">
-            <span className="eyebrow">As seen in</span>
+            <span className="eyebrow">{press.eyebrow}</span>
             <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
-              Covered by the publications that cover nursing
+              {press.subline}
             </p>
           </header>
           <ul className="grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
-            {PRESS_LOGOS.map((logo) => (
+            {press.logos.map((logo) => (
               <li
                 key={logo.name}
-                className={`text-center text-ink-soft transition-colors hover:text-foreground ${logo.className}`}
+                className={`text-center text-ink-soft transition-colors hover:text-foreground ${PRESS_STYLE_CLASS[logo.style]}`}
               >
                 {logo.name}
               </li>
@@ -645,16 +337,16 @@ export default function AboutPage() {
       <section className="section">
         <div className="container space-y-16">
           <header className="mx-auto max-w-3xl space-y-3 text-center">
-            <span className="eyebrow">The origin</span>
+            <span className="eyebrow">{story.eyebrow}</span>
             <h2 className="display-h2">
-              The night the new NCLEX dropped,{' '}
-              <span className="display-accent">we started over.</span>
+              {story.headline}{' '}
+              <span className="display-accent">{story.headlineAccent}</span>
             </h2>
             <Scribble className="mx-auto mt-4 h-3 w-40 text-accent/50" />
           </header>
 
           <ol className="space-y-20 md:space-y-24">
-            {STORY_ACTS.map((act, i) => {
+            {story.acts.map((act, i) => {
               const flip = i % 2 === 1;
               return (
                 <li
@@ -701,28 +393,23 @@ export default function AboutPage() {
 
       {/* ════════════════════════════════════════════════════════════════
           2.5 PROGRAMS — editorial directory of every family + leaf product.
-          Row-based layout, NOT the 3-col card grid pattern used elsewhere.
-          Each family is a horizontal row: header column on the left, the
-          family's products as inline cards on the right.
           ════════════════════════════════════════════════════════════════ */}
       <section className="section section-tint">
         <div className="container space-y-10">
           <header className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
             <div className="space-y-3">
-              <span className="eyebrow">The catalog</span>
+              <span className="eyebrow">{programs.eyebrow}</span>
               <h2 className="display-h2">
-                Six families.{' '}
-                <span className="display-accent">Every nursing exam.</span>
+                {programs.headline}{' '}
+                <span className="display-accent">{programs.headlineAccent}</span>
               </h2>
               <p className="text-base leading-relaxed text-ink-soft md:text-md">
-                Ten programs across six families — pre-licensure, in-program, licensure,
-                specialty boards, specialty certs, and institutional partnerships. Every one
-                ships with the same Triple Pass Guarantee.
+                {programs.body}
               </p>
             </div>
             <Button asChild size="lg" variant="ghost">
-              <Link href="/courses">
-                See every course
+              <Link href={programs.ctaHref}>
+                {programs.ctaLabel}
                 <ArrowRight size={16} />
               </Link>
             </Button>
@@ -730,7 +417,8 @@ export default function AboutPage() {
 
           {/* directory */}
           <ol className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-            {PROGRAM_FAMILIES.map((family, i) => {
+            {programs.families.map((family, i) => {
+              const Icon = ABOUT_ICONS[family.icon];
               const productCount = family.products.length;
               const productGridClass =
                 productCount === 1
@@ -770,7 +458,7 @@ export default function AboutPage() {
                       </div>
                     ) : (
                       <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/15 text-accent md:h-14 md:w-14">
-                        <family.icon size={22} aria-hidden />
+                        <Icon size={22} aria-hidden />
                       </span>
                     )}
 
@@ -833,8 +521,8 @@ export default function AboutPage() {
 
           {/* Tally footer — total leaf count */}
           <p className="text-center font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-            {PROGRAM_FAMILIES.reduce((sum, f) => sum + f.products.length, 0)} programs across{' '}
-            {PROGRAM_FAMILIES.length} families · Same Triple Pass Guarantee on every one
+            {programs.families.reduce((sum, f) => sum + f.products.length, 0)} programs across{' '}
+            {programs.families.length} families · Same Triple Pass Guarantee on every one
           </p>
         </div>
       </section>
@@ -849,7 +537,7 @@ export default function AboutPage() {
             <div className="relative mx-auto w-full max-w-[280px]">
               <div className="relative aspect-[4/5] -rotate-3 overflow-hidden rounded-2xl border-[6px] border-card bg-card shadow-2xl">
                 <Image
-                  src={FOUNDER_SIGNATURE.portrait}
+                  src={letter.portrait}
                   alt="Testavia founding team"
                   fill
                   sizes="(min-width: 768px) 280px, 80vw"
@@ -858,14 +546,11 @@ export default function AboutPage() {
               </div>
               {/* polaroid caption strip */}
               <div className="absolute -bottom-3 left-1/2 w-[80%] -translate-x-1/2 -rotate-3 rounded-md border border-border bg-card px-3 py-2 text-center font-mono text-[0.65rem] uppercase tracking-widest text-ink-soft shadow-lg">
-                The founding team · 2023
+                {letter.caption}
               </div>
               {/* rotated stamp */}
               <div className="absolute -right-3 -top-3 grid h-16 w-16 rotate-12 place-items-center rounded-full border-2 border-warning/70 bg-card font-mono text-[0.5rem] uppercase tracking-widest text-warning shadow-lg md:-right-6 md:-top-6 md:h-20 md:w-20 md:text-[0.55rem]">
-                <span className="leading-tight text-center">
-                  Signed
-                  <br />in ink
-                </span>
+                <span className="leading-tight text-center">{letter.stamp}</span>
               </div>
             </div>
 
@@ -880,30 +565,26 @@ export default function AboutPage() {
                 className="absolute right-6 top-6 opacity-20"
               />
               <header className="space-y-3">
-                <span className="eyebrow">A letter from the founders</span>
+                <span className="eyebrow">{letter.eyebrow}</span>
                 <h2 className="display-h2 text-2xl md:text-3xl">
-                  We didn&apos;t set out to build a company.{' '}
-                  <span className="display-accent">We set out to fix a test-prep crisis.</span>
+                  {letter.headline}{' '}
+                  <span className="display-accent">{letter.headlineAccent}</span>
                 </h2>
               </header>
 
               <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-soft md:text-md">
-                <p>
-                  <span className="float-left mr-3 mt-1 font-serif text-6xl font-semibold leading-[0.85] tracking-tighter text-accent md:text-7xl">
-                    E
-                  </span>
-                  very one of us on this team has been the nurse standing in a quiet room the
-                  night before an exam, scrolling a question bank, wondering if any of it would
-                  actually look like what we&apos;d see in the morning. For too many of us, the
-                  answer was no.
-                </p>
-                <p>
-                  Testavia is the platform we wish we&apos;d had. Written by nurses for nurses,
-                  kept current by people who still pick up shifts, and held to one number — the
-                  percentage of our students who pass on the first attempt. If we ever stop
-                  deserving your trust, the refund policy is on the homepage. We mean it.
-                </p>
-                <p>Thank you for letting us be part of your test day. See you on the other side.</p>
+                {letter.paragraphs.map((para, i) =>
+                  i === 0 ? (
+                    <p key={i}>
+                      <span className="float-left mr-3 mt-1 font-serif text-6xl font-semibold leading-[0.85] tracking-tighter text-accent md:text-7xl">
+                        {para.charAt(0)}
+                      </span>
+                      {para.slice(1)}
+                    </p>
+                  ) : (
+                    <p key={i}>{para}</p>
+                  ),
+                )}
               </div>
 
               <footer className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-border pt-6">
@@ -912,14 +593,14 @@ export default function AboutPage() {
                     className="font-serif text-3xl italic tracking-tight text-accent"
                     style={{ fontFeatureSettings: '"ss01"' }}
                   >
-                    {FOUNDER_SIGNATURE.names}
+                    {letter.signatureNames}
                   </p>
                   <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-                    {FOUNDER_SIGNATURE.credentials}
+                    {letter.signatureCredentials}
                   </p>
                 </div>
                 <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
-                  Brooklyn, NY · April 14, 2023
+                  {letter.locationDate}
                 </p>
               </footer>
             </article>
@@ -929,27 +610,18 @@ export default function AboutPage() {
 
       {/* ════════════════════════════════════════════════════════════════
           3.5 VIDEO EXPLAINER — placeholder poster, real embed TBD
-          PLACEHOLDER: swap the static poster + button for a real <video>
-          or <iframe> tag once the 3-minute methodology film is delivered.
-          The click is a no-op until then; structure is ready for an embed.
           ════════════════════════════════════════════════════════════════ */}
       <section className="section section-tint">
         <div className="container max-w-5xl space-y-10">
           <header className="mx-auto max-w-3xl space-y-3 text-center">
-            <span className="eyebrow">Watch · 2 min 47 sec</span>
+            <span className="eyebrow">{video.eyebrow}</span>
             <h2 className="display-h2">
-              Inside the pipeline,{' '}
-              <span className="display-accent">in three minutes.</span>
+              {video.headline}{' '}
+              <span className="display-accent">{video.headlineAccent}</span>
             </h2>
-            <p className="lead mx-auto text-center">
-              The fastest way to understand how a question goes from a nurse&apos;s clinical
-              memory to your screen. No marketing fluff — just the actual workflow.
-            </p>
+            <p className="lead mx-auto text-center">{video.lead}</p>
           </header>
 
-          {/* Poster — placeholder. Replace with <iframe> or <video> when the
-              real asset lands. Keep the shadow-glow + accent border treatment
-              so the card retains its visual weight after the swap. */}
           <button
             type="button"
             aria-label="Play the 3-minute methodology explainer"
@@ -957,7 +629,7 @@ export default function AboutPage() {
           >
             <div className="relative aspect-video w-full">
               <Image
-                src="/images/about/hero-general.png"
+                src={video.poster}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 1000px, 90vw"
@@ -984,11 +656,11 @@ export default function AboutPage() {
               </span>
               {/* duration chip */}
               <span className="absolute bottom-5 right-5 rounded-md bg-background/80 px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-foreground backdrop-blur">
-                2:47
+                {video.duration}
               </span>
               {/* chapters strip */}
               <span className="absolute bottom-5 left-5 font-mono text-[0.7rem] uppercase tracking-widest text-foreground/90">
-                Ch. 1 · Drafting · Review · NGN edit · Field test
+                {video.chapters}
               </span>
             </div>
           </button>
@@ -996,20 +668,17 @@ export default function AboutPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════
-          4. METHODOLOGY — horizontal pipeline + NCLEX item callout
+          4. METHODOLOGY — horizontal pipeline
           ════════════════════════════════════════════════════════════════ */}
       <section id="methodology" className="section">
         <div className="container space-y-14">
           <header className="mx-auto max-w-3xl space-y-3 text-center">
-            <span className="eyebrow">Methodology · The pipeline</span>
+            <span className="eyebrow">{methodology.eyebrow}</span>
             <h2 className="display-h2">
-              How a Testavia question{' '}
-              <span className="display-accent">goes from blank page to your screen.</span>
+              {methodology.headline}{' '}
+              <span className="display-accent">{methodology.headlineAccent}</span>
             </h2>
-            <p className="lead mx-auto text-center">
-              Most prep companies will not tell you who wrote their items. Here&apos;s ours,
-              end to end.
-            </p>
+            <p className="lead mx-auto text-center">{methodology.lead}</p>
           </header>
 
           <div className="relative">
@@ -1031,26 +700,28 @@ export default function AboutPage() {
             </svg>
 
             <ol className="relative grid gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-              {QUESTION_PIPELINE.map((step) => (
-                <li
-                  key={step.step}
-                  className="relative flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-sm transition-transform hover:-translate-y-1 md:p-7"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-accent-foreground shadow-md">
-                      <step.icon size={22} aria-hidden />
-                    </span>
-                    <span className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-                      Step {step.step}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-lg tracking-tight">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-ink-soft">{step.body}</p>
-                </li>
-              ))}
+              {methodology.pipeline.map((step) => {
+                const Icon = ABOUT_ICONS[step.icon];
+                return (
+                  <li
+                    key={step.step}
+                    className="relative flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-sm transition-transform hover:-translate-y-1 md:p-7"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-accent-foreground shadow-md">
+                        <Icon size={22} aria-hidden />
+                      </span>
+                      <span className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+                        Step {step.step}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-lg tracking-tight">{step.title}</h3>
+                    <p className="text-sm leading-relaxed text-ink-soft">{step.body}</p>
+                  </li>
+                );
+              })}
             </ol>
           </div>
-
         </div>
       </section>
 
@@ -1060,59 +731,59 @@ export default function AboutPage() {
       <section className="section section-tint">
         <div className="container space-y-12">
           <header className="mx-auto max-w-3xl space-y-3 text-center">
-            <span className="eyebrow">How we work</span>
+            <span className="eyebrow">{principles.eyebrow}</span>
             <h2 className="display-h2">
-              Four principles{' '}
-              <span className="display-accent">that decide every product call.</span>
+              {principles.headline}{' '}
+              <span className="display-accent">{principles.headlineAccent}</span>
             </h2>
           </header>
 
           <ul className="grid gap-5 md:grid-cols-2">
-            {PRINCIPLES.map((p, i) => (
-              <li
-                key={p.title}
-                className="relative isolate overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-sm md:p-9"
-              >
-                {/* huge ghosted serif number watermark */}
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -right-4 -top-12 font-serif font-semibold leading-none tracking-tighter text-foreground/5 md:-right-6 md:-top-16"
-                  style={{ fontSize: 'clamp(8rem, 12vw, 14rem)' }}
+            {principles.items.map((p, i) => {
+              const Icon = ABOUT_ICONS[p.icon];
+              return (
+                <li
+                  key={p.title}
+                  className="relative isolate overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-sm md:p-9"
                 >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-
-                <div className="relative space-y-4">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/15 text-accent">
-                    <p.icon size={22} aria-hidden />
+                  {/* huge ghosted serif number watermark */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -right-4 -top-12 font-serif font-semibold leading-none tracking-tighter text-foreground/5 md:-right-6 md:-top-16"
+                    style={{ fontSize: 'clamp(8rem, 12vw, 14rem)' }}
+                  >
+                    {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="font-display text-xl tracking-tight md:text-2xl">{p.title}</h3>
-                  <p className="text-base leading-relaxed text-ink-soft">{p.body}</p>
-                </div>
-              </li>
-            ))}
+
+                  <div className="relative space-y-4">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/15 text-accent">
+                      <Icon size={22} aria-hidden />
+                    </span>
+                    <h3 className="font-display text-xl tracking-tight md:text-2xl">{p.title}</h3>
+                    <p className="text-base leading-relaxed text-ink-soft">{p.body}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
 
       {/* ════════════════════════════════════════════════════════════════
-          6. TEAM — polaroid avatars, slight rotation, real photography
+          6. TEAM — polaroid avatars, slight rotation
           ════════════════════════════════════════════════════════════════ */}
       <section className="section">
         <div className="container space-y-12">
           <header className="mx-auto max-w-3xl space-y-3 text-center">
-            <span className="eyebrow">The content team</span>
+            <span className="eyebrow">{team.eyebrow}</span>
             <h2 className="display-h2">
-              18 nurses, <span className="display-accent">all currently licensed.</span>
+              {team.headline} <span className="display-accent">{team.headlineAccent}</span>
             </h2>
-            <p className="lead mx-auto text-center">
-              We&apos;re small on purpose. Every contributor below still practices, precepts,
-              or teaches in the specialty they edit for.
-            </p>
+            <p className="lead mx-auto text-center">{team.lead}</p>
           </header>
 
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {TEAM_ROLES.map((member, i) => {
+            {team.members.map((member, i) => {
               const rotation = ['md:-rotate-2', 'md:rotate-1', 'md:-rotate-1', 'md:rotate-2', 'md:-rotate-2', 'md:rotate-1'][i % 6];
               return (
                 <li
@@ -1149,15 +820,15 @@ export default function AboutPage() {
       <section className="section section-deep">
         <div className="container space-y-10">
           <header className="mx-auto max-w-3xl space-y-3 text-center">
-            <span className="eyebrow">The numbers, plain</span>
+            <span className="eyebrow">{receipts.eyebrow}</span>
             <h2 className="display-h2">
-              We don&apos;t round up.{' '}
-              <span className="display-accent">These are the receipts.</span>
+              {receipts.headline}{' '}
+              <span className="display-accent">{receipts.headlineAccent}</span>
             </h2>
           </header>
 
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-            {RECEIPTS.map((r) => (
+            {receipts.items.map((r) => (
               <li
                 key={r.label}
                 className="relative isolate overflow-hidden rounded-3xl border border-border bg-card p-6 md:p-7"
@@ -1181,16 +852,13 @@ export default function AboutPage() {
           </ul>
 
           <p className="text-center font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-            Pass rates self-reported by students within 30 days of exam date · 2024–25 cohort,
-            n = 12,847 verified score reports
+            {receipts.footnote}
           </p>
         </div>
       </section>
 
       {/* ════════════════════════════════════════════════════════════════
           7.5 WHY CHOOSE — reused from the home page (landing module)
-          One source of truth for the competitor matrix; if the home page
-          updates the comparison, this page updates automatically.
           ════════════════════════════════════════════════════════════════ */}
       <WhyChoose />
 
@@ -1242,7 +910,7 @@ export default function AboutPage() {
                     textLength="380"
                   >
                     <textPath href="#seal-text">
-                      TESTAVIA · TRIPLE PASS · GUARANTEED REFUND ·
+                      {guarantee.sealText}
                     </textPath>
                   </text>
                 </svg>
@@ -1255,14 +923,14 @@ export default function AboutPage() {
 
               <div className="space-y-5">
                 <header className="space-y-3">
-                  <span className="eyebrow">The Triple Pass Guarantee</span>
+                  <span className="eyebrow">{guarantee.eyebrow}</span>
                   <h2 className="display-h2 text-2xl md:text-3xl">
-                    Pass first.{' '}
-                    <span className="display-accent">Or every dollar back.</span>
+                    {guarantee.headline}{' '}
+                    <span className="display-accent">{guarantee.headlineAccent}</span>
                   </h2>
                 </header>
                 <ul className="space-y-3">
-                  {GUARANTEE_BULLETS.map((bullet) => (
+                  {guarantee.bullets.map((bullet) => (
                     <li key={bullet} className="flex items-start gap-3">
                       <span
                         aria-hidden
@@ -1273,7 +941,7 @@ export default function AboutPage() {
                   ))}
                 </ul>
                 <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-                  Full terms on every course page · No retention call · Refund in 5 business days
+                  {guarantee.footnote}
                 </p>
               </div>
             </div>
@@ -1282,15 +950,15 @@ export default function AboutPage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════
-          9. TESTIMONIALS — big avatars + decorative quote glyph
+          9. TESTIMONIALS — big avatars + decorative quote glyph (live data)
           ════════════════════════════════════════════════════════════════ */}
       <section className="section section-tint">
         <div className="container space-y-12">
           <header className="mx-auto max-w-3xl space-y-3 text-center">
-            <span className="eyebrow">In their words</span>
+            <span className="eyebrow">{page.testimonials.eyebrow}</span>
             <h2 className="display-h2">
-              The reason they picked us{' '}
-              <span className="display-accent">was never the price.</span>
+              {page.testimonials.headline}{' '}
+              <span className="display-accent">{page.testimonials.headlineAccent}</span>
             </h2>
           </header>
 
@@ -1343,35 +1011,37 @@ export default function AboutPage() {
       <section className="section">
         <div className="container grid gap-10 md:grid-cols-[1fr_2fr]">
           <aside className="space-y-3 md:sticky md:top-24 md:self-start">
-            <span className="eyebrow">Frequently asked</span>
+            <span className="eyebrow">{page.faq.eyebrow}</span>
             <h2 className="display-h2 text-3xl md:text-4xl">
-              Honest answers{' '}
-              <span className="display-accent">to the harder questions.</span>
+              {page.faq.headline}{' '}
+              <span className="display-accent">{page.faq.headlineAccent}</span>
             </h2>
             <p className="text-base leading-relaxed text-ink-soft">
-              If yours isn&apos;t here, email{' '}
+              {page.faq.asideNote}{' '}
               <Link
-                href="mailto:hello@testavia.com"
+                href={`mailto:${page.faq.contactEmail}`}
                 className="text-accent underline-offset-4 hover:underline"
               >
-                hello@testavia.com
+                {page.faq.contactEmail}
               </Link>{' '}
               — a nurse on our team answers within one business day.
             </p>
             <Scribble className="h-3 w-40 text-accent/50" />
           </aside>
 
-          <Accordion
-            defaultValue={[FAQ_ITEMS[0].id]}
-            className="rounded-3xl border border-border bg-card px-6 shadow-sm md:px-10"
-          >
-            {FAQ_ITEMS.map((item) => (
-              <AccordionItem key={item.id} value={item.id}>
-                <AccordionTrigger>{item.q}</AccordionTrigger>
-                <AccordionContent>{item.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          {page.faq.items.length > 0 ? (
+            <Accordion
+              defaultValue={[page.faq.items[0].id]}
+              className="rounded-3xl border border-border bg-card px-6 shadow-sm md:px-10"
+            >
+              {page.faq.items.map((item) => (
+                <AccordionItem key={item.id} value={item.id}>
+                  <AccordionTrigger>{item.q}</AccordionTrigger>
+                  <AccordionContent>{item.a}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          ) : null}
         </div>
       </section>
 
@@ -1383,7 +1053,7 @@ export default function AboutPage() {
           <div className="relative isolate overflow-hidden rounded-3xl border border-accent/40 bg-card shadow-glow">
             {/* background photo behind glass */}
             <Image
-              src="/images/about/hero-general.png"
+              src={finalCta.image}
               alt=""
               fill
               aria-hidden
@@ -1408,25 +1078,22 @@ export default function AboutPage() {
             />
 
             <div className="relative space-y-6 p-8 text-center md:p-16">
-              <span className="eyebrow mx-auto">Three ways in</span>
+              <span className="eyebrow mx-auto">{finalCta.eyebrow}</span>
               <h2 className="display-h1 mx-auto max-w-3xl text-4xl md:text-6xl">
-                Our job is to get you{' '}
-                <span className="display-accent">to test day, calm.</span>
+                {finalCta.headline}{' '}
+                <span className="display-accent">{finalCta.headlineAccent}</span>
               </h2>
-              <p className="lead mx-auto text-center">
-                Try the free practice exam. If it doesn&apos;t feel like the real test, tell us
-                and we&apos;ll fix it. That&apos;s the deal.
-              </p>
+              <p className="lead mx-auto text-center">{finalCta.lead}</p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <SignupTrigger size="lg" variant="primary">
-                  Start the free exam
+                  {finalCta.primaryLabel}
                   <ArrowRight size={16} />
                 </SignupTrigger>
                 <Button asChild size="lg" variant="ghost">
-                  <Link href="/pricing">See pricing</Link>
+                  <Link href={finalCta.secondaryHref}>{finalCta.secondaryLabel}</Link>
                 </Button>
                 <Button asChild size="lg" variant="ghost">
-                  <Link href="/courses">Browse courses</Link>
+                  <Link href={finalCta.tertiaryHref}>{finalCta.tertiaryLabel}</Link>
                 </Button>
               </div>
             </div>

@@ -22,6 +22,7 @@ import { MOCK_BLOG_POSTS } from '@/modules/blog/lib/mock-data';
 import { MOCK_AUTHORS } from '@/modules/blog/lib/mock-authors';
 import { MOCK_REVIEWERS } from '@/modules/blog/lib/mock-reviewers';
 import { MOCK_CATEGORIES } from '@/modules/blog/lib/mock-categories';
+import { MOCK_ABOUT_PAGE, MOCK_AFFILIATES_PAGE, MOCK_FOR_SCHOOLS_PAGE, MOCK_HOME_CONFIG, MOCK_REFUND_PAGE } from '@/modules/pages/lib/mock-data';
 import type { Course, CourseCta } from '@/modules/courses/types';
 import type { Block } from '@/modules/blog/types/blocks';
 import type { BannerBlock } from '@/modules/blog/types/banners';
@@ -553,6 +554,296 @@ function globals(): Record<string, Json> {
   };
 }
 
+/* ─── pages (one blueprint per page) ──────────────────────────────────── */
+
+interface PageRow {
+  slug: string;
+  blueprint: string;
+  published: boolean;
+  data: Record<string, Json>;
+}
+
+function refundPage(): PageRow {
+  const p = MOCK_REFUND_PAGE;
+  return {
+    slug: 'refund',
+    blueprint: 'refund',
+    published: true,
+    data: {
+      title: 'Refund Policy',
+      seo_title: p.meta.title,
+      meta_description: p.meta.description,
+      hero_eyebrow: p.hero.eyebrow,
+      hero_h1: p.hero.h1,
+      hero_h1_accent: p.hero.h1Accent,
+      hero_lead: p.hero.lead,
+      hero_primary_label: p.hero.primaryLabel,
+      hero_primary_href: p.hero.primaryHref,
+      hero_secondary_label: p.hero.secondaryLabel,
+      hero_secondary_href: p.hero.secondaryHref,
+      hero_trust_line: p.hero.trustLine,
+      how_eyebrow: p.how.eyebrow,
+      how_headline: p.how.headline,
+      how_headline_accent: p.how.headlineAccent,
+      how_steps: p.how.steps.map((s) => ({ icon: s.icon, title: s.title, body: s.body })),
+      fineprint_eyebrow: p.fineprint.eyebrow,
+      fineprint_headline: p.fineprint.headline,
+      fineprint_headline_accent: p.fineprint.headlineAccent,
+      fineprint_lead: p.fineprint.lead,
+      covered: p.fineprint.covered,
+      not_covered: p.fineprint.notCovered,
+      guarantee_eyebrow: p.guarantee.eyebrow,
+      guarantee_headline: p.guarantee.headline,
+      guarantee_headline_accent: p.guarantee.headlineAccent,
+      guarantee_body: p.guarantee.body,
+      guarantee_cta_1_label: p.guarantee.cta1Label,
+      guarantee_cta_1_href: p.guarantee.cta1Href,
+      guarantee_cta_2_label: p.guarantee.cta2Label,
+      guarantee_cta_2_href: p.guarantee.cta2Href,
+      final_headline: p.final.headline,
+      final_headline_accent: p.final.headlineAccent,
+      final_body: p.final.body,
+      final_signup_label: p.final.signupLabel,
+      final_email_label: p.final.emailLabel,
+      final_email_href: p.final.emailHref,
+    },
+  };
+}
+
+function affiliatesPage(): PageRow {
+  const p = MOCK_AFFILIATES_PAGE;
+  return {
+    slug: 'affiliates',
+    blueprint: 'affiliates',
+    published: true,
+    data: {
+      title: 'Affiliates',
+      seo_title: p.meta.title,
+      meta_description: p.meta.description,
+      hero_eyebrow: p.hero.eyebrow,
+      hero_h1: p.hero.h1,
+      hero_h1_accent: p.hero.h1Accent,
+      hero_lead: p.hero.lead,
+      hero_primary_label: p.hero.primaryLabel,
+      hero_primary_href: p.hero.primaryHref,
+      hero_secondary_label: p.hero.secondaryLabel,
+      hero_secondary_href: p.hero.secondaryHref,
+      af_perks: p.hero.perks.map((x) => ({ icon: x.icon, label: x.label, body: x.body })),
+      whofor_eyebrow: p.whoFor.eyebrow,
+      whofor_headline: p.whoFor.headline,
+      whofor_headline_accent: p.whoFor.headlineAccent,
+      af_personas: p.whoFor.personas.map((x) => ({ icon: x.icon, title: x.title, body: x.body })),
+      how_eyebrow: p.how.eyebrow,
+      how_headline: p.how.headline,
+      how_headline_accent: p.how.headlineAccent,
+      af_steps: p.how.steps.map((x) => ({ step: x.step, title: x.title, body: x.body })),
+      fairprint_heading: p.fairPrint.heading,
+      af_fair: p.fairPrint.items.map((x) => ({ bold: x.bold, body: x.body })),
+      final_headline: p.final.headline,
+      final_headline_accent: p.final.headlineAccent,
+      final_body: p.final.body,
+      final_email_label: p.final.emailLabel,
+      final_email_href: p.final.emailHref,
+      final_secondary_label: p.final.secondaryLabel,
+      final_secondary_href: p.final.secondaryHref,
+    },
+  };
+}
+
+function forSchoolsPage(): PageRow {
+  const p = MOCK_FOR_SCHOOLS_PAGE;
+  return {
+    slug: 'for-schools',
+    blueprint: 'for_schools',
+    published: true,
+    data: {
+      title: 'For Schools',
+      seo_title: p.meta.title,
+      meta_description: p.meta.description,
+      hero_eyebrow: p.hero.eyebrow,
+      hero_h1: p.hero.h1,
+      hero_h1_accent: p.hero.h1Accent,
+      hero_lead: p.hero.lead,
+      hero_primary_label: p.hero.primaryLabel,
+      hero_primary_href: p.hero.primaryHref,
+      hero_secondary_label: p.hero.secondaryLabel,
+      hero_secondary_href: p.hero.secondaryHref,
+      fs_stats: p.hero.stats.map((x) => ({ value: x.value, label: x.label })),
+      valueprops_eyebrow: p.valueProps.eyebrow,
+      valueprops_headline: p.valueProps.headline,
+      valueprops_headline_accent: p.valueProps.headlineAccent,
+      fs_values: p.valueProps.items.map((x) => ({ icon: x.icon, title: x.title, body: x.body })),
+      process_eyebrow: p.process.eyebrow,
+      process_headline: p.process.headline,
+      process_headline_accent: p.process.headlineAccent,
+      process_lead: p.process.lead,
+      fs_steps: p.process.steps.map((x) => ({ step: x.step, title: x.title, body: x.body })),
+      fs_trust: p.trust.items.map((x) => ({ icon: x.icon, tone: x.tone, title: x.title, body: x.body })),
+      contact_eyebrow: p.contact.eyebrow,
+      contact_headline: p.contact.headline,
+      contact_headline_accent: p.contact.headlineAccent,
+      contact_body: p.contact.body,
+      contact_email_label: p.contact.emailLabel,
+      contact_email_href: p.contact.emailHref,
+      contact_secondary_label: p.contact.secondaryLabel,
+      contact_secondary_href: p.contact.secondaryHref,
+      contact_footnote: p.contact.footnote,
+    },
+  };
+}
+
+function aboutPage(): PageRow {
+  const p = MOCK_ABOUT_PAGE;
+  return {
+    slug: 'about',
+    blueprint: 'about',
+    published: true,
+    data: {
+      title: 'About',
+      seo_title: p.meta.title,
+      meta_description: p.meta.description,
+      // hero
+      hero_eyebrow: p.hero.eyebrow,
+      hero_h1_pre: p.hero.h1Pre,
+      hero_h1_accent: p.hero.h1Accent,
+      hero_h1_post: p.hero.h1Post,
+      hero_lead: p.hero.lead,
+      hero_primary_label: p.hero.primaryLabel,
+      hero_secondary_label: p.hero.secondaryLabel,
+      hero_secondary_href: p.hero.secondaryHref,
+      hero_image: p.hero.image,
+      hero_stat_value: p.hero.statValue,
+      hero_stat_label: p.hero.statLabel,
+      hero_quote_text: p.hero.quoteText,
+      ab_hero_micro: p.hero.micro.map((x) => ({ tone: x.tone, text: x.text })),
+      // trust ribbon
+      trust_rating: p.trustRibbon.rating,
+      trust_rating_label: p.trustRibbon.ratingLabel,
+      trust_review_count: p.trustRibbon.reviewCount,
+      ab_trust_props: p.trustRibbon.props,
+      // press
+      press_eyebrow: p.press.eyebrow,
+      press_subline: p.press.subline,
+      ab_press_logos: p.press.logos.map((x) => ({ name: x.name, style: x.style })),
+      // story
+      story_eyebrow: p.story.eyebrow,
+      story_headline: p.story.headline,
+      story_headline_accent: p.story.headlineAccent,
+      ab_story_acts: p.story.acts.map((x) => ({ year: x.year, month: x.month, title: x.title, body: x.body })),
+      // programs
+      programs_eyebrow: p.programs.eyebrow,
+      programs_headline: p.programs.headline,
+      programs_headline_accent: p.programs.headlineAccent,
+      programs_body: p.programs.body,
+      programs_cta_label: p.programs.ctaLabel,
+      programs_cta_href: p.programs.ctaHref,
+      ab_families: p.programs.families.map((f) => ({
+        family_id: f.id,
+        eyebrow: f.eyebrow,
+        name: f.name,
+        body: f.body,
+        hub_href: f.hubHref,
+        photo: f.photo,
+        icon: f.icon,
+        ab_products: f.products.map((pr) => ({ href: pr.href, name: pr.name, stat: pr.stat, blurb: pr.blurb })),
+      })),
+      // letter
+      letter_portrait: p.letter.portrait,
+      letter_caption: p.letter.caption,
+      letter_stamp: p.letter.stamp,
+      letter_eyebrow: p.letter.eyebrow,
+      letter_headline: p.letter.headline,
+      letter_headline_accent: p.letter.headlineAccent,
+      ab_letter_paras: p.letter.paragraphs,
+      letter_signature_names: p.letter.signatureNames,
+      letter_signature_credentials: p.letter.signatureCredentials,
+      letter_location_date: p.letter.locationDate,
+      // video
+      video_eyebrow: p.video.eyebrow,
+      video_headline: p.video.headline,
+      video_headline_accent: p.video.headlineAccent,
+      video_lead: p.video.lead,
+      video_poster: p.video.poster,
+      video_duration: p.video.duration,
+      video_chapters: p.video.chapters,
+      // methodology
+      methodology_eyebrow: p.methodology.eyebrow,
+      methodology_headline: p.methodology.headline,
+      methodology_headline_accent: p.methodology.headlineAccent,
+      methodology_lead: p.methodology.lead,
+      ab_pipeline: p.methodology.pipeline.map((x) => ({ icon: x.icon, step: x.step, title: x.title, body: x.body })),
+      // principles
+      principles_eyebrow: p.principles.eyebrow,
+      principles_headline: p.principles.headline,
+      principles_headline_accent: p.principles.headlineAccent,
+      ab_principles: p.principles.items.map((x) => ({ icon: x.icon, title: x.title, body: x.body })),
+      // team
+      team_eyebrow: p.team.eyebrow,
+      team_headline: p.team.headline,
+      team_headline_accent: p.team.headlineAccent,
+      team_lead: p.team.lead,
+      ab_team: p.team.members.map((x) => ({ photo: x.photo, role: x.role, creds: x.creds })),
+      // receipts
+      receipts_eyebrow: p.receipts.eyebrow,
+      receipts_headline: p.receipts.headline,
+      receipts_headline_accent: p.receipts.headlineAccent,
+      ab_receipts: p.receipts.items.map((x) => ({ value: x.value, label: x.label, note: x.note })),
+      receipts_footnote: p.receipts.footnote,
+      // guarantee
+      guarantee_eyebrow: p.guarantee.eyebrow,
+      guarantee_headline: p.guarantee.headline,
+      guarantee_headline_accent: p.guarantee.headlineAccent,
+      guarantee_seal_text: p.guarantee.sealText,
+      ab_guarantee_bullets: p.guarantee.bullets,
+      guarantee_footnote: p.guarantee.footnote,
+      // testimonials header
+      testimonials_eyebrow: p.testimonials.eyebrow,
+      testimonials_headline: p.testimonials.headline,
+      testimonials_headline_accent: p.testimonials.headlineAccent,
+      // faq
+      faq_eyebrow: p.faq.eyebrow,
+      faq_headline: p.faq.headline,
+      faq_headline_accent: p.faq.headlineAccent,
+      faq_aside_note: p.faq.asideNote,
+      faq_contact_email: p.faq.contactEmail,
+      ab_faq: p.faq.items.map((x) => ({ q: x.q, a: x.a })),
+      // final cta
+      finalcta_image: p.finalCta.image,
+      finalcta_eyebrow: p.finalCta.eyebrow,
+      finalcta_headline: p.finalCta.headline,
+      finalcta_headline_accent: p.finalCta.headlineAccent,
+      finalcta_lead: p.finalCta.lead,
+      finalcta_primary_label: p.finalCta.primaryLabel,
+      finalcta_secondary_label: p.finalCta.secondaryLabel,
+      finalcta_secondary_href: p.finalCta.secondaryHref,
+      finalcta_tertiary_label: p.finalCta.tertiaryLabel,
+      finalcta_tertiary_href: p.finalCta.tertiaryHref,
+    },
+  };
+}
+
+function homePage(): PageRow {
+  const c = MOCK_HOME_CONFIG;
+  return {
+    slug: 'home',
+    blueprint: 'home',
+    published: true,
+    data: {
+      title: 'Home',
+      hero_eyebrow: c.heroOverride.eyebrow || null,
+      hero_headline: c.heroOverride.headline || null,
+      hero_headline_accent: c.heroOverride.headlineAccent || null,
+      hero_subheadline: c.heroOverride.subheadline || null,
+      hero_primary_cta: c.heroOverride.primaryCta || null,
+      hero_secondary_cta: c.heroOverride.secondaryCta || null,
+      hero_secondary_href: c.heroOverride.secondaryHref || null,
+      hm_sections: c.sections.map((s) => ({ key: s.key, enabled: s.enabled })),
+    },
+  };
+}
+
+const pages = (): PageRow[] => [refundPage(), affiliatesPage(), forSchoolsPage(), aboutPage(), homePage()];
+
 /* ─── write ───────────────────────────────────────────────────────────── */
 
 mkdirSync(OUT, { recursive: true });
@@ -574,4 +865,5 @@ write('features', features());
 write('stats', stats());
 write('categories', categories());
 write('globals', globals());
+write('pages', pages());
 console.log('Done.');
