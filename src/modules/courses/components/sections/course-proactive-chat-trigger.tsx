@@ -2,7 +2,7 @@
 
 import { MessageSquare, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useSignupModal } from '@/modules/landing/components/signup-modal/signup-modal-context';
+import { SIGNUP_URL } from '@/modules/core/lib/env';
 import { Button } from '@/modules/core/components/ui/button';
 
 interface CourseProactiveChatTriggerProps {
@@ -15,7 +15,6 @@ const DISMISS_TTL_MS = 1000 * 60 * 60 * 24; // 24h
 export function CourseProactiveChatTrigger({
   courseTitle,
 }: CourseProactiveChatTriggerProps) {
-  const { openModal } = useSignupModal();
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -72,8 +71,8 @@ export function CourseProactiveChatTrigger({
           <p className="text-xs text-ink-soft">
             A Testavia educator can help you pick in 2 minutes.
           </p>
-          <Button size="md" variant="primary" className="mt-2 w-full" onClick={openModal}>
-            Chat with us
+          <Button asChild size="md" variant="primary" className="mt-2 w-full">
+            <a href={SIGNUP_URL}>Chat with us</a>
           </Button>
         </div>
       </div>
