@@ -1,9 +1,13 @@
-import type { Faq } from '@/modules/faqs/types';
 import type { OrganizationInfo, SiteGlobals } from '@/modules/globals/types';
 import type { Course } from '@/modules/courses/types';
 import type { Author } from '@/modules/blog/types';
 import { SITE_URL } from '@/modules/core/lib/env';
-import { SITE_NAME, absoluteUrl } from '@/modules/seo/lib/site';
+import {
+  SITE_NAME,
+  SITE_LANGUAGE,
+  ARTICLE_SUMMARY_ANCHOR_ID,
+  absoluteUrl,
+} from '@/modules/seo/lib/site';
 
 /** Stable entity ids so publisher/provider references resolve to one entity. */
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -70,6 +74,7 @@ export function WebSiteJsonLd({ brand }: { brand: SiteGlobals['brand'] }) {
     name: brand.name,
     url: SITE_URL,
     description: brand.tagline,
+    inLanguage: SITE_LANGUAGE,
     publisher: organizationRef(),
   };
   return <JsonLdScript schema={schema} />;
@@ -100,23 +105,8 @@ export function AuthorProfileJsonLd({
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
+    inLanguage: SITE_LANGUAGE,
     mainEntity: person,
-  };
-  return <JsonLdScript schema={schema} />;
-}
-
-export function FaqJsonLd({ faqs }: { faqs: readonly Faq[] }) {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer,
-      },
-    })),
   };
   return <JsonLdScript schema={schema} />;
 }
@@ -168,6 +158,14 @@ export function ArticleJsonLd({
     ...(reviewerNames && reviewerNames.length > 0
       ? { reviewedBy: reviewerNames.map((name) => ({ '@type': 'Person', name })) }
       : {}),
+    inLanguage: SITE_LANGUAGE,
+    // Tells voice assistants / LLM summarizers which DOM nodes hold the
+    // citable TL;DR: the headline and the lead paragraph (`#post-summary` in
+    // the post hero). LLMs quote this section verbatim in summary answers.
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', `#${ARTICLE_SUMMARY_ANCHOR_ID}`],
+    },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   };
   return <JsonLdScript schema={schema} />;
@@ -188,6 +186,7 @@ export function CourseJsonLd({ course, path }: { course: Course; path: string })
     description: course.metaDescription,
     url: `${SITE_URL}${path}`,
     provider: organizationRef(),
+    inLanguage: SITE_LANGUAGE,
     educationalLevel: 'Professional certification preparation',
     teaches: course.hero.h1,
     ...(course.seo?.lastModified ? { dateModified: course.seo.lastModified } : {}),
@@ -231,6 +230,7 @@ export function CollectionPageJsonLd({
     '@type': 'CollectionPage',
     name,
     ...(description ? { description } : {}),
+    inLanguage: SITE_LANGUAGE,
     url: `${SITE_URL}${path}`,
   };
   return <JsonLdScript schema={schema} />;
@@ -249,30 +249,6 @@ export function BreadcrumbJsonLd({
       position: i + 1,
       name: it.name,
       item: `${SITE_URL}${it.path}`,
-    })),
-  };
-  return <JsonLdScript schema={schema} />;
-}
-
-/**
- * Variant of FaqJsonLd that accepts course-shaped FAQs (question/answer fields
- * are the same as the existing Faq type, just kept under a different module).
- */
-export function CourseFaqJsonLd({
-  items,
-}: {
-  items: readonly { question: string; answer: string }[];
-}) {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: items.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer,
-      },
     })),
   };
   return <JsonLdScript schema={schema} />;

@@ -1,4 +1,5 @@
 import type { Author, BlogPost, Category, PostReview, Reviewer } from '../../types';
+import { ARTICLE_SUMMARY_ANCHOR_ID } from '@/modules/seo/lib/site';
 import { PostCover } from './post-cover';
 import { CategoryChip } from '../shared/category-chip';
 import { PostMeta } from '../shared/post-meta';
@@ -34,7 +35,10 @@ export function PostHero({
         {post.title}
       </h1>
 
-      <p className="lead">{post.excerpt}</p>
+      {/* TL;DR the Article `speakable` schema points voice/LLM consumers at. */}
+      <p id={ARTICLE_SUMMARY_ANCHOR_ID} className="lead">
+        {post.excerpt}
+      </p>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-1">
         {category ? <CategoryChip category={category} /> : null}

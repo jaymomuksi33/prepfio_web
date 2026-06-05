@@ -1,11 +1,7 @@
 import { CourseStickyCtaBar } from './course-sticky-cta-bar';
 import { CourseExitIntentPopup } from './course-exit-intent-popup';
 import { CourseProactiveChatTrigger } from './course-proactive-chat-trigger';
-import {
-  BreadcrumbJsonLd,
-  CourseJsonLd,
-  CourseFaqJsonLd,
-} from '@/modules/seo/components/json-ld';
+import { BreadcrumbJsonLd, CourseJsonLd } from '@/modules/seo/components/json-ld';
 import type { Course } from '@/modules/courses/types';
 
 interface CoursePageEphemeraProps {
@@ -21,7 +17,7 @@ interface CoursePageEphemeraProps {
  *  - Sticky CTA bar
  *  - Exit-intent popup
  *  - Proactive chat trigger
- *  - JSON-LD: Course, FAQPage, Breadcrumb
+ *  - JSON-LD: Course, Breadcrumb
  */
 export function CoursePageEphemera({
   course,
@@ -43,7 +39,6 @@ export function CoursePageEphemera({
       {structuredData ? (
         <>
           <CourseJsonLd course={course} path={path} />
-          <CourseFaqJsonLd items={course.faq} />
           <BreadcrumbJsonLd items={fullBreadcrumbs} />
         </>
       ) : null}

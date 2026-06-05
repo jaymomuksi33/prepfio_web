@@ -9,8 +9,23 @@ export const SITE = SITE_URL || 'https://testavia.com';
 
 export const SITE_NAME = 'Testavia';
 
-/** BCP-47-ish OG locale. Single-language site for now. */
+/** Open Graph locale (`og:locale` uses the underscore form). Single-language site for now. */
 export const SITE_LOCALE = 'en_US';
+
+/**
+ * BCP-47 content language for JSON-LD `inLanguage` and any hyphenated-locale
+ * consumer. Derived from {@link SITE_LOCALE} so the language is defined once:
+ * `en_US` → `en-US`. Change SITE_LOCALE and both forms move together.
+ */
+export const SITE_LANGUAGE = SITE_LOCALE.replace('_', '-');
+
+/**
+ * DOM id of the article's lead-paragraph TL;DR, referenced by BOTH the post
+ * template (the element that carries it) and the Article JSON-LD
+ * `speakable` selector. Single-sourced here so the schema selector and the
+ * rendered anchor can never drift apart.
+ */
+export const ARTICLE_SUMMARY_ANCHOR_ID = 'post-summary';
 
 /**
  * X/Twitter handle (without the leading @) used for `twitter:site` /

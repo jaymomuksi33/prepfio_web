@@ -26,7 +26,7 @@ import { CatalogTabs } from '@/modules/pricing/components/sections/catalog-tabs'
 import { buildPricingCatalog } from '@/modules/pricing/lib/queries/pricing-catalog';
 import { FaqSection } from '@/modules/landing/components/sections/faq-section';
 import { FinalCta } from '@/modules/landing/components/sections/final-cta';
-import { FaqJsonLd, OrganizationJsonLd, WebSiteJsonLd } from '@/modules/seo/components/json-ld';
+import { OrganizationJsonLd, WebSiteJsonLd } from '@/modules/seo/components/json-ld';
 
 /** Apply non-empty homepage hero overrides onto the site-wide globals hero. */
 function mergeHero(base: HeroContent, override: HomeHeroOverride): HeroContent {
@@ -88,7 +88,6 @@ export default async function HomePage() {
     <>
       <OrganizationJsonLd org={seoGlobals.organization} />
       <WebSiteJsonLd brand={globals.brand} />
-      <FaqJsonLd faqs={faqs} />
 
       <Hero hero={hero} />
 
