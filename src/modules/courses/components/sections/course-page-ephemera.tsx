@@ -35,12 +35,18 @@ export function CoursePageEphemera({
     course.pricingTiers[0];
 
   const fullBreadcrumbs = [{ name: 'Home', path: '/' }, ...breadcrumbs];
+  // CMS `enable_structured_data` toggle — default on; only an explicit false hides it.
+  const structuredData = course.seo?.structuredDataEnabled !== false;
 
   return (
     <>
-      <CourseJsonLd course={course} path={path} />
-      <CourseFaqJsonLd items={course.faq} />
-      <BreadcrumbJsonLd items={fullBreadcrumbs} />
+      {structuredData ? (
+        <>
+          <CourseJsonLd course={course} path={path} />
+          <CourseFaqJsonLd items={course.faq} />
+          <BreadcrumbJsonLd items={fullBreadcrumbs} />
+        </>
+      ) : null}
 
       {featured ? (
         <CourseStickyCtaBar courseTitle={course.title} recommendedTier={featured} />

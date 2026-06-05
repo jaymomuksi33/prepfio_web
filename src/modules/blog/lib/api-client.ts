@@ -7,6 +7,7 @@ import {
   GET_ALL_POSTS_QUERY, GET_POST_BY_SLUG_QUERY, GET_ALL_POST_SLUGS_QUERY,
   GET_ALL_CATEGORIES_QUERY, GET_ALL_AUTHORS_QUERY, GET_ALL_REVIEWERS_QUERY,
 } from './queries/posts';
+import { toOgType, toArticleSchemaType, robotsFlags } from '@/modules/seo/lib/cms-seo';
 import type { Author, BlogPost, BlogPostCard, Category, Reviewer } from '../types';
 
 interface CardResponse {
@@ -21,12 +22,36 @@ interface CardResponse {
   readonly author: { readonly slug: string } | null;
 }
 interface PostResponse extends CardResponse {
-  readonly meta_description: string;
-  readonly og_image: { readonly url: string | null } | null;
+  readonly seo_title: string | null;
+  readonly meta_description: string | null;
+  readonly og_title: string | null;
+  readonly og_description: string | null;
+  readonly og_image: { readonly url: string | null; readonly width: number | null; readonly height: number | null } | null;
+  readonly og_image_alt: string | null;
+  readonly og_type: { readonly value: string } | null;
+  readonly last_modified: string | null;
+  readonly robots_indexing: { readonly value: string } | null;
+  readonly robots_follow_links: { readonly value: string } | null;
+  readonly enable_structured_data: boolean | null;
+  readonly schema_type: { readonly value: string } | null;
   readonly reviewers: ReadonlyArray<{ readonly reviewed_at: string; readonly reviewer: { readonly slug: string } | null } | null> | null;
   readonly body: ReadonlyArray<PostBodyNode | null> | null;
 }
-interface CategoryResponse { readonly slug: string; readonly title: string; readonly tagline: string; readonly description: string }
+interface CategoryResponse {
+  readonly slug: string;
+  readonly title: string;
+  readonly tagline: string;
+  readonly description: string;
+  readonly seo_title: string | null;
+  readonly meta_description: string | null;
+  readonly og_title: string | null;
+  readonly og_description: string | null;
+  readonly og_image: { readonly url: string | null; readonly width: number | null; readonly height: number | null } | null;
+  readonly og_image_alt: string | null;
+  readonly og_type: { readonly value: string } | null;
+  readonly robots_indexing: { readonly value: string } | null;
+  readonly robots_follow_links: { readonly value: string } | null;
+}
 interface AuthorResponse {
   readonly slug: string; readonly name: string; readonly credentials: string | null; readonly role: string | null;
   readonly bio: string | null; readonly avatar_src: string | null; readonly linkedin_url: string | null;
@@ -51,21 +76,68 @@ function mapCard(c: CardResponse): BlogPostCard {
   };
 }
 
+function mapPostSeo(p: PostResponse): BlogPost['seo'] {
+  const ogType = toOgType(p.og_type?.value);
+  const schemaType = toArticleSchemaType(p.schema_type?.value);
+  const seo = {
+    ...(p.seo_title ? { title: p.seo_title } : {}),
+    ...(p.meta_description ? { description: p.meta_description } : {}),
+    ...(p.og_title ? { ogTitle: p.og_title } : {}),
+    ...(p.og_description ? { ogDescription: p.og_description } : {}),
+    ...(p.og_image?.url ? { ogImage: p.og_image.url } : {}),
+    ...(p.og_image_alt ? { ogImageAlt: p.og_image_alt } : {}),
+    ...(p.og_image?.width ? { ogImageWidth: p.og_image.width } : {}),
+    ...(p.og_image?.height ? { ogImageHeight: p.og_image.height } : {}),
+    ...(ogType ? { ogType } : {}),
+    ...(p.last_modified ? { lastModified: isoDate(p.last_modified) } : {}),
+    ...robotsFlags(p.robots_indexing?.value, p.robots_follow_links?.value),
+    // Only record the toggle when explicitly disabled — absence means enabled.
+    ...(p.enable_structured_data === false ? { structuredDataEnabled: false } : {}),
+    ...(schemaType ? { schemaType } : {}),
+  };
+  return Object.keys(seo).length > 0 ? seo : undefined;
+}
+
 function mapPost(p: PostResponse): BlogPost {
   const reviewers = (p.reviewers ?? [])
     .filter((r): r is { reviewed_at: string; reviewer: { slug: string } | null } => r !== null && r.reviewer !== null)
     .map((r) => ({ reviewerSlug: r.reviewer?.slug ?? '', reviewedAt: isoDate(r.reviewed_at) }));
+  const seo = mapPostSeo(p);
   return {
     ...mapCard(p),
     blocks: bardToBlocks(p.body),
-    ...(p.meta_description || p.og_image?.url
-      ? { seo: { ...(p.og_image?.url ? { ogImage: p.og_image.url } : {}), ...(p.meta_description ? { description: p.meta_description } : {}) } }
-      : {}),
+    ...(seo ? { seo } : {}),
     ...(reviewers.length ? { reviewers } : {}),
   };
 }
 
-const mapCategory = (c: CategoryResponse): Category => ({ slug: c.slug, name: c.title, description: c.description, tagline: c.tagline });
+function mapCategorySeo(c: CategoryResponse): Category['seo'] {
+  const ogType = toOgType(c.og_type?.value);
+  const seo = {
+    ...(c.seo_title ? { title: c.seo_title } : {}),
+    ...(c.meta_description ? { description: c.meta_description } : {}),
+    ...(c.og_title ? { ogTitle: c.og_title } : {}),
+    ...(c.og_description ? { ogDescription: c.og_description } : {}),
+    ...(c.og_image?.url ? { ogImage: c.og_image.url } : {}),
+    ...(c.og_image_alt ? { ogImageAlt: c.og_image_alt } : {}),
+    ...(c.og_image?.width ? { ogImageWidth: c.og_image.width } : {}),
+    ...(c.og_image?.height ? { ogImageHeight: c.og_image.height } : {}),
+    ...(ogType ? { ogType } : {}),
+    ...robotsFlags(c.robots_indexing?.value, c.robots_follow_links?.value),
+  };
+  return Object.keys(seo).length > 0 ? seo : undefined;
+}
+
+function mapCategory(c: CategoryResponse): Category {
+  const seo = mapCategorySeo(c);
+  return {
+    slug: c.slug,
+    name: c.title,
+    description: c.description,
+    tagline: c.tagline,
+    ...(seo ? { seo } : {}),
+  };
+}
 
 const mapAuthor = (a: AuthorResponse): Author => ({
   slug: a.slug,

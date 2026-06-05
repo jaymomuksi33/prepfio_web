@@ -68,8 +68,18 @@ export const GET_POST_BY_SLUG_QUERY = /* GraphQL */ `
         cover_image
         category { slug }
         author { slug }
+        seo_title
         meta_description
-        og_image { url }
+        og_title
+        og_description
+        og_image { url width height }
+        og_image_alt
+        og_type { value }
+        last_modified
+        robots_indexing { value }
+        robots_follow_links { value }
+        enable_structured_data
+        schema_type { value }
         reviewers { reviewed_at reviewer { slug } }
         ${POST_BODY}
       }
@@ -89,7 +99,21 @@ export const GET_ALL_CATEGORIES_QUERY = /* GraphQL */ `
   query GetAllCategories {
     terms(taxonomy: "categories", limit: 100) {
       data {
-        ... on Term_Categories_Category { slug title tagline description }
+        ... on Term_Categories_Category {
+          slug
+          title
+          tagline
+          description
+          seo_title
+          meta_description
+          og_title
+          og_description
+          og_image { url width height }
+          og_image_alt
+          og_type { value }
+          robots_indexing { value }
+          robots_follow_links { value }
+        }
       }
     }
   }

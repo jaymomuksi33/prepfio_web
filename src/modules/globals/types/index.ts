@@ -85,3 +85,39 @@ export interface SiteGlobals {
   };
   readonly tracking: TrackingConfig;
 }
+
+/**
+ * Site-wide SEO defaults from the `seo` global. Empty strings / empty arrays
+ * mean "unset in the CP" — callers fall back to code-level defaults
+ * (SITE_LOCALE, the root OG image, etc.) rather than emitting blanks.
+ */
+export interface SeoGlobals {
+  /** OG locale, e.g. `en_US`. Empty when unset. */
+  readonly locale: string;
+  /** Parsed from the comma-separated `seo_keywords` field. */
+  readonly keywords: readonly string[];
+  /** Restricted to the two card types the metadata builder supports. */
+  readonly twitterCard?: 'summary' | 'summary_large_image';
+  /** X/Twitter handles (as entered — normalization happens in buildMetadata). */
+  readonly twitterSite: string;
+  readonly twitterCreator: string;
+  /** Organization entity for schema.org Organization / publisher / provider. */
+  readonly organization: OrganizationInfo;
+}
+
+/**
+ * Organization fields from the `seo` global, used to build the site-wide
+ * schema.org Organization node (and the publisher/provider references that
+ * point at it). Empty strings / arrays mean "unset in the CP".
+ */
+export interface OrganizationInfo {
+  readonly name: string;
+  /** Logo asset URL (≥112×112 for Google). Empty when unset. */
+  readonly logo: string;
+  readonly email: string;
+  readonly phone: string;
+  /** Free-text address (the CP field is a single textarea). */
+  readonly address: string;
+  /** Social profile URLs → schema.org `sameAs`. */
+  readonly sameAs: readonly string[];
+}

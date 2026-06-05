@@ -4,6 +4,14 @@ const COURSE_FRAGMENT = /* GraphQL */ `
     slug
     title
     meta_description
+    seo_title
+    og_title
+    og_description
+    og_type { value }
+    last_modified
+    robots_indexing { value }
+    robots_follow_links { value }
+    enable_structured_data
     color { value }
     parent_course { slug }
     hero_eyebrow

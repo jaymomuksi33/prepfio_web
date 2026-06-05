@@ -9,6 +9,8 @@
  * widget (NCLEX-RN).
  */
 
+import type { CmsSeoOverrides } from '@/modules/seo/lib/cms-seo';
+
 export type CourseSlug =
   | 'pre-nursing'
   | 'teas-7'
@@ -576,6 +578,19 @@ export interface Course {
   readonly parentSlug: CourseSlug | null;
   readonly title: string;
   readonly metaDescription: string;
+  /**
+   * Per-entry SEO overrides from the course blueprint. `og_image` is omitted
+   * because each course ships a dynamic `opengraph-image.tsx` that wins over
+   * config — a CMS course og_image can't take effect. `description` lives on
+   * `metaDescription` above (the seo_metadata `meta_description`). Common fields
+   * come from {@link CmsSeoOverrides}.
+   */
+  readonly seo?: CmsSeoOverrides & {
+    /** last_modified → schema.org Course `dateModified` (a freshness signal). */
+    readonly lastModified?: string;
+    /** enable_structured_data toggle — defaults to true when unset. */
+    readonly structuredDataEnabled?: boolean;
+  };
   readonly color: CourseColor;
   readonly hero: CourseHero;
   readonly statsStrip: readonly CourseStat[];

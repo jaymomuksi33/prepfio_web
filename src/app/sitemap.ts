@@ -1,6 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/modules/core/lib/env';
-import { fetchAllPostSlugs } from '@/modules/blog/lib/api-client';
+import {
+  fetchAllPosts,
+  fetchAllCategorySlugs,
+  fetchAllAuthorSlugs,
+} from '@/modules/blog/lib/api-client';
 
 const STATIC_PATHS = [
   '/',
@@ -12,6 +16,8 @@ const STATIC_PATHS = [
   '/blog',
   '/privacy',
   '/terms',
+  '/cookie-policy',
+  '/accessibility',
 ] as const;
 
 const COURSE_PATHS = [
@@ -31,7 +37,11 @@ const COURSE_PATHS = [
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const slugs = await fetchAllPostSlugs();
+  const [posts, categorySlugs, authorSlugs] = await Promise.all([
+    fetchAllPosts(),
+    fetchAllCategorySlugs(),
+    fetchAllAuthorSlugs(),
+  ]);
   const now = new Date();
 
   return [
@@ -47,11 +57,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     })),
-    ...slugs.map((slug) => ({
-      url: `${SITE_URL}/blog/${slug}`,
-      lastModified: now,
+    // Real per-post dates instead of build time — an honest freshness signal.
+    ...posts.map((post) => ({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: post.publishedAt ? new Date(post.publishedAt) : now,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
+    })),
+    // Archive pages — indexable, so they belong in the sitemap. No reliable
+    // per-archive date, so lastModified is omitted rather than faked.
+    ...categorySlugs.map((slug) => ({
+      url: `${SITE_URL}/blog/category/${slug}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
+    })),
+    ...authorSlugs.map((slug) => ({
+      url: `${SITE_URL}/blog/author/${slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.4,
     })),
   ];
 }

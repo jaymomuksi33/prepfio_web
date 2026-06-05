@@ -7,7 +7,7 @@ import { fetchAllFaqs } from '@/modules/faqs/lib/api-client';
 import { fetchAllFeatures } from '@/modules/features/lib/api-client';
 import { fetchAllStats } from '@/modules/stats/lib/api-client';
 import { fetchAllTestimonials } from '@/modules/testimonials/lib/api-client';
-import { fetchSiteGlobals } from '@/modules/globals/lib/api-client';
+import { fetchSiteGlobals, fetchSeoGlobals } from '@/modules/globals/lib/api-client';
 import { fetchHomeConfig } from '@/modules/pages/lib/api-client';
 import type { HomeHeroOverride, HomeSectionKey } from '@/modules/pages/types';
 import type { HeroContent } from '@/modules/globals/types';
@@ -26,7 +26,7 @@ import { CatalogTabs } from '@/modules/pricing/components/sections/catalog-tabs'
 import { buildPricingCatalog } from '@/modules/pricing/lib/queries/pricing-catalog';
 import { FaqSection } from '@/modules/landing/components/sections/faq-section';
 import { FinalCta } from '@/modules/landing/components/sections/final-cta';
-import { FaqJsonLd, OrganizationJsonLd } from '@/modules/seo/components/json-ld';
+import { FaqJsonLd, OrganizationJsonLd, WebSiteJsonLd } from '@/modules/seo/components/json-ld';
 
 /** Apply non-empty homepage hero overrides onto the site-wide globals hero. */
 function mergeHero(base: HeroContent, override: HomeHeroOverride): HeroContent {
@@ -45,15 +45,16 @@ function mergeHero(base: HeroContent, override: HomeHeroOverride): HeroContent {
 
 export async function generateMetadata(): Promise<Metadata> {
   const home = await fetchHomeConfig();
-  const base = buildMetadata({ title: home.meta.title, description: home.meta.description, path: '/' });
+  const base = await buildMetadata({ title: home.meta.title, description: home.meta.description, path: '/' });
   // Home keeps its full title verbatim (no "· Testavia" template suffix), so
   // override with an absolute title; reuse buildMetadata for OG/Twitter/canonical.
   return { ...base, title: { absolute: home.meta.title } };
 }
 
 export default async function HomePage() {
-  const [globals, exams, features, stats, testimonials, faqs, courses, home] = await Promise.all([
+  const [globals, seoGlobals, exams, features, stats, testimonials, faqs, courses, home] = await Promise.all([
     fetchSiteGlobals(),
+    fetchSeoGlobals(),
     fetchAllExams(),
     fetchAllFeatures(),
     fetchAllStats(),
@@ -85,7 +86,8 @@ export default async function HomePage() {
 
   return (
     <>
-      <OrganizationJsonLd brand={globals.brand} />
+      <OrganizationJsonLd org={seoGlobals.organization} />
+      <WebSiteJsonLd brand={globals.brand} />
       <FaqJsonLd faqs={faqs} />
 
       <Hero hero={hero} />

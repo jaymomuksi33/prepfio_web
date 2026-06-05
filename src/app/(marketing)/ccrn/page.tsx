@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { fetchCourseBySlug } from '@/modules/courses/lib/api-client';
-import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { buildCourseMetadata } from '@/modules/courses/lib/course-metadata';
 import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseCeBadge } from '@/modules/courses/components/sections/course-ce-badge';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
@@ -21,11 +21,7 @@ const PATH = '/ccrn';
 export async function generateMetadata(): Promise<Metadata> {
   const course = await fetchCourseBySlug(SLUG);
   if (!course) return {};
-  return buildMetadata({
-    title: course.title,
-    description: course.metaDescription,
-    path: PATH,
-  });
+  return buildCourseMetadata(course, PATH);
 }
 
 export default async function CcrnPage() {

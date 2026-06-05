@@ -1,3 +1,4 @@
+import type { CmsSeoOverrides } from '@/modules/seo/lib/cms-seo';
 import type { Block } from './blocks';
 import type { PostReview } from './reviewers';
 
@@ -29,9 +30,24 @@ export interface BlogPostCard {
  */
 export interface BlogPost extends BlogPostCard {
   readonly blocks: readonly Block[];
-  readonly seo?: {
-    readonly ogImage?: string;
+  /**
+   * Per-entry SEO overrides from the post blueprint (seo_metadata + og_meta +
+   * robots_indexing + structured_data fieldsets). All optional — the CP leaves
+   * them blank to inherit code/global defaults. Common fields come from
+   * {@link CmsSeoOverrides}.
+   */
+  readonly seo?: CmsSeoOverrides & {
+    /** meta_description. */
     readonly description?: string;
+    readonly ogImage?: string;
+    readonly ogImageAlt?: string;
+    readonly ogImageWidth?: number;
+    readonly ogImageHeight?: number;
+    /** last_modified → og:modifiedTime / schema dateModified. */
+    readonly lastModified?: string;
+    /** enable_structured_data toggle. Defaults to true when unset. */
+    readonly structuredDataEnabled?: boolean;
+    readonly schemaType?: 'Article' | 'BlogPosting' | 'NewsArticle';
   };
   /**
    * Medical reviewers who fact-checked this post. Optional — not every

@@ -8,6 +8,7 @@ import {
   fetchPostsByAuthor,
 } from '@/modules/blog/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { AuthorProfileJsonLd, BreadcrumbJsonLd } from '@/modules/seo/components/json-ld';
 import { AuthorHero } from '@/modules/blog/components/author/author-hero';
 import { PostGrid } from '@/modules/blog/components/index/post-grid';
 import type { Author, Category } from '@/modules/blog/types';
@@ -58,6 +59,14 @@ export default async function AuthorArchivePage({ params }: PageProps) {
   return (
     <section className="section">
       <div className="container space-y-12">
+        <AuthorProfileJsonLd author={author} path={`/blog/author/${author.slug}`} />
+        <BreadcrumbJsonLd
+          items={[
+            { name: 'Home', path: '/' },
+            { name: 'Blog', path: '/blog' },
+            { name: author.name, path: `/blog/author/${author.slug}` },
+          ]}
+        />
         <AuthorHero author={author} postCount={posts.length} />
         <PostGrid
           posts={posts}
