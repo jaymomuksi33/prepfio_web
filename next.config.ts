@@ -1,34 +1,55 @@
 import type { NextConfig } from 'next';
 
 // --- Security headers -------------------------------------------------------
-// Origins the site legitimately loads from, derived from the same env the rest
-// of the app uses (single source). The CSP is ENFORCED IN PRODUCTION ONLY —
-// `next dev` needs 'unsafe-eval' for HMR/React-Refresh that prod doesn't, so
-// gating avoids weakening the prod policy just to satisfy dev.
+// Origins come from env (the single source) and FAIL HARD when a required one
+// is missing — no hardcoded-domain fallbacks to silently mask misconfiguration.
+// The CSP is ENFORCED IN PRODUCTION ONLY: `next dev` needs 'unsafe-eval' for
+// HMR/React-Refresh that prod doesn't, so gating avoids weakening the prod
+// policy just to satisfy dev.
 const isProd = process.env.NODE_ENV === 'production';
-const statamicOrigin = (process.env.NEXT_PUBLIC_STATAMIC_BASE || '').replace(/\/$/, '');
-const signupOrigin = (() => {
-  try {
-    return new URL(process.env.NEXT_PUBLIC_SIGNUP_URL || 'https://app.testavia.com').origin;
-  } catch {
-    return 'https://app.testavia.com';
+
+/** Resolve a required env URL to its origin, or fail the build loudly. */
+function requiredOrigin(envKey: string): string {
+  const raw = process.env[envKey];
+  if (!raw) {
+    throw new Error(
+      `[next.config] Required env ${envKey} is not set — refusing to build with an unknown origin.`,
+    );
   }
-})();
+  return new URL(raw).origin;
+}
+
+// Allowed remote image hosts — the single source for BOTH next/image and the
+// CSP `img-src` below, so the two can't drift.
+const imageRemotePatterns = [
+  { protocol: 'https', hostname: 'cdn.testavia.com' },
+  { protocol: 'https', hostname: 'cms.testavia.com' },
+  { protocol: 'http', hostname: 'testavia-cms-app.test' },
+  { protocol: 'https', hostname: 'testavia-cms-app.test' },
+] satisfies { protocol: 'http' | 'https'; hostname: string }[];
+const imageOrigins = Array.from(
+  new Set(imageRemotePatterns.map((pattern) => `${pattern.protocol}://${pattern.hostname}`)),
+).join(' ');
+
+const statamicOrigin = requiredOrigin('NEXT_PUBLIC_STATAMIC_BASE');
+
+// Fixed third-party service endpoints (universal hosts, not our infrastructure).
 const gtm = 'https://www.googletagmanager.com';
-const ga = 'https://*.google-analytics.com https://*.analytics.google.com';
+const googleAnalytics = 'https://*.google-analytics.com https://*.analytics.google.com';
+const facebook = { script: 'https://connect.facebook.net', img: 'https://www.facebook.com' };
 
 const contentSecurityPolicy = [
   `default-src 'self'`,
   `base-uri 'self'`,
   `object-src 'none'`,
   `frame-ancestors 'none'`,
-  `form-action 'self' ${signupOrigin} ${statamicOrigin}`,
+  `form-action 'self' ${statamicOrigin}`,
   // GTM + inline JSON-LD/dataLayer need 'unsafe-inline'; no 'unsafe-eval' in prod.
-  `script-src 'self' 'unsafe-inline' ${gtm} https://connect.facebook.net https://*.google-analytics.com`,
+  `script-src 'self' 'unsafe-inline' ${gtm} ${facebook.script} https://*.google-analytics.com`,
   `style-src 'self' 'unsafe-inline'`,
-  `img-src 'self' data: blob: ${statamicOrigin} https://cdn.testavia.com https://cms.testavia.com ${gtm} https://*.google-analytics.com https://www.facebook.com`,
+  `img-src 'self' data: blob: ${imageOrigins} ${gtm} https://*.google-analytics.com ${facebook.img}`,
   `font-src 'self' data:`,
-  `connect-src 'self' ${statamicOrigin} ${gtm} ${ga} https://connect.facebook.net`,
+  `connect-src 'self' ${statamicOrigin} ${gtm} ${googleAnalytics} ${facebook.script}`,
   `frame-src ${gtm}`,
   `upgrade-insecure-requests`,
 ]
@@ -57,12 +78,7 @@ const nextConfig: NextConfig = {
   compress: true,
 
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'cdn.testavia.com' },
-      { protocol: 'https', hostname: 'cms.testavia.com' },
-      { protocol: 'http', hostname: 'testavia-cms-app.test' },
-      { protocol: 'https', hostname: 'testavia-cms-app.test' },
-    ],
+    remotePatterns: imageRemotePatterns,
     deviceSizes: [320, 480, 640, 768, 1024, 1280, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 192, 256, 320, 384, 512],
     formats: ['image/avif', 'image/webp'],

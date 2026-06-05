@@ -2,10 +2,10 @@ import { SITE_URL } from '@/modules/core/lib/env';
 
 /**
  * Single source of truth for the canonical site origin. `SITE_URL` is required
- * env (validated at boot), so the literal fallback only ever applies in tooling
- * contexts where env isn't loaded.
+ * env, validated at boot — no literal fallback, so a missing/blank value fails
+ * loudly rather than silently serving the wrong origin.
  */
-export const SITE = SITE_URL || 'https://testavia.com';
+export const SITE = SITE_URL;
 
 export const SITE_NAME = 'Testavia';
 
