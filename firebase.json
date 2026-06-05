@@ -1,0 +1,14 @@
+{
+  "apphosting": {
+    "backendId": "testavia-cms-web",
+    "rootDir": ".",
+    "ignore": [
+      "node_modules",
+      ".git",
+      ".next",
+      ".next-dev",
+      "firebase-debug.log",
+      "firebase-debug.*.log"
+    ]
+  }
+}

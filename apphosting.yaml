@@ -1,0 +1,95 @@
+# Firebase App Hosting configuration
+# Docs: https://firebase.google.com/docs/app-hosting/configure
+#
+# Drives the Cloud Run service that runs the Next.js 16 server for the Testavia
+# marketing site. Hosted in the ged/Twigera GCP project (the same project as the
+# Testavia Statamic CMS backend), funded by the free-trial billing credit — NOT
+# pinners' leinsberg project. Only PUBLIC, non-secret values live here as
+# plaintext. Anything sensitive MUST go through Cloud Secret Manager via
+# `secret:` refs (provisioned with `firebase apphosting:secrets:set`).
+#
+# Automatic deploys: the `testavia-cms-web` backend is linked to this GitHub repo
+# + branch (App Hosting → Connect, done once at backend creation). Every push to
+# the tracked branch triggers a Cloud Build → Cloud Run rollout. There is no
+# GitHub Actions workflow — the integration is server-side, not in the repo.
+
+runConfig:
+  minInstances: 1 # one always-warm instance to kill cold starts on the public marketing site. Set to 0 to trade snappiness for cost.
+  maxInstances: 10
+  cpu: 1
+  memoryMiB: 512
+  concurrency: 80
+
+env:
+  # --- Statamic headless CMS (LIVE) ------------------------------------------
+  # src/modules/core/lib/env.ts parses ALL of these at module load via
+  # ServerEnvSchema.parse(process.env). Those modules are imported by pages that
+  # prerender during `next build`, so every required var MUST be present at BUILD
+  # or the Cloud Build rollout throws — not just at runtime.
+  #
+  # STATAMIC_BASE is the server-side GraphQL origin (the CMS VM, HTTPS). The web
+  # build prerenders blog/legal by fetching ${STATAMIC_BASE}/graphql, so the CMS
+  # must be reachable over TLS at build time.
+  - variable: STATAMIC_BASE
+    value: https://staging.testavia.com
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # Public-facing Statamic origin for CMS-managed asset URLs. No dedicated CDN
+  # host (cdn.testavia.com) exists yet — assets are served locally off the CMS
+  # box until real AWS creds are filled — so point at the same staging origin.
+  # Flip to https://cdn.testavia.com once the S3 + CloudFront asset stack is up.
+  - variable: NEXT_PUBLIC_STATAMIC_BASE
+    value: https://staging.testavia.com
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # The Statamic GraphQL Bearer token (Authorization: Bearer). Mirrors the CMS's
+  # API_KEY secret (testavia-cms-staging-api-key) so the two sides agree. Lives
+  # in Secret Manager, not here.
+  - variable: STATAMIC_API_TOKEN
+    secret: STATAMIC_API_TOKEN
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # --- Public site identity --------------------------------------------------
+  # Canonical origin for canonicals/sitemap/OG. z.url() requires a full origin.
+  - variable: NEXT_PUBLIC_SITE_URL
+    value: https://testavia.com
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # Where signup CTAs send users — the product app subdomain. Required (no
+  # fallback in env.ts), so a missing value fails the build loudly.
+  - variable: NEXT_PUBLIC_SIGNUP_URL
+    value: https://app.testavia.com
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # --- Revalidation secrets (Cloud Secret Manager) ---------------------------
+  # Both required by env.ts at BUILD (z.string().min(1)) and guard the on-demand
+  # revalidation webhook at runtime. REVALIDATE_SECRET must equal the CMS's
+  # FRONTEND_REVALIDATE_SECRET (testavia-cms-staging-frontend-revalidate-secret)
+  # so the CMS's save-time revalidation round-trip authenticates. Provision once:
+  #
+  #   firebase apphosting:secrets:set STATAMIC_API_TOKEN
+  #   firebase apphosting:secrets:set REVALIDATE_SECRET
+  #   firebase apphosting:secrets:set STATAMIC_WEBHOOK_SECRET
+  #
+  # Grant the backend access if you decline the prompt:
+  #   firebase apphosting:secrets:grantaccess <NAME> --backend testavia-cms-web
+  - variable: REVALIDATE_SECRET
+    secret: REVALIDATE_SECRET
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: STATAMIC_WEBHOOK_SECRET
+    secret: STATAMIC_WEBHOOK_SECRET
+    availability:
+      - BUILD
+      - RUNTIME
