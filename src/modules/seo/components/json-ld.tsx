@@ -124,6 +124,8 @@ interface ArticleJsonLdProps {
   modifiedAt?: string;
   /** CMS `schema_type`. Defaults to Article. */
   schemaType?: 'Article' | 'BlogPosting' | 'NewsArticle';
+  /** Section/category the article belongs to → schema.org articleSection. */
+  articleSection?: string;
   /** Medical/editorial reviewer names → schema.org reviewedBy (E-E-A-T). */
   reviewerNames?: readonly string[];
 }
@@ -138,6 +140,7 @@ export function ArticleJsonLd({
   image,
   modifiedAt,
   schemaType = 'Article',
+  articleSection,
   reviewerNames,
 }: ArticleJsonLdProps) {
   const imageUrl = absoluteUrl(image);
@@ -154,6 +157,7 @@ export function ArticleJsonLd({
       ...(authorPath ? { url: `${SITE_URL}${authorPath}` } : {}),
     },
     publisher: organizationRef(),
+    ...(articleSection ? { articleSection } : {}),
     ...(imageUrl ? { image: imageUrl } : {}),
     ...(reviewerNames && reviewerNames.length > 0
       ? { reviewedBy: reviewerNames.map((name) => ({ '@type': 'Person', name })) }

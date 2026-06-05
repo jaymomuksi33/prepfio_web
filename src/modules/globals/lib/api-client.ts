@@ -152,7 +152,6 @@ interface SeoGlobalsResponse {
   readonly organization_email: string | null;
   readonly organization_phone: string | null;
   readonly organization_address: string | null;
-  readonly social_links: ReadonlyArray<{ readonly platform_url: string | null } | null> | null;
 }
 
 function mapSeoGlobals(s: SeoGlobalsResponse | null): SeoGlobals {
@@ -173,9 +172,10 @@ function mapSeoGlobals(s: SeoGlobalsResponse | null): SeoGlobals {
       email: s?.organization_email?.trim() ?? '',
       phone: s?.organization_phone?.trim() ?? '',
       address: s?.organization_address?.trim() ?? '',
-      sameAs: (s?.social_links ?? [])
-        .map((link) => link?.platform_url?.trim())
-        .filter((url): url is string => Boolean(url)),
+      // Brand social profiles are single-sourced from the `settings` global's
+      // footer_social (the populated one); the home page injects them into
+      // `sameAs`. Kept off the `seo` global to avoid two competing socials lists.
+      sameAs: [],
     },
   };
 }

@@ -140,6 +140,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 image={post.coverImage}
                 modifiedAt={post.seo?.lastModified}
                 schemaType={post.seo?.schemaType}
+                articleSection={category?.name}
                 reviewerNames={reviewerNames}
               />
               <BreadcrumbJsonLd

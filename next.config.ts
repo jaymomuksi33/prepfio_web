@@ -1,5 +1,45 @@
 import type { NextConfig } from 'next';
 
+// --- Security headers -------------------------------------------------------
+// Origins the site legitimately loads from, derived from the same env the rest
+// of the app uses (single source). The CSP is ENFORCED IN PRODUCTION ONLY —
+// `next dev` needs 'unsafe-eval' for HMR/React-Refresh that prod doesn't, so
+// gating avoids weakening the prod policy just to satisfy dev.
+const isProd = process.env.NODE_ENV === 'production';
+const statamicOrigin = (process.env.NEXT_PUBLIC_STATAMIC_BASE || '').replace(/\/$/, '');
+const signupOrigin = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SIGNUP_URL || 'https://app.testavia.com').origin;
+  } catch {
+    return 'https://app.testavia.com';
+  }
+})();
+const gtm = 'https://www.googletagmanager.com';
+const ga = 'https://*.google-analytics.com https://*.analytics.google.com';
+
+const contentSecurityPolicy = [
+  `default-src 'self'`,
+  `base-uri 'self'`,
+  `object-src 'none'`,
+  `frame-ancestors 'none'`,
+  `form-action 'self' ${signupOrigin} ${statamicOrigin}`,
+  // GTM + inline JSON-LD/dataLayer need 'unsafe-inline'; no 'unsafe-eval' in prod.
+  `script-src 'self' 'unsafe-inline' ${gtm} https://connect.facebook.net https://*.google-analytics.com`,
+  `style-src 'self' 'unsafe-inline'`,
+  `img-src 'self' data: blob: ${statamicOrigin} https://cdn.testavia.com https://cms.testavia.com ${gtm} https://*.google-analytics.com https://www.facebook.com`,
+  `font-src 'self' data:`,
+  `connect-src 'self' ${statamicOrigin} ${gtm} ${ga} https://connect.facebook.net`,
+  `frame-src ${gtm}`,
+  `upgrade-insecure-requests`,
+]
+  .join('; ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+// Disable powerful browser features this marketing site never uses.
+const permissionsPolicy =
+  'accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()';
+
 const nextConfig: NextConfig = {
   // Dev build dir: next dev uses .next-dev via NEXT_DIST_DIR so it does not
   // clobber the .next that pm2 (next start) serves. See /var/www/README.md.
@@ -49,6 +89,8 @@ const nextConfig: NextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: permissionsPolicy },
+          ...(isProd ? [{ key: 'Content-Security-Policy', value: contentSecurityPolicy }] : []),
         ],
       },
       {

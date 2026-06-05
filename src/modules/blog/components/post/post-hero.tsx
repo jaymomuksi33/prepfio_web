@@ -44,6 +44,7 @@ export function PostHero({
         {category ? <CategoryChip category={category} /> : null}
         <PostMeta
           publishedAt={post.publishedAt}
+          updatedAt={post.seo?.lastModified}
           readingMinutes={post.readingMinutes}
         />
       </div>

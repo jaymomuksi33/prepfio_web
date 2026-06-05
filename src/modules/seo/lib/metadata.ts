@@ -144,7 +144,15 @@ export async function buildMetadata({
       canonical: path,
       types: { 'application/feed+json': '/feed.json' },
     },
-    robots: { index: !noIndex, follow: !noFollow },
+    // `max-*` let Google show full-size image previews + untruncated text
+    // snippets in Search, Discover, and AI Overviews — pure upside for content.
+    robots: {
+      index: !noIndex,
+      follow: !noFollow,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
     openGraph: {
       title: ogTitle ?? title,
       description: ogDescription ?? description,

@@ -84,9 +84,17 @@ export default async function HomePage() {
     'final-cta': <FinalCta />,
   };
 
+  // Brand `sameAs` (the entity-verification signal AI engines check) is
+  // single-sourced from the footer's social links — the one populated socials
+  // list — rather than re-entered on the `seo` global.
+  const organization = {
+    ...seoGlobals.organization,
+    sameAs: globals.footer.social.map((social) => social.href).filter(Boolean),
+  };
+
   return (
     <>
-      <OrganizationJsonLd org={seoGlobals.organization} />
+      <OrganizationJsonLd org={organization} />
       <WebSiteJsonLd brand={globals.brand} />
 
       <Hero hero={hero} />

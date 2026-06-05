@@ -17,7 +17,6 @@ export const GET_SEO_GLOBALS_QUERY = /* GraphQL */ `
         organization_email
         organization_phone
         organization_address
-        social_links { platform_url }
       }
     }
   }
