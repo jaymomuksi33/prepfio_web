@@ -8,6 +8,7 @@ import {
   fetchPostsByCategory,
 } from '@/modules/blog/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { CollectionPageJsonLd, BreadcrumbJsonLd } from '@/modules/seo/components/json-ld';
 import { CategoryHero } from '@/modules/blog/components/category/category-hero';
 import { CategoryStrip } from '@/modules/blog/components/index/category-strip';
 import { PostGrid } from '@/modules/blog/components/index/post-grid';
@@ -27,10 +28,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const category = await fetchCategoryBySlug(slug);
   if (!category) return { title: 'Category not found' };
+  const seo = category.seo;
   return buildMetadata({
-    title: `${category.name} — Testavia`,
-    description: category.description,
+    title: seo?.title ?? `${category.name} — Testavia`,
+    description: seo?.description ?? category.description,
     path: `/blog/category/${category.slug}`,
+    ogImage: seo?.ogImage,
+    ogImageAlt: seo?.ogImageAlt,
+    ogImageWidth: seo?.ogImageWidth,
+    ogImageHeight: seo?.ogImageHeight,
+    ogTitle: seo?.ogTitle,
+    ogDescription: seo?.ogDescription,
+    type: seo?.ogType ?? 'website',
+    noIndex: seo?.noIndex,
+    noFollow: seo?.noFollow,
   });
 }
 
@@ -59,6 +70,18 @@ export default async function CategoryArchivePage({ params }: PageProps) {
   return (
     <section className="section">
       <div className="container space-y-12">
+        <CollectionPageJsonLd
+          name={category.name}
+          description={category.seo?.description ?? category.description}
+          path={`/blog/category/${category.slug}`}
+        />
+        <BreadcrumbJsonLd
+          items={[
+            { name: 'Home', path: '/' },
+            { name: 'Blog', path: '/blog' },
+            { name: category.name, path: `/blog/category/${category.slug}` },
+          ]}
+        />
         <CategoryHero category={category} postCount={posts.length} />
         <CategoryStrip categories={categories} active={category.slug} />
         <PostGrid

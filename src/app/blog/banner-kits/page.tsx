@@ -5,13 +5,15 @@ import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { BANNER_KITS } from '@/modules/blog/lib/banner-kits-fixtures';
 import { BannerKitCard } from '@/modules/blog/components/banner-kits/banner-kit-card';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Banner kits — Testavia',
-  description:
-    'Every in-article banner variant available to Testavia editors, rendered with realistic mock data. A visual reference for the editorial team and a smoke test for every deploy.',
-  path: '/blog/banner-kits',
-  noIndex: true,
-});
+export function generateMetadata(): Promise<Metadata> {
+  return buildMetadata({
+    title: 'Banner kits — Testavia',
+    description:
+      'Every in-article banner variant available to Testavia editors, rendered with realistic mock data. A visual reference for the editorial team and a smoke test for every deploy.',
+    path: '/blog/banner-kits',
+    noIndex: true,
+  });
+}
 
 const GENERIC_COUNT = 10; // first 10 fixtures are generic; rest are niche.
 

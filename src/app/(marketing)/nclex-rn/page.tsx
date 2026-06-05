@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { fetchCourseBySlug } from '@/modules/courses/lib/api-client';
-import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { buildCourseMetadata } from '@/modules/courses/lib/course-metadata';
 import { CoursePageTint } from '@/modules/courses/components/page-tint';
 import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseHeroPortrait } from '@/modules/courses/components/sections/course-hero-portrait';
@@ -32,11 +32,7 @@ const PATH = '/nclex-rn';
 export async function generateMetadata(): Promise<Metadata> {
   const course = await fetchCourseBySlug(SLUG);
   if (!course) return {};
-  return buildMetadata({
-    title: course.title,
-    description: course.metaDescription,
-    path: PATH,
-  });
+  return buildCourseMetadata(course, PATH);
 }
 
 /**

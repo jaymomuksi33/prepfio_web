@@ -21,8 +21,9 @@ const ServerEnvSchema = z.object({
   REVALIDATE_SECRET: z.string().min(1),
   STATAMIC_WEBHOOK_SECRET: z.string().min(1),
 
-  // Signup destination — the app subdomain that signup CTAs link out to.
-  NEXT_PUBLIC_SIGNUP_URL: z.url().optional().or(z.literal('')),
+  // Signup destination — the app subdomain that signup CTAs link out to. Required:
+  // every CTA depends on it, so a missing value should fail the build, not fall back.
+  NEXT_PUBLIC_SIGNUP_URL: z.url(),
 
   // Optional analytics
   NEXT_PUBLIC_GA_MEASUREMENT_ID: z.string().optional(),
@@ -63,12 +64,13 @@ export const SITE_URL = trimSlash(
 
 /**
  * Where signup CTAs send users — the app subdomain (no trailing slash).
- * Safe on server + client; override with NEXT_PUBLIC_SIGNUP_URL.
+ * Required env, validated at boot; no hardcoded fallback, so a missing value
+ * fails loudly instead of pointing users at a wrong/dead host.
  */
 export const SIGNUP_URL = trimSlash(
-  (typeof window === 'undefined'
+  typeof window === 'undefined'
     ? ENV.NEXT_PUBLIC_SIGNUP_URL
-    : process.env.NEXT_PUBLIC_SIGNUP_URL) || 'https://app.testavia.com',
+    : process.env.NEXT_PUBLIC_SIGNUP_URL ?? '',
 );
 
 /** Google Analytics measurement ID (empty string when unset). */

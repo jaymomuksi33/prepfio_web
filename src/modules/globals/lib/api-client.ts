@@ -2,7 +2,8 @@ import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { GET_SITE_GLOBALS_QUERY } from './queries/globals';
-import type { CourseMenuGroup, SiteGlobals } from '../types';
+import { GET_SEO_GLOBALS_QUERY } from './queries/seo-globals';
+import type { CourseMenuGroup, SeoGlobals, SiteGlobals } from '../types';
 
 interface NavLinkResponse {
   readonly label: string;
@@ -138,4 +139,59 @@ export async function fetchSiteGlobals(): Promise<SiteGlobals> {
   const result = await executeGraphQLQuery<{ globalSet: SettingsResponse | null }>(GET_SITE_GLOBALS_QUERY);
   if (!result.globalSet) throw new Error('Missing CP content: site globals (settings) not found.');
   return mapGlobals(result.globalSet);
+}
+
+interface SeoGlobalsResponse {
+  readonly seo_locale: string | null;
+  readonly seo_keywords: string | null;
+  readonly twitter_card_type: LabeledValueResponse | null;
+  readonly twitter_site_handle: string | null;
+  readonly twitter_creator_handle: string | null;
+  readonly organization_name: string | null;
+  readonly organization_logo: { readonly url: string | null } | null;
+  readonly organization_email: string | null;
+  readonly organization_phone: string | null;
+  readonly organization_address: string | null;
+}
+
+function mapSeoGlobals(s: SeoGlobalsResponse | null): SeoGlobals {
+  const card = s?.twitter_card_type?.value;
+  return {
+    locale: s?.seo_locale?.trim() ?? '',
+    keywords: (s?.seo_keywords ?? '')
+      .split(',')
+      .map((keyword) => keyword.trim())
+      .filter(Boolean),
+    twitterCard:
+      card === 'summary' || card === 'summary_large_image' ? card : undefined,
+    twitterSite: s?.twitter_site_handle?.trim() ?? '',
+    twitterCreator: s?.twitter_creator_handle?.trim() ?? '',
+    organization: {
+      name: s?.organization_name?.trim() ?? '',
+      logo: s?.organization_logo?.url ?? '',
+      email: s?.organization_email?.trim() ?? '',
+      phone: s?.organization_phone?.trim() ?? '',
+      address: s?.organization_address?.trim() ?? '',
+      // Brand social profiles are single-sourced from the `settings` global's
+      // footer_social (the populated one); the home page injects them into
+      // `sameAs`. Kept off the `seo` global to avoid two competing socials lists.
+      sameAs: [],
+    },
+  };
+}
+
+/**
+ * Site-wide SEO defaults. Unlike `fetchSiteGlobals`, a missing `seo` global is
+ * tolerated — SEO settings are an enhancement layer, so we return safe empties
+ * and let callers fall back to code-level defaults rather than failing the page.
+ */
+export async function fetchSeoGlobals(): Promise<SeoGlobals> {
+  'use cache';
+  cacheTag('globals');
+  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+
+  const result = await executeGraphQLQuery<{ globalSet: SeoGlobalsResponse | null }>(
+    GET_SEO_GLOBALS_QUERY,
+  );
+  return mapSeoGlobals(result.globalSet);
 }

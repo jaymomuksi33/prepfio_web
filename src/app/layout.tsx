@@ -9,7 +9,8 @@ import { SiteHeader } from '@/modules/core/components/layout/site-header';
 import { SiteFooter } from '@/modules/core/components/layout/site-footer';
 import { MobileStickyCTA } from '@/modules/core/components/layout/mobile-sticky-cta';
 import { TrackingScripts } from '@/modules/core/components/layout/tracking-scripts';
-import { SITE_URL } from '@/modules/core/lib/env';
+import { ScrollDepth } from '@/modules/core/components/tracking/scroll-depth';
+import { SITE_URL, STATAMIC_PUBLIC } from '@/modules/core/lib/env';
 import './globals.css';
 
 const sans = Inter({
@@ -47,6 +48,9 @@ export const metadata: Metadata = {
     'Adaptive NCLEX, TEAS 7, HESI A2, and FNP boards prep, written by practicing US nurses. Real-exam fidelity, video rationales, and an honest pass prediction.',
   alternates: {
     canonical: '/',
+    types: {
+      'application/feed+json': '/feed.json',
+    },
   },
   openGraph: {
     type: 'website',
@@ -77,6 +81,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${sans.variable} ${display.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/*
+          Early-connect to the Statamic origin (GraphQL + image/asset host) so
+          the TLS handshake is already warm when the LCP image request fires.
+          dns-prefetch is the no-handshake fallback for browsers that ignore
+          preconnect; GTM is only ever dns-prefetched since it loads late.
+        */}
+        {STATAMIC_PUBLIC ? (
+          <>
+            <link rel="preconnect" href={STATAMIC_PUBLIC} crossOrigin="anonymous" />
+            <link rel="dns-prefetch" href={STATAMIC_PUBLIC} />
+          </>
+        ) : null}
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+      </head>
       <body>
         <ThemeProvider
           attribute="class"
@@ -110,6 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Suspense fallback={null}>
           <TrackingScripts />
         </Suspense>
+        <ScrollDepth />
       </body>
     </html>
   );

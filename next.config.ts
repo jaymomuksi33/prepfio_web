@@ -1,5 +1,66 @@
 import type { NextConfig } from 'next';
 
+// --- Security headers -------------------------------------------------------
+// Origins come from env (the single source) and FAIL HARD when a required one
+// is missing — no hardcoded-domain fallbacks to silently mask misconfiguration.
+// The CSP is ENFORCED IN PRODUCTION ONLY: `next dev` needs 'unsafe-eval' for
+// HMR/React-Refresh that prod doesn't, so gating avoids weakening the prod
+// policy just to satisfy dev.
+const isProd = process.env.NODE_ENV === 'production';
+
+/** Resolve a required env URL to its origin, or fail the build loudly. */
+function requiredOrigin(envKey: string): string {
+  const raw = process.env[envKey];
+  if (!raw) {
+    throw new Error(
+      `[next.config] Required env ${envKey} is not set — refusing to build with an unknown origin.`,
+    );
+  }
+  return new URL(raw).origin;
+}
+
+// Allowed remote image hosts — the single source for BOTH next/image and the
+// CSP `img-src` below, so the two can't drift.
+const imageRemotePatterns = [
+  { protocol: 'https', hostname: 'cdn.testavia.com' },
+  { protocol: 'https', hostname: 'cms.testavia.com' },
+  { protocol: 'http', hostname: 'testavia-cms-app.test' },
+  { protocol: 'https', hostname: 'testavia-cms-app.test' },
+] satisfies { protocol: 'http' | 'https'; hostname: string }[];
+const imageOrigins = Array.from(
+  new Set(imageRemotePatterns.map((pattern) => `${pattern.protocol}://${pattern.hostname}`)),
+).join(' ');
+
+const statamicOrigin = requiredOrigin('NEXT_PUBLIC_STATAMIC_BASE');
+
+// Fixed third-party service endpoints (universal hosts, not our infrastructure).
+const gtm = 'https://www.googletagmanager.com';
+const googleAnalytics = 'https://*.google-analytics.com https://*.analytics.google.com';
+const facebook = { script: 'https://connect.facebook.net', img: 'https://www.facebook.com' };
+
+const contentSecurityPolicy = [
+  `default-src 'self'`,
+  `base-uri 'self'`,
+  `object-src 'none'`,
+  `frame-ancestors 'none'`,
+  `form-action 'self' ${statamicOrigin}`,
+  // GTM + inline JSON-LD/dataLayer need 'unsafe-inline'; no 'unsafe-eval' in prod.
+  `script-src 'self' 'unsafe-inline' ${gtm} ${facebook.script} https://*.google-analytics.com`,
+  `style-src 'self' 'unsafe-inline'`,
+  `img-src 'self' data: blob: ${imageOrigins} ${gtm} https://*.google-analytics.com ${facebook.img}`,
+  `font-src 'self' data:`,
+  `connect-src 'self' ${statamicOrigin} ${gtm} ${googleAnalytics} ${facebook.script}`,
+  `frame-src ${gtm}`,
+  `upgrade-insecure-requests`,
+]
+  .join('; ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+// Disable powerful browser features this marketing site never uses.
+const permissionsPolicy =
+  'accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()';
+
 const nextConfig: NextConfig = {
   // Dev build dir: next dev uses .next-dev via NEXT_DIST_DIR so it does not
   // clobber the .next that pm2 (next start) serves. See /var/www/README.md.
@@ -17,12 +78,7 @@ const nextConfig: NextConfig = {
   compress: true,
 
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'cdn.testavia.com' },
-      { protocol: 'https', hostname: 'cms.testavia.com' },
-      { protocol: 'http', hostname: 'testavia-cms-app.test' },
-      { protocol: 'https', hostname: 'testavia-cms-app.test' },
-    ],
+    remotePatterns: imageRemotePatterns,
     deviceSizes: [320, 480, 640, 768, 1024, 1280, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 192, 256, 320, 384, 512],
     formats: ['image/avif', 'image/webp'],
@@ -49,6 +105,8 @@ const nextConfig: NextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: permissionsPolicy },
+          ...(isProd ? [{ key: 'Content-Security-Policy', value: contentSecurityPolicy }] : []),
         ],
       },
       {

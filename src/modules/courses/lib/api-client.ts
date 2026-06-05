@@ -3,6 +3,7 @@ import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { type EntriesResult, type EntryResult, type LabeledValue, lv, oneOf, rows } from '@/modules/cms/lib/map';
 import { GET_ALL_COURSES_QUERY, GET_COURSE_BY_SLUG_QUERY } from './queries/courses';
+import { toOgType, robotsFlags } from '@/modules/seo/lib/cms-seo';
 import type {
   Course, CourseCta, CourseColor, CoursePricingDuration, CoursePriceMatrix, CoursePricingTier,
   CourseSlug, TrustBadgeId, CtaAction, CourseWhoForIcon, CourseFeatureIcon, CourseWhyChooseIcon,
@@ -35,7 +36,15 @@ interface SlugRef { readonly slug: string }
 interface CourseResponse {
   readonly slug: string;
   readonly title: string;
-  readonly meta_description: string;
+  readonly meta_description: string | null;
+  readonly seo_title: string | null;
+  readonly og_title: string | null;
+  readonly og_description: string | null;
+  readonly og_type: LV | null;
+  readonly last_modified: string | null;
+  readonly robots_indexing: LV | null;
+  readonly robots_follow_links: LV | null;
+  readonly enable_structured_data: boolean | null;
   readonly color: LV;
   readonly parent_course: SlugRef | null;
   readonly hero_eyebrow: string | null;
@@ -220,13 +229,29 @@ function mapSpecialty(t: SpecialtyTabResponse): CourseSpecialtyTab {
   };
 }
 
+function mapCourseSeo(e: CourseResponse): Course['seo'] {
+  const ogType = toOgType(e.og_type?.value);
+  const seo = {
+    ...(e.seo_title ? { title: e.seo_title } : {}),
+    ...(e.og_title ? { ogTitle: e.og_title } : {}),
+    ...(e.og_description ? { ogDescription: e.og_description } : {}),
+    ...(ogType ? { ogType } : {}),
+    ...(e.last_modified ? { lastModified: (e.last_modified ?? '').slice(0, 10) } : {}),
+    ...robotsFlags(e.robots_indexing?.value, e.robots_follow_links?.value),
+    ...(e.enable_structured_data === false ? { structuredDataEnabled: false } : {}),
+  };
+  return Object.keys(seo).length > 0 ? seo : undefined;
+}
+
 function mapCourse(e: CourseResponse): Course {
+  const seo = mapCourseSeo(e);
   const base = {
     id: `course-${e.slug}`,
     slug: oneOf<CourseSlug>(SLUGS, e.slug, 'nclex-rn'),
     parentSlug: slugOrNull(e.parent_course?.slug),
     title: e.title,
-    metaDescription: e.meta_description,
+    metaDescription: e.meta_description ?? '',
+    ...(seo ? { seo } : {}),
     color: oneOf<CourseColor>(COLORS, lv(e.color), 'cyan'),
     hero: {
       ...(e.hero_eyebrow ? { eyebrow: e.hero_eyebrow } : {}),

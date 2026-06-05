@@ -1,8 +1,4 @@
-import {
-  BreadcrumbJsonLd,
-  CourseJsonLd,
-  CourseFaqJsonLd,
-} from '@/modules/seo/components/json-ld';
+import { BreadcrumbJsonLd, CourseJsonLd } from '@/modules/seo/components/json-ld';
 import type { Course } from '@/modules/courses/types';
 
 interface ExamPageEphemeraProps {
@@ -14,7 +10,7 @@ interface ExamPageEphemeraProps {
 }
 
 /**
- * JSON-LD payload only — Course, FAQPage, Breadcrumb. Drops the sticky CTA bar,
+ * JSON-LD payload only — Course, Breadcrumb. Drops the sticky CTA bar,
  * exit-intent popup, and proactive chat that `CoursePageEphemera` includes.
  * Per the "not a landing page" framing: exam-info pages don't need landing-page
  * conversion mechanics; the inline `FinalCta` + signup triggers handle the soft
@@ -26,7 +22,6 @@ export function ExamPageEphemera({ course, path, breadcrumbs }: ExamPageEphemera
   return (
     <>
       <CourseJsonLd course={course} path={path} />
-      <CourseFaqJsonLd items={course.faq} />
       <BreadcrumbJsonLd items={fullBreadcrumbs} />
     </>
   );

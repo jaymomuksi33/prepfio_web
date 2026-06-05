@@ -5,6 +5,7 @@ import {
   computeInvalidations,
   type Collection,
 } from '@/modules/revalidation/lib/invalidations';
+import { pingIndexNow } from '@/modules/revalidation/lib/indexnow';
 
 const VALID_COLLECTIONS: readonly Collection[] = [
   'exams',
@@ -41,9 +42,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: 'Invalid body' }, { status: 400 });
   }
 
+  // Accumulate the public paths we flush so we can also notify IndexNow once.
+  const changedPaths: string[] = [];
+
   // Direct tag/path passthrough for ad-hoc invalidations
   if (body.tag) revalidateTag(body.tag, 'default');
-  if (body.path) revalidatePath(body.path);
+  if (body.path) {
+    revalidatePath(body.path);
+    changedPaths.push(body.path);
+  }
 
   if (body.collection && isCollection(body.collection)) {
     const { tags, paths } = computeInvalidations({
@@ -52,9 +59,12 @@ export async function POST(request: NextRequest) {
     });
     tags.forEach((t) => revalidateTag(t, 'default'));
     paths.forEach((p) => revalidatePath(p));
+    changedPaths.push(...paths);
+    await pingIndexNow(changedPaths);
     return NextResponse.json({ ok: true, revalidated: { tags, paths } });
   }
 
+  await pingIndexNow(changedPaths);
   return NextResponse.json({ ok: true });
 }
 
