@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { cn } from '@/modules/core/lib/cn';
 import { CourseBadge, badgeVariantFor } from '@/modules/courses/components/ui/course-badge';
 import type {
+  CourseComparisonColumn,
   CourseComparisonRow,
   CoursePricingTier,
 } from '@/modules/courses/types';
@@ -9,10 +10,28 @@ import type {
 interface CourseComparisonTableProps {
   tiers: readonly CoursePricingTier[];
   rows: readonly CourseComparisonRow[];
+  /**
+   * Optional explicit columns. When omitted, the table mirrors the purchasable
+   * pricing tiers (the common case). Pass this to include a column that isn't
+   * for sale — e.g. an aspirational "+ Tutor" column flagged "Coming soon" —
+   * without it polluting the pricing cards.
+   */
+  columns?: readonly CourseComparisonColumn[];
 }
 
-export function CourseComparisonTable({ tiers, rows }: CourseComparisonTableProps) {
-  if (tiers.length === 0 || rows.length === 0) return null;
+/** Projects a pricing tier onto the comparison-column shape used for headers. */
+function tierToColumn(tier: CoursePricingTier): CourseComparisonColumn {
+  return {
+    id: tier.id,
+    name: tier.name,
+    description: tier.description,
+    ...(tier.badge ? { badge: tier.badge } : {}),
+  };
+}
+
+export function CourseComparisonTable({ tiers, rows, columns }: CourseComparisonTableProps) {
+  const cols = columns && columns.length > 0 ? columns : tiers.map(tierToColumn);
+  if (cols.length === 0 || rows.length === 0) return null;
   return (
     <section className="section">
       <div className="container space-y-10">
@@ -34,25 +53,30 @@ export function CourseComparisonTable({ tiers, rows }: CourseComparisonTableProp
                 >
                   Feature
                 </th>
-                {tiers.map((t) => (
+                {cols.map((col) => (
                   <th
-                    key={t.id}
+                    key={col.id}
                     scope="col"
                     className="px-5 py-4 text-left align-top"
                   >
                     <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-display text-base font-semibold tracking-tight text-foreground">
-                          {t.name}
+                          {col.name}
                         </span>
-                        {t.badge ? (
-                          <CourseBadge size="sm" variant={badgeVariantFor(t.badge)}>
-                            {t.badge}
+                        {col.badge ? (
+                          <CourseBadge size="sm" variant={badgeVariantFor(col.badge)}>
+                            {col.badge}
                           </CourseBadge>
+                        ) : null}
+                        {col.note ? (
+                          <span className="rounded-full border border-border bg-bg-deep px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                            {col.note}
+                          </span>
                         ) : null}
                       </div>
                       <span className="text-xs font-normal text-muted-foreground">
-                        {t.description}
+                        {col.description}
                       </span>
                     </div>
                   </th>
@@ -75,12 +99,12 @@ export function CourseComparisonTable({ tiers, rows }: CourseComparisonTableProp
                   >
                     {row.label}
                   </th>
-                  {tiers.map((t) => {
-                    const cell = row.cells.find((c) => c.tierId === t.id);
+                  {cols.map((col) => {
+                    const cell = row.cells.find((c) => c.tierId === col.id);
                     const isDash = !cell || cell.value === '—';
                     return (
                       <td
-                        key={t.id}
+                        key={col.id}
                         className={cn(
                           'px-5 py-4 text-sm',
                           isDash ? 'text-muted-foreground' : 'text-foreground',
@@ -108,23 +132,28 @@ export function CourseComparisonTable({ tiers, rows }: CourseComparisonTableProp
 
         {/* Mobile — one card per tier with all rows beneath */}
         <ul className="grid gap-4 md:hidden">
-          {tiers.map((t) => (
+          {cols.map((col) => (
             <li
-              key={t.id}
+              key={col.id}
               className="rounded-3xl border border-border bg-card p-5 shadow-sm"
             >
-              <div className="mb-4 flex items-center gap-2">
-                <span className="font-display text-lg tracking-tight">{t.name}</span>
-                {t.badge ? (
-                  <CourseBadge size="sm" variant={badgeVariantFor(t.badge)}>
-                    {t.badge}
+              <div className="mb-4 flex flex-wrap items-center gap-2">
+                <span className="font-display text-lg tracking-tight">{col.name}</span>
+                {col.badge ? (
+                  <CourseBadge size="sm" variant={badgeVariantFor(col.badge)}>
+                    {col.badge}
                   </CourseBadge>
                 ) : null}
+                {col.note ? (
+                  <span className="rounded-full border border-border bg-bg-deep px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+                    {col.note}
+                  </span>
+                ) : null}
               </div>
-              <p className="mb-4 text-xs text-muted-foreground">{t.description}</p>
+              <p className="mb-4 text-xs text-muted-foreground">{col.description}</p>
               <dl className="space-y-2.5">
                 {rows.map((r) => {
-                  const cell = r.cells.find((c) => c.tierId === t.id);
+                  const cell = r.cells.find((c) => c.tierId === col.id);
                   return (
                     <div
                       key={r.id}

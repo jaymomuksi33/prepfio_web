@@ -22,6 +22,8 @@ import { CourseTestimonials } from '@/modules/courses/components/sections/course
 import { CourseRetakeCost } from '@/modules/courses/components/sections/course-retake-cost';
 import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
+import { CourseFinalCta } from '@/modules/courses/components/sections/course-final-cta';
+import { CourseLegalDisclaimer } from '@/modules/courses/components/sections/course-legal-disclaimer';
 import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
 import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed';
 import { FinalCta } from '@/modules/landing/components/sections/final-cta';
@@ -61,7 +63,14 @@ export default async function Teas7Page() {
         hero={course.hero}
         statsStrip={course.statsStrip}
         guarantee={course.guarantee}
-        visualSlot={<CourseTeasHeroLift />}
+        visualSlot={
+          <CourseTeasHeroLift
+            studentName={course.socialProof.featuredQuote.name}
+            studentNote={course.socialProof.featuredQuote.credentials}
+            trustValue={course.socialProof.passRate.value}
+            trustLabel={course.socialProof.passRate.label}
+          />
+        }
       />
       <CourseSocialProofBar proof={course.socialProof} />
       {course.passFeedEvents ? <ExamPassFeed events={course.passFeedEvents} /> : null}
@@ -87,7 +96,7 @@ export default async function Teas7Page() {
       ) : null}
       {course.whoFor ? <CourseTeasWhoFor whoFor={course.whoFor} /> : null}
       {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
-      <CourseSelfPacedAdvantage />
+      {course.selfPaced ? <CourseSelfPacedAdvantage section={course.selfPaced} /> : null}
       {course.guarantee ? (
         <section className="section">
           <div className="container max-w-5xl">
@@ -95,19 +104,34 @@ export default async function Teas7Page() {
           </div>
         </section>
       ) : null}
-      <CoursePricingTiers tiers={course.pricingTiers} guarantee={course.guarantee} />
-      <CourseComparisonTable tiers={course.pricingTiers} rows={course.comparisonRows} />
+      <CoursePricingTiers
+        tiers={course.pricingTiers}
+        guarantee={course.guarantee}
+        header={course.pricingHeader}
+      />
+      {course.comparisonRows.length > 0 ? (
+        <CourseComparisonTable
+          tiers={course.pricingTiers}
+          rows={course.comparisonRows}
+          columns={course.comparisonColumns}
+        />
+      ) : null}
       {course.authorship ? <CourseAuthorship {...course.authorship} /> : null}
       <CourseInstructorProfiles
         instructors={course.instructors}
-        headline="Taught by pre-nursing educators, not test-prep generalists."
-        subline="TEAS 7 Science added scenario-based items in 2024 — most providers haven't caught up. Our instructors built the new content from the actual blueprint update."
+        header={course.instructorsHeader}
       />
-      <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
+      <CourseBeforeAfterCaseStudies
+        caseStudies={course.caseStudies}
+        header={course.caseStudiesHeader}
+      />
       {course.testimonialsBlock ? <CourseTestimonials {...course.testimonialsBlock} /> : null}
       {course.retakeCost ? <CourseRetakeCost section={course.retakeCost} /> : null}
       <CourseFaq items={course.faq} />
-      <FinalCta />
+      {course.finalCta ? <CourseFinalCta cta={course.finalCta} /> : <FinalCta />}
+      {course.legalDisclaimer ? (
+        <CourseLegalDisclaimer text={course.legalDisclaimer} />
+      ) : null}
       <CoursePageEphemera
         course={course}
         path={PATH}

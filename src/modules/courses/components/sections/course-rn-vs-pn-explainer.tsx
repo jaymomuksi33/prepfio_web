@@ -9,11 +9,20 @@ export function CourseRnVsPnExplainer({
 }: CourseRnVsPnExplainerProps) {
   return (
     <section className="section">
-      <div className="container max-w-5xl space-y-10">
+      <div className="container max-w-5xl space-y-8">
         <header className="space-y-3 text-center">
-          <span className="eyebrow">Quick comparison</span>
+          <span className="eyebrow">{diff.eyebrow ?? 'Quick comparison'}</span>
           <h2 className="display-h2 mx-auto max-w-3xl">{diff.headline}</h2>
+          {diff.intro ? (
+            <p className="lead mx-auto text-center max-w-3xl">{diff.intro}</p>
+          ) : null}
         </header>
+
+        {diff.why ? (
+          <p className="mx-auto max-w-3xl text-center text-base leading-relaxed text-ink-soft md:text-md">
+            {diff.why}
+          </p>
+        ) : null}
 
         <div className="overflow-x-auto rounded-3xl border border-border bg-card shadow-sm scroll-fade-x md:[mask-image:none]">
           <table className="w-full min-w-[560px] text-sm">
@@ -58,6 +67,12 @@ export function CourseRnVsPnExplainer({
             </tbody>
           </table>
         </div>
+
+        {diff.takeaway ? (
+          <p className="mx-auto max-w-3xl text-center text-base font-medium leading-relaxed text-foreground md:text-md">
+            {diff.takeaway}
+          </p>
+        ) : null}
       </div>
     </section>
   );

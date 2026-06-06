@@ -522,7 +522,7 @@ export default async function AboutPage() {
           {/* Tally footer — total leaf count */}
           <p className="text-center font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
             {programs.families.reduce((sum, f) => sum + f.products.length, 0)} programs across{' '}
-            {programs.families.length} families · Same Triple Pass Guarantee on every one
+            {programs.families.length} families · A pass-first guarantee on every one
           </p>
         </div>
       </section>

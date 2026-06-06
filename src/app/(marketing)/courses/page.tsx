@@ -36,7 +36,7 @@ export default async function CoursesIndexPage() {
             Find your <span className="display-accent">Testavia</span> prep.
           </h1>
           <p className="lead">
-            Whatever you&apos;re sitting — TEAS, HESI, NCLEX, NP boards, or CCRN — we have a
+            Whatever you&apos;re sitting — TEAS, HESI, or NCLEX — we have a
             specialty-specific program with the same Triple Pass Guarantee.
           </p>
         </div>

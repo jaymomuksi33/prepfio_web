@@ -51,6 +51,8 @@ interface PriceProbe {
 function probePrices(course: Course): PriceProbe {
   let lowestSale = Number.POSITIVE_INFINITY;
   let lowestSaleOriginal: number | undefined;
+  let anchorSale: number | undefined;
+  let anchorOriginal: number | undefined;
   let bestSavingsPct = 0;
   const durationSet = new Set<CoursePricingDuration>();
 
@@ -64,6 +66,11 @@ function probePrices(course: Course): PriceProbe {
         lowestSale = cell.sale;
         lowestSaleOriginal = cell.original;
       }
+      // The 90-day tier is the displayed anchor (see below).
+      if (duration === '90' && (anchorSale === undefined || cell.sale < anchorSale)) {
+        anchorSale = cell.sale;
+        anchorOriginal = cell.original;
+      }
       if (cell.original && cell.original > cell.sale) {
         const pct = Math.round(((cell.original - cell.sale) / cell.original) * 100);
         if (pct > bestSavingsPct) bestSavingsPct = pct;
@@ -71,9 +78,16 @@ function probePrices(course: Course): PriceProbe {
     }
   }
 
+  // Anchor the displayed "from" price on the popular 90-day plan when it's
+  // offered, falling back to the lowest sale otherwise. Leading with the
+  // cheapest, shortest tier trains low anchoring — the 90-day Bundle is what
+  // most students actually buy, so it's the honest headline number.
+  const fromSale = anchorSale ?? (Number.isFinite(lowestSale) ? lowestSale : 0);
+  const fromOriginal = anchorSale !== undefined ? anchorOriginal : lowestSaleOriginal;
+
   return {
-    fromPrice: Number.isFinite(lowestSale) ? lowestSale : 0,
-    fromOriginal: lowestSaleOriginal,
+    fromPrice: fromSale,
+    fromOriginal,
     maxSavingsPct: bestSavingsPct,
     durations: ALL_DURATIONS.filter((d) => durationSet.has(d)),
   };

@@ -74,7 +74,7 @@ export function CourseGuaranteeBadge({
           {guarantee.eligibility && guarantee.eligibility.length > 0 ? (
             <details className="group rounded-2xl border border-success/20 bg-card/60 open:bg-card/80">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 font-mono text-[0.75rem] uppercase tracking-widest text-success">
-                <span>How to qualify · 4 conditions</span>
+                <span>How to qualify · {guarantee.eligibility.length} conditions</span>
                 <span
                   aria-hidden
                   className="text-success/70 transition-transform group-open:rotate-180"

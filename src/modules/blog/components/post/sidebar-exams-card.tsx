@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Activity } from 'lucide-react';
 import { cn } from '@/modules/core/lib/cn';
+import { isHiddenServicePath } from '@/modules/courses/lib/service-availability';
 
 /**
  * `SidebarExamsCard` — exam/course discovery card in the post sidebar.
@@ -105,6 +106,14 @@ export function SidebarExamsCard({
 }: {
   readonly categorySlug: string | null;
 }) {
+  // Hide tracks for services we don't sell yet, drop families left empty, and
+  // keep the headline count honest — all driven by service-availability.ts.
+  const liveGroups = EXAM_GROUPS.map((group) => ({
+    ...group,
+    tracks: group.tracks.filter((track) => !isHiddenServicePath(track.href)),
+  })).filter((group) => group.tracks.length > 0);
+  const trackCount = liveGroups.reduce((total, group) => total + group.tracks.length, 0);
+
   return (
     <section
       aria-labelledby="sidebar-exams"
@@ -138,12 +147,12 @@ export function SidebarExamsCard({
             Prep for your exam
           </p>
           <p className="font-display text-[15px] font-medium leading-snug tracking-tight">
-            Eight tracks. <span className="italic text-ink-soft">One method.</span>
+            {trackCount} tracks. <span className="italic text-ink-soft">One method.</span>
           </p>
         </header>
 
         <ul className="space-y-5">
-          {EXAM_GROUPS.map((group) => (
+          {liveGroups.map((group) => (
             <li key={group.family} className="space-y-1.5">
               <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
                 {group.family}

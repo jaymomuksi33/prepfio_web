@@ -13,6 +13,7 @@ import type {
   CoursePricingDuration,
   CoursePricingTier,
   CourseGuarantee,
+  CourseSectionHeader,
 } from '@/modules/courses/types';
 
 const ALL_DURATIONS: readonly CoursePricingDuration[] = ['30', '60', '90', '180'];
@@ -35,12 +36,15 @@ interface CoursePricingTiersProps {
   tiers: readonly CoursePricingTier[];
   guarantee?: CourseGuarantee;
   defaultDuration?: CoursePricingDuration;
+  /** CMS-driven section header. Falls back to generic defaults when absent. */
+  header?: CourseSectionHeader;
 }
 
 export function CoursePricingTiers({
   tiers,
   guarantee,
   defaultDuration,
+  header,
 }: CoursePricingTiersProps) {
   // Only show tabs for durations that at least one tier supports.
   const availableDurations = useMemo(() => {
@@ -59,12 +63,14 @@ export function CoursePricingTiers({
     <section id="pricing" className="section section-deep">
       <div className="container space-y-10">
         <header className="space-y-3 text-center">
-          <span className="eyebrow">Pricing · Lock in today’s price</span>
+          <span className="eyebrow">{header?.eyebrow ?? 'Pricing · Lock in today’s price'}</span>
           <h2 className="display-h2 mx-auto max-w-3xl">
-            Pick a plan. <span className="display-accent">Pass the exam.</span>
+            {header?.headline ?? 'Pick a plan.'}{' '}
+            <span className="display-accent">{header?.headlineAccent ?? 'Pass the exam.'}</span>
           </h2>
           <p className="lead mx-auto text-center">
-            Every plan ships with a Triple Pass Guarantee. No risk on us, all upside on you.
+            {header?.subline ??
+              'Every plan ships with a Triple Pass Guarantee. No risk on us, all upside on you.'}
           </p>
         </header>
 

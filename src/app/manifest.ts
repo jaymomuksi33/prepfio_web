@@ -16,7 +16,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Testavia — Nursing exam prep',
     short_name: 'Testavia',
     description:
-      'Adaptive prep for TEAS, HESI, NCLEX-RN/PN, NP boards & CCRN — built by US-licensed RNs. Pass-guarantee included.',
+      'Adaptive prep for TEAS, HESI, and NCLEX-RN/PN — built by US-licensed RNs. Pass-guarantee included.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

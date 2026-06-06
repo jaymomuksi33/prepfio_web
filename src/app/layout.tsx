@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     template: '%s · Testavia',
   },
   description:
-    'Adaptive NCLEX, TEAS 7, HESI A2, and FNP boards prep, written by practicing US nurses. Real-exam fidelity, video rationales, and an honest pass prediction.',
+    'Adaptive NCLEX, TEAS 7, and HESI A2 prep, written by practicing US nurses. Real-exam fidelity, video rationales, and an honest pass prediction.',
   alternates: {
     canonical: '/',
     types: {

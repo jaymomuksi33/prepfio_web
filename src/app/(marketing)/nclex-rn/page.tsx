@@ -22,6 +22,11 @@ import { CourseRetakeCost } from '@/modules/courses/components/sections/course-r
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
 import { CourseNgnDemoGrid } from '@/modules/courses/components/sections/course-ngn-demo-grid';
+import { CourseNgnAngle } from '@/modules/courses/components/sections/course-ngn-angle';
+import { CourseTestPlanCoverage } from '@/modules/courses/components/sections/course-test-plan-coverage';
+import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
+import { CourseFinalCta } from '@/modules/courses/components/sections/course-final-cta';
+import { CourseLegalDisclaimer } from '@/modules/courses/components/sections/course-legal-disclaimer';
 import { fetchNgnDemoSection } from '@/modules/sections/lib/api-client';
 import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed';
 import { FinalCta } from '@/modules/landing/components/sections/final-cta';
@@ -38,16 +43,18 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * NCLEX-RN landing page.
  *
- * Page personality: "the authority on NGN." The signature move is
- * `CourseNgnDemoGrid` placed high in the ladder (after pass-feed, before
- * everything else) — the visitor sees worked examples of all 7 NGN item
- * types and rationales before they're asked to buy. This is what RN
- * candidates are anxious about and what no competitor demonstrates.
+ * Page personality: "the authority on NGN." The signature move is the NGN
+ * angle high in the ladder — `CourseNgnAngle` names the 2023 redesign and
+ * tables the 7 item types (the differentiator no competitor states out loud),
+ * immediately reinforced by `CourseNgnDemoGrid`'s worked examples. The visitor
+ * understands what NGN actually is, and that our bank is native to it, before
+ * any pricing or feature pitch.
  *
- * Ladder order is intentionally different from HESI / TEAS — NCLEX leads
- * with item-type authority and CAT mechanics, not with "what's covered"
- * (because the test plan is fixed) or "where will I get in" (because
- * licensure is binary).
+ * Ladder order follows the human content spec: NGN angle → test-plan coverage
+ * → why-prepare → how-it-works → who-for → what's-included → self-paced →
+ * guarantee → pricing → authorship → instructors → results → cost-of-failing
+ * → FAQ → closing CTA. Distinct from HESI / TEAS, which lead with coverage and
+ * school cutoffs respectively.
  */
 export default async function NclexRnPage() {
   const [course, ngn] = await Promise.all([
@@ -65,7 +72,7 @@ export default async function NclexRnPage() {
           <CourseHeroPortrait
             src="/images/exams/teas.png"
             alt="A Testavia student practicing on the NCLEX-RN question bank"
-            stat={{ value: '3,400', label: 'NGN-aligned questions' }}
+            stat={{ value: '3,500+', label: 'NGN-native questions' }}
             badge="2026 NGN"
           />
         }
@@ -73,8 +80,8 @@ export default async function NclexRnPage() {
       <CourseSocialProofBar proof={course.socialProof} />
       {course.passFeedEvents ? <ExamPassFeed events={course.passFeedEvents} /> : null}
 
-      {/* Signature section — placed high so visitors see what NGN actually
-          looks like before any pricing or feature pitch. */}
+      {/* Signature opener — name NGN out loud, then show worked examples. */}
+      {course.ngnAngle ? <CourseNgnAngle section={course.ngnAngle} /> : null}
       <CourseNgnDemoGrid
         eyebrow={ngn.eyebrow}
         headline={
@@ -86,6 +93,9 @@ export default async function NclexRnPage() {
         subline={ngn.subline}
         cards={ngn.cards}
       />
+      {course.testPlanCoverage ? (
+        <CourseTestPlanCoverage section={course.testPlanCoverage} />
+      ) : null}
 
       {course.hero.heroVideoUrl && course.hero.heroVideoPoster ? (
         <CourseVideoEmbed
@@ -94,28 +104,48 @@ export default async function NclexRnPage() {
           title={course.title}
         />
       ) : null}
-      {course.whyChoose ? (
-        <CourseNclexWhyPrepare section={course.whyChoose} />
-      ) : null}
-      {course.howItWorks ? (
-        <CourseNclexHowItWorks section={course.howItWorks} />
-      ) : null}
+      {course.whyChoose ? <CourseNclexWhyPrepare section={course.whyChoose} /> : null}
+      {course.howItWorks ? <CourseNclexHowItWorks section={course.howItWorks} /> : null}
       {course.whoFor ? <CourseNclexWhoFor whoFor={course.whoFor} /> : null}
       {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
-      <CourseSelfPacedAdvantage />
-      <CoursePricingTiers tiers={course.pricingTiers} />
-      <CourseComparisonTable tiers={course.pricingTiers} rows={course.comparisonRows} />
+      {course.selfPaced ? <CourseSelfPacedAdvantage section={course.selfPaced} /> : null}
+
+      {course.guarantee ? (
+        <section className="section">
+          <div className="container max-w-5xl">
+            <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
+          </div>
+        </section>
+      ) : null}
+
+      <CoursePricingTiers
+        tiers={course.pricingTiers}
+        guarantee={course.guarantee}
+        header={course.pricingHeader}
+      />
+      {course.comparisonRows.length > 0 ? (
+        <CourseComparisonTable
+          tiers={course.pricingTiers}
+          rows={course.comparisonRows}
+          columns={course.comparisonColumns}
+        />
+      ) : null}
       {course.authorship ? <CourseAuthorship {...course.authorship} /> : null}
       <CourseInstructorProfiles
         instructors={course.instructors}
-        headline="Taught by US-licensed RNs, NPs, and DNP-credentialed educators."
-        subline="Every question and rationale is authored by a board-certified clinician who has sat (and passed) NCLEX-RN — not a test-prep generalist."
+        header={course.instructorsHeader}
       />
-      <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
+      <CourseBeforeAfterCaseStudies
+        caseStudies={course.caseStudies}
+        header={course.caseStudiesHeader}
+      />
       {course.testimonialsBlock ? <CourseTestimonials {...course.testimonialsBlock} /> : null}
       {course.retakeCost ? <CourseRetakeCost section={course.retakeCost} /> : null}
       <CourseFaq items={course.faq} />
-      <FinalCta />
+      {course.finalCta ? <CourseFinalCta cta={course.finalCta} /> : <FinalCta />}
+      {course.legalDisclaimer ? (
+        <CourseLegalDisclaimer text={course.legalDisclaimer} />
+      ) : null}
       <CoursePageEphemera
         course={course}
         path={PATH}

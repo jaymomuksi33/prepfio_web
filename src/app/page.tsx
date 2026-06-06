@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { fetchAllCourses } from '@/modules/courses/lib/api-client';
+import { isHiddenServiceExamLabel, isHiddenServiceSlug } from '@/modules/courses/lib/service-availability';
 import { fetchAllExams } from '@/modules/exams/lib/api-client';
 import { fetchAllFaqs } from '@/modules/faqs/lib/api-client';
 import { fetchAllFeatures } from '@/modules/features/lib/api-client';
@@ -64,6 +65,13 @@ export default async function HomePage() {
     fetchHomeConfig(),
   ]);
   const catalog = buildPricingCatalog(courses);
+  // Drop exam rows for services we don't sell yet (fnp, ccrn) — see
+  // service-availability.ts. Courses are already filtered in their fetcher.
+  const liveExams = exams.filter((exam) => !isHiddenServiceSlug(exam.slug));
+  // Drop testimonials whose exam names a service we don't sell (e.g. FNP boards).
+  const liveTestimonials = testimonials.filter(
+    (testimonial) => !isHiddenServiceExamLabel(testimonial.exam),
+  );
   const hero = mergeHero(globals.hero, home.heroOverride);
 
   // Section components keyed by the CMS section key. The hero renders above the
@@ -71,10 +79,10 @@ export default async function HomePage() {
   const sectionEls: Record<HomeSectionKey, ReactNode> = {
     'credential-strip': <CredentialStrip />,
     problem: <ProblemStatement />,
-    exams: <ExamsSection exams={exams} />,
+    exams: <ExamsSection exams={liveExams} />,
     steps: <StepsSection />,
     outcomes: <OutcomeBenefits />,
-    testimonials: <TestimonialsSection testimonials={testimonials} />,
+    testimonials: <TestimonialsSection testimonials={liveTestimonials} />,
     pricing: <CatalogTabs catalog={catalog} />,
     'why-choose': <WhyChoose />,
     features: <FeaturesSection features={features} />,

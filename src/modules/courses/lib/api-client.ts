@@ -3,12 +3,13 @@ import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { type EntriesResult, type EntryResult, type LabeledValue, lv, oneOf, rows } from '@/modules/cms/lib/map';
 import { GET_ALL_COURSES_QUERY, GET_COURSE_BY_SLUG_QUERY } from './queries/courses';
+import { HIDDEN_SERVICE_SLUGS, isServiceLive } from './service-availability';
 import { toOgType, robotsFlags } from '@/modules/seo/lib/cms-seo';
 import type {
   Course, CourseCta, CourseColor, CoursePricingDuration, CoursePriceMatrix, CoursePricingTier,
   CourseSlug, TrustBadgeId, CtaAction, CourseWhoForIcon, CourseFeatureIcon, CourseWhyChooseIcon,
   CourseRetakeCostTone, CourseCurriculumGroupId, CourseSubjectIcon, CourseSchoolTier,
-  CourseStat, CourseSpecialtyTab,
+  CourseStat, CourseSpecialtyTab, CourseSelfPacedIcon, CourseSectionHeader,
 } from '../types';
 
 const COLORS = ['cyan', 'violet', 'emerald', 'amber', 'rose', 'sky'] as const;
@@ -24,6 +25,7 @@ const TONES = ['cost', 'success'] as const;
 const GROUPS = ['prerequisites', 'introductory', 'core', 'transition'] as const;
 const SUBJECT_ICONS = ['math', 'reading', 'vocab', 'grammar', 'biology', 'chemistry', 'anatomy', 'physics'] as const;
 const SCHOOL_TIERS = ['reach', 'target', 'safety', 'ultra-competitive'] as const;
+const SELF_PACED_ICONS = ['calendar-x', 'smartphone', 'rotate', 'replay'] as const;
 const TAB_IDS = ['fnp', 'agnp', 'pmhnp'] as const;
 const BOARDS = ['AANP', 'ANCC', 'AANP+ANCC'] as const;
 const RATINGS = [1, 2, 3, 4, 5] as const;
@@ -77,7 +79,23 @@ interface CourseResponse {
   readonly guarantee_bullets: ReadonlyArray<string | null> | null;
   readonly guarantee_eligibility: ReadonlyArray<string | null> | null;
   readonly pricing_tiers: ReadonlyArray<PricingTierResponse | null> | null;
+  readonly pricing_eyebrow: string | null;
+  readonly pricing_headline: string | null;
+  readonly pricing_headline_accent: string | null;
+  readonly pricing_headline_suffix: string | null;
+  readonly pricing_subline: string | null;
+  readonly comparison_columns: ReadonlyArray<ComparisonColumnResponse | null> | null;
   readonly comparison_rows: ReadonlyArray<ComparisonRowResponse | null> | null;
+  readonly instructors_eyebrow: string | null;
+  readonly instructors_headline: string | null;
+  readonly instructors_headline_accent: string | null;
+  readonly instructors_headline_suffix: string | null;
+  readonly instructors_subline: string | null;
+  readonly case_studies_eyebrow: string | null;
+  readonly case_studies_headline: string | null;
+  readonly case_studies_headline_accent: string | null;
+  readonly case_studies_headline_suffix: string | null;
+  readonly case_studies_subline: string | null;
   readonly exit_headline: string | null;
   readonly exit_offer_label: string | null;
   readonly exit_discount_pct: number | null;
@@ -135,6 +153,10 @@ interface CourseResponse {
   readonly ce_contact_hours: number | null;
   readonly ce_accreditation: string | null;
   readonly ce_badge_image_alt: string | null;
+  readonly exam_diff_eyebrow: string | null;
+  readonly exam_diff_intro: string | null;
+  readonly exam_diff_why: string | null;
+  readonly exam_diff_takeaway: string | null;
   readonly exam_diff_a_name: string | null;
   readonly exam_diff_b_name: string | null;
   readonly exam_diff_headline: string | null;
@@ -163,7 +185,43 @@ interface CourseResponse {
   readonly school_cutoffs_subline: string | null;
   readonly school_cutoffs_suffix: string | null;
   readonly school_cutoffs_schools: ReadonlyArray<SchoolResponse | null> | null;
+  readonly ngn_angle_eyebrow: string | null;
+  readonly ngn_angle_headline: string | null;
+  readonly ngn_angle_headline_accent: string | null;
+  readonly ngn_angle_headline_suffix: string | null;
+  readonly ngn_angle_subline: string | null;
+  readonly ngn_angle_why: string | null;
+  readonly ngn_angle_items: ReadonlyArray<NgnAngleItemResponse | null> | null;
+  readonly ngn_angle_takeaway: string | null;
+  readonly test_plan_eyebrow: string | null;
+  readonly test_plan_headline: string | null;
+  readonly test_plan_headline_accent: string | null;
+  readonly test_plan_headline_suffix: string | null;
+  readonly test_plan_subline: string | null;
+  readonly test_plan_rows: ReadonlyArray<TestPlanRowResponse | null> | null;
+  readonly test_plan_takeaway: string | null;
+  readonly self_paced_eyebrow: string | null;
+  readonly self_paced_headline: string | null;
+  readonly self_paced_headline_accent: string | null;
+  readonly self_paced_headline_suffix: string | null;
+  readonly self_paced_subline: string | null;
+  readonly self_paced_items: ReadonlyArray<SelfPacedItemResponse | null> | null;
+  readonly final_cta_eyebrow: string | null;
+  readonly final_cta_headline: string | null;
+  readonly final_cta_headline_accent: string | null;
+  readonly final_cta_body: string | null;
+  readonly final_cta_bullets: ReadonlyArray<string | null> | null;
+  readonly final_cta_primary_label: string | null;
+  readonly final_cta_primary_action: LV | null;
+  readonly final_cta_primary_href: string | null;
+  readonly final_cta_secondary_label: string | null;
+  readonly final_cta_secondary_action: LV | null;
+  readonly final_cta_secondary_href: string | null;
+  readonly legal_disclaimer: string | null;
 }
+interface NgnAngleItemResponse { readonly item_type: string; readonly tests: string; readonly fail: string }
+interface TestPlanRowResponse { readonly category: string; readonly weight: string; readonly items: string }
+interface SelfPacedItemResponse { readonly icon: LV; readonly title: string; readonly description: string | null }
 interface PriceResponse { readonly duration: LV; readonly sale: number; readonly original: number | null }
 interface PricingTierResponse {
   readonly tier_id: string; readonly name: string; readonly badge: LV; readonly recommended_for: string | null;
@@ -171,21 +229,44 @@ interface PricingTierResponse {
   readonly trust_badges: ReadonlyArray<LV> | null; readonly prices: ReadonlyArray<PriceResponse | null> | null;
   readonly cta_label: string; readonly cta_action: LV; readonly cta_href: string | null;
 }
+interface ComparisonColumnResponse { readonly col_id: string; readonly name: string; readonly badge: LV; readonly note: string | null; readonly description: string | null }
 interface ComparisonRowResponse { readonly label: string; readonly cells: ReadonlyArray<{ readonly tier_id: string; readonly value: string } | null> | null }
 interface InstructorResponse { readonly name: string; readonly credentials: string | null; readonly specialty: string | null; readonly profile_href: string | null; readonly photo: string | null; readonly bio: string | null }
 interface CaseStudyResponse { readonly student_name: string; readonly weeks: number; readonly before_score: string; readonly after_score: string; readonly quote: string | null; readonly photo: string | null }
-interface PersonaResponse { readonly icon: LV; readonly headline: string; readonly description: string | null; readonly recommended_tier_id: string; readonly recommended_label: string }
+interface PersonaResponse { readonly icon: LV; readonly headline: string; readonly description: string | null; readonly recommended_tier_id: string; readonly recommended_label: string; readonly plan_meta: string | null; readonly testimonial_quote: string | null; readonly testimonial_attribution: string | null }
 interface SubProductResponse { readonly href: string | null; readonly title: string; readonly price_from: number | null; readonly highlight: string | null; readonly description: string | null; readonly features: ReadonlyArray<string | null> | null; readonly course: SlugRef }
 interface SpecialtyTabResponse { readonly tab_id: LV; readonly board: LV; readonly href: string | null; readonly label: string; readonly questions_count: number | null; readonly price_from: number | null; readonly description: string | null; readonly stats: ReadonlyArray<GridStat | null> | null; readonly course: SlugRef }
 interface CurriculumSectionResponse { readonly group: LV; readonly title: string; readonly description: string | null; readonly bundle_price: number | null; readonly bundle_savings: number | null; readonly modules: ReadonlyArray<ModuleResponse | null> | null }
 interface ModuleResponse { readonly name: string; readonly slug: string; readonly price: number | null; readonly video_count: number | null; readonly question_count: number | null; readonly outcome_proof: string | null }
 interface SubjectResponse { readonly icon: LV; readonly name: string; readonly meta: string; readonly question_count: string; readonly video_hours: string; readonly tested: string; readonly school_note: string | null }
-interface SchoolResponse { readonly school: string; readonly program_label: string; readonly location: string; readonly cutoff: number; readonly tier: LV; readonly note: string | null }
+interface SchoolResponse { readonly school: string; readonly program_label: string; readonly location: string | null; readonly cutoff: number; readonly cutoff_label: string | null; readonly tier: LV; readonly note: string | null }
 
 const strs = (a: ReadonlyArray<string | null> | null | undefined): string[] => (a ?? []).filter((s): s is string => typeof s === 'string');
 const slugOrNull = (s: string | null | undefined): CourseSlug | null => SLUGS.find((x) => x === s) ?? null;
 const cta = (label: string, action: LV, href: string | null): CourseCta => ({ label, action: oneOf<CtaAction>(CTA_ACTIONS, lv(action), 'signup-modal'), ...(href ? { href } : {}) });
 const stat = (s: GridStat): CourseStat => ({ value: s.value, label: s.label, ...(s.emphasis ? { emphasis: true } : {}) });
+
+/**
+ * Builds a {@link CourseSectionHeader} from prefixed CMS fields, or returns
+ * undefined when every field is empty — letting the consuming component fall
+ * back to its own default for pages that have not populated the header.
+ */
+function sectionHeader(
+  eyebrow: string | null,
+  headline: string | null,
+  accent: string | null,
+  suffix: string | null,
+  subline: string | null,
+): CourseSectionHeader | undefined {
+  const header: CourseSectionHeader = {
+    ...(eyebrow ? { eyebrow } : {}),
+    ...(headline ? { headline } : {}),
+    ...(accent ? { headlineAccent: accent } : {}),
+    ...(suffix ? { headlineSuffix: suffix } : {}),
+    ...(subline ? { subline } : {}),
+  };
+  return Object.keys(header).length > 0 ? header : undefined;
+}
 
 function pricesMatrix(list: ReadonlyArray<PriceResponse | null> | null): CoursePriceMatrix {
   const out: Record<string, { sale: number; original?: number }> = {};
@@ -323,7 +404,7 @@ function mapCourse(e: CourseResponse): Course {
       headline: e.whofor_headline,
       ...(e.whofor_headline_accent ? { headlineAccent: e.whofor_headline_accent } : {}),
       ...(e.whofor_subline ? { subline: e.whofor_subline } : {}),
-      personas: (e.whofor_personas ?? []).filter((p): p is PersonaResponse => p !== null).map((p, i) => ({ id: `persona-${i}`, icon: oneOf<CourseWhoForIcon>(WHOFOR_ICONS, lv(p.icon), 'graduate'), headline: p.headline, description: p.description ?? '', recommendedTierId: p.recommended_tier_id, recommendedLabel: p.recommended_label })),
+      personas: (e.whofor_personas ?? []).filter((p): p is PersonaResponse => p !== null).map((p, i) => ({ id: `persona-${i}`, icon: oneOf<CourseWhoForIcon>(WHOFOR_ICONS, lv(p.icon), 'graduate'), headline: p.headline, description: p.description ?? '', recommendedTierId: p.recommended_tier_id, recommendedLabel: p.recommended_label, ...(p.plan_meta ? { planMeta: p.plan_meta } : {}), ...(p.testimonial_quote ? { testimonialQuote: p.testimonial_quote } : {}), ...(p.testimonial_attribution ? { testimonialAttribution: p.testimonial_attribution } : {}) })),
     };
   }
   if (e.feature_grid_headline) {
@@ -406,7 +487,16 @@ function mapCourse(e: CourseResponse): Course {
     out.ceCredits = { contactHours: e.ce_contact_hours ?? 0, accreditation: e.ce_accreditation, badgeImageAlt: e.ce_badge_image_alt ?? '' };
   }
   if (e.exam_diff_headline) {
-    out.examDifferentiator = { examAName: e.exam_diff_a_name ?? '', examBName: e.exam_diff_b_name ?? '', headline: e.exam_diff_headline, rows: (e.exam_diff_rows ?? []).filter((r): r is { attribute: string; exam_a: string; exam_b: string } => r !== null).map((r) => ({ attribute: r.attribute, examA: r.exam_a, examB: r.exam_b })) };
+    out.examDifferentiator = {
+      examAName: e.exam_diff_a_name ?? '',
+      examBName: e.exam_diff_b_name ?? '',
+      headline: e.exam_diff_headline,
+      rows: (e.exam_diff_rows ?? []).filter((r): r is { attribute: string; exam_a: string; exam_b: string } => r !== null).map((r) => ({ attribute: r.attribute, examA: r.exam_a, examB: r.exam_b })),
+      ...(e.exam_diff_eyebrow ? { eyebrow: e.exam_diff_eyebrow } : {}),
+      ...(e.exam_diff_intro ? { intro: e.exam_diff_intro } : {}),
+      ...(e.exam_diff_why ? { why: e.exam_diff_why } : {}),
+      ...(e.exam_diff_takeaway ? { takeaway: e.exam_diff_takeaway } : {}),
+    };
   }
   if (e.board_comparator_headline) {
     out.boardComparator = { headline: e.board_comparator_headline, rows: (e.board_comparator_rows ?? []).filter((r): r is { attribute: string; aanp: string; ancc: string } => r !== null).map((r) => ({ attribute: r.attribute, aanp: r.aanp, ancc: r.ancc })) };
@@ -433,8 +523,73 @@ function mapCourse(e: CourseResponse): Course {
       ...(e.school_cutoffs_headline_accent ? { headlineAccent: e.school_cutoffs_headline_accent } : {}),
       ...(e.school_cutoffs_subline ? { subline: e.school_cutoffs_subline } : {}),
       ...(e.school_cutoffs_suffix ? { cutoffSuffix: e.school_cutoffs_suffix } : {}),
-      schools: (e.school_cutoffs_schools ?? []).filter((s): s is SchoolResponse => s !== null).map((s, i) => ({ id: `school-${i}`, school: s.school, programLabel: s.program_label, location: s.location, cutoff: s.cutoff, tier: oneOf<CourseSchoolTier>(SCHOOL_TIERS, lv(s.tier), 'target'), ...(s.note ? { note: s.note } : {}) })),
+      schools: (e.school_cutoffs_schools ?? []).filter((s): s is SchoolResponse => s !== null).map((s, i) => ({ id: `school-${i}`, school: s.school, programLabel: s.program_label, cutoff: s.cutoff, tier: oneOf<CourseSchoolTier>(SCHOOL_TIERS, lv(s.tier), 'target'), ...(s.location ? { location: s.location } : {}), ...(s.cutoff_label ? { cutoffLabel: s.cutoff_label } : {}), ...(s.note ? { note: s.note } : {}) })),
     };
+  }
+
+  if (e.ngn_angle_headline) {
+    out.ngnAngle = {
+      ...(e.ngn_angle_eyebrow ? { eyebrow: e.ngn_angle_eyebrow } : {}),
+      headline: e.ngn_angle_headline,
+      ...(e.ngn_angle_headline_accent ? { headlineAccent: e.ngn_angle_headline_accent } : {}),
+      ...(e.ngn_angle_headline_suffix ? { headlineSuffix: e.ngn_angle_headline_suffix } : {}),
+      ...(e.ngn_angle_subline ? { subline: e.ngn_angle_subline } : {}),
+      ...(e.ngn_angle_why ? { why: e.ngn_angle_why } : {}),
+      items: (e.ngn_angle_items ?? []).filter((i): i is NgnAngleItemResponse => i !== null).map((i, idx) => ({ id: `ngn-${idx}`, itemType: i.item_type, tests: i.tests, fail: i.fail })),
+      ...(e.ngn_angle_takeaway ? { takeaway: e.ngn_angle_takeaway } : {}),
+    };
+  }
+  if (e.test_plan_headline) {
+    out.testPlanCoverage = {
+      ...(e.test_plan_eyebrow ? { eyebrow: e.test_plan_eyebrow } : {}),
+      headline: e.test_plan_headline,
+      ...(e.test_plan_headline_accent ? { headlineAccent: e.test_plan_headline_accent } : {}),
+      ...(e.test_plan_headline_suffix ? { headlineSuffix: e.test_plan_headline_suffix } : {}),
+      ...(e.test_plan_subline ? { subline: e.test_plan_subline } : {}),
+      rows: (e.test_plan_rows ?? []).filter((r): r is TestPlanRowResponse => r !== null).map((r, idx) => ({ id: `tpc-${idx}`, category: r.category, weight: r.weight, items: r.items })),
+      ...(e.test_plan_takeaway ? { takeaway: e.test_plan_takeaway } : {}),
+    };
+  }
+  if (e.self_paced_headline) {
+    out.selfPaced = {
+      ...(e.self_paced_eyebrow ? { eyebrow: e.self_paced_eyebrow } : {}),
+      headline: e.self_paced_headline,
+      ...(e.self_paced_headline_accent ? { headlineAccent: e.self_paced_headline_accent } : {}),
+      ...(e.self_paced_headline_suffix ? { headlineSuffix: e.self_paced_headline_suffix } : {}),
+      ...(e.self_paced_subline ? { subline: e.self_paced_subline } : {}),
+      items: (e.self_paced_items ?? []).filter((i): i is SelfPacedItemResponse => i !== null).map((i, idx) => ({ id: `sp-${idx}`, icon: oneOf<CourseSelfPacedIcon>(SELF_PACED_ICONS, lv(i.icon), 'smartphone'), title: i.title, description: i.description ?? '' })),
+    };
+  }
+  if (e.final_cta_headline) {
+    out.finalCta = {
+      ...(e.final_cta_eyebrow ? { eyebrow: e.final_cta_eyebrow } : {}),
+      headline: e.final_cta_headline,
+      ...(e.final_cta_headline_accent ? { headlineAccent: e.final_cta_headline_accent } : {}),
+      ...(e.final_cta_body ? { body: e.final_cta_body } : {}),
+      bullets: strs(e.final_cta_bullets),
+      primaryCta: cta(e.final_cta_primary_label ?? 'Get started free', e.final_cta_primary_action, e.final_cta_primary_href),
+      secondaryCta: cta(e.final_cta_secondary_label ?? 'See pricing', e.final_cta_secondary_action, e.final_cta_secondary_href),
+    };
+  }
+  if (e.legal_disclaimer) {
+    out.legalDisclaimer = e.legal_disclaimer;
+  }
+  const pricingHeader = sectionHeader(e.pricing_eyebrow, e.pricing_headline, e.pricing_headline_accent, e.pricing_headline_suffix, e.pricing_subline);
+  if (pricingHeader) out.pricingHeader = pricingHeader;
+  const instructorsHeader = sectionHeader(e.instructors_eyebrow, e.instructors_headline, e.instructors_headline_accent, e.instructors_headline_suffix, e.instructors_subline);
+  if (instructorsHeader) out.instructorsHeader = instructorsHeader;
+  const caseStudiesHeader = sectionHeader(e.case_studies_eyebrow, e.case_studies_headline, e.case_studies_headline_accent, e.case_studies_headline_suffix, e.case_studies_subline);
+  if (caseStudiesHeader) out.caseStudiesHeader = caseStudiesHeader;
+  if (e.comparison_columns && e.comparison_columns.length) {
+    out.comparisonColumns = e.comparison_columns
+      .filter((c): c is ComparisonColumnResponse => c !== null)
+      .map((c) => ({
+        id: c.col_id,
+        name: c.name,
+        description: c.description ?? '',
+        ...(lv(c.badge) ? { badge: oneOf(BADGES, lv(c.badge), 'Recommended') } : {}),
+        ...(c.note ? { note: c.note } : {}),
+      }));
   }
 
   return out;
@@ -446,7 +601,9 @@ export async function fetchAllCourses(): Promise<readonly Course[]> {
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
   const result = await executeGraphQLQuery<EntriesResult<CourseResponse>>(GET_ALL_COURSES_QUERY);
-  return rows(result).map(mapCourse);
+  // Hide services we don't sell yet — see service-availability.ts. Cascades to
+  // every listing (courses hub, pricing catalog) and the sitemap-derived feeds.
+  return rows(result).map(mapCourse).filter((course) => isServiceLive(course.slug));
 }
 
 export async function fetchCourseBySlug(slug: CourseSlug): Promise<Course | null> {
@@ -454,6 +611,12 @@ export async function fetchCourseBySlug(slug: CourseSlug): Promise<Course | null
   cacheTag('courses');
   cacheTag(`course:${slug}`);
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+
+  // Hidden services 404 at their bespoke route rather than rendering a page for
+  // something that isn't purchasable yet.
+  if (HIDDEN_SERVICE_SLUGS.has(slug)) {
+    return null;
+  }
 
   const result = await executeGraphQLQuery<EntryResult<CourseResponse>>(GET_COURSE_BY_SLUG_QUERY, { slug });
   return result.entry ? mapCourse(result.entry) : null;

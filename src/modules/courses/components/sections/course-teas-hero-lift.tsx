@@ -1,35 +1,37 @@
 import { ArrowRight, GraduationCap, Sparkles } from 'lucide-react';
 
-interface SchoolBadge {
-  readonly id: string;
-  readonly name: string;
-  readonly score: string;
-  readonly program: string;
+interface CourseTeasHeroLiftProps {
+  /** Featured student name (CMS social-proof quote name). */
+  readonly studentName: string;
+  /** Unnamed outcome note (CMS quote credentials, e.g. "Accepted to a BSN program"). */
+  readonly studentNote: string;
+  /** Trust stat value rendered in the footer chip (CMS social pass-rate value). */
+  readonly trustValue: string;
+  /** Trust stat label (CMS social pass-rate label). */
+  readonly trustLabel: string;
 }
 
-const TEAS_SCHOOL_BADGES: readonly SchoolBadge[] = [
-  { id: 'b-utaustin', name: 'UT Austin', score: '87%', program: 'BSN' },
-  { id: 'b-calstate', name: 'Cal State LA', score: '85%', program: 'BSN' },
-  { id: 'b-mercer', name: 'Mercer', score: '84%', program: 'ABSN' },
-  { id: 'b-emory', name: 'Emory', score: '82%', program: 'BSN' },
-];
-
 /**
- * TEAS 7's distinctive hero visual — a "before → after" score-lift panel
- * with school-acceptance badges underneath. The +12-point average lift
- * is the headline number on the TEAS landing page, so the hero anchors
- * on a concrete student story (Hannah O.: 64 → 87, accepted to UT
- * Austin) instead of a generic portrait.
+ * TEAS 7's distinctive hero visual — a "before → after" score-lift panel.
+ * The +12-point average lift is the headline number on the TEAS landing
+ * page, so the hero anchors on a concrete before/after (64 → 87) with a
+ * CMS-driven student attribution and a CMS trust stat beneath it.
+ *
+ * The attribution and trust line come from the course's social-proof data
+ * (CMS) so editors control them — and so the page carries no named-school
+ * acceptance claims, which are a legal-risk the content review flagged.
  *
  * Editorial intent: the two large score numbers with an arrow between
- * them are the typographic moment of the page. Below, four school-
- * acceptance chips ground "the +12 average works" in real outcomes.
- *
- * No animation library needed — uses the codebase's `animate-in-up`
- * CSS utility with staggered delays so the before-score, arrow, and
- * after-score reveal in sequence on page load.
+ * them are the typographic moment of the page. No animation library
+ * needed — uses the codebase's `animate-in-up` CSS utility with staggered
+ * delays so the before-score, arrow, and after-score reveal in sequence.
  */
-export function CourseTeasHeroLift() {
+export function CourseTeasHeroLift({
+  studentName,
+  studentNote,
+  trustValue,
+  trustLabel,
+}: CourseTeasHeroLiftProps) {
   return (
     <div className="relative animate-in-up [animation-delay:120ms]">
       {/* Anchor badge — top-left edge label. */}
@@ -95,34 +97,20 @@ export function CourseTeasHeroLift() {
             aria-hidden="true"
             className="text-accent"
           />
-          Hannah O. · accepted to UT Austin BSN
+          {studentName} · {studentNote}
         </p>
 
-        {/* Acceptance badge stack — 2x2 grid. */}
+        {/* Trust stat — CMS-driven, no named-school claims. */}
         <div
-          className="mt-6 grid grid-cols-2 gap-2.5 animate-in-up sm:mt-7"
+          className="mt-6 flex items-center justify-center gap-2.5 rounded-2xl border border-border bg-bg-tint/40 px-4 py-3 animate-in-up sm:mt-7"
           style={{ animationDelay: '600ms' }}
         >
-          {TEAS_SCHOOL_BADGES.map((badge) => (
-            <div
-              key={badge.id}
-              className="flex items-center gap-2.5 rounded-2xl border border-border bg-bg-tint/40 px-3 py-2"
-            >
-              <span
-                className="font-display text-base leading-none tracking-tight text-accent tabular-nums"
-              >
-                {badge.score}
-              </span>
-              <div className="min-w-0 space-y-0.5">
-                <p className="truncate font-display text-xs leading-none tracking-tight">
-                  {badge.name}
-                </p>
-                <p className="truncate font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                  {badge.program}
-                </p>
-              </div>
-            </div>
-          ))}
+          <span className="font-display text-2xl leading-none tracking-tight text-accent tabular-nums">
+            {trustValue}
+          </span>
+          <span className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+            {trustLabel}
+          </span>
         </div>
       </div>
     </div>

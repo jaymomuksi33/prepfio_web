@@ -37,14 +37,14 @@ export function WhyTestavia() {
             icon={<Trophy size={20} aria-hidden="true" />}
             number="94%"
             label="first-try pass rate"
-            note="Across all exams, 2024–2025 cohort. NCLEX-RN Sure PASS specifically: 97%."
+            note="Blended across all exam families, 2024–2025 cohort. Per-exam rates are listed on each course page."
             tone="accent"
           />
           <StatTile
             icon={<Users size={20} aria-hidden="true" />}
             number="120k+"
             label="nurses who passed with us"
-            note="Pre-Nursing, Nursing School, NCLEX, NP, CCRN — counted at single-cert level."
+            note="Pre-Nursing, Nursing School, and NCLEX — counted at single-cert level."
             tone="muted"
           />
           <QuoteTile />

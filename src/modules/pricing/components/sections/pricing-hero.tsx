@@ -14,16 +14,18 @@ export function PricingHero({ catalogCount }: PricingHeroProps) {
           <span className="display-accent">that actually passes you.</span>
         </h1>
         <p className="lead mx-auto mt-6 text-center">
-          From the TEAS to NP boards — plans from $29.{' '}
-          <span className="text-foreground">94% first-try pass.</span>{' '}
-          30-day money-back, no questions asked.
+          From the TEAS to the NCLEX.{' '}
+          <span className="text-foreground">
+            Most students pick the 90-day Bundle at $89
+          </span>{' '}
+          — pass first try or get your money back.
         </p>
 
         <ul className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
           <TrustStat
             icon={<Trophy size={18} aria-hidden="true" />}
             value="94%"
-            label="first-try pass rate"
+            label="first-try pass rate*"
           />
           <TrustStat
             icon={<Users size={18} aria-hidden="true" />}

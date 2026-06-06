@@ -5,6 +5,7 @@ import {
   fetchAllCategorySlugs,
   fetchAllAuthorSlugs,
 } from '@/modules/blog/lib/api-client';
+import { isHiddenServicePath } from '@/modules/courses/lib/service-availability';
 
 const STATIC_PATHS = [
   '/',
@@ -51,7 +52,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: path === '/' ? 1 : 0.7,
     })),
-    ...COURSE_PATHS.map((path) => ({
+    // Hidden services (NP, CCRN) are excluded so we don't advertise unbuyable
+    // routes to crawlers — see service-availability.ts.
+    ...COURSE_PATHS.filter((path) => !isHiddenServicePath(path)).map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,

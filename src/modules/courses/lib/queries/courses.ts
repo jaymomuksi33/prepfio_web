@@ -57,7 +57,23 @@ const COURSE_FRAGMENT = /* GraphQL */ `
       cta_action { value }
       cta_href
     }
+    pricing_eyebrow
+    pricing_headline
+    pricing_headline_accent
+    pricing_headline_suffix
+    pricing_subline
+    comparison_columns { col_id name badge { value } note description }
     comparison_rows { label cells { tier_id value } }
+    instructors_eyebrow
+    instructors_headline
+    instructors_headline_accent
+    instructors_headline_suffix
+    instructors_subline
+    case_studies_eyebrow
+    case_studies_headline
+    case_studies_headline_accent
+    case_studies_headline_suffix
+    case_studies_subline
     exit_headline
     exit_offer_label
     exit_discount_pct
@@ -71,7 +87,7 @@ const COURSE_FRAGMENT = /* GraphQL */ `
     whofor_headline_accent
     whofor_headline_suffix
     whofor_subline
-    whofor_personas { icon { value } headline description recommended_tier_id recommended_label }
+    whofor_personas { icon { value } headline description recommended_tier_id recommended_label plan_meta testimonial_quote testimonial_attribution }
     feature_grid_eyebrow
     feature_grid_headline
     feature_grid_headline_accent
@@ -134,6 +150,10 @@ const COURSE_FRAGMENT = /* GraphQL */ `
     ce_contact_hours
     ce_accreditation
     ce_badge_image_alt
+    exam_diff_eyebrow
+    exam_diff_intro
+    exam_diff_why
+    exam_diff_takeaway
     exam_diff_a_name
     exam_diff_b_name
     exam_diff_headline
@@ -161,7 +181,40 @@ const COURSE_FRAGMENT = /* GraphQL */ `
     school_cutoffs_headline_suffix
     school_cutoffs_subline
     school_cutoffs_suffix
-    school_cutoffs_schools { school program_label location cutoff tier { value } note }
+    school_cutoffs_schools { school program_label location cutoff cutoff_label tier { value } note }
+    ngn_angle_eyebrow
+    ngn_angle_headline
+    ngn_angle_headline_accent
+    ngn_angle_headline_suffix
+    ngn_angle_subline
+    ngn_angle_why
+    ngn_angle_items { item_type tests fail }
+    ngn_angle_takeaway
+    test_plan_eyebrow
+    test_plan_headline
+    test_plan_headline_accent
+    test_plan_headline_suffix
+    test_plan_subline
+    test_plan_rows { category weight items }
+    test_plan_takeaway
+    self_paced_eyebrow
+    self_paced_headline
+    self_paced_headline_accent
+    self_paced_headline_suffix
+    self_paced_subline
+    self_paced_items { icon { value } title description }
+    final_cta_eyebrow
+    final_cta_headline
+    final_cta_headline_accent
+    final_cta_body
+    final_cta_bullets
+    final_cta_primary_label
+    final_cta_primary_action { value }
+    final_cta_primary_href
+    final_cta_secondary_label
+    final_cta_secondary_action { value }
+    final_cta_secondary_href
+    legal_disclaimer
   }
 `;
 

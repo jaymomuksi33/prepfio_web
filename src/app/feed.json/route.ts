@@ -30,7 +30,7 @@ async function buildFeed(): Promise<string> {
     version: 'https://jsonfeed.org/version/1.1',
     title: `${SITE_NAME} — Blog`,
     description:
-      'NCLEX, TEAS 7, HESI A2, and FNP boards prep, written by practicing US nurses — study plans, score guides, and exam strategy.',
+      'NCLEX, TEAS 7, and HESI A2 prep, written by practicing US nurses — study plans, score guides, and exam strategy.',
     home_page_url: `${SITE}/blog`,
     feed_url: `${SITE}/feed.json`,
     language: 'en-US',

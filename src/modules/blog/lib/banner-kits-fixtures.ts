@@ -184,10 +184,10 @@ export const BANNER_KITS: readonly BannerKitFixture[] = [
     block: {
       kind: 'video',
       eyebrow: 'Course preview',
-      title: 'How we teach psychopharmacology.',
-      subject: 'PMHNP board prep',
+      title: 'How we teach pharmacology.',
+      subject: 'NCLEX-RN prep',
       duration: '4:12',
-      ctaHref: '/nurse-practitioner/pmhnp',
+      ctaHref: '/nclex-rn',
     },
   },
   {

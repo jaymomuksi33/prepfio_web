@@ -3,6 +3,7 @@ import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { GET_SITE_GLOBALS_QUERY } from './queries/globals';
 import { GET_SEO_GLOBALS_QUERY } from './queries/seo-globals';
+import { isHiddenServicePath } from '@/modules/courses/lib/service-availability';
 import type { CourseMenuGroup, SeoGlobals, SiteGlobals } from '../types';
 
 interface NavLinkResponse {
@@ -63,7 +64,11 @@ interface SettingsResponse {
 }
 
 function links(list: ReadonlyArray<NavLinkResponse | null> | null): readonly NavLinkResponse[] {
-  return (list ?? []).filter((l): l is NavLinkResponse => l !== null).map((l) => ({ label: l.label, href: l.href }));
+  return (list ?? [])
+    .filter((l): l is NavLinkResponse => l !== null)
+    // Drop links to services we don't sell yet — see service-availability.ts.
+    .filter((l) => !isHiddenServicePath(l.href))
+    .map((l) => ({ label: l.label, href: l.href }));
 }
 
 function courseGroups(
@@ -77,8 +82,15 @@ function courseGroups(
       hubHref: g.hub_href ?? '',
       links: (g.links ?? [])
         .filter((l): l is CourseMenuLinkResponse => l !== null)
+        .filter((l) => !isHiddenServicePath(l.href))
         .map((l) => ({ label: l.label, href: l.href, meta: l.meta ?? '' })),
-    }));
+    }))
+    // Drop a whole group once its links are gone and its hub is hidden/empty —
+    // e.g. the Nurse Practitioner and CCRN groups vanish entirely.
+    .filter(
+      (g) =>
+        g.links.length > 0 || (g.hubHref !== '' && !isHiddenServicePath(g.hubHref)),
+    );
 }
 
 function mapGlobals(s: SettingsResponse): SiteGlobals {
@@ -118,7 +130,10 @@ function mapGlobals(s: SettingsResponse): SiteGlobals {
       legal: s.footer_legal ?? '',
       columns: (s.footer_columns ?? [])
         .filter((c): c is FooterColumnResponse => c !== null)
-        .map((c) => ({ title: c.title, links: links(c.links) })),
+        .map((c) => ({ title: c.title, links: links(c.links) }))
+        // A column whose every link pointed at a hidden service (the whole
+        // Nurse Practitioner column) drops out rather than rendering empty.
+        .filter((c) => c.links.length > 0),
       social: (s.footer_social ?? [])
         .filter((x): x is SocialLinkResponse => x !== null && x.platform !== null)
         .map((x) => ({ platform: x.platform?.value ?? '', href: x.href })),

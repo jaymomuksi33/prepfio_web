@@ -1,15 +1,18 @@
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
-import type { CourseCaseStudy } from '@/modules/courses/types';
+import type { CourseCaseStudy, CourseSectionHeader } from '@/modules/courses/types';
 
 interface CourseBeforeAfterCaseStudiesProps {
   caseStudies: readonly CourseCaseStudy[];
+  /** CMS-driven section header — takes precedence over the legacy props below. */
+  header?: CourseSectionHeader;
   headline?: string;
   subline?: string;
 }
 
 export function CourseBeforeAfterCaseStudies({
   caseStudies,
+  header,
   headline = 'Real students. Documented results.',
   subline = 'Not testimonials — actual diagnostic-to-real-exam score lifts.',
 }: CourseBeforeAfterCaseStudiesProps) {
@@ -18,9 +21,9 @@ export function CourseBeforeAfterCaseStudies({
     <section className="section section-tint">
       <div className="container space-y-10">
         <header className="space-y-3 text-center">
-          <span className="eyebrow">Case studies</span>
-          <h2 className="display-h2 mx-auto max-w-3xl">{headline}</h2>
-          <p className="lead mx-auto text-center">{subline}</p>
+          <span className="eyebrow">{header?.eyebrow ?? 'Case studies'}</span>
+          <h2 className="display-h2 mx-auto max-w-3xl">{header?.headline ?? headline}</h2>
+          <p className="lead mx-auto text-center">{header?.subline ?? subline}</p>
         </header>
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {caseStudies.map((c) => (

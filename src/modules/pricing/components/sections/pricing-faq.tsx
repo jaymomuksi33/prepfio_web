@@ -24,43 +24,43 @@ const PRICING_FAQS: readonly Faq[] = [
     id: 'expiry',
     question: 'What happens when my access expires? Can I extend?',
     answer:
-      "Your account doesn't disappear — your dashboard stays so you can see your stats and bookmarked questions. To regain question access, you can extend any active plan at a pro-rated discount (typically 30–50% off the renewal price) inside your dashboard.",
+      "When your plan's access window ends (30, 90, or 180 days depending on what you bought), your dashboard locks but your account stays. If you need more time, you can extend in two clicks from your account page at the prorated rate for the additional days — no need to re-buy the whole plan. And if your guarantee qualifies you for a free extension, that's applied automatically.",
   },
   {
     id: 'switch',
     question: 'I bought TEAS and now I need HESI. Can I switch?',
     answer:
-      "Yes — we'll move the unused portion of your plan to the new course as credit, no penalty. Common path with Pre-Nursing students who find out their target school changed exam requirements after they enrolled. Email support and we'll handle it the same day.",
+      "You don't switch — you add. If your school changed its required exam, or you're applying to programs that want both, you can add the second course at the combo rate, which is less than buying it standalone. Email support@testavia.com and we'll credit what you've already paid toward the combo. Nobody pays twice for overlapping content.",
   },
   {
     id: 'guarantee',
     question: 'How does the Pass Guarantee actually work?',
     answer:
-      "On qualifying plans (NCLEX Sure PASS, NP Sure PASS, CCRN Sure PASS), if you complete the full study path — finish the Q-Bank, pass at least one readiness assessment at 70%+, and still fail the exam on your first sit — we refund your plan in full. No \"buy another course\" credit games. Conditions are listed on each course page.",
+      "Every exam family has a guarantee tied to its real outcome. Pre-nursing courses (TEAS, HESI) use the Score Lift Guarantee: take the day-1 diagnostic, complete your plan, sit your exam within 90 days, and if you don't lift 10+ points, you get a full refund plus 90 days free. NCLEX courses use Pass-or-Refund: same setup, but the bar is passing the exam. The exact criteria for each are listed on that course's page, so you always know what qualifies before you buy.",
   },
   {
     id: 'blueprint',
     question: 'Is your content updated for the current exam blueprint?',
     answer:
-      'Every course is built against the current NCSBN, ATI, ANCC, AANP, or AACN test plan — we re-audit when a plan changes (NCLEX NGN, April 2026 NP plans, etc.) and ship updates inside your existing plan at no extra cost. The "blueprint year" is shown at the top of every Q-Bank.',
+      "Yes, and we refresh quarterly. TEAS content tracks the ATI TEAS 7 blueprint including the 2024 science update. HESI follows Elsevier's current A2 outline. NCLEX-RN and NCLEX-PN are built to the 2026 NCSBN test plans with full NGN item coverage. When a testing body publishes a change, we update the affected questions and flag it in your dashboard — you don't study outdated material.",
   },
   {
     id: 'sharing',
     question: 'Can I use my plan on multiple devices? Share with a friend?',
     answer:
-      "Use it on as many devices as you want — phone, tablet, laptop, library desktop — one login, instant sync. Sharing the login with someone else, though, will get the account flagged. Schools have a separate group-purchase program (below).",
+      "Multiple devices, yes — one login works across iOS, Android, and web, and your progress syncs in real time, so you can drill on your phone and review on a laptop. Sharing an account with another person, no. Each plan is for one test-taker, and shared logins get flagged. If you and a study partner both need access, reach out about our 2-for pricing.",
   },
   {
     id: 'schools',
     question: 'Do you offer institutional or group pricing for nursing schools?',
     answer:
-      'Yes — bulk seats start at 10 students with a 25%+ discount, includes a faculty dashboard for cohort performance, custom assignments, and curriculum alignment. Email schools@testavia.com or visit /for-schools.',
+      "Yes. Schools, programs, and cohorts get volume pricing and a faculty dashboard that tracks student progress and readiness. We work with programs from small ADN cohorts to large BSN classes. Email schools@testavia.com or visit our For Schools page, and we'll build a quote around your headcount and exams.",
   },
   {
     id: 'payment-plan',
     question: 'Is there a payment plan for the longer-duration tiers?',
     answer:
-      "For plans over $300 (NP Sure PASS, Intense PREP, CCRN bundles) we offer a 4-payment split through Affirm at checkout — no interest, no credit check. For plans under $300 it's a single charge; we don't carry a payment plan on items where the fee structure would exceed the convenience.",
+      "For most plans, no — they're flat one-time purchases, not subscriptions, and the prices are low enough that we keep checkout simple (pay once, no auto-renew). For the higher-priced NP and FNP courses, split-pay is available through our checkout partner at no added cost. You'll see the option at checkout if your plan qualifies.",
   },
 ];
 
@@ -77,7 +77,7 @@ export function PricingFaq() {
         </header>
 
         <Accordion
-          defaultValue={[PRICING_FAQS[0]!.id]}
+          defaultValue={['refund']}
           className="rounded-3xl border border-border bg-card px-6 shadow-sm md:px-10"
         >
           {PRICING_FAQS.map((f) => (

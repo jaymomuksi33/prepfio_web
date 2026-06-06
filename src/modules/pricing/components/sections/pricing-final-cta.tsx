@@ -36,13 +36,13 @@ export function PricingFinalCta() {
 
               <div className="flex flex-wrap items-center gap-3">
                 <SignupTrigger variant="primary" size="lg">
-                  Start with the free diagnostic
+                  Start the free diagnostic
                 </SignupTrigger>
                 <a
                   href="#pricing-catalog"
                   className="inline-flex items-center gap-1.5 rounded-full border border-border bg-transparent px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-foreground/40 hover:bg-secondary"
                 >
-                  Browse courses again
+                  Browse courses
                   <ArrowRight size={14} strokeWidth={2.5} aria-hidden="true" />
                 </a>
               </div>

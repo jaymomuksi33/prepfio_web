@@ -11,6 +11,21 @@
 
 import type { CmsSeoOverrides } from '@/modules/seo/lib/cms-seo';
 
+/**
+ * Generic CMS-driven section header (eyebrow + split headline + subline).
+ * Used by sections whose copy was previously hardcoded in the component —
+ * the frontend is a display shell, so this content lives in the CMS. Every
+ * field is optional; a consuming component falls back to its own default only
+ * for pages that have not yet had the header populated.
+ */
+export interface CourseSectionHeader {
+  readonly eyebrow?: string;
+  readonly headline?: string;
+  readonly headlineAccent?: string;
+  readonly headlineSuffix?: string;
+  readonly subline?: string;
+}
+
 export type CourseSlug =
   | 'pre-nursing'
   | 'teas-7'
@@ -148,6 +163,21 @@ export interface CourseComparisonRow {
   readonly cells: readonly CourseComparisonCell[];
 }
 
+/**
+ * A comparison-table column. Defaults to mirroring the purchasable pricing
+ * tiers, but can be defined independently when the table needs a column that
+ * isn't for sale — e.g. an aspirational "+ Tutor" column marked "Coming soon".
+ * Comparison-row cells reference {@link id}.
+ */
+export interface CourseComparisonColumn {
+  readonly id: string;
+  readonly name: string;
+  readonly description: string;
+  readonly badge?: 'Most Popular' | 'Recommended' | 'Best Value' | 'Free';
+  /** Optional sub-label, e.g. "Coming soon". */
+  readonly note?: string;
+}
+
 export interface CourseFaqItem {
   readonly id: string;
   readonly question: string;
@@ -264,6 +294,13 @@ export interface CourseExamDifferentiator {
   readonly examBName: string;
   readonly headline: string;
   readonly rows: readonly CourseExamDifferentiatorRow[];
+  readonly eyebrow?: string;
+  /** Framing paragraph above the table. */
+  readonly intro?: string;
+  /** "Why this matters" paragraph. */
+  readonly why?: string;
+  /** Closing takeaway line. */
+  readonly takeaway?: string;
 }
 
 export interface CourseBoardComparatorRow {
@@ -309,6 +346,17 @@ export interface CourseWhoForPersona {
   readonly description: string;
   readonly recommendedTierId: string;
   readonly recommendedLabel: string;
+  /**
+   * Optional study-time + best-fit line shown inside the persona's tab
+   * (e.g. "Plan: 6 weeks, 15–20 hrs/wk. Best fit: 90-day Bundle.").
+   */
+  readonly planMeta?: string;
+  /**
+   * Optional per-persona testimonial swapped in when this tab is active.
+   * Rendered only when both quote and attribution are present.
+   */
+  readonly testimonialQuote?: string;
+  readonly testimonialAttribution?: string;
 }
 
 export interface CourseWhoFor {
@@ -532,9 +580,15 @@ export interface CourseSchoolCutoff {
   readonly id: string;
   readonly school: string;
   readonly programLabel: string;
-  readonly location: string;
-  /** Whole-number cutoff in the exam's native scoring system (e.g. 80 for TEAS). */
+  /** Campus location. Empty for unnamed program-tier bands. */
+  readonly location?: string;
+  /** Whole-number cutoff anchor (lower bound for a band); used for ordering. */
   readonly cutoff: number;
+  /**
+   * Optional display override for ranges/bands (e.g. "85%+" or "70–78%").
+   * When set, the UI shows this instead of the numeric cutoff + suffix.
+   */
+  readonly cutoffLabel?: string;
   readonly tier: CourseSchoolTier;
   /** Optional plain-language context shown on the active row. */
   readonly note?: string;
@@ -566,6 +620,99 @@ export interface CourseAuthorshipSection {
   readonly stats: readonly CourseStat[];
   /** Optional override for the 4-step review checklist. */
   readonly qcSteps?: readonly string[];
+}
+
+/* ------------------------------------------------------------------
+ * NGN Angle · NCLEX signature opener. Names the 2023 NGN redesign and
+ * tables the 7 Next Gen item types (what each tests, where students
+ * fail) so the visitor sees the differentiator before any pitch.
+ * ------------------------------------------------------------------ */
+
+export interface CourseNgnAngleItem {
+  readonly id: string;
+  /** Item-type name, e.g. "Bow-tie". */
+  readonly itemType: string;
+  /** What the item type tests. */
+  readonly tests: string;
+  /** The common failure mode for this item type. */
+  readonly fail: string;
+}
+
+export interface CourseNgnAngleSection {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  readonly headlineSuffix?: string;
+  readonly subline?: string;
+  /** Optional "why this matters" paragraph rendered under the intro. */
+  readonly why?: string;
+  readonly items: readonly CourseNgnAngleItem[];
+  /** Optional closing takeaway line. */
+  readonly takeaway?: string;
+}
+
+/* ------------------------------------------------------------------
+ * Test-Plan Coverage · Item counts per Client Needs category against
+ * the official test-plan weights — defuses the "you pad pharm" critique.
+ * ------------------------------------------------------------------ */
+
+export interface CourseTestPlanRow {
+  readonly id: string;
+  readonly category: string;
+  /** Official weighting band, e.g. "17–23%". */
+  readonly weight: string;
+  /** Item count in the bank for this category, e.g. "600+". */
+  readonly items: string;
+}
+
+export interface CourseTestPlanSection {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  readonly headlineSuffix?: string;
+  readonly subline?: string;
+  readonly rows: readonly CourseTestPlanRow[];
+  readonly takeaway?: string;
+}
+
+/* ------------------------------------------------------------------
+ * Self-Paced Advantage · Reframes "no live cohort" as a positive.
+ * CMS-driven so each exam can phrase the three advantages in its own
+ * voice (was previously hardcoded in the component).
+ * ------------------------------------------------------------------ */
+
+export type CourseSelfPacedIcon = 'calendar-x' | 'smartphone' | 'rotate' | 'replay';
+
+export interface CourseSelfPacedItem {
+  readonly id: string;
+  readonly icon: CourseSelfPacedIcon;
+  readonly title: string;
+  readonly description: string;
+}
+
+export interface CourseSelfPacedSection {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  readonly headlineSuffix?: string;
+  readonly subline?: string;
+  readonly items: readonly CourseSelfPacedItem[];
+}
+
+/* ------------------------------------------------------------------
+ * Final CTA · Per-course override of the shared sections/final-cta
+ * singleton. When present, the page renders this exam-specific closing
+ * block instead of the page-agnostic shared one.
+ * ------------------------------------------------------------------ */
+
+export interface CourseFinalCtaOverride {
+  readonly eyebrow?: string;
+  readonly headline: string;
+  readonly headlineAccent?: string;
+  readonly body?: string;
+  readonly bullets: readonly string[];
+  readonly primaryCta: CourseCta;
+  readonly secondaryCta: CourseCta;
 }
 
 /* ------------------------------------------------------------------
@@ -604,6 +751,12 @@ export interface Course {
   readonly guarantee?: CourseGuarantee;
   readonly pricingTiers: readonly CoursePricingTier[];
   readonly comparisonRows: readonly CourseComparisonRow[];
+  /** Optional explicit comparison columns; when absent the table uses the pricing tiers. */
+  readonly comparisonColumns?: readonly CourseComparisonColumn[];
+  /** CMS-driven section headers for sections whose copy was once hardcoded. */
+  readonly pricingHeader?: CourseSectionHeader;
+  readonly instructorsHeader?: CourseSectionHeader;
+  readonly caseStudiesHeader?: CourseSectionHeader;
   readonly faq: readonly CourseFaqItem[];
   readonly instructors: readonly CourseInstructor[];
   readonly caseStudies: readonly CourseCaseStudy[];
@@ -636,4 +789,14 @@ export interface Course {
   // per exam. HESI uses subjectMatrix; TEAS uses schoolCutoffs.
   readonly subjectMatrix?: CourseSubjectMatrixSection;
   readonly schoolCutoffs?: CourseSchoolCutoffSection;
+
+  // NCLEX signature + shared conversion sections added for the human
+  // content pass. All optional so courses that omit them keep compiling.
+  readonly ngnAngle?: CourseNgnAngleSection;
+  readonly testPlanCoverage?: CourseTestPlanSection;
+  readonly selfPaced?: CourseSelfPacedSection;
+  /** Per-course closing CTA; overrides the shared sections/final-cta block. */
+  readonly finalCta?: CourseFinalCtaOverride;
+  /** Fine-print footnote rendered near the footer (claims + trademark). */
+  readonly legalDisclaimer?: string;
 }

@@ -1,14 +1,17 @@
 import Image from 'next/image';
-import type { CourseInstructor } from '@/modules/courses/types';
+import type { CourseInstructor, CourseSectionHeader } from '@/modules/courses/types';
 
 interface CourseInstructorProfilesProps {
   instructors: readonly CourseInstructor[];
+  /** CMS-driven section header — takes precedence over the legacy props below. */
+  header?: CourseSectionHeader;
   headline?: string;
   subline?: string;
 }
 
 export function CourseInstructorProfiles({
   instructors,
+  header,
   headline = 'Taught by clinicians, not test-prep generalists.',
   subline = 'Every video and rationale is authored by a board-certified nurse in the relevant specialty.',
 }: CourseInstructorProfilesProps) {
@@ -17,9 +20,9 @@ export function CourseInstructorProfiles({
     <section className="section">
       <div className="container space-y-10">
         <header className="space-y-3 text-center">
-          <span className="eyebrow">Instructors</span>
-          <h2 className="display-h2 mx-auto max-w-3xl">{headline}</h2>
-          <p className="lead mx-auto text-center">{subline}</p>
+          <span className="eyebrow">{header?.eyebrow ?? 'Instructors'}</span>
+          <h2 className="display-h2 mx-auto max-w-3xl">{header?.headline ?? headline}</h2>
+          <p className="lead mx-auto text-center">{header?.subline ?? subline}</p>
         </header>
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {instructors.map((inst) => (

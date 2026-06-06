@@ -3,6 +3,7 @@ import { ArrowRight, ChevronRight, Shield, Star, Users } from 'lucide-react';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 import { cn } from '@/modules/core/lib/cn';
+import { isHiddenServicePath } from '@/modules/courses/lib/service-availability';
 import type { HeroContent } from '@/modules/globals/types';
 
 const TRUST_ICONS = {
@@ -159,7 +160,7 @@ function HeroCourseStack() {
       </div>
 
       <ul className="relative space-y-3">
-        {TRACKS.map((track) => (
+        {TRACKS.filter((track) => !isHiddenServicePath(track.href)).map((track) => (
           <li key={track.code} className={cn('relative', track.tilt)}>
             <Link
               href={track.href}

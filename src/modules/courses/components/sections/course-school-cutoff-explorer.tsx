@@ -164,19 +164,22 @@ function SchoolRow({ school, cutoffSuffix, isActive }: SchoolRowProps) {
           : 'border-border bg-card hover:border-accent/30 hover:bg-bg-tint/30',
       )}
     >
-      {/* Cutoff numeric anchor. */}
+      {/* Cutoff numeric anchor — a band label (e.g. "70–78%") overrides the number. */}
       <div className="flex items-baseline gap-0.5">
         <span
           className={cn(
-            'font-display text-3xl leading-none tracking-tight tabular-nums sm:text-4xl',
+            'font-display leading-none tracking-tight tabular-nums',
+            school.cutoffLabel ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl',
             isActive ? 'text-accent' : 'text-foreground',
           )}
         >
-          {school.cutoff}
+          {school.cutoffLabel ?? school.cutoff}
         </span>
-        <span className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-          {cutoffSuffix}
-        </span>
+        {school.cutoffLabel ? null : (
+          <span className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
+            {cutoffSuffix}
+          </span>
+        )}
       </div>
 
       {/* School + program block. */}
@@ -186,11 +189,15 @@ function SchoolRow({ school, cutoffSuffix, isActive }: SchoolRowProps) {
         </p>
         <p className="flex flex-wrap items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
           <span>{school.programLabel}</span>
-          <span aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-1">
-            <MapPin size={10} aria-hidden="true" />
-            {school.location}
-          </span>
+          {school.location ? (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin size={10} aria-hidden="true" />
+                {school.location}
+              </span>
+            </>
+          ) : null}
         </p>
       </div>
 
@@ -230,7 +237,7 @@ function SchoolDetailPanel({
             {school.school}
           </p>
           <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-            {school.programLabel} · {school.location}
+            {school.location ? `${school.programLabel} · ${school.location}` : school.programLabel}
           </p>
         </header>
         {school.note ? (
@@ -253,10 +260,12 @@ function SchoolDetailPanel({
             Cutoff
           </p>
           <p className="mt-1 font-display text-3xl leading-none tracking-tight text-accent tabular-nums">
-            {school.cutoff}
-            <span className="ml-0.5 align-baseline font-mono text-base text-muted-foreground">
-              {cutoffSuffix}
-            </span>
+            {school.cutoffLabel ?? school.cutoff}
+            {school.cutoffLabel ? null : (
+              <span className="ml-0.5 align-baseline font-mono text-base text-muted-foreground">
+                {cutoffSuffix}
+              </span>
+            )}
           </p>
         </div>
         <span

@@ -32,12 +32,8 @@ const EXAM_PROFILES = {
     minMocks: 2,
     questionBank: 1000,
   },
-  FNP: {
-    topics: ['Adult Health', 'Pediatrics', 'Geriatrics', "Women's Health", 'Pharm', 'Diagnostics', 'Procedures', 'Ethics'],
-    questionsPerHour: 5.5,
-    minMocks: 3,
-    questionBank: 1800,
-  },
+  // FNP removed while NP boards aren't sold — see service-availability.ts.
+  // Re-add the profile here when the Nurse Practitioner service relaunches.
 } as const satisfies Record<string, ExamProfile>;
 
 type ExamKey = keyof typeof EXAM_PROFILES;
