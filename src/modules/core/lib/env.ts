@@ -28,6 +28,13 @@ const ServerEnvSchema = z.object({
   // Optional analytics
   NEXT_PUBLIC_GA_MEASUREMENT_ID: z.string().optional(),
 
+  // Optional: Redis connection string for the distributed "use cache" handler
+  // (cache-handlers/redis-cache-handler.cjs). When set, revalidateTag is
+  // coordinated across App Hosting instances; absent, Next's in-memory handler
+  // is used. The handler reads process.env.REDIS_URL directly (it loads before
+  // this module); declared here for visibility + boot-time validation.
+  REDIS_URL: z.url().optional(),
+
   // Local dev only — accept self-signed certs against Herd
   NODE_TLS_REJECT_UNAUTHORIZED: z.string().optional(),
 });

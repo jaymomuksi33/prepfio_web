@@ -1,4 +1,18 @@
+import { createRequire } from 'node:module';
 import type { NextConfig } from 'next';
+
+const requireFrom = createRequire(import.meta.url);
+
+// --- Distributed cache handler ---------------------------------------------
+// On multi-instance App Hosting, Next's built-in "use cache" handler keeps tag-
+// invalidation state per-process, so revalidateTag() only reaches the instance
+// that caught the webhook. Opt into the Redis-coordinated handler ONLY when
+// REDIS_URL is configured — without it, Next's battle-tested default is used and
+// nothing changes. See cache-handlers/redis-cache-handler.cjs and
+// /var/www/docs/nextjs-firebase-cache-invalidation.md.
+const cacheHandlers = process.env.REDIS_URL
+  ? { default: requireFrom.resolve('./cache-handlers/redis-cache-handler.cjs') }
+  : undefined;
 
 // --- Security headers -------------------------------------------------------
 // Origins come from env (the single source) and FAIL HARD when a required one
@@ -65,7 +79,11 @@ const nextConfig: NextConfig = {
   // Dev build dir: next dev uses .next-dev via NEXT_DIST_DIR so it does not
   // clobber the .next that pm2 (next start) serves. See /var/www/README.md.
   distDir: process.env.NEXT_DIST_DIR || '.next',
-  serverExternalPackages: [],
+  // `redis` is required at runtime by the cache handler, not bundled.
+  serverExternalPackages: ['redis'],
+
+  // Redis-coordinated "use cache" handler — only when REDIS_URL is set (see above).
+  ...(cacheHandlers ? { cacheHandlers } : {}),
 
   compiler: {
     removeConsole:

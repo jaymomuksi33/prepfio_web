@@ -93,3 +93,23 @@ env:
     availability:
       - BUILD
       - RUNTIME
+
+  # --- Distributed "use cache" handler (Redis) -------------------------------
+  # Without REDIS_URL, Next's built-in in-memory cache handler is used and
+  # revalidateTag only reaches the one Cloud Run instance that caught the
+  # webhook — siblings serve stale content until their TTL lapses (the blog-
+  # index flapping bug). Set REDIS_URL to switch on the Redis-coordinated handler
+  # (cache-handlers/redis-cache-handler.cjs); see
+  # /var/www/docs/nextjs-firebase-cache-invalidation.md.
+  #
+  # BUILD availability is required: next.config.ts gates registration on
+  # process.env.REDIS_URL at build time. Use a TLS `rediss://` URL for a public
+  # store (e.g. Upstash) or a private-IP `redis://` URL with a Serverless VPC
+  # Access connector for Memorystore. Provision once:
+  #   firebase apphosting:secrets:set REDIS_URL
+  #   firebase apphosting:secrets:grantaccess REDIS_URL --backend testavia-cms-web
+  # - variable: REDIS_URL
+  #   secret: REDIS_URL
+  #   availability:
+  #     - BUILD
+  #     - RUNTIME
