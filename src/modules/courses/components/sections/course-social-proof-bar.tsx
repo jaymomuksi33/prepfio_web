@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import { Quote } from 'lucide-react';
+import { getInitials } from '@/modules/testimonials/lib/initials';
+import { isPlaceholderPhoto } from '@/modules/courses/lib/placeholder-photo';
 import type { CourseSocialProof } from '@/modules/courses/types';
 
 interface CourseSocialProofBarProps {
@@ -27,15 +29,21 @@ export function CourseSocialProofBar({ proof }: CourseSocialProofBarProps) {
           </div>
         </div>
         <figure className="flex gap-4 rounded-2xl border border-border bg-card/60 p-4 lg:p-5">
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-bg-deep">
-            <Image
-              src={proof.featuredQuote.photoSrc}
-              alt={proof.featuredQuote.name}
-              fill
-              sizes="64px"
-              className="object-cover"
-            />
-          </div>
+          {isPlaceholderPhoto(proof.featuredQuote.photoSrc) ? (
+            <div className="grid size-16 shrink-0 place-items-center rounded-xl bg-accent-soft font-display text-xl text-accent">
+              {getInitials(proof.featuredQuote.name)}
+            </div>
+          ) : (
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-bg-deep">
+              <Image
+                src={proof.featuredQuote.photoSrc}
+                alt={proof.featuredQuote.name}
+                fill
+                sizes="64px"
+                className="object-cover"
+              />
+            </div>
+          )}
           <div className="flex flex-col gap-2">
             <Quote size={16} className="text-accent" aria-hidden="true" />
             <blockquote className="text-sm italic leading-snug text-foreground">

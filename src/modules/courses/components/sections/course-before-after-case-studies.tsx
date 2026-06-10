@@ -1,5 +1,8 @@
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/modules/core/components/ui/avatar';
+import { getInitials } from '@/modules/testimonials/lib/initials';
+import { isPlaceholderPhoto } from '@/modules/courses/lib/placeholder-photo';
 import type { CourseCaseStudy, CourseSectionHeader } from '@/modules/courses/types';
 
 interface CourseBeforeAfterCaseStudiesProps {
@@ -32,15 +35,23 @@ export function CourseBeforeAfterCaseStudies({
               className="flex flex-col gap-5 rounded-3xl border border-border bg-card p-7 shadow-sm"
             >
               <div className="flex items-center gap-3">
-                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-bg-deep">
-                  <Image
-                    src={c.photoSrc}
-                    alt={c.studentName}
-                    fill
-                    sizes="48px"
-                    className="object-cover"
-                  />
-                </div>
+                {isPlaceholderPhoto(c.photoSrc) ? (
+                  <Avatar className="size-12 shrink-0 border border-border">
+                    <AvatarFallback className="bg-accent-soft font-display text-accent">
+                      {getInitials(c.studentName)}
+                    </AvatarFallback>
+                  </Avatar>
+                ) : (
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-bg-deep">
+                    <Image
+                      src={c.photoSrc}
+                      alt={c.studentName}
+                      fill
+                      sizes="48px"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
                 <div>
                   <p className="font-display text-base tracking-tight">{c.studentName}</p>
                   <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">

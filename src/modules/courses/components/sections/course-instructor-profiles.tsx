@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import { GraduationCap } from 'lucide-react';
+import { isPlaceholderPhoto } from '@/modules/courses/lib/placeholder-photo';
 import type { CourseInstructor, CourseSectionHeader } from '@/modules/courses/types';
 
 interface CourseInstructorProfilesProps {
@@ -31,13 +33,29 @@ export function CourseInstructorProfiles({
               className="group relative flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-bg-deep">
-                <Image
-                  src={inst.photoSrc}
-                  alt={inst.name}
-                  fill
-                  sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                {isPlaceholderPhoto(inst.photoSrc) ? (
+                  // No real, person-specific photo yet — show a neutral faculty
+                  // role illustration rather than a shared stock face that also
+                  // appears as a "student" elsewhere on the site.
+                  <div
+                    aria-hidden="true"
+                    className="grid h-full w-full place-items-center bg-accent-soft/40"
+                  >
+                    <GraduationCap
+                      size={56}
+                      strokeWidth={1.5}
+                      className="text-accent/70"
+                    />
+                  </div>
+                ) : (
+                  <Image
+                    src={inst.photoSrc}
+                    alt={inst.name}
+                    fill
+                    sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
               </div>
               <div className="space-y-1.5">
                 <h3 className="font-display text-xl tracking-tight">{inst.name}</h3>

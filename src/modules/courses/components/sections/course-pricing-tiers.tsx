@@ -70,7 +70,9 @@ export function CoursePricingTiers({
           </h2>
           <p className="lead mx-auto text-center">
             {header?.subline ??
-              'Every plan ships with a Triple Pass Guarantee. No risk on us, all upside on you.'}
+              (guarantee
+                ? `Every plan ships with a ${guarantee.badgeText}. No risk on us, all upside on you.`
+                : 'Every plan ships with our pass guarantee. No risk on us, all upside on you.')}
           </p>
         </header>
 

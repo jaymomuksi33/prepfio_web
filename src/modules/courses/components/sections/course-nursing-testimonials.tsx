@@ -161,8 +161,11 @@ function EvaluationReport({ testimonial: t, index }: EvaluationReportProps) {
           </blockquote>
         </EvalField>
 
-        {/* Rating + signature footer. */}
-        <footer className="mt-auto flex items-end justify-between gap-3 border-t border-dashed border-border/70 pt-3">
+        {/* Rating footer. The prior "Signed · RN-Faculty · 2026" signature was
+            removed: these are self-reported student reviews, and a faculty
+            sign-off claim implied a clinical-verification process that does not
+            exist (false-verification risk on a YMYL page). */}
+        <footer className="mt-auto flex items-center justify-between gap-3 border-t border-dashed border-border/70 pt-3">
           <div className="space-y-1">
             <p className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
               Rating
@@ -192,14 +195,9 @@ function EvaluationReport({ testimonial: t, index }: EvaluationReportProps) {
               </p>
             )}
           </div>
-          <div className="text-right">
-            <p className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-              Signed · RN-Faculty
-            </p>
-            <p className="font-display text-sm italic tracking-wide text-accent/80">
-              ⌁ 2026
-            </p>
-          </div>
+          <p className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
+            Student review
+          </p>
         </footer>
       </div>
     </article>

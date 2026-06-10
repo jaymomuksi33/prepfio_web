@@ -11,10 +11,20 @@ function formatStatValue(value: number, format: Stat['format']): string {
   return Math.round(value).toString();
 }
 
+/**
+ * A single stat rendered as a scroll-triggered count-up.
+ *
+ * The display value is seeded with the *real* `stat.value`, not 0, so the
+ * server-rendered HTML, the no-JS fallback, and any mid-load screenshot all
+ * show the true figure — never a frozen "0% pass rate". The count-up is a
+ * progressive enhancement: when the element first scrolls into view it restarts
+ * from 0 and animates up. Seeding with the real value also keeps the initial
+ * client render identical to the SSR markup, so there is no hydration mismatch.
+ */
 function CountUp({ stat }: { stat: Stat }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const started = useRef(false);
-  const [val, setVal] = useState(0);
+  const [val, setVal] = useState(stat.value);
 
   useEffect(() => {
     const el = ref.current;

@@ -16,7 +16,7 @@ export function PricingHero({ catalogCount }: PricingHeroProps) {
         <p className="lead mx-auto mt-6 text-center">
           From the TEAS to the NCLEX.{' '}
           <span className="text-foreground">
-            Most students pick the 90-day Bundle at $89
+            Most students pick the 90-day Bundle
           </span>{' '}
           — pass first try or get your money back.
         </p>

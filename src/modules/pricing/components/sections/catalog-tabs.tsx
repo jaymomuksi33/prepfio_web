@@ -82,8 +82,8 @@ export function CatalogTabs({ catalog }: CatalogTabsProps) {
             <span className="display-accent">Every plan, side-by-side.</span>
           </h2>
           <p className="lead mx-auto text-center">
-            Scroll through every family — the sidebar follows along. Same prices everywhere.
-            No upsells in the funnel.
+            Scroll through every family — the sidebar follows along. No upsells in the funnel,
+            no hidden tiers — one Bundle per exam, priced by how long you need it.
           </p>
         </header>
 
