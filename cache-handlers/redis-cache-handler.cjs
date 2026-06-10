@@ -99,6 +99,60 @@ function redis() {
 // Warm the connection at module load when configured.
 redis();
 
+/**
+ * Resolve once the client can accept commands, or give up after `timeoutMs`.
+ *
+ * `connect()` is fired at module load but is async — `ready` only flips true
+ * after the TLS handshake fires the `'ready'` event. On a scale-to-zero,
+ * CPU-throttled instance (gen1), a revalidation webhook can land on a cold
+ * instance whose handshake hasn't completed, or a warm-but-idle instance whose
+ * socket was dropped and not yet reconnected. A bare `if (!ready) return` then
+ * silently skips the Redis write — the cross-instance invalidation never
+ * propagates. Awaiting here lets the (re)connect finish *inside the request*,
+ * where CPU is actually allocated on a throttled instance, so the write lands.
+ *
+ * Bounded so a genuinely-down Redis still fails open within `timeoutMs` instead
+ * of hanging the caller. Used only on the write path (updateTags), never on the
+ * per-request read path — see refreshTags for why.
+ * @param {number} [timeoutMs]
+ * @returns {Promise<boolean>} true if ready within the budget.
+ */
+function ensureReady(timeoutMs = 2000) {
+  const c = redis();
+  if (!c) {
+    return Promise.resolve(false); // REDIS_URL unset — in-memory-only mode.
+  }
+  if (ready) {
+    return Promise.resolve(true);
+  }
+  // Kick a reconnect only when the socket is fully closed (idle-dropped);
+  // calling connect() mid-handshake throws, so let that case just await 'ready'.
+  if (!c.isOpen) {
+    c.connect().catch(() => {
+      ready = false;
+    });
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (value) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      clearTimeout(timer);
+      c.removeListener('ready', onReady);
+      resolve(value);
+    };
+    const onReady = () => finish(true);
+    const timer = setTimeout(() => finish(ready), timeoutMs);
+    c.once('ready', onReady);
+    // 'ready' may have fired between the check above and attaching the listener.
+    if (ready) {
+      finish(true);
+    }
+  });
+}
+
 /** True if any of `tags` was revalidated strictly after `since`. */
 function staleByTags(tags, since) {
   for (const tag of tags) {
@@ -217,7 +271,18 @@ module.exports = {
     }
   },
 
-  /** Pull the latest tag-invalidation timestamps from Redis before each request. */
+  /**
+   * Pull the latest tag-invalidation timestamps from Redis before each request.
+   *
+   * Deliberately NON-blocking on readiness (unlike updateTags): this runs on
+   * every request, so awaiting a not-yet-ready connection would add latency to
+   * the render path — and when Redis is down, to *every* request. Reads are
+   * served by warm instances whose connection is already ready; a cold
+   * instance's first read self-heals on the next request, and the short
+   * cacheLife TTL caps staleness in the meantime. Correctness of cross-instance
+   * invalidation depends on the *write* (updateTags) landing, which is the path
+   * that awaits.
+   */
   async refreshTags() {
     const c = redis();
     if (!c || !ready) {
@@ -270,7 +335,9 @@ module.exports = {
     }
 
     const c = redis();
-    if (!c || !ready) {
+    // Await connection readiness (bounded) so a cold / idle-dropped instance
+    // still writes — the local mirror above is already updated regardless.
+    if (!c || !(await ensureReady())) {
       return; // in-memory-only mode — local mirror already updated
     }
     try {
