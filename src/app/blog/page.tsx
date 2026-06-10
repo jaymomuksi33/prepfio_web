@@ -81,7 +81,7 @@ export default async function BlogIndex() {
             posts={recentPosts}
             categoryBySlug={categoryBySlug}
             authorBySlug={authorBySlug}
-            columns={3}
+            columns={2}
           />
         </div>
 
