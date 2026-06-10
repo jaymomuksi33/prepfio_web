@@ -411,6 +411,125 @@
 }
 
 @layer components {
+  /* ---- .bard-html: Statamic Bard prose runs rendered as native HTML ----
+   * Body prose ships as augmented HTML (`case 'html'` in PostBody) and lands
+   * inside <div class="bard-html">. These rules reproduce the editorial scale
+   * the old typed-block renderer used (h2/h3/p/list) and add native styling
+   * for tables, inline images, code, and marks. Mirrors the sibling guides
+   * app's `.bard-html`. */
+  .bard-html h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+    line-height: 1.15;
+    margin-top: 3.5rem;
+    margin-bottom: 1rem;
+    scroll-margin-top: 6rem;
+  }
+  .bard-html h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    line-height: 1.2;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 6rem;
+  }
+  .bard-html p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+    color: color-mix(in oklch, var(--foreground) 85%, transparent);
+  }
+  .bard-html a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-thickness 0.2s ease;
+  }
+  .bard-html a:hover { text-decoration-thickness: 2px; }
+  .bard-html strong { font-weight: 600; color: var(--foreground); }
+  .bard-html em { font-style: italic; }
+  .bard-html ul,
+  .bard-html ol {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .bard-html ul { list-style: disc; }
+  .bard-html ol { list-style: decimal; }
+  .bard-html li {
+    font-size: 17px;
+    line-height: 1.7;
+    padding-left: 0.5rem;
+    color: color-mix(in oklch, var(--foreground) 85%, transparent);
+  }
+  .bard-html li::marker { color: var(--accent); }
+  .bard-html code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    padding: 0.15em 0.4em;
+    border-radius: 0.25rem;
+    background: color-mix(in oklch, var(--muted) 60%, transparent);
+    color: var(--foreground);
+  }
+  .bard-html img {
+    width: 100%;
+    height: auto;
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+  }
+  /* Tables — Bard emits <table><tbody><tr><th|td>…; the first row carries the
+   * <th> header cells even without an explicit <thead>. */
+  .bard-html table {
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    border-collapse: collapse;
+    font-size: 15px;
+    overflow-x: auto;
+    display: block;
+  }
+  @media (min-width: 768px) {
+    .bard-html table { display: table; }
+  }
+  .bard-html thead,
+  .bard-html tr:first-child { background: var(--bg-tint); }
+  .bard-html th {
+    text-align: left;
+    font-family: var(--font-display);
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--border);
+    color: var(--foreground);
+  }
+  .bard-html td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: color-mix(in oklch, var(--foreground) 85%, transparent);
+  }
+  .bard-html tbody tr:hover td {
+    background: color-mix(in oklch, var(--bg-tint) 50%, transparent);
+  }
+  .bard-html th p,
+  .bard-html td p { margin: 0; font-size: inherit; }
+  .bard-html hr {
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
   .eyebrow {
     display: inline-flex;
     align-items: center;

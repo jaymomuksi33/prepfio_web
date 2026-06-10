@@ -1,11 +1,11 @@
 /**
  * Converts a Statamic Bard `body` GraphQL response into the app's `Block[]`.
  *
- * Statamic returns prose runs as a single HTML string (`BardText.text`) and
- * every banner/pullquote as a typed `Set_Body_*` object. This adapter walks
- * the node sequence, parsing each HTML run back into heading/paragraph/list
- * blocks (HTML → markdown-lite, the inverse of the seed exporter) and mapping
- * each set to its `BannerBlock` by `__typename`.
+ * Statamic returns prose runs as an augmented HTML string (`BardText.text`)
+ * and every banner/pullquote as a typed `Set_Body_*` object. This adapter
+ * walks the node sequence, keeping each prose run as an `html` block (rendered
+ * directly so tables/images/marks come through natively) and mapping each set
+ * to its `BannerBlock` by `__typename`.
  */
 import type { Block } from '../types/blocks';
 import type { BannerBlock, CohortStatus, PriceTier } from '../types/banners';
@@ -49,51 +49,6 @@ const strs = (a: ReadonlyArray<string | null> | null | undefined): string[] =>
 const cta = (n: Cta): { readonly label: string; readonly href: string } => ({ label: n.cta_label, href: n.cta_href });
 
 const opt = (v: string | null): { italicAccent?: string } => (v ? { italicAccent: v } : {});
-
-/* ── HTML → markdown-lite ───────────────────────────────────────────────── */
-
-function decode(s: string): string {
-  return s
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&nbsp;/g, ' ');
-}
-
-function stripTags(s: string): string {
-  return s.replace(/<[^>]+>/g, '');
-}
-
-function htmlToMd(html: string): string {
-  const linked = html.replace(/<a\s+[^>]*?href="([^"]*)"[^>]*?>([\s\S]*?)<\/a>/gi, (_m, href: string, inner: string) => `[${stripTags(inner)}](${href})`);
-  const bold = linked.replace(/<(strong|b)>([\s\S]*?)<\/\1>/gi, (_m, _tag: string, inner: string) => `**${stripTags(inner)}**`);
-  const italic = bold.replace(/<(em|i)>([\s\S]*?)<\/\1>/gi, (_m, _tag: string, inner: string) => `*${stripTags(inner)}*`);
-  return decode(stripTags(italic)).replace(/\s+/g, ' ').trim();
-}
-
-/** Parse a Bard HTML prose run into discrete Blocks. */
-function htmlToBlocks(html: string): Block[] {
-  const blocks: Block[] = [];
-  const re = /<h([23])>([\s\S]*?)<\/h\1>|<p>([\s\S]*?)<\/p>|<(ul|ol)>([\s\S]*?)<\/\4>|<hr\s*\/?>/gi;
-  let m: RegExpExecArray | null = re.exec(html);
-  while (m !== null) {
-    if (m[1]) {
-      blocks.push({ kind: 'heading', level: m[1] === '2' ? 2 : 3, text: htmlToMd(m[2]) });
-    } else if (m[3] !== undefined) {
-      const text = htmlToMd(m[3]);
-      if (text) blocks.push({ kind: 'paragraph', text });
-    } else if (m[4]) {
-      const items = [...m[5].matchAll(/<li>([\s\S]*?)<\/li>/gi)].map((li) => htmlToMd(li[1].replace(/<\/?p>/gi, '')));
-      blocks.push({ kind: 'list', ordered: m[4].toLowerCase() === 'ol', items });
-    } else {
-      blocks.push({ kind: 'divider' });
-    }
-    m = re.exec(html);
-  }
-  return blocks;
-}
 
 /* ── Set node → BannerBlock ─────────────────────────────────────────────── */
 
@@ -162,7 +117,7 @@ export function bardToBlocks(body: ReadonlyArray<BodyNode | null> | null): Block
   for (const node of body ?? []) {
     if (!node) continue;
     if (node.__typename === 'BardText') {
-      blocks.push(...htmlToBlocks(node.text));
+      blocks.push({ kind: 'html', html: node.text });
     } else if (node.__typename === 'Set_Body_Pullquote') {
       blocks.push({ kind: 'pullquote', text: node.pull_text, ...(node.attribution ? { attribution: node.attribution } : {}) });
     } else {

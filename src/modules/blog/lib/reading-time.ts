@@ -12,9 +12,10 @@ function countWords(text: string): number {
  * Estimate reading time in whole minutes from a structured block array.
  *
  * Pure function — same input always returns the same output, no IO, no
- * dependency on rendering. Banners count as a flat 12 words (rough proxy
- * for "the eye lingers on a banner about that long"); images and dividers
- * contribute nothing.
+ * dependency on rendering. Prose (`html`) blocks are counted by stripping
+ * their tags and counting the visible words; pullquotes count their text;
+ * banners count as a flat 12 words (rough proxy for "the eye lingers on a
+ * banner about that long").
  *
  * @example
  *   computeReadingMinutes(post.blocks); // → 6
@@ -23,18 +24,11 @@ export function computeReadingMinutes(blocks: readonly Block[]): number {
   let words = 0;
   for (const block of blocks) {
     switch (block.kind) {
-      case 'heading':
-      case 'paragraph':
+      case 'html':
+        words += countWords(block.html.replace(/<[^>]+>/g, ' '));
+        break;
       case 'pullquote':
         words += countWords(block.text);
-        break;
-      case 'list':
-        for (const item of block.items) words += countWords(item);
-        break;
-      case 'image':
-        if (block.caption) words += countWords(block.caption);
-        break;
-      case 'divider':
         break;
       case 'banner':
         words += 12;
