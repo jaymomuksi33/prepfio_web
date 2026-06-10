@@ -108,8 +108,9 @@ env:
   # Access connector for Memorystore. Provision once:
   #   firebase apphosting:secrets:set REDIS_URL
   #   firebase apphosting:secrets:grantaccess REDIS_URL --backend testavia-cms-web
-  # - variable: REDIS_URL
-  #   secret: REDIS_URL
-  #   availability:
-  #     - BUILD
-  #     - RUNTIME
+  # Provisioned: Upstash regional us-east-1, DB modern-loon-146697 (rediss://, noeviction).
+  - variable: REDIS_URL
+    secret: REDIS_URL
+    availability:
+      - BUILD
+      - RUNTIME
