@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from 'next/cache';
-import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
+import { CACHE_DURATION_CONTENT, CACHE_DURATION_LISTINGS } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { type EntriesResult, type EntryResult, rows } from '@/modules/cms/lib/map';
 import { bardToBlocks, type PostBodyNode } from './bard-to-blocks';
@@ -168,7 +168,7 @@ function sortByPublishedDesc<T extends { readonly publishedAt: string }>(posts: 
 export async function fetchAllPosts(): Promise<readonly BlogPostCard[]> {
   'use cache';
   cacheTag('posts', 'posts:directory');
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const result = await executeGraphQLQuery<EntriesResult<CardResponse>>(GET_ALL_POSTS_QUERY);
   return sortByPublishedDesc(rows(result).map(mapCard));
@@ -177,7 +177,7 @@ export async function fetchAllPosts(): Promise<readonly BlogPostCard[]> {
 export async function fetchFeaturedPosts(): Promise<readonly BlogPostCard[]> {
   'use cache';
   cacheTag('posts', 'posts:featured');
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const all = await fetchAllPosts();
   return all.filter((p) => p.featured === true);
@@ -195,7 +195,7 @@ export async function fetchPostBySlug(slug: string): Promise<BlogPost | null> {
 export async function fetchAllPostSlugs(): Promise<readonly string[]> {
   'use cache';
   cacheTag('posts');
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const result = await executeGraphQLQuery<EntriesResult<{ slug: string }>>(GET_ALL_POST_SLUGS_QUERY);
   return rows(result).map((e) => e.slug);
@@ -204,7 +204,7 @@ export async function fetchAllPostSlugs(): Promise<readonly string[]> {
 export async function fetchRelatedPosts(currentSlug: string, categorySlug: string, limit: number = 3): Promise<readonly BlogPostCard[]> {
   'use cache';
   cacheTag('posts', `posts:related:${currentSlug}`);
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const all = await fetchAllPosts();
   const sameCategory = all.filter((p) => p.categorySlug === categorySlug && p.slug !== currentSlug);
@@ -219,7 +219,7 @@ export async function fetchRelatedPosts(currentSlug: string, categorySlug: strin
 export async function fetchAllCategories(): Promise<readonly Category[]> {
   'use cache';
   cacheTag('categories', 'categories:directory');
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const result = await executeGraphQLQuery<TermsResult<CategoryResponse>>(GET_ALL_CATEGORIES_QUERY);
   return mapTerms(result).map(mapCategory);
@@ -237,7 +237,7 @@ export async function fetchCategoryBySlug(slug: string): Promise<Category | null
 export async function fetchAllCategorySlugs(): Promise<readonly string[]> {
   'use cache';
   cacheTag('categories');
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const all = await fetchAllCategories();
   return all.map((c) => c.slug);
@@ -246,7 +246,7 @@ export async function fetchAllCategorySlugs(): Promise<readonly string[]> {
 export async function fetchPostsByCategory(categorySlug: string): Promise<readonly BlogPostCard[]> {
   'use cache';
   cacheTag('posts', `category:${categorySlug}`);
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const all = await fetchAllPosts();
   return all.filter((p) => p.categorySlug === categorySlug);
@@ -257,7 +257,7 @@ export async function fetchPostsByCategory(categorySlug: string): Promise<readon
 export async function fetchAllAuthors(): Promise<readonly Author[]> {
   'use cache';
   cacheTag('authors', 'authors:directory');
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const result = await executeGraphQLQuery<EntriesResult<AuthorResponse>>(GET_ALL_AUTHORS_QUERY);
   return rows(result).map(mapAuthor);
@@ -275,7 +275,7 @@ export async function fetchAuthorBySlug(slug: string): Promise<Author | null> {
 export async function fetchAllAuthorSlugs(): Promise<readonly string[]> {
   'use cache';
   cacheTag('authors');
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const all = await fetchAllAuthors();
   return all.map((a) => a.slug);
@@ -284,7 +284,7 @@ export async function fetchAllAuthorSlugs(): Promise<readonly string[]> {
 export async function fetchPostsByAuthor(authorSlug: string): Promise<readonly BlogPostCard[]> {
   'use cache';
   cacheTag('posts', `author:${authorSlug}`);
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const all = await fetchAllPosts();
   return all.filter((p) => p.authorSlug === authorSlug);
@@ -295,7 +295,7 @@ export async function fetchPostsByAuthor(authorSlug: string): Promise<readonly B
 export async function fetchAllReviewers(): Promise<readonly Reviewer[]> {
   'use cache';
   cacheTag('reviewers', 'reviewers:directory');
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
 
   const result = await executeGraphQLQuery<EntriesResult<ReviewerResponse>>(GET_ALL_REVIEWERS_QUERY);
   return rows(result).map(mapReviewer);
