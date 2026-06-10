@@ -42,12 +42,32 @@ const ServerEnvSchema = z.object({
 type ServerEnv = z.infer<typeof ServerEnvSchema>;
 
 /**
- * Validated server-side environment. Reading any field on the client returns undefined.
+ * Client-side trap for {@link ENV}. `ENV` is **server-only**: secrets are never
+ * shipped to the browser bundle, and public values are read via the
+ * `NEXT_PUBLIC_*` exports below — not via `ENV`. Rather than fill required fields
+ * with fake empty strings (which would let a stray client read return
+ * silently-wrong data), any read on the client **throws loudly**. No
+ * client-bundled code reads `ENV` today; this keeps it that way and turns any
+ * future misuse into an obvious crash instead of a silent `''`.
+ */
+function clientEnvTrap(): ServerEnv {
+  return new Proxy(Object.create(null), {
+    get(_target, key) {
+      throw new Error(
+        `ENV.${String(key)} was read in the browser. ENV is server-only — ` +
+          `read the NEXT_PUBLIC_* constants instead.`,
+      );
+    },
+  });
+}
+
+/**
+ * Validated server-side environment. `ServerEnvSchema.parse` fails loud at boot
+ * if any required variable is missing or empty. On the client, reading any field
+ * throws (see {@link clientEnvTrap}) — never a silent empty value.
  */
 export const ENV =
-  typeof window === 'undefined'
-    ? ServerEnvSchema.parse(process.env)
-    : ({} as ServerEnv);
+  typeof window === 'undefined' ? ServerEnvSchema.parse(process.env) : clientEnvTrap();
 
 const trimSlash = (u: string) => u.replace(/\/$/, '');
 

@@ -52,7 +52,7 @@ export function CourseExitIntentPopup({
     const onMouseLeave = (e: MouseEvent) => {
       if (!armed) return;
       // Fires when cursor leaves the viewport from the top
-      if (e.clientY <= 0 && (e.relatedTarget == null || (e.relatedTarget as Element).nodeName === 'HTML')) {
+      if (e.clientY <= 0 && (e.relatedTarget == null || (e.relatedTarget instanceof Element && e.relatedTarget.nodeName === 'HTML'))) {
         setOpen(true);
         document.documentElement.removeEventListener('mouseleave', onMouseLeave);
       }

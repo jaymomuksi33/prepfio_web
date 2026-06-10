@@ -229,5 +229,5 @@ function groupByFamily(
 }
 
 function isExamFamily(value: string): value is ExamFamily {
-  return (EXAM_FAMILY_ORDER as readonly string[]).includes(value);
+  return EXAM_FAMILY_ORDER.some((family) => family === value);
 }

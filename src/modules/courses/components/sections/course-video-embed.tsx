@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { PlayCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -69,13 +70,15 @@ export function CourseVideoEmbed({
               className="group absolute inset-0 grid place-items-center"
               aria-label={`Play: ${title}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={posterSrc}
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                loading="lazy"
-              />
+              {posterSrc ? (
+                <Image
+                  src={posterSrc}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              ) : null}
               <div
                 aria-hidden
                 className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/20 to-transparent"

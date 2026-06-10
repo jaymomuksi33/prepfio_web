@@ -53,9 +53,7 @@ export function CoursePricingTiers({
 
   const initialDuration =
     defaultDuration ??
-    (availableDurations.includes('90')
-      ? ('90' as CoursePricingDuration)
-      : availableDurations[0] ?? ('30' as CoursePricingDuration));
+    (availableDurations.includes('90') ? '90' : availableDurations[0] ?? '30');
 
   const [duration, setDuration] = useState<CoursePricingDuration>(initialDuration);
 

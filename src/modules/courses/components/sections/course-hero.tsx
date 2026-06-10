@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ArrowRight, PlayCircle } from 'lucide-react';
 import { CourseCtaButton } from './course-cta-button';
 import { CourseGuaranteeBadge } from './course-guarantee-badge';
@@ -133,19 +134,19 @@ function DefaultHeroVisual({
   posterSrc?: string;
   videoUrl?: string;
 }) {
-  const showPoster = !!posterSrc;
   return (
     <div className="relative animate-in-up [animation-delay:120ms]">
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-bg-deep shadow-xl">
-        {showPoster ? (
-          // Plain <img> intentional — server component can't lazy-mount an interactive video.
-          // The CourseVideoEmbed client component handles the actual playable embed below the hero.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+        {posterSrc ? (
+          // Static poster for the hero; the interactive playable embed is the
+          // CourseVideoEmbed client component rendered below the hero.
+          <Image
             src={posterSrc}
             alt=""
-            className="h-full w-full object-cover"
-            loading="eager"
+            fill
+            sizes="(min-width: 1024px) 45vw, 90vw"
+            className="object-cover"
+            priority
           />
         ) : (
           <div

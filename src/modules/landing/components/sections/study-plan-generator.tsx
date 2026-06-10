@@ -37,7 +37,8 @@ const EXAM_PROFILES = {
 } as const satisfies Record<string, ExamProfile>;
 
 type ExamKey = keyof typeof EXAM_PROFILES;
-const EXAMS = Object.keys(EXAM_PROFILES) as readonly ExamKey[];
+const isExamKey = (key: string): key is ExamKey => key in EXAM_PROFILES;
+const EXAMS: readonly ExamKey[] = Object.keys(EXAM_PROFILES).filter(isExamKey);
 
 export function StudyPlanGenerator() {
   const [exam, setExam] = useState<ExamKey>('NCLEX-RN');

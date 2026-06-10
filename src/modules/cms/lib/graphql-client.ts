@@ -22,6 +22,17 @@ interface GraphQLResponse<TData> {
   readonly errors?: ReadonlyArray<GraphQLErrorShape>;
 }
 
+/** Runtime guard for a single GraphQL error entry (only `message` is required). */
+function isGraphQLErrorShape(value: unknown): value is GraphQLErrorShape {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'message' in value &&
+    typeof value.message === 'string'
+  );
+}
+
+
 export class GraphQLRequestError extends Error {
   constructor(
     message: string,
@@ -83,22 +94,44 @@ export async function executeGraphQLQuery<TResult, TVariables = Record<string, u
         throw new Error(`HTTP ${response.status}: ${body.slice(0, 200)}`);
       }
 
-      const json = (await response.json()) as GraphQLResponse<TResult>;
+      const payload: unknown = await response.json();
 
-      if (json.errors && json.errors.length > 0) {
+      // Validate the envelope at the I/O boundary. `data` is trusted as TResult
+      // (the caller's TypedDocumentNode contract); the structure around it —
+      // object shape and a well-formed `errors` array — is checked at runtime so
+      // a non-GraphQL response (HTML error page, null) throws instead of slipping
+      // through as garbage. `TResult` here is the function's own type parameter,
+      // not a generic introduced to launder `unknown`.
+      const isEnvelope = (value: unknown): value is GraphQLResponse<TResult> => {
+        if (typeof value !== 'object' || value === null) {
+          return false;
+        }
+        if ('errors' in value && value.errors !== undefined) {
+          return Array.isArray(value.errors) && value.errors.every(isGraphQLErrorShape);
+        }
+        return true;
+      };
+
+      if (!isEnvelope(payload)) {
+        throw new Error(
+          `Malformed GraphQL response from ${GRAPHQL_ENDPOINT}: not a { data, errors } envelope.`,
+        );
+      }
+
+      if (payload.errors && payload.errors.length > 0) {
         throw new GraphQLRequestError(
-          json.errors.map((e) => e.message).join('; '),
-          json.errors,
+          payload.errors.map((e) => e.message).join('; '),
+          payload.errors,
           queryString,
           variables,
         );
       }
 
-      if (!json.data) {
+      if (!payload.data) {
         throw new Error('GraphQL response had no data and no errors.');
       }
 
-      return json.data;
+      return payload.data;
     } catch (error) {
       lastError = error;
 

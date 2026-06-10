@@ -18,12 +18,15 @@ interface CatalogStripProps {
  * per-course accent color. No client state.
  */
 export function CatalogStrip({ entry }: CatalogStripProps) {
-  const accentStyle = {
-    ['--course-color' as string]: courseColorToOklch(entry.color),
-  } as React.CSSProperties;
+  const accentStyle: React.CSSProperties & Record<'--course-color', string> = {
+    '--course-color': courseColorToOklch(entry.color),
+  };
 
   const hasDiscount = !!entry.fromOriginal && entry.fromOriginal > entry.fromPrice;
-  const savingsDollars = hasDiscount ? (entry.fromOriginal as number) - entry.fromPrice : 0;
+  const savingsDollars =
+    entry.fromOriginal != null && entry.fromOriginal > entry.fromPrice
+      ? entry.fromOriginal - entry.fromPrice
+      : 0;
 
   return (
     <li style={accentStyle} className="group">

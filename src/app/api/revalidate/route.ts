@@ -1,3 +1,4 @@
+import * as z from 'zod';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse, type NextRequest } from 'next/server';
 import { ENV } from '@/modules/core/lib/env';
@@ -23,8 +24,15 @@ const VALID_COLLECTIONS: readonly Collection[] = [
 ];
 
 function isCollection(value: string): value is Collection {
-  return (VALID_COLLECTIONS as readonly string[]).includes(value);
+  return VALID_COLLECTIONS.some((candidate) => candidate === value);
 }
+
+const RevalidateBodySchema = z.object({
+  collection: z.string().optional(),
+  slug: z.string().optional(),
+  tag: z.string().optional(),
+  path: z.string().optional(),
+});
 
 export async function POST(request: NextRequest) {
   const url = new URL(request.url);
@@ -34,13 +42,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }
 
-  const body = (await request.json().catch(() => null)) as
-    | { collection?: string; slug?: string; tag?: string; path?: string }
-    | null;
-
-  if (!body) {
+  const parsed = RevalidateBodySchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success) {
     return NextResponse.json({ ok: false, error: 'Invalid body' }, { status: 400 });
   }
+  const body = parsed.data;
 
   // Accumulate the public paths we flush so we can also notify IndexNow once.
   const changedPaths: string[] = [];
