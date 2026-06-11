@@ -8,6 +8,7 @@ import {
   GET_ALL_CATEGORIES_QUERY, GET_ALL_AUTHORS_QUERY, GET_ALL_REVIEWERS_QUERY,
 } from './queries/posts';
 import { toOgType, toArticleSchemaType, robotsFlags } from '@/modules/seo/lib/cms-seo';
+import { replaceCurrentYear } from '@/modules/core/lib/year';
 import type { Author, BlogPost, BlogPostCard, Category, Reviewer } from '../types';
 
 interface CardResponse {
@@ -65,8 +66,8 @@ function mapCard(c: CardResponse): BlogPostCard {
   return {
     id: c.slug,
     slug: c.slug,
-    title: c.title,
-    excerpt: c.excerpt,
+    title: replaceCurrentYear(c.title),
+    excerpt: replaceCurrentYear(c.excerpt),
     publishedAt: isoDate(c.date),
     readingMinutes: c.reading_minutes,
     categorySlug: c.category?.slug ?? '',
@@ -80,10 +81,10 @@ function mapPostSeo(p: PostResponse): BlogPost['seo'] {
   const ogType = toOgType(p.og_type?.value);
   const schemaType = toArticleSchemaType(p.schema_type?.value);
   const seo = {
-    ...(p.seo_title ? { title: p.seo_title } : {}),
-    ...(p.meta_description ? { description: p.meta_description } : {}),
-    ...(p.og_title ? { ogTitle: p.og_title } : {}),
-    ...(p.og_description ? { ogDescription: p.og_description } : {}),
+    ...(p.seo_title ? { title: replaceCurrentYear(p.seo_title) } : {}),
+    ...(p.meta_description ? { description: replaceCurrentYear(p.meta_description) } : {}),
+    ...(p.og_title ? { ogTitle: replaceCurrentYear(p.og_title) } : {}),
+    ...(p.og_description ? { ogDescription: replaceCurrentYear(p.og_description) } : {}),
     ...(p.og_image?.url ? { ogImage: p.og_image.url } : {}),
     ...(p.og_image_alt ? { ogImageAlt: p.og_image_alt } : {}),
     ...(p.og_image?.width ? { ogImageWidth: p.og_image.width } : {}),
