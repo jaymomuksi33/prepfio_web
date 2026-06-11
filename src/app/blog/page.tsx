@@ -84,7 +84,17 @@ async function BlogIndexContent({ searchParams }: { searchParams: Promise<Search
   const categoryBySlug: ReadonlyMap<string, Category> = indexBySlug(categories);
   const authorBySlug: ReadonlyMap<string, Author> = indexBySlug(authors);
 
-  const heroPost = featuredPosts[0] ?? null;
+  // The masthead leads with an editorially-pinned post when one exists;
+  // otherwise it auto-promotes the newest post so the hero always showcases
+  // real, clickable content (mirrors twigera's guides directory, which always
+  // hoists cards[0]). When the newest post is auto-promoted it's sliced out of
+  // the grid below so it isn't shown twice. Pinned posts are already kept out of
+  // the grid by the `featured: false` filter on fetchPostsPage, so the slice is
+  // only needed for the auto-promoted case.
+  const editorialFeatured = featuredPosts[0] ?? null;
+  const heroPost = isFirstPage ? (editorialFeatured ?? postsPage.items[0] ?? null) : null;
+  const autoPromotedLatest = isFirstPage && editorialFeatured === null && heroPost !== null;
+  const gridPosts = autoPromotedLatest ? postsPage.items.slice(1) : postsPage.items;
   const secondaryFeatured = featuredPosts.slice(1, 3);
 
   return (
@@ -117,7 +127,7 @@ async function BlogIndexContent({ searchParams }: { searchParams: Promise<Search
           </p>
         </header>
         <PostGrid
-          posts={postsPage.items}
+          posts={gridPosts}
           categoryBySlug={categoryBySlug}
           authorBySlug={authorBySlug}
           columns={2}
