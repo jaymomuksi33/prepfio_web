@@ -55,6 +55,56 @@ export const GET_ALL_POSTS_QUERY = /* GraphQL */ `
   }
 `;
 
+/**
+ * Laravel/Statamic pagination metadata selected alongside `data`. `last_page`
+ * drives the pager's page count; `total` backs the "{n} posts" labels.
+ */
+const PAGE_META = /* GraphQL */ `
+  total
+  current_page
+  per_page
+  last_page
+  has_more_pages
+`;
+
+/**
+ * One page of the main blog feed, newest first, EXCLUDING featured posts
+ * (`filter: { featured: false }`) — those surface in the page-1 masthead, so
+ * keeping them out of the grid avoids duplication. Every post stores `featured`
+ * explicitly (true/false, never absent), so the filter matches reliably.
+ */
+export const GET_PAGINATED_POSTS_QUERY = /* GraphQL */ `
+  query GetPaginatedPosts($limit: Int!, $page: Int!) {
+    entries(collection: "posts", filter: { featured: false }, limit: $limit, page: $page, sort: "date desc") {
+      data { ${POST_CARD} }
+      ${PAGE_META}
+    }
+  }
+`;
+
+/** One page of a category archive, newest first. Filters by category slug. */
+export const GET_PAGINATED_POSTS_BY_CATEGORY_QUERY = /* GraphQL */ `
+  query GetPaginatedPostsByCategory($category: String!, $limit: Int!, $page: Int!) {
+    entries(collection: "posts", filter: { category: $category }, limit: $limit, page: $page, sort: "date desc") {
+      data { ${POST_CARD} }
+      ${PAGE_META}
+    }
+  }
+`;
+
+/**
+ * One page of an author archive, newest first. Filters by the author's entry
+ * id — posts store the author relation as an id, not a slug.
+ */
+export const GET_PAGINATED_POSTS_BY_AUTHOR_QUERY = /* GraphQL */ `
+  query GetPaginatedPostsByAuthor($author: String!, $limit: Int!, $page: Int!) {
+    entries(collection: "posts", filter: { author: $author }, limit: $limit, page: $page, sort: "date desc") {
+      data { ${POST_CARD} }
+      ${PAGE_META}
+    }
+  }
+`;
+
 export const GET_POST_BY_SLUG_QUERY = /* GraphQL */ `
   query GetPostBySlug($slug: String!) {
     entry(collection: "posts", slug: $slug) {
@@ -124,6 +174,7 @@ export const GET_ALL_AUTHORS_QUERY = /* GraphQL */ `
     entries(collection: "authors", limit: 100) {
       data {
         ... on Entry_Authors_Author {
+          id
           slug
           name: title
           credentials

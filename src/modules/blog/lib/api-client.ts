@@ -1,15 +1,26 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT, CACHE_DURATION_LISTINGS } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
-import { type EntriesResult, type EntryResult, rows } from '@/modules/cms/lib/map';
+import {
+  type EntriesResult,
+  type EntryResult,
+  type PaginatedEntriesResult,
+  paginatedRows,
+  rows,
+} from '@/modules/cms/lib/map';
 import { bardToBlocks, type PostBodyNode } from './bard-to-blocks';
 import {
   GET_ALL_POSTS_QUERY, GET_POST_BY_SLUG_QUERY, GET_ALL_POST_SLUGS_QUERY,
   GET_ALL_CATEGORIES_QUERY, GET_ALL_AUTHORS_QUERY, GET_ALL_REVIEWERS_QUERY,
+  GET_PAGINATED_POSTS_QUERY, GET_PAGINATED_POSTS_BY_CATEGORY_QUERY,
+  GET_PAGINATED_POSTS_BY_AUTHOR_QUERY,
 } from './queries/posts';
 import { toOgType, toArticleSchemaType, robotsFlags } from '@/modules/seo/lib/cms-seo';
 import { replaceCurrentYear } from '@/modules/core/lib/year';
-import type { Author, BlogPost, BlogPostCard, Category, Reviewer } from '../types';
+import type { Author, BlogPost, BlogPostCard, Category, Paginated, Reviewer } from '../types';
+
+/** Posts shown per page across the blog index and the category/author archives. */
+export const POSTS_PER_PAGE = 12;
 
 interface CardResponse {
   readonly slug: string;
@@ -54,6 +65,7 @@ interface CategoryResponse {
   readonly robots_follow_links: { readonly value: string } | null;
 }
 interface AuthorResponse {
+  readonly id: string;
   readonly slug: string; readonly name: string; readonly credentials: string | null; readonly role: string | null;
   readonly bio: string | null; readonly avatar_src: string | null; readonly linkedin_url: string | null;
   readonly stats: ReadonlyArray<{ readonly label: string; readonly value: string } | null> | null;
@@ -141,6 +153,7 @@ function mapCategory(c: CategoryResponse): Category {
 }
 
 const mapAuthor = (a: AuthorResponse): Author => ({
+  id: a.id,
   slug: a.slug,
   name: a.name,
   credentials: a.credentials ?? '',
@@ -164,6 +177,24 @@ function sortByPublishedDesc<T extends { readonly publishedAt: string }>(posts: 
   return [...posts].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : a.publishedAt > b.publishedAt ? -1 : 0));
 }
 
+/**
+ * Map a paginated card result into the domain {@link Paginated} envelope.
+ *
+ * The rows arrive already ordered by the GraphQL `sort: "date desc"` across the
+ * full result set, so they are NOT re-sorted here — re-sorting would only order
+ * within the current page and silently corrupt the global order. `totalPages`
+ * comes from Statamic's `last_page` (always ≥ 1).
+ */
+function toPaginatedCards(result: PaginatedEntriesResult<CardResponse>): Paginated<BlogPostCard> {
+  const { data, pageInfo } = paginatedRows(result);
+  return {
+    items: data.map(mapCard),
+    currentPage: pageInfo.currentPage,
+    totalPages: pageInfo.lastPage,
+    total: pageInfo.total,
+  };
+}
+
 // ─── POSTS ────────────────────────────────────────────────────────────────
 
 export async function fetchAllPosts(): Promise<readonly BlogPostCard[]> {
@@ -182,6 +213,63 @@ export async function fetchFeaturedPosts(): Promise<readonly BlogPostCard[]> {
 
   const all = await fetchAllPosts();
   return all.filter((p) => p.featured === true);
+}
+
+/**
+ * One page of the main blog feed (newest first, featured posts excluded).
+ * Each page caches independently — `page`/`limit` are part of the cache key.
+ */
+export async function fetchPostsPage(
+  page: number,
+  limit: number = POSTS_PER_PAGE,
+): Promise<Paginated<BlogPostCard>> {
+  'use cache';
+  cacheTag('posts', 'posts:directory', `posts:directory:page:${page}`);
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
+
+  const result = await executeGraphQLQuery<PaginatedEntriesResult<CardResponse>>(
+    GET_PAGINATED_POSTS_QUERY,
+    { limit, page },
+  );
+  return toPaginatedCards(result);
+}
+
+/** One page of a category archive (newest first), filtered by category slug. */
+export async function fetchPostsByCategoryPage(
+  categorySlug: string,
+  page: number,
+  limit: number = POSTS_PER_PAGE,
+): Promise<Paginated<BlogPostCard>> {
+  'use cache';
+  cacheTag('posts', `category:${categorySlug}`, `category:${categorySlug}:page:${page}`);
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
+
+  const result = await executeGraphQLQuery<PaginatedEntriesResult<CardResponse>>(
+    GET_PAGINATED_POSTS_BY_CATEGORY_QUERY,
+    { category: categorySlug, limit, page },
+  );
+  return toPaginatedCards(result);
+}
+
+/**
+ * One page of an author archive (newest first). Takes the author's entry
+ * `id` (not slug) because posts store the author relation as an id — resolve
+ * the id from {@link fetchAuthorBySlug} at the call site.
+ */
+export async function fetchPostsByAuthorPage(
+  authorId: string,
+  page: number,
+  limit: number = POSTS_PER_PAGE,
+): Promise<Paginated<BlogPostCard>> {
+  'use cache';
+  cacheTag('posts', `author:${authorId}`, `author:${authorId}:page:${page}`);
+  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
+
+  const result = await executeGraphQLQuery<PaginatedEntriesResult<CardResponse>>(
+    GET_PAGINATED_POSTS_BY_AUTHOR_QUERY,
+    { author: authorId, limit, page },
+  );
+  return toPaginatedCards(result);
 }
 
 export async function fetchPostBySlug(slug: string): Promise<BlogPost | null> {

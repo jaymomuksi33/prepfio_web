@@ -57,6 +57,20 @@ export interface BlogPost extends BlogPostCard {
   readonly reviewers?: readonly PostReview[];
 }
 
+/**
+ * A single page of listing results plus the metadata a pager needs.
+ *
+ * `totalPages` is pre-computed from Statamic's `last_page` (never `0`), so the
+ * UI can render the pager without re-deriving it. `total` is the full match
+ * count across all pages — used for "{n} posts" labels.
+ */
+export interface Paginated<T> {
+  readonly items: readonly T[];
+  readonly currentPage: number;
+  readonly totalPages: number;
+  readonly total: number;
+}
+
 export type { Block, BlockKind } from './blocks';
 export type {
   BannerBlock,

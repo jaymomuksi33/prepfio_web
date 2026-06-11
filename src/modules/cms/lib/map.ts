@@ -22,6 +22,31 @@ export interface EntryResult<T> {
   readonly entry: T | null;
 }
 
+/**
+ * A paginated collection query result. Statamic's GraphQL `entries` query
+ * returns Laravel's pagination envelope (`current_page`, `last_page`, `total`,
+ * `has_more_pages`, …) alongside `data` when the query selects those fields.
+ */
+export interface PaginatedEntriesResult<T> {
+  readonly entries: {
+    readonly data: ReadonlyArray<T | null> | null;
+    readonly total: number;
+    readonly current_page: number;
+    readonly per_page: number;
+    readonly last_page: number;
+    readonly has_more_pages: boolean;
+  } | null;
+}
+
+/** Pagination metadata extracted from a {@link PaginatedEntriesResult}, camelCased. */
+export interface PageInfo {
+  readonly total: number;
+  readonly currentPage: number;
+  readonly perPage: number;
+  readonly lastPage: number;
+  readonly hasMorePages: boolean;
+}
+
 /** Extract a select field's stored value (the `value`, not the `label`). */
 export function lv(field: LabeledValue | null | undefined): string {
   return field?.value ?? '';
@@ -39,4 +64,25 @@ export function oneOf<T extends string>(options: readonly T[], value: string | n
 /** Flatten a collection result to a non-null array. */
 export function rows<T>(result: EntriesResult<T>): readonly T[] {
   return (result.entries?.data ?? []).filter((entry): entry is T => entry !== null);
+}
+
+/**
+ * Flatten a paginated collection result to non-null rows plus normalised page
+ * metadata. Falls back to a single empty page when the `entries` field is null
+ * (an empty filter match), so callers never branch on null.
+ */
+export function paginatedRows<T>(
+  result: PaginatedEntriesResult<T>,
+): { readonly data: readonly T[]; readonly pageInfo: PageInfo } {
+  const entries = result.entries;
+  return {
+    data: (entries?.data ?? []).filter((entry): entry is T => entry !== null),
+    pageInfo: {
+      total: entries?.total ?? 0,
+      currentPage: entries?.current_page ?? 1,
+      perPage: entries?.per_page ?? 0,
+      lastPage: entries?.last_page ?? 1,
+      hasMorePages: entries?.has_more_pages ?? false,
+    },
+  };
 }

@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import {
@@ -5,16 +6,20 @@ import {
   fetchAllAuthors,
   fetchAllCategories,
   fetchAuthorBySlug,
-  fetchPostsByAuthor,
+  fetchPostsByAuthorPage,
 } from '@/modules/blog/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { parsePageParam, pageTitleSuffix, pageCanonical } from '@/modules/core/lib/pagination';
+import { ServerPagination } from '@/modules/core/components/pagination/server-pagination';
 import { AuthorProfileJsonLd, BreadcrumbJsonLd } from '@/modules/seo/components/json-ld';
 import { AuthorHero } from '@/modules/blog/components/author/author-hero';
 import { PostGrid } from '@/modules/blog/components/index/post-grid';
+import { PostGridSkeleton } from '@/modules/blog/components/shared/post-grid-skeleton';
 import type { Author, Category } from '@/modules/blog/types';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ page?: string }>;
 }
 
 export async function generateStaticParams() {
@@ -23,14 +28,23 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
+  const [{ slug }, { page }] = await Promise.all([params, searchParams]);
   const author = await fetchAuthorBySlug(slug);
   if (!author) return { title: 'Author not found' };
+  const currentPage = parsePageParam(page);
+  // Out-of-range pages 404 with a real status before the PPR shell streams
+  // (avoids a soft-404). Cached fetch, shared with the page island.
+  if (
+    currentPage > 1 &&
+    (await fetchPostsByAuthorPage(author.id, currentPage)).items.length === 0
+  ) {
+    notFound();
+  }
   return buildMetadata({
-    title: `${author.name} — Testavia`,
+    title: `${author.name} — Testavia${pageTitleSuffix(currentPage)}`,
     description: `Posts written by ${author.name}, ${author.credentials}. ${author.role} at Testavia.`,
-    path: `/blog/author/${author.slug}`,
+    path: pageCanonical(`/blog/author/${author.slug}`, currentPage),
   });
 }
 
@@ -42,19 +56,56 @@ function indexBySlug<T extends { readonly slug: string }>(
   return map;
 }
 
-export default async function AuthorArchivePage({ params }: PageProps) {
-  const { slug } = await params;
-  const author = await fetchAuthorBySlug(slug);
-  if (!author) notFound();
+/**
+ * Dynamic island: reads `?page=N` (request-time, so it lives inside the page's
+ * `<Suspense>` boundary) and renders one paginated page of the author's posts,
+ * filtered by the author's entry id. The hero count reflects the full `total`.
+ */
+async function AuthorArchiveBody({
+  author,
+  searchParams,
+}: {
+  author: Author;
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const { page } = await searchParams;
+  const currentPage = parsePageParam(page);
 
-  const [posts, categories, authors] = await Promise.all([
-    fetchPostsByAuthor(slug),
+  const [postsPage, categories, authors] = await Promise.all([
+    fetchPostsByAuthorPage(author.id, currentPage),
     fetchAllCategories(),
     fetchAllAuthors(),
   ]);
 
+  // A page past the end is only reachable via a hand-typed URL — 404, not empty.
+  if (currentPage > 1 && postsPage.items.length === 0) notFound();
+
   const categoryBySlug: ReadonlyMap<string, Category> = indexBySlug(categories);
   const authorBySlug: ReadonlyMap<string, Author> = indexBySlug(authors);
+
+  return (
+    <>
+      <AuthorHero author={author} postCount={postsPage.total} />
+      <PostGrid
+        posts={postsPage.items}
+        categoryBySlug={categoryBySlug}
+        authorBySlug={authorBySlug}
+        columns={3}
+        emptyMessage={`${author.name} hasn’t published yet.`}
+      />
+      <ServerPagination
+        currentPage={currentPage}
+        totalPages={postsPage.totalPages}
+        baseHref={`/blog/author/${author.slug}`}
+      />
+    </>
+  );
+}
+
+export default async function AuthorArchivePage({ params, searchParams }: PageProps) {
+  const { slug } = await params;
+  const author = await fetchAuthorBySlug(slug);
+  if (!author) notFound();
 
   return (
     <section className="section">
@@ -67,14 +118,9 @@ export default async function AuthorArchivePage({ params }: PageProps) {
             { name: author.name, path: `/blog/author/${author.slug}` },
           ]}
         />
-        <AuthorHero author={author} postCount={posts.length} />
-        <PostGrid
-          posts={posts}
-          categoryBySlug={categoryBySlug}
-          authorBySlug={authorBySlug}
-          columns={3}
-          emptyMessage={`${author.name} hasn’t published yet.`}
-        />
+        <Suspense fallback={<PostGridSkeleton columns={3} />}>
+          <AuthorArchiveBody author={author} searchParams={searchParams} />
+        </Suspense>
       </div>
     </section>
   );

@@ -17,6 +17,12 @@ export interface AuthorStat {
 }
 
 export interface Author {
+  /**
+   * Statamic entry id. Posts reference their author by this id (not slug), so
+   * it is required to filter `entries(filter: { author: <id> })` for the
+   * paginated author archive.
+   */
+  readonly id: string;
   readonly slug: string;
   readonly name: string;
   readonly credentials: string;
