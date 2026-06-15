@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
 import { cn } from '@/modules/core/lib/cn';
+import { routes } from '@/modules/core/lib/routes';
 import type { CourseMenuFeatured, CourseMenuGroup } from '@/modules/globals/types';
 
 /**
@@ -82,7 +83,7 @@ function DesktopPanel({
         ))}
 
         <Link
-          href="/courses"
+          href={routes.courses}
           onClick={onLinkClick}
           className="group col-span-full flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm font-medium transition-colors hover:border-accent/40"
         >
@@ -193,7 +194,7 @@ function MobilePanel({
       </BaseAccordion.Root>
 
       <Link
-        href="/courses"
+        href={routes.courses}
         onClick={onLinkClick}
         className="mt-3 mx-2 flex min-h-[3rem] items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-sm font-medium hover:border-accent/40"
       >

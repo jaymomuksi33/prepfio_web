@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { fetchSiteGlobals } from '@/modules/globals/lib/api-client';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
+import { appUrls } from '@/modules/core/lib/routes';
 import { BrandMark } from './brand-mark';
 import { HeaderNav } from './header-nav';
 import { MobileNavDrawer } from './mobile-nav-drawer';
@@ -23,12 +24,12 @@ export async function SiteHeader() {
         <HeaderNav nav={globals.nav} courseMenu={globals.courseMenu} />
 
         <div className="flex items-center gap-2 md:gap-3">
-          <Link
-            href="/login"
+          <a
+            href={appUrls.login}
             className="hidden text-sm text-ink-soft transition-colors hover:text-foreground md:inline-flex"
           >
             Log in
-          </Link>
+          </a>
           <SignupTrigger size="sm" variant="primary">
             Get started free
             <ArrowRight size={14} aria-hidden="true" />

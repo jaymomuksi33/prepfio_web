@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Activity } from 'lucide-react';
 import { cn } from '@/modules/core/lib/cn';
+import { routes } from '@/modules/core/lib/routes';
 import { isHiddenServicePath } from '@/modules/courses/lib/service-availability';
 
 /**
@@ -210,7 +211,7 @@ export function SidebarExamsCard({
 
         <div className="border-t border-border pt-4">
           <Link
-            href="/pricing"
+            href={routes.pricing}
             className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.22em] text-accent underline-offset-4 hover:underline"
           >
             Compare all plans

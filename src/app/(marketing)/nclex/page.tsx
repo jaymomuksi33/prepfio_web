@@ -17,6 +17,7 @@ import { CourseTestimonials } from '@/modules/courses/components/sections/course
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
+import { routes } from '@/modules/core/lib/routes';
 import { BreadcrumbJsonLd } from '@/modules/seo/components/json-ld';
 
 const PATH = '/nclex';
@@ -268,7 +269,7 @@ export default async function NclexHubPage() {
             <p className="lead mx-auto mt-4 text-center">{hub.finalCta.lead}</p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               <Link
-                href="/nclex-rn"
+                href={routes.nclexRn}
                 className="group flex flex-col items-start gap-2 rounded-3xl border border-border bg-card p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-md"
               >
                 <span className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">
@@ -288,7 +289,7 @@ export default async function NclexHubPage() {
                 </span>
               </Link>
               <Link
-                href="/nclex-pn"
+                href={routes.nclexPn}
                 className="group flex flex-col items-start gap-2 rounded-3xl border border-border bg-card p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-md"
               >
                 <span className="font-mono text-[0.75rem] uppercase tracking-widest text-accent">

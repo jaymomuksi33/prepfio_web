@@ -3,7 +3,7 @@
 import { ArrowRight } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/modules/core/components/ui/button';
-import { SIGNUP_URL } from '@/modules/core/lib/env';
+import { appUrls } from '@/modules/core/lib/routes';
 
 /**
  * Course routes render their own responsive sticky CTA bar
@@ -40,7 +40,7 @@ export function MobileStickyCTA() {
         size="md"
         className="pointer-events-auto w-full max-w-sm shadow-xl"
       >
-        <a href={SIGNUP_URL}>
+        <a href={appUrls.register}>
           Get started free
           <ArrowRight size={16} />
         </a>

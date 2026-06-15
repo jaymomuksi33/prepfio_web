@@ -63,9 +63,10 @@ env:
       - BUILD
       - RUNTIME
 
-  # Where signup CTAs send users — the product app subdomain. Required (no
-  # fallback in env.ts), so a missing value fails the build loudly.
-  - variable: NEXT_PUBLIC_SIGNUP_URL
+  # Customers' dashboard origin — the product app subdomain. Auth CTAs (register,
+  # login) derive from this base. Required (no fallback in env.ts), so a missing
+  # value fails the build loudly.
+  - variable: NEXT_PUBLIC_APP_URL
     value: https://app.testavia.com
     availability:
       - BUILD

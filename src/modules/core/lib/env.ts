@@ -21,9 +21,10 @@ const ServerEnvSchema = z.object({
   REVALIDATE_SECRET: z.string().min(1),
   STATAMIC_WEBHOOK_SECRET: z.string().min(1),
 
-  // Signup destination — the app subdomain that signup CTAs link out to. Required:
-  // every CTA depends on it, so a missing value should fail the build, not fall back.
-  NEXT_PUBLIC_SIGNUP_URL: z.url(),
+  // Customers' dashboard origin — the app subdomain (e.g. https://app.testavia.com)
+  // that auth CTAs (register, login) link out to. Required: every CTA derives its
+  // destination from this base, so a missing value should fail the build, not fall back.
+  NEXT_PUBLIC_APP_URL: z.url(),
 
   // Optional analytics
   NEXT_PUBLIC_GA_MEASUREMENT_ID: z.string().optional(),
@@ -90,14 +91,16 @@ export const SITE_URL = trimSlash(
 );
 
 /**
- * Where signup CTAs send users — the app subdomain (no trailing slash).
- * Required env, validated at boot; no hardcoded fallback, so a missing value
- * fails loudly instead of pointing users at a wrong/dead host.
+ * Customers' dashboard origin — the app subdomain (no trailing slash). Auth CTAs
+ * (register, login) derive their destinations from this base; see
+ * {@link import('./routes').appUrls}. Required env, validated at boot; no
+ * hardcoded fallback, so a missing value fails loudly instead of pointing users
+ * at a wrong/dead host.
  */
-export const SIGNUP_URL = trimSlash(
+export const APP_URL = trimSlash(
   typeof window === 'undefined'
-    ? ENV.NEXT_PUBLIC_SIGNUP_URL
-    : process.env.NEXT_PUBLIC_SIGNUP_URL ?? '',
+    ? ENV.NEXT_PUBLIC_APP_URL
+    : process.env.NEXT_PUBLIC_APP_URL ?? '',
 );
 
 /** Google Analytics measurement ID (empty string when unset). */

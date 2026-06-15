@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
+import { routes } from '@/modules/core/lib/routes';
 import { cn } from '@/modules/core/lib/cn';
 import type { Exam, ExamColor } from '@/modules/exams/types';
 
@@ -53,11 +54,11 @@ const GOVERNING_BODY: Record<string, string> = {
 };
 
 const COURSE_HREF_BY_SLUG: Record<string, string> = {
-  nclex: '/nclex-rn',
-  teas: '/pre-nursing/teas-7',
-  hesi: '/pre-nursing/hesi-a2',
-  fnp: '/nurse-practitioner/fnp',
-  ccrn: '/ccrn',
+  nclex: routes.nclexRn,
+  teas: routes.teas7,
+  hesi: routes.hesiA2,
+  fnp: routes.fnp,
+  ccrn: routes.ccrn,
 };
 
 export function ExamsSection({ exams }: ExamsSectionProps) {
@@ -113,7 +114,7 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
                       <ArrowRight size={14} />
                     </SignupTrigger>
                     <Button size="sm" variant="link" asChild>
-                      <Link href={COURSE_HREF_BY_SLUG[ex.slug] ?? '/courses'}>See full curriculum →</Link>
+                      <Link href={COURSE_HREF_BY_SLUG[ex.slug] ?? routes.courses}>See full curriculum →</Link>
                     </Button>
                   </div>
                 </div>

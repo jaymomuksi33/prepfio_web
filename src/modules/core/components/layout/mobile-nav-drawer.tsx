@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { Drawer } from '@base-ui/react/drawer';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
+import { appUrls } from '@/modules/core/lib/routes';
 import { CoursesMegaPanel } from './courses-mega-panel';
 import { cn } from '@/modules/core/lib/cn';
 import type { CourseMenu, NavLink } from '@/modules/globals/types';
@@ -128,7 +129,7 @@ export function MobileNavDrawer({ nav, courseMenu, className }: MobileNavDrawerP
                   <ArrowRight size={14} aria-hidden="true" />
                 </SignupTrigger>
                 <Button asChild size="md" variant="ghost" className="w-full">
-                  <Link href="/login">Log in</Link>
+                  <a href={appUrls.login}>Log in</a>
                 </Button>
               </div>
             </div>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/modules/core/lib/cn';
+import { routes } from '@/modules/core/lib/routes';
 import type { CourseColor } from '@/modules/courses/types';
 import type { PricingCatalogEntry } from '@/modules/pricing/types';
 
@@ -31,7 +32,7 @@ export function CatalogStrip({ entry }: CatalogStripProps) {
   return (
     <li style={accentStyle} className="group">
       <Link
-        href={`/${entry.slug}#pricing`}
+        href={routes.coursePricing(entry.slug)}
         prefetch={false}
         className={cn(
           'relative isolate flex w-full overflow-hidden rounded-2xl border border-border bg-card transition-all',

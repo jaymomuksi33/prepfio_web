@@ -2,7 +2,7 @@
 
 import { MessageSquare, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { SIGNUP_URL } from '@/modules/core/lib/env';
+import { appUrls } from '@/modules/core/lib/routes';
 import { Button } from '@/modules/core/components/ui/button';
 
 interface CourseProactiveChatTriggerProps {
@@ -72,7 +72,7 @@ export function CourseProactiveChatTrigger({
             A Testavia educator can help you pick in 2 minutes.
           </p>
           <Button asChild size="md" variant="primary" className="mt-2 w-full">
-            <a href={SIGNUP_URL}>Chat with us</a>
+            <a href={appUrls.register}>Chat with us</a>
           </Button>
         </div>
       </div>

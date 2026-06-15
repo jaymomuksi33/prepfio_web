@@ -3,6 +3,7 @@ import { ArrowRight, ChevronRight, Shield, Star, Users } from 'lucide-react';
 import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 import { cn } from '@/modules/core/lib/cn';
+import { routes } from '@/modules/core/lib/routes';
 import { isHiddenServicePath } from '@/modules/courses/lib/service-availability';
 import type { HeroContent } from '@/modules/globals/types';
 
@@ -29,21 +30,21 @@ const TRACKS: ReadonlyArray<{
     code: 'PRE-NURSING',
     title: 'Pre-nursing',
     meta: 'TEAS 7 · HESI A2',
-    href: '/pre-nursing',
+    href: routes.preNursing,
     tilt: 'md:translate-x-6 md:-rotate-[1.5deg]',
   },
   {
     code: 'NURSING SCHOOL',
     title: 'Nursing school',
     meta: 'ATI · Exit · Banks',
-    href: '/nursing-school',
+    href: routes.nursingSchool,
     tilt: 'md:-translate-x-4 md:rotate-[1deg]',
   },
   {
     code: 'NCLEX-RN',
     title: 'NCLEX-RN®',
     meta: 'NGN · CAT simulator',
-    href: '/nclex-rn',
+    href: routes.nclexRn,
     tilt: '',
     featured: true,
   },
@@ -51,21 +52,21 @@ const TRACKS: ReadonlyArray<{
     code: 'NCLEX-PN',
     title: 'NCLEX-PN®',
     meta: 'Practical exam prep',
-    href: '/nclex-pn',
+    href: routes.nclexPn,
     tilt: 'md:translate-x-7 md:-rotate-[1deg]',
   },
   {
     code: 'NURSE PRACTITIONER',
     title: 'Nurse Practitioner',
     meta: 'FNP · AGNP · PMHNP',
-    href: '/nurse-practitioner',
+    href: routes.nursePractitioner,
     tilt: 'md:-translate-x-2 md:rotate-[2deg]',
   },
   {
     code: 'CCRN',
     title: 'CCRN®',
     meta: 'Critical care boards',
-    href: '/ccrn',
+    href: routes.ccrn,
     tilt: 'md:translate-x-4 md:-rotate-[1deg]',
   },
 ];
