@@ -1,0 +1,588 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Testavia — Blog",
+  "description": "NCLEX, TEAS 7, and HESI A2 prep, written by practicing US nurses — study plans, score guides, and exam strategy.",
+  "home_page_url": "https://testavia-cms-web.test/blog",
+  "feed_url": "https://testavia-cms-web.test/feed.json",
+  "language": "en-US",
+  "icon": "https://testavia-cms-web.test/icon-512.png",
+  "favicon": "https://testavia-cms-web.test/icon-192.png",
+  "authors": [
+    {
+      "name": "Testavia",
+      "url": "https://testavia-cms-web.test"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://testavia-cms-web.test/blog/teas-science",
+      "url": "https://testavia-cms-web.test/blog/teas-science",
+      "title": "TEAS 7 Science Section: What to Study and How to Pass",
+      "summary": "The TEAS 7 Science section is 50 questions in 60 minutes across anatomy and physiology, biology, chemistry, and scientific reasoning. Here is exactly what ATI tests, why A&P matters most, the high-yield topics in each area, and a two-week study plan to pass on your first try.",
+      "image": "https://cdn.testavia.com/assets/posts/teas-science/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/teas-science/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/teas-math",
+      "url": "https://testavia-cms-web.test/blog/teas-math",
+      "title": "TEAS 7 Math Section: High-Yield Topics, Dosage Math, and How to Pass",
+      "summary": "The TEAS 7 Math section is 38 questions in 57 minutes across Numbers & Algebra and Measurement & Data. Here is exactly what ATI tests, the high-yield topics that win the most points, the metric and dosage conversions to drill, and a two-week study plan.",
+      "image": "https://cdn.testavia.com/assets/posts/teas-math/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/teas-math/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/teas-english",
+      "url": "https://testavia-cms-web.test/blog/teas-english",
+      "title": "TEAS 7 English & Language Usage: What to Study and How to Pass",
+      "summary": "The TEAS 7 English & Language Usage section is 37 questions in 37 minutes across conventions of standard English, knowledge of language, and vocabulary. Here is exactly what ATI tests, the high-yield grammar rules, the traps that cost points, and a two-week plan to pass.",
+      "image": "https://cdn.testavia.com/assets/posts/teas-english/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/teas-english/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/teas-reading",
+      "url": "https://testavia-cms-web.test/blog/teas-reading",
+      "title": "TEAS 7 Reading Section: Strategies to Pass Under Time Pressure",
+      "summary": "The TEAS 7 Reading section is 45 questions in 55 minutes across Key Ideas & Details, Craft & Structure, and Integration of Knowledge & Ideas. Here is the official ATI breakdown, the highest-yield skills, the wrong-answer traps, and a timing plan so you never leave a question blank.",
+      "image": "https://cdn.testavia.com/assets/posts/teas-reading/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/teas-reading/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/teas-anatomy-and-physiology",
+      "url": "https://testavia-cms-web.test/blog/teas-anatomy-and-physiology",
+      "title": "TEAS 7 Anatomy and Physiology: Body Systems, Types & 4-Week Plan",
+      "summary": "Anatomy and physiology is 18 of the 44 scored questions on the TEAS 7 Science section — the single largest content area. Here is each body system in the detail the test rewards, exactly how A&P questions are framed, and a 4-week plan to master it.",
+      "image": "https://cdn.testavia.com/assets/posts/teas-anatomy-and-physiology/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/teas-anatomy-and-physiology/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/teas-passing-score",
+      "url": "https://testavia-cms-web.test/blog/teas-passing-score",
+      "title": "What TEAS Score Do You Need to Pass? (There Is No Universal Cutoff)",
+      "summary": "There is no single passing score on the TEAS 7 — ATI reports a Total Score and a preparedness level, and every nursing program sets its own cut score. Here is how scoring actually works, what counts as competitive, and how to find the number your program requires.",
+      "image": "https://cdn.testavia.com/assets/posts/teas-passing-score/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/teas-passing-score/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/most-missed-teas-topics",
+      "url": "https://testavia-cms-web.test/blog/most-missed-teas-topics",
+      "title": "The 10 Most-Missed TEAS Topics (and How to Fix Each One)",
+      "summary": "Most students who retake the TEAS miss the same handful of topics the second time around. Here are the ten that instructors see cost the most points — anatomy pathways, dosage setup, metric conversions, inference, and more — with a concrete fix for each.",
+      "image": "https://cdn.testavia.com/assets/posts/most-missed-teas-topics/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/most-missed-teas-topics/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/is-the-ati-teas-exam-difficult",
+      "url": "https://testavia-cms-web.test/blog/is-the-ati-teas-exam-difficult",
+      "title": "Is the ATI TEAS Exam Difficult? An Honest Breakdown",
+      "summary": "The ATI TEAS 7 is challenging but beatable: 170 questions in 209 minutes across Reading, Math, Science, and English. Here is what actually makes it hard, a section-by-section difficulty breakdown with official ATI numbers, and how to prepare without burning out.",
+      "image": "https://cdn.testavia.com/assets/posts/is-the-ati-teas-exam-difficult/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/is-the-ati-teas-exam-difficult/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/can-you-fail-the-teas-and-still-get-into-nursing-school",
+      "url": "https://testavia-cms-web.test/blog/can-you-fail-the-teas-and-still-get-into-nursing-school",
+      "title": "Can You Fail the TEAS and Still Get Into Nursing School?",
+      "summary": "There is no universal TEAS pass/fail score — you \"fail\" only when your score falls below a specific program's cut. Here is what that means, how ATI's retake policy actually works, and the realistic paths forward after a low score.",
+      "image": "https://cdn.testavia.com/assets/posts/can-you-fail-the-teas-and-still-get-into-nursing-school/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/can-you-fail-the-teas-and-still-get-into-nursing-school/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/teas-myths",
+      "url": "https://testavia-cms-web.test/blog/teas-myths",
+      "title": "7 TEAS Myths That Are Quietly Sabotaging Your Score",
+      "summary": "Bad TEAS advice spreads fast in study groups and Reddit threads, and some of it costs you real points. Here are seven of the most common ATI TEAS 7 myths — about cramming, practice tests, the English section, calculators, and retakes — and the reality behind each one.",
+      "image": "https://cdn.testavia.com/assets/posts/teas-myths/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/teas-myths/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/testavia-vs-ati-teas",
+      "url": "https://testavia-cms-web.test/blog/testavia-vs-ati-teas",
+      "title": "Testavia vs ATI TEAS Prep: An Honest Comparison",
+      "summary": "ATI writes the TEAS, so its official prep mirrors the real exam. Testavia is a focused third-party question bank with rationales, timed sets, and a free trial. Here is an honest, feature-by-feature comparison so you can pick the prep that fits how you actually study.",
+      "image": "https://cdn.testavia.com/assets/posts/testavia-vs-ati-teas/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/testavia-vs-ati-teas/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/teas-vs-nclex-which-nursing-exam-is-harder",
+      "url": "https://testavia-cms-web.test/blog/teas-vs-nclex-which-nursing-exam-is-harder",
+      "title": "TEAS vs NCLEX: Which Nursing Exam Is Harder?",
+      "summary": "The TEAS and NCLEX are not competitors — the TEAS is the entrance exam before nursing school, the NCLEX is the licensure exam after. Here is how they actually differ in format, content, and difficulty, plus an honest answer on which one should scare you more.",
+      "image": "https://cdn.testavia.com/assets/posts/teas-vs-nclex-which-nursing-exam-is-harder/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/teas-vs-nclex-which-nursing-exam-is-harder/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/teas-vs-hesi-which-is-harder",
+      "url": "https://testavia-cms-web.test/blog/teas-vs-hesi-which-is-harder",
+      "title": "TEAS vs HESI A2: Which Nursing Entrance Exam Is Harder?",
+      "summary": "Neither the TEAS nor the HESI A2 is universally harder — they reward different strengths. The TEAS tests breadth under a tight clock; the HESI A2 goes deeper on science and runs longer. Here is how they compare section by section and which one will be harder for you.",
+      "image": "https://cdn.testavia.com/assets/posts/teas-vs-hesi-which-is-harder/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/teas-vs-hesi-which-is-harder/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "teas"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/online-nursing-school-pros-cons",
+      "url": "https://testavia-cms-web.test/blog/online-nursing-school-pros-cons",
+      "title": "Online Nursing School: The Real Pros and Cons",
+      "summary": "Online nursing school is real and growing — but \"fully online\" RN programs are mostly a myth. Pre-licensure ADN and BSN programs still require in-person clinicals and labs. Here are the honest pros, the cons people gloss over, and how to vet a program before you enroll.",
+      "image": "https://cdn.testavia.com/assets/posts/online-nursing-school-pros-cons/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/online-nursing-school-pros-cons/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "pre-nursing"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/easiest-nursing-schools-to-get-into",
+      "url": "https://testavia-cms-web.test/blog/easiest-nursing-schools-to-get-into",
+      "title": "Easiest Nursing Schools to Get Into: How to Evaluate Them",
+      "summary": "There is no reliable national list of the \"easiest\" nursing schools — acceptance rates change yearly and most published lists are stale. Here is what actually makes a program higher-acceptance, how to evaluate one without getting burned, and how to maximize your odds.",
+      "image": "https://cdn.testavia.com/assets/posts/easiest-nursing-schools-to-get-into/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/easiest-nursing-schools-to-get-into/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "pre-nursing"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/top-nursing-schools-in-chicago",
+      "url": "https://testavia-cms-web.test/blog/top-nursing-schools-in-chicago",
+      "title": "Top Nursing Schools in Chicago: How to Choose the Right Program",
+      "summary": "Chicago has some of the best clinical training in the country, but not every nursing program uses it well. Here are six standout schools — UIC, Rush, Loyola, DePaul, Saint Xavier, and Chamberlain — what each is actually strong at, and how to pick the one that fits your starting point, budget, and goal.",
+      "image": "https://cdn.testavia.com/assets/posts/top-nursing-schools-in-chicago/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/top-nursing-schools-in-chicago/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "pre-nursing"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/quickest-way-to-become-a-registered-nurse",
+      "url": "https://testavia-cms-web.test/blog/quickest-way-to-become-a-registered-nurse",
+      "title": "The Quickest Way to Become a Registered Nurse",
+      "summary": "The fastest route to RN depends on where you start: an Accelerated BSN if you already hold a degree, an ADN if you do not. Here are the realistic timelines for every fast-track path, what each costs you, and the one step they all share — the NCLEX-RN.",
+      "image": "https://cdn.testavia.com/assets/posts/quickest-way-to-become-a-registered-nurse/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/quickest-way-to-become-a-registered-nurse/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "pre-nursing"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/is-nursing-school-hard",
+      "url": "https://testavia-cms-web.test/blog/is-nursing-school-hard",
+      "title": "Is Nursing School Hard? An Honest Look at What to Expect",
+      "summary": "Yes, nursing school is hard — but in a specific, survivable way. Here is what actually makes it tough, what a real week looks like, the habits that get students through, and how to know if it is worth it for you.",
+      "image": "https://cdn.testavia.com/assets/posts/is-nursing-school-hard/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/is-nursing-school-hard/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "pre-nursing"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/how-long-is-nursing-school",
+      "url": "https://testavia-cms-web.test/blog/how-long-is-nursing-school",
+      "title": "How Long Is Nursing School? Program Lengths Explained",
+      "summary": "Nursing school takes anywhere from a few weeks to 6+ years depending on the credential you choose. Here is the typical length of every path — CNA, LPN/LVN, ADN, BSN, ABSN, RN-to-BSN, MSN, and DNP — what each qualifies you for, and how to pick the fastest route to your goal.",
+      "image": "https://cdn.testavia.com/assets/posts/how-long-is-nursing-school/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/how-long-is-nursing-school/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "pre-nursing"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/adn-vs-bsn-which-nursing-degree",
+      "url": "https://testavia-cms-web.test/blog/adn-vs-bsn-which-nursing-degree",
+      "title": "ADN vs BSN: Which Nursing Degree Should You Choose?",
+      "summary": "ADN and BSN both qualify you to take the NCLEX-RN and become a registered nurse. The ADN is faster and cheaper; the BSN opens more roles, Magnet hospitals, and graduate school. Here is how they compare on time, cost, scope, salary, and advancement — and how to decide.",
+      "image": "https://cdn.testavia.com/assets/posts/adn-vs-bsn-which-nursing-degree/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/adn-vs-bsn-which-nursing-degree/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "pre-nursing"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/nursing-school-scholarships-financial-aid",
+      "url": "https://testavia-cms-web.test/blog/nursing-school-scholarships-financial-aid",
+      "title": "Nursing School Scholarships and Financial Aid: How to Pay for It",
+      "summary": "Nursing school is expensive, but there is funding set aside specifically for nursing students. Here is how the FAFSA, federal scholarships, association awards, and state and hospital programs work, who qualifies, and how to build a strategy that actually gets you funded.",
+      "image": "https://cdn.testavia.com/assets/posts/nursing-school-scholarships-financial-aid/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/nursing-school-scholarships-financial-aid/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "pre-nursing"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/stop-failing-nursing-exams",
+      "url": "https://testavia-cms-web.test/blog/stop-failing-nursing-exams",
+      "title": "3 Study Habits That Make Nursing Students Fail (and How to Fix Them)",
+      "summary": "If you study for hours and still fail nursing exams, the problem is usually how you study, not how much. Here are the three habits that quietly sink scores — cramming, passive rereading, and struggling alone — and the evidence-based fixes that replace them.",
+      "image": "https://cdn.testavia.com/assets/posts/stop-failing-nursing-exams/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/stop-failing-nursing-exams/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "study-method"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/study-smarter-not-harder",
+      "url": "https://testavia-cms-web.test/blog/study-smarter-not-harder",
+      "title": "Study Smarter: 7 Evidence-Based Techniques for Nursing Students",
+      "summary": "Studying 25 hours a week and still getting Bs and Cs? More hours is not the fix. These seven techniques — drawn from decades of cognitive-psychology research — help nursing students retain more in less time by replacing passive review with active learning.",
+      "image": "https://cdn.testavia.com/assets/posts/study-smarter-not-harder/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/study-smarter-not-harder/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "study-method"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/practice-test-mistakes",
+      "url": "https://testavia-cms-web.test/blog/practice-test-mistakes",
+      "title": "Are You Taking Practice Tests Wrong? 7 Mistakes That Waste Your Time",
+      "summary": "Score 72% on a practice test, then 68% on the real TEAS? You are probably using practice tests as quizzes instead of learning tools. Here are the seven mistakes that flatten your score — and the protocol that turns every practice test into real study.",
+      "image": "https://cdn.testavia.com/assets/posts/practice-test-mistakes/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/practice-test-mistakes/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "study-method"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/time-management-tips-nursing-students",
+      "url": "https://testavia-cms-web.test/blog/time-management-tips-nursing-students",
+      "title": "Time Management for Nursing Students (That Survives Clinicals)",
+      "summary": "Generic \"make a schedule, prioritize self-care\" advice falls apart the first time a clinical runs long. This is time management built for real nursing-school pressure — specific systems, study blocks, and the tradeoffs you will actually have to make.",
+      "image": "https://cdn.testavia.com/assets/posts/time-management-tips-nursing-students/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/time-management-tips-nursing-students/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "study-method"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/nursing-school-resources-apps-books",
+      "url": "https://testavia-cms-web.test/blog/nursing-school-resources-apps-books",
+      "title": "Nursing School Resources: The Apps, Books, and Tools Worth Your Time",
+      "summary": "You do not need every app, book, and website marketed to nursing students — you need the right 3 to 5 matched to your gaps and learning style. Here is a category-by-category guide to what genuinely helps, what to skip, and how to choose without going broke.",
+      "image": "https://cdn.testavia.com/assets/posts/nursing-school-resources-apps-books/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/nursing-school-resources-apps-books/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "study-method"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/how-hard-is-the-nclex",
+      "url": "https://testavia-cms-web.test/blog/how-hard-is-the-nclex",
+      "title": "How Hard Is the NCLEX? An Honest 2026 Difficulty Guide",
+      "summary": "The NCLEX is hard but passable: most first-time U.S.-educated candidates pass. It is demanding because it tests clinical judgment under pressure, not memorization. Here is what the pass-rate data really shows, what actually makes the exam hard, and how to prepare for the way it is designed.",
+      "image": "https://cdn.testavia.com/assets/posts/how-hard-is-the-nclex/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/how-hard-is-the-nclex/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "nclex-rn"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/nclex-quick-results-vs-pearson-vue-trick",
+      "url": "https://testavia-cms-web.test/blog/nclex-quick-results-vs-pearson-vue-trick",
+      "title": "NCLEX Quick Results vs. the Pearson VUE Trick: Which Can You Trust?",
+      "summary": "After the NCLEX, two ways to find out your result circulate in every group chat: official Quick Results and the unofficial Pearson VUE Trick. One is paid and reliable; the other is a free rumor that can charge your card. Here is exactly how each works and which deserves your trust.",
+      "image": "https://cdn.testavia.com/assets/posts/nclex-quick-results-vs-pearson-vue-trick/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/nclex-quick-results-vs-pearson-vue-trick/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "nclex-rn"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/the-cardiac-cycle-made-easy",
+      "url": "https://testavia-cms-web.test/blog/the-cardiac-cycle-made-easy",
+      "title": "The Cardiac Cycle Made Easy: A Step-by-Step Guide for Nursing Students",
+      "summary": "The cardiac cycle is just one squeeze and one release, repeated about 100,000 times a day. Learn the sequence first — diastole then systole, valves opening and closing on pressure — and the pressures, volumes, heart sounds, and NCLEX questions all fall into place.",
+      "image": "https://cdn.testavia.com/assets/posts/the-cardiac-cycle-made-easy/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/the-cardiac-cycle-made-easy/hero.jpg",
+      "date_published": "2026-06-15",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "nclex-rn"
+      ],
+      "language": "en-US"
+    },
+    {
+      "id": "https://testavia-cms-web.test/blog/free-teas-practice-test",
+      "url": "https://testavia-cms-web.test/blog/free-teas-practice-test",
+      "title": "Free TEAS Practice Test 2026: By Section + Score Guide",
+      "summary": "A free TEAS practice test simulates the ATI TEAS 7 across all four sections — Reading, Math, Science, and English & Language Usage. Here is where to find quality free practice, how to focus by section, and how to read your composite score so you know exactly when you are ready for the real exam.",
+      "image": "https://cdn.testavia.com/assets/posts/free-teas-practice-test/hero.jpg",
+      "banner_image": "https://cdn.testavia.com/assets/posts/free-teas-practice-test/hero.jpg",
+      "date_published": "2026-06-12",
+      "authors": [
+        {
+          "name": "Nathan Cole",
+          "url": "https://testavia-cms-web.test/blog/author/nathan-cole"
+        }
+      ],
+      "tags": [
+        "pre-nursing"
+      ],
+      "language": "en-US"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "node": {
+    "80856fe38fc232269e0489a5da93dbf700aba2f764": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_1",
+          "filename": "src/modules/globals/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_1",
+      "filename": "src/modules/globals/lib/api-client.ts"
+    },
+    "80d26fdbdf99ba79d615489892aa3f3952d11a22f3": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/modules/globals/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/modules/globals/lib/api-client.ts"
+    },
+    "8011bac3e1c07eba7a6662f9c402fae894e2a26eb1": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_12",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_12",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "80798006301c26da66c2b011a98b0568c34e9ffec4": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "80a87ab17f0236de6627c4aa7c41427cae88eb2ac1": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_14",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_14",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "80b7c42ccf0d95f07b6576fbad381656f342f9cf2f": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_8",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_8",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "80c31294f76d2ef2b2a5a02f72b31d998e577aa86a": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_15",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_15",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "80e59b56ad1a1fcfa7b4db669092b49d41bd18ff47": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_10",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_10",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "80e6dbe36bed74bd9080b230d4e1afbb0f008bd379": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_1",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_1",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "80fe98d261e7b7ec61f43a619dbe7d8c1079f7e455": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_6",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_6",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "c05f1b28e81cedf73765ab880ed8df262c8cba520d": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_11",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_11",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "c0840df069958ba3895b4d404d8255716f193fa0dd": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_13",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_13",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "c0c86bcf178bfa97338e0d0d31f0d332e33d305ee2": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_9",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_9",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "c0c90b2ef18eaa4069d4313743744c3329026b2f0d": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_5",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_5",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "e087e64c76e0a9358941ff7995eae3d0aaad8ea277": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_2",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_2",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "f06604bdad49ae7c7d732e115bbedea091357b4d17": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_3",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_3",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "f0a30e44138d14b4ae947df138458a42f76cf6eecf": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_4",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_4",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    },
+    "f0f0dc1bad935000af6984cd368491cf179ac1c58a": {
+      "workers": {
+        "app/blog/author/[slug]/page": {
+          "moduleId": 79788,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_7",
+          "filename": "src/modules/blog/lib/api-client.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_7",
+      "filename": "src/modules/blog/lib/api-client.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/234d9015b631dab9-s.p.0_3shu4gwev1q.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/54fc36028e2bb174-s.p.0nkps02--w45i.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/blog/layout,_N_T_/blog/[slug]/layout,_N_T_/blog/[slug]/page,_N_T_/blog/teas-science,globals,posts,posts:teas-science,categories,category:teas,categories:directory,authors,author:nathan-cole,authors:directory,posts:related:teas-science,posts:directory,reviewers,reviewers:directory"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/blog/$d$slug/__PAGE__",
+    "/blog/$d$slug",
+    "/blog",
+    "/_index",
+    "/_head"
+  ]
+}

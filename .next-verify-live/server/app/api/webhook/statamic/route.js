@@ -1,0 +1,10 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/webhook/statamic/route.js")
+R.c("server/chunks/[root-of-the-server]__0qnbsur._.js")
+R.c("server/chunks/0z~i_next_dist_0hxas6c._.js")
+R.c("server/chunks/0z~i_next_03sf2pl._.js")
+R.c("server/chunks/[root-of-the-server]__0kvnr8i._.js")
+R.c("server/chunks/0z~i_next_09l_1-1._.js")
+R.c("server/chunks/0rgj_zod_v4_0s2yz94._.js")
+R.c("server/chunks/_next-internal_server_app_api_webhook_statamic_route_actions_0s-t_05.js")
+R.m(55977)
+module.exports=R.m(55977).exports

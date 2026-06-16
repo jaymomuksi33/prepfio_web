@@ -17,13 +17,13 @@ import { CoursePageEphemera } from '@/modules/courses/components/sections/course
  * The three Nurse Practitioner specialty landing pages (FNP / AGNP / PMHNP)
  * render the identical section sequence off the same course blueprint — only
  * the slug and breadcrumb label differ — so they share one dynamic route.
- * `dynamicParams = false` makes any other `/nurse-practitioner/*` segment a
- * hard 404 instead of a streamed soft-404 under Cache Components.
+ * `generateStaticParams` prerenders the three; any other segment fails the
+ * `isSpecialty` guard below and `notFound()`s. (A `dynamicParams = false`
+ * segment config is rejected under `cacheComponents`, so the runtime guard is
+ * the supported way to reject unknown slugs.)
  */
 const SPECIALTIES = ['fnp', 'agnp', 'pmhnp'] as const;
 type Specialty = (typeof SPECIALTIES)[number];
-
-export const dynamicParams = false;
 
 function isSpecialty(value: string): value is Specialty {
   return SPECIALTIES.some((specialty) => specialty === value);
