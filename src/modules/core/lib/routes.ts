@@ -29,6 +29,27 @@ export const appUrls = {
 } as const;
 
 /**
+ * Courses whose marketing page nests under a parent route segment, so their
+ * CMS slug is NOT their top-level path. TEAS/HESI live at `/pre-nursing/<slug>`,
+ * not `/<slug>` — linking them as `/<slug>` 404s, which is the bug this prevents.
+ * Keep in sync with the route files under `src/app/(marketing)/`.
+ */
+const NESTED_COURSE_PATHS: Record<string, string> = {
+  'teas-7': '/pre-nursing/teas-7',
+  'hesi-a2': '/pre-nursing/hesi-a2',
+};
+
+/**
+ * Canonical marketing path for a course by slug. Resolves nested sub-courses
+ * (TEAS/HESI under `/pre-nursing`) to their real route; everything else maps to
+ * the top-level `/<slug>`. Use this anywhere a course is linked by slug rather
+ * than hand-building `/${slug}`.
+ */
+export function courseHref(slug: string): string {
+  return NESTED_COURSE_PATHS[slug] ?? `/${slug}`;
+}
+
+/**
  * Internal marketing routes referenced by CTAs. Use with `next/link`.
  *
  * `coursePricing` returns a course's own pricing section — the per-course tier
@@ -49,6 +70,6 @@ export const routes = {
   nursePractitioner: '/nurse-practitioner',
   fnp: '/nurse-practitioner/fnp',
   ccrn: '/ccrn',
-  /** A course's pricing section, e.g. `/nclex-rn#pricing`. */
-  coursePricing: (slug: string) => `/${slug}#pricing`,
+  /** A course's pricing section, e.g. `/nclex-rn#pricing` or `/pre-nursing/teas-7#pricing`. */
+  coursePricing: (slug: string) => `${courseHref(slug)}#pricing`,
 } as const;

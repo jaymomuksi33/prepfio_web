@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { fetchAllCourses } from '@/modules/courses/lib/api-client';
 import { fetchPageSeo } from '@/modules/pages/lib/api-client';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { courseHref } from '@/modules/core/lib/routes';
 import { BreadcrumbJsonLd } from '@/modules/seo/components/json-ld';
 import { CourseBadge } from '@/modules/courses/components/ui/course-badge';
 
@@ -54,7 +55,7 @@ export default async function CoursesIndexPage() {
               return (
                 <li key={c.id}>
                   <Link
-                    href={`/${c.slug}`}
+                    href={courseHref(c.slug)}
                     className="group flex h-full flex-col gap-5 rounded-3xl border border-border bg-card p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md"
                   >
                     <div className="flex items-center gap-2">

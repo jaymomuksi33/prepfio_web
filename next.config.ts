@@ -51,6 +51,8 @@ const statamicOrigin = requiredOrigin('NEXT_PUBLIC_STATAMIC_BASE');
 const gtm = 'https://www.googletagmanager.com';
 const googleAnalytics = 'https://*.google-analytics.com https://*.analytics.google.com';
 const facebook = { script: 'https://connect.facebook.net', img: 'https://www.facebook.com' };
+// Course walkthrough videos are embedded as YouTube iframes (hero.heroVideoUrl).
+const youtube = 'https://www.youtube.com https://www.youtube-nocookie.com';
 
 const contentSecurityPolicy = [
   `default-src 'self'`,
@@ -64,7 +66,7 @@ const contentSecurityPolicy = [
   `img-src 'self' data: blob: ${imageOrigins} ${gtm} https://*.google-analytics.com ${facebook.img}`,
   `font-src 'self' data:`,
   `connect-src 'self' ${statamicOrigin} ${gtm} ${googleAnalytics} ${facebook.script}`,
-  `frame-src ${gtm}`,
+  `frame-src ${gtm} ${youtube}`,
   `upgrade-insecure-requests`,
 ]
   .join('; ')
