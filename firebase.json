@@ -7,6 +7,8 @@
       ".git",
       ".next",
       ".next-dev",
+      ".next-verify",
+      ".next-verify-live",
       "firebase-debug.log",
       "firebase-debug.*.log"
     ]
