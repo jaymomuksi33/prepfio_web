@@ -47,10 +47,6 @@ const imageOrigins = Array.from(
 
 const statamicOrigin = requiredOrigin('NEXT_PUBLIC_STATAMIC_BASE');
 
-// Canonical public origin (apex). Single source for host-canonicalization
-// redirects below; fails the build loudly if NEXT_PUBLIC_SITE_URL is unset.
-const siteOrigin = requiredOrigin('NEXT_PUBLIC_SITE_URL');
-
 // Fixed third-party service endpoints (universal hosts, not our infrastructure).
 const gtm = 'https://www.googletagmanager.com';
 const googleAnalytics = 'https://*.google-analytics.com https://*.analytics.google.com';
@@ -166,35 +162,9 @@ const nextConfig: NextConfig = {
       // already exists as the hub route, so it needs no redirect.)
       { source: '/teas', destination: '/pre-nursing/teas-7', permanent: true },
       { source: '/nursing', destination: '/nursing-school', permanent: true },
-      // Host canonicalization → the apex (NEXT_PUBLIC_SITE_URL). The App Hosting
-      // default origin (*.hosted.app) and www both serve this same app and can't
-      // be 301'd at the DNS layer, so consolidate them here for SEO. Apex itself
-      // never matches these `has` rules, so there's no redirect loop.
-      // NOTE: deploy ONLY after testavia.com resolves + serves, or these bounce
-      // the working preview URL to a domain that doesn't exist yet.
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.testavia.com' }],
-        destination: `${siteOrigin}/:path*`,
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'preview.testavia.com' }],
-        destination: `${siteOrigin}/:path*`,
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'testavia-cms-web--project-ad10d141-25fa-4afd-a37.us-east4.hosted.app',
-          },
-        ],
-        destination: `${siteOrigin}/:path*`,
-        permanent: true,
-      },
+      // NOTE: host canonicalization (www/preview/*.hosted.app → apex) lives in
+      // `src/proxy.ts`, not here — `has:host` redirects do not fire reliably
+      // behind App Hosting's proxy/CDN, whereas the proxy runs before render.
     ];
   },
 };

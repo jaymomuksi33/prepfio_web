@@ -1,0 +1,64 @@
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+/**
+ * Host canonicalization proxy.
+ *
+ * The App Hosting default origin (`*.hosted.app`) plus the `www` and `preview`
+ * subdomains all serve this same backend. `next.config` `has:host` redirects do
+ * NOT fire reliably behind App Hosting's proxy/CDN, so we consolidate those
+ * hosts onto the canonical apex here with a 308 (the proxy runs before render).
+ * Path-only redirects stay in `next.config` — this file handles host rewriting
+ * exclusively.
+ */
+
+/** Canonical apex host, derived from the single source of truth (fails loud if unset). */
+const canonicalHost: string = (() => {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!siteUrl) {
+    throw new Error('[proxy] NEXT_PUBLIC_SITE_URL is required for host canonicalization');
+  }
+  return new URL(siteUrl).host;
+})();
+
+/** Non-canonical public hosts that must 308 to the apex. */
+const aliasHosts: ReadonlySet<string> = new Set([
+  `www.${canonicalHost}`,
+  `preview.${canonicalHost}`,
+  'testavia-cms-web--project-ad10d141-25fa-4afd-a37.us-east4.hosted.app',
+]);
+
+/**
+ * Resolve the externally-requested host. App Hosting forwards the original host
+ * on `x-forwarded-host`; fall back to the `Host` header, then the parsed URL.
+ * Strips a possible comma-separated proxy chain and any `:port`.
+ */
+function requestedHost(request: NextRequest): string {
+  const raw =
+    request.headers.get('x-forwarded-host') ??
+    request.headers.get('host') ??
+    request.nextUrl.host;
+  return raw.split(',')[0].trim().split(':')[0].toLowerCase();
+}
+
+/**
+ * 308-redirect www/preview/*.hosted.app to the canonical apex, preserving path
+ * and query. All other hosts (the apex itself, internal health checks) pass
+ * through untouched.
+ */
+export function proxy(request: NextRequest): NextResponse {
+  if (aliasHosts.has(requestedHost(request))) {
+    const url = request.nextUrl.clone();
+    url.protocol = 'https:';
+    url.host = canonicalHost;
+    url.port = '';
+    return NextResponse.redirect(url, 308);
+  }
+  return NextResponse.next();
+}
+
+export const config = {
+  // Run on every route except Next internals + static assets (no host
+  // canonicalization needed there, and skipping avoids needless invocations).
+  matcher: ['/((?!_next/static|_next/image).*)'],
+};
