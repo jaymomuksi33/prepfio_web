@@ -101,3 +101,20 @@ export function CourseGuaranteeBadge({
     </section>
   );
 }
+
+/**
+ * The standard page-level placement of {@link CourseGuaranteeBadge}: the badge
+ * in the `max-w-5xl` container section every course landing page used. Renders
+ * nothing when the course has no guarantee, so callers no longer need to guard
+ * (and the four pages that didn't guard no longer emit an empty section).
+ */
+export function CourseGuaranteeBadgeSection({ guarantee }: { guarantee?: CourseGuarantee }) {
+  if (!guarantee) return null;
+  return (
+    <section className="section">
+      <div className="container max-w-5xl">
+        <CourseGuaranteeBadge guarantee={guarantee} placement="pricing" />
+      </div>
+    </section>
+  );
+}

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { Button } from '@/modules/core/components/ui/button';
+import { MarketingCtaCard } from '@/modules/core/components/marketing-cta-card';
 import { fetchForSchoolsPage } from '@/modules/pages/lib/api-client';
 import type { SchoolIcon, SchoolTrustTone } from '@/modules/pages/types';
 
@@ -174,38 +175,24 @@ export default async function ForSchoolsPage() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="section">
-        <div className="container max-w-3xl">
-          <div className="relative isolate overflow-hidden rounded-3xl border border-accent/40 bg-card p-8 shadow-glow md:p-12">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
-            />
-            <div className="relative space-y-6 text-center">
-              <span className="eyebrow">{contact.eyebrow}</span>
-              <h2 className="display-h2 text-2xl md:text-3xl">
-                {contact.headline}{' '}
-                <span className="display-accent">{contact.headlineAccent}</span>
-              </h2>
-              <p className="mx-auto max-w-xl text-base text-ink-soft md:text-md">{contact.body}</p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <Button asChild size="lg" variant="primary">
-                  <a href={contact.emailHref}>
-                    <Mail size={16} aria-hidden="true" />
-                    {contact.emailLabel}
-                  </a>
-                </Button>
-                <Button asChild size="lg" variant="ghost">
-                  <Link href={contact.secondaryHref}>{contact.secondaryLabel}</Link>
-                </Button>
-              </div>
-              <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
-                {contact.footnote}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <MarketingCtaCard
+        sectionId="contact"
+        eyebrow={contact.eyebrow}
+        headline={contact.headline}
+        headlineAccent={contact.headlineAccent}
+        body={contact.body}
+        footnote={contact.footnote}
+      >
+        <Button asChild size="lg" variant="primary">
+          <a href={contact.emailHref}>
+            <Mail size={16} aria-hidden="true" />
+            {contact.emailLabel}
+          </a>
+        </Button>
+        <Button asChild size="lg" variant="ghost">
+          <Link href={contact.secondaryHref}>{contact.secondaryLabel}</Link>
+        </Button>
+      </MarketingCtaCard>
     </>
   );
 }

@@ -14,7 +14,7 @@ import { CourseFeatureGrid } from '@/modules/courses/components/sections/course-
 import { CourseNclexWhyPrepare } from '@/modules/courses/components/sections/course-nclex-why-prepare';
 import { CourseNclexHowItWorks } from '@/modules/courses/components/sections/course-nclex-how-it-works';
 import { CourseSelfPacedAdvantage } from '@/modules/courses/components/sections/course-self-paced-advantage';
-import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
+import { CourseGuaranteeBadgeSection } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseAuthorship } from '@/modules/courses/components/sections/course-authorship';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
@@ -93,13 +93,7 @@ export default async function NclexPnPage() {
       {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
       {course.selfPaced ? <CourseSelfPacedAdvantage section={course.selfPaced} /> : null}
 
-      {course.guarantee ? (
-        <section className="section">
-          <div className="container max-w-5xl">
-            <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
-          </div>
-        </section>
-      ) : null}
+      <CourseGuaranteeBadgeSection guarantee={course.guarantee} />
 
       <CoursePricingTiers
         tiers={course.pricingTiers}

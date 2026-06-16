@@ -4,7 +4,7 @@ import { fetchCourseBySlug } from '@/modules/courses/lib/api-client';
 import { buildCourseMetadata } from '@/modules/courses/lib/course-metadata';
 import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
-import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
+import { CourseGuaranteeBadgeSection } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseAanpVsAncc } from '@/modules/courses/components/sections/course-aanp-vs-ancc';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
@@ -58,11 +58,7 @@ export default async function NursePractitionerSpecialtyPage({ params }: PagePro
     <>
       <CourseHero hero={course.hero} statsStrip={course.statsStrip} guarantee={course.guarantee} />
       <CourseSocialProofBar proof={course.socialProof} />
-      <section className="section">
-        <div className="container max-w-5xl">
-          <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
-        </div>
-      </section>
+      <CourseGuaranteeBadgeSection guarantee={course.guarantee} />
       {course.boardComparator ? (
         <CourseAanpVsAncc comparator={course.boardComparator} />
       ) : null}

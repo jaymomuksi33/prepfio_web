@@ -5,7 +5,7 @@ import { buildCourseMetadata } from '@/modules/courses/lib/course-metadata';
 import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
 import { CourseSpecialtyTabs } from '@/modules/courses/components/sections/course-specialty-tabs';
-import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
+import { CourseGuaranteeBadgeSection } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseInstructorProfiles } from '@/modules/courses/components/sections/course-instructor-profiles';
 import { CourseAanpVsAncc } from '@/modules/courses/components/sections/course-aanp-vs-ancc';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
@@ -34,11 +34,7 @@ export default async function NursePractitionerPage() {
       {course.specialtyTabs ? (
         <CourseSpecialtyTabs tabs={course.specialtyTabs} />
       ) : null}
-      <section className="section">
-        <div className="container max-w-5xl">
-          <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
-        </div>
-      </section>
+      <CourseGuaranteeBadgeSection guarantee={course.guarantee} />
       <CourseInstructorProfiles
         instructors={course.instructors}
         headline="NPs taught by NPs."

@@ -6,7 +6,7 @@ import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseCeBadge } from '@/modules/courses/components/sections/course-ce-badge';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
 import { CourseEmployerReimbursement } from '@/modules/courses/components/sections/course-employer-reimbursement';
-import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
+import { CourseGuaranteeBadgeSection } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
 import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
 import { CourseCareerRoi } from '@/modules/courses/components/sections/course-career-roi';
@@ -51,11 +51,7 @@ export default async function CcrnPage() {
       {course.employerReimbursement ? (
         <CourseEmployerReimbursement reimbursement={course.employerReimbursement} />
       ) : null}
-      <section className="section">
-        <div className="container max-w-5xl">
-          <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
-        </div>
-      </section>
+      <CourseGuaranteeBadgeSection guarantee={course.guarantee} />
       <CoursePricingTiers tiers={course.pricingTiers} guarantee={course.guarantee} />
       <CourseComparisonTable tiers={course.pricingTiers} rows={course.comparisonRows} />
       {course.careerRoi ? <CourseCareerRoi roi={course.careerRoi} /> : null}

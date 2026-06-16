@@ -5,7 +5,7 @@ import { buildCourseMetadata } from '@/modules/courses/lib/course-metadata';
 import { CourseHero } from '@/modules/courses/components/sections/course-hero';
 import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
 import { CourseSubProductCards } from '@/modules/courses/components/sections/course-sub-product-cards';
-import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
+import { CourseGuaranteeBadgeSection } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseVideoEmbed } from '@/modules/courses/components/sections/course-video-embed';
 import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/sections/course-before-after-case-studies';
 import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
@@ -34,11 +34,7 @@ export default async function PreNursingPage() {
       {course.subProductCards ? (
         <CourseSubProductCards cards={course.subProductCards} />
       ) : null}
-      <section className="section">
-        <div className="container max-w-5xl">
-          <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
-        </div>
-      </section>
+      <CourseGuaranteeBadgeSection guarantee={course.guarantee} />
       {course.hero.heroVideoUrl && course.hero.heroVideoPoster ? (
         <CourseVideoEmbed
           url={course.hero.heroVideoUrl}

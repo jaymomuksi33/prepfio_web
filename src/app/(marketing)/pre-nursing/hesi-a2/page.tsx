@@ -21,7 +21,7 @@ import { CourseInstructorProfiles } from '@/modules/courses/components/sections/
 import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/sections/course-before-after-case-studies';
 import { CourseTestimonials } from '@/modules/courses/components/sections/course-testimonials';
 import { CourseRetakeCost } from '@/modules/courses/components/sections/course-retake-cost';
-import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
+import { CourseGuaranteeBadgeSection } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { CourseFinalCta } from '@/modules/courses/components/sections/course-final-cta';
 import { CourseLegalDisclaimer } from '@/modules/courses/components/sections/course-legal-disclaimer';
@@ -94,13 +94,7 @@ export default async function HesiA2Page() {
       {course.whoFor ? <CourseHesiWhoFor whoFor={course.whoFor} /> : null}
       {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
       {course.selfPaced ? <CourseSelfPacedAdvantage section={course.selfPaced} /> : null}
-      {course.guarantee ? (
-        <section className="section">
-          <div className="container max-w-5xl">
-            <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
-          </div>
-        </section>
-      ) : null}
+      <CourseGuaranteeBadgeSection guarantee={course.guarantee} />
       <CoursePricingTiers
         tiers={course.pricingTiers}
         guarantee={course.guarantee}

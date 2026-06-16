@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { Button } from '@/modules/core/components/ui/button';
+import { MarketingCtaCard } from '@/modules/core/components/marketing-cta-card';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 import { fetchRefundPage } from '@/modules/pages/lib/api-client';
 import type { RefundStepIcon } from '@/modules/pages/types';
@@ -192,35 +193,22 @@ export default async function RefundPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="section">
-        <div className="container max-w-3xl">
-          <div className="relative isolate overflow-hidden rounded-3xl border border-accent/40 bg-card p-8 shadow-glow md:p-12">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/20 blur-3xl"
-            />
-            <div className="relative space-y-5 text-center">
-              <h2 className="display-h2 text-2xl md:text-3xl">
-                {final.headline}{' '}
-                <span className="display-accent">{final.headlineAccent}</span>
-              </h2>
-              <p className="mx-auto max-w-xl text-base text-ink-soft md:text-md">{final.body}</p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <SignupTrigger size="lg" variant="primary">
-                  {final.signupLabel}
-                  <ArrowRight size={16} />
-                </SignupTrigger>
-                <Button asChild size="lg" variant="ghost">
-                  <a href={final.emailHref}>
-                    <Mail size={16} aria-hidden="true" />
-                    {final.emailLabel}
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <MarketingCtaCard
+        headline={final.headline}
+        headlineAccent={final.headlineAccent}
+        body={final.body}
+      >
+        <SignupTrigger size="lg" variant="primary">
+          {final.signupLabel}
+          <ArrowRight size={16} />
+        </SignupTrigger>
+        <Button asChild size="lg" variant="ghost">
+          <a href={final.emailHref}>
+            <Mail size={16} aria-hidden="true" />
+            {final.emailLabel}
+          </a>
+        </Button>
+      </MarketingCtaCard>
     </>
   );
 }

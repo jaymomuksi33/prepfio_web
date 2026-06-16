@@ -20,7 +20,7 @@ import { CourseInstructorProfiles } from '@/modules/courses/components/sections/
 import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/sections/course-before-after-case-studies';
 import { CourseNursingTestimonials } from '@/modules/courses/components/sections/course-nursing-testimonials';
 import { CourseRetakeCost } from '@/modules/courses/components/sections/course-retake-cost';
-import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
+import { CourseGuaranteeBadgeSection } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
 import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed';
@@ -93,13 +93,7 @@ export default async function NursingSchoolPage() {
         <CourseNursingFeatureGrid featureGrid={course.featureGrid} />
       ) : null}
       <CourseNursingSelfPaced />
-      {course.guarantee ? (
-        <section className="section">
-          <div className="container max-w-5xl">
-            <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
-          </div>
-        </section>
-      ) : null}
+      <CourseGuaranteeBadgeSection guarantee={course.guarantee} />
       <CoursePricingTiers tiers={course.pricingTiers} guarantee={course.guarantee} />
       <CourseComparisonTable tiers={course.pricingTiers} rows={course.comparisonRows} />
       {course.authorship ? <CourseAuthorship {...course.authorship} /> : null}

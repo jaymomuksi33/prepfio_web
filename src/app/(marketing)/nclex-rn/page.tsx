@@ -24,7 +24,7 @@ import { CoursePageEphemera } from '@/modules/courses/components/sections/course
 import { CourseNgnDemoGrid } from '@/modules/courses/components/sections/course-ngn-demo-grid';
 import { CourseNgnAngle } from '@/modules/courses/components/sections/course-ngn-angle';
 import { CourseTestPlanCoverage } from '@/modules/courses/components/sections/course-test-plan-coverage';
-import { CourseGuaranteeBadge } from '@/modules/courses/components/sections/course-guarantee-badge';
+import { CourseGuaranteeBadgeSection } from '@/modules/courses/components/sections/course-guarantee-badge';
 import { CourseFinalCta } from '@/modules/courses/components/sections/course-final-cta';
 import { CourseLegalDisclaimer } from '@/modules/courses/components/sections/course-legal-disclaimer';
 import { fetchNgnDemoSection } from '@/modules/sections/lib/api-client';
@@ -110,13 +110,7 @@ export default async function NclexRnPage() {
       {course.featureGrid ? <CourseFeatureGrid featureGrid={course.featureGrid} /> : null}
       {course.selfPaced ? <CourseSelfPacedAdvantage section={course.selfPaced} /> : null}
 
-      {course.guarantee ? (
-        <section className="section">
-          <div className="container max-w-5xl">
-            <CourseGuaranteeBadge guarantee={course.guarantee} placement="pricing" />
-          </div>
-        </section>
-      ) : null}
+      <CourseGuaranteeBadgeSection guarantee={course.guarantee} />
 
       <CoursePricingTiers
         tiers={course.pricingTiers}
