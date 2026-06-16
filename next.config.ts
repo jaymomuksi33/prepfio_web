@@ -156,6 +156,12 @@ const nextConfig: NextConfig = {
       { source: '/exams/fnp/ancc', destination: '/nurse-practitioner/fnp', permanent: true },
       { source: '/exams/agnp', destination: '/nurse-practitioner/agnp', permanent: true },
       { source: '/exams/pmhnp', destination: '/nurse-practitioner/pmhnp', permanent: true },
+      // Legacy testavia.com marketing paths (bare slugs) per the "CTA Button
+      // Mapping: Legacy → Preview" doc. The old nav/footer linked these and they
+      // 404 in the new app, so 301 them to their current equivalents. (/nclex
+      // already exists as the hub route, so it needs no redirect.)
+      { source: '/teas', destination: '/pre-nursing/teas-7', permanent: true },
+      { source: '/nursing', destination: '/nursing-school', permanent: true },
     ];
   },
 };
