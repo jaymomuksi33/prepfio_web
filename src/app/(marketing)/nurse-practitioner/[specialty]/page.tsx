@@ -13,18 +13,46 @@ import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/secti
 import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
 import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
 
-const SLUG = 'fnp' as const;
-const PATH = '/nurse-practitioner/fnp';
+/**
+ * The three Nurse Practitioner specialty landing pages (FNP / AGNP / PMHNP)
+ * render the identical section sequence off the same course blueprint — only
+ * the slug and breadcrumb label differ — so they share one dynamic route.
+ * `dynamicParams = false` makes any other `/nurse-practitioner/*` segment a
+ * hard 404 instead of a streamed soft-404 under Cache Components.
+ */
+const SPECIALTIES = ['fnp', 'agnp', 'pmhnp'] as const;
+type Specialty = (typeof SPECIALTIES)[number];
 
-export async function generateMetadata(): Promise<Metadata> {
-  const course = await fetchCourseBySlug(SLUG);
-  if (!course) return {};
-  return buildCourseMetadata(course, PATH);
+export const dynamicParams = false;
+
+function isSpecialty(value: string): value is Specialty {
+  return SPECIALTIES.some((specialty) => specialty === value);
 }
 
-export default async function FnpPage() {
-  const course = await fetchCourseBySlug(SLUG);
+interface PageProps {
+  params: Promise<{ specialty: string }>;
+}
+
+export function generateStaticParams(): Array<{ specialty: Specialty }> {
+  return SPECIALTIES.map((specialty) => ({ specialty }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { specialty } = await params;
+  if (!isSpecialty(specialty)) return {};
+  const course = await fetchCourseBySlug(specialty);
+  if (!course) return {};
+  return buildCourseMetadata(course, `/nurse-practitioner/${specialty}`);
+}
+
+export default async function NursePractitionerSpecialtyPage({ params }: PageProps) {
+  const { specialty } = await params;
+  if (!isSpecialty(specialty)) notFound();
+
+  const course = await fetchCourseBySlug(specialty);
   if (!course) notFound();
+
+  const path = `/nurse-practitioner/${specialty}`;
 
   return (
     <>
@@ -45,11 +73,11 @@ export default async function FnpPage() {
       <CourseFaq items={course.faq} />
       <CoursePageEphemera
         course={course}
-        path={PATH}
+        path={path}
         breadcrumbs={[
           { name: 'Courses', path: '/courses' },
           { name: 'Nurse Practitioner', path: '/nurse-practitioner' },
-          { name: 'FNP', path: PATH },
+          { name: specialty.toUpperCase(), path },
         ]}
       />
     </>
