@@ -1,6 +1,3 @@
-import { cacheLife, cacheTag } from 'next/cache';
-import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
-import { fetchAllCourses } from '@/modules/courses/lib/api-client';
 import type {
   Course,
   CoursePricingDuration,
@@ -135,16 +132,3 @@ export function buildPricingCatalog(
   return courses.map(entryFor).filter((e) => e.isPriced);
 }
 
-/**
- * Fetch every course and project to a catalog entry. Cached the same way
- * as `fetchAllCourses` because that's the underlying source of truth.
- */
-export async function fetchPricingCatalog(): Promise<readonly PricingCatalogEntry[]> {
-  'use cache';
-  cacheTag('courses');
-  cacheTag('pricing-catalog');
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-
-  const courses = await fetchAllCourses();
-  return buildPricingCatalog(courses);
-}

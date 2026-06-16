@@ -370,15 +370,6 @@ export async function fetchAllAuthorSlugs(): Promise<readonly string[]> {
   return all.map((a) => a.slug);
 }
 
-export async function fetchPostsByAuthor(authorSlug: string): Promise<readonly BlogPostCard[]> {
-  'use cache';
-  cacheTag('posts', `author:${authorSlug}`);
-  cacheLife({ revalidate: CACHE_DURATION_LISTINGS });
-
-  const all = await fetchAllPosts();
-  return all.filter((p) => p.authorSlug === authorSlug);
-}
-
 // ─── REVIEWERS ────────────────────────────────────────────────────────────
 
 export async function fetchAllReviewers(): Promise<readonly Reviewer[]> {
@@ -388,15 +379,6 @@ export async function fetchAllReviewers(): Promise<readonly Reviewer[]> {
 
   const result = await executeGraphQLQuery<EntriesResult<ReviewerResponse>>(GET_ALL_REVIEWERS_QUERY);
   return rows(result).map(mapReviewer);
-}
-
-export async function fetchReviewerBySlug(slug: string): Promise<Reviewer | null> {
-  'use cache';
-  cacheTag('reviewers', `reviewer:${slug}`);
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-
-  const all = await fetchAllReviewers();
-  return all.find((r) => r.slug === slug) ?? null;
 }
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────

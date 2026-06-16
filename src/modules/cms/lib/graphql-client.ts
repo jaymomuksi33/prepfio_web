@@ -1,5 +1,3 @@
-import type { TypedDocumentNode } from '@graphql-typed-document-node/core';
-import { print } from 'graphql';
 import { ENV, STATAMIC_SERVER } from '@/modules/core/lib/env';
 
 const STATAMIC_BASE = STATAMIC_SERVER;
@@ -50,7 +48,7 @@ async function delay(ms: number): Promise<void> {
 }
 
 /**
- * Execute a typed GraphQL query against Statamic.
+ * Execute a GraphQL query string against Statamic.
  *
  * Caching lives at the api-client level via the `'use cache'` directive
  * (Next.js 16 Cache Components). This function performs an uncached fetch;
@@ -63,7 +61,7 @@ async function delay(ms: number): Promise<void> {
  * environment fails loudly here rather than serving stale placeholder copy.
  */
 export async function executeGraphQLQuery<TResult, TVariables = Record<string, unknown>>(
-  query: TypedDocumentNode<TResult, TVariables> | string,
+  query: string,
   variables?: TVariables,
 ): Promise<TResult> {
   if (!STATAMIC_BASE || !STATAMIC_API_TOKEN) {
@@ -71,8 +69,6 @@ export async function executeGraphQLQuery<TResult, TVariables = Record<string, u
       'Missing STATAMIC_BASE or STATAMIC_API_TOKEN. Set them in .env.local — the app reads all content live from the Statamic CP.',
     );
   }
-
-  const queryString = typeof query === 'string' ? query : print(query);
 
   let lastError: unknown = null;
 
@@ -85,7 +81,7 @@ export async function executeGraphQLQuery<TResult, TVariables = Record<string, u
           // Statamic 6 native GraphQL auth — STATAMIC_API_TOKEN holds the token value.
           Authorization: `Bearer ${STATAMIC_API_TOKEN}`,
         },
-        body: JSON.stringify({ query: queryString, variables: variables ?? {} }),
+        body: JSON.stringify({ query, variables: variables ?? {} }),
         cache: 'no-store',
       });
 
@@ -122,7 +118,7 @@ export async function executeGraphQLQuery<TResult, TVariables = Record<string, u
         throw new GraphQLRequestError(
           payload.errors.map((e) => e.message).join('; '),
           payload.errors,
-          queryString,
+          query,
           variables,
         );
       }

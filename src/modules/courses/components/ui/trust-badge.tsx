@@ -1,6 +1,5 @@
 import {
   Award,
-  BadgeCheck,
   Lock,
   Newspaper,
   ShieldCheck,
@@ -75,8 +74,4 @@ export function TrustBadge({ badge, variant = 'tile', className }: TrustBadgePro
       </div>
     </div>
   );
-}
-
-export function BadgeCheckIcon({ size = 14 }: { size?: number }) {
-  return <BadgeCheck size={size} className="text-accent" aria-hidden="true" />;
 }

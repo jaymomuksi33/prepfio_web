@@ -49,9 +49,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // GraphQL codegen output — generated, not hand-maintained (regenerate via
-    // `pnpm codegen`). Excluded at config level per the no-suppressions rule.
-    "src/generated/**",
     // Vendored base-ui / shadcn primitives — not hand-maintained. They carry
     // upstream `as` casts; excluded at config level rather than suppressed inline.
     "src/modules/core/components/ui/**",

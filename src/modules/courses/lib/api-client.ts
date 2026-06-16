@@ -621,13 +621,3 @@ export async function fetchCourseBySlug(slug: CourseSlug): Promise<Course | null
   const result = await executeGraphQLQuery<EntryResult<CourseResponse>>(GET_COURSE_BY_SLUG_QUERY, { slug });
   return result.entry ? mapCourse(result.entry) : null;
 }
-
-export async function fetchCourseChildren(parentSlug: CourseSlug): Promise<readonly Course[]> {
-  'use cache';
-  cacheTag('courses');
-  cacheTag(`course:${parentSlug}`);
-  cacheLife({ revalidate: CACHE_DURATION_CONTENT });
-
-  const all = await fetchAllCourses();
-  return all.filter((course) => course.parentSlug === parentSlug);
-}

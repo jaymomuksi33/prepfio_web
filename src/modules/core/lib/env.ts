@@ -103,12 +103,6 @@ export const APP_URL = trimSlash(
     : process.env.NEXT_PUBLIC_APP_URL ?? '',
 );
 
-/** Google Analytics measurement ID (empty string when unset). */
-export const GA_MEASUREMENT_ID =
-  (typeof window === 'undefined'
-    ? ENV.NEXT_PUBLIC_GA_MEASUREMENT_ID
-    : process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) || '';
-
 export {
   CACHE_DURATION_PAGE,
   CACHE_DURATION_CONTENT,
