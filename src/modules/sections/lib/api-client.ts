@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
-import { type EntryResult, type LabeledValue, lv, oneOf } from '@/modules/cms/lib/map';
+import { type EntryResult, type LabeledValue, lv, oneOf, filterStrings } from '@/modules/cms/lib/map';
 import {
   GET_CREDENTIAL_STRIP_SECTION_QUERY,
   GET_FINAL_CTA_SECTION_QUERY,
@@ -34,8 +34,6 @@ type LV = LabeledValue | null;
 
 const str = (v: string | null | undefined): string => v ?? '';
 const num = (v: number | null | undefined): number => v ?? 0;
-const strs = (a: ReadonlyArray<string | null> | null | undefined): string[] =>
-  (a ?? []).filter((s): s is string => typeof s === 'string');
 
 /* problem */
 interface ProblemPointRes { readonly label: string; readonly body: string }
@@ -176,7 +174,7 @@ interface CredentialStripRes {
 function mapCredentialStrip(e: CredentialStripRes): CredentialStripContent {
   return {
     rating: e.rating, ratingLabel: str(e.rating_label), reviewCount: str(e.review_count),
-    platforms: strs(e.cs_platforms),
+    platforms: filterStrings(e.cs_platforms),
     liveEvents: (e.cs_live_events ?? []).filter((l): l is LiveEventRes => l !== null).map((l) => ({ name: l.name, city: str(l.city), exam: str(l.exam), score: str(l.score), time: str(l.time) })),
     schoolsLabel: str(e.schools_label),
     schools: (e.cs_schools ?? []).filter((s): s is SchoolRes => s !== null).map((s) => ({ name: s.name, sub: str(s.sub) })),
@@ -202,7 +200,7 @@ interface PassPredictionRes {
 function mapPassPrediction(e: PassPredictionRes): PassPredictionContent {
   return {
     eyebrow: e.eyebrow, headline: e.headline, headlineAccent: str(e.headline_accent), lead: str(e.lead),
-    bullets: strs(e.pp_bullets),
+    bullets: filterStrings(e.pp_bullets),
     widgetTitle: str(e.widget_title), widgetMeta: str(e.widget_meta), widgetScore: num(e.widget_score),
     widgetBandCaption: str(e.widget_band_caption), focusLabel: str(e.focus_label),
     focus: (e.pp_focus ?? []).filter((f): f is FocusRes => f !== null).map((f) => ({ label: f.label, value: num(f.value) })),
@@ -261,9 +259,9 @@ function mapNgnCard(c: NgnCardRes, i: number): CourseNgnDemoCard {
   const clusterSteps = (c.cluster_steps ?? [])
     .filter((s): s is NgnClusterStepRes => s !== null)
     .map((s) => ({ label: s.label, outcome: str(s.outcome) }));
-  const clozeBlanks = strs(c.cloze_blanks);
-  const clozeChips = strs(c.cloze_chips);
-  const matrixColumns = strs(c.matrix_columns);
+  const clozeBlanks = filterStrings(c.cloze_blanks);
+  const clozeChips = filterStrings(c.cloze_chips);
+  const matrixColumns = filterStrings(c.matrix_columns);
   return {
     id: `ngn-${i}`,
     layout: oneOf(NGN_LAYOUTS, lv(c.layout), 'multi-select'),

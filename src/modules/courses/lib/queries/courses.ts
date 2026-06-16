@@ -1,16 +1,12 @@
+import { SEO_CORE_FIELDS } from '@/modules/seo/lib/seo-fields';
+
 /** Full field selection for a course entry — shared by list + by-slug queries. */
 const COURSE_FRAGMENT = /* GraphQL */ `
   ... on Entry_Courses_Course {
     slug
     title
-    meta_description
-    seo_title
-    og_title
-    og_description
-    og_type { value }
+    ${SEO_CORE_FIELDS}
     last_modified
-    robots_indexing { value }
-    robots_follow_links { value }
     enable_structured_data
     color { value }
     parent_course { slug }

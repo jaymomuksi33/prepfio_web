@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
-import { type EntryResult, type LabeledValue, lv, oneOf } from '@/modules/cms/lib/map';
+import { type EntryResult, type LabeledValue, lv, oneOf, filterStrings, mapPageMeta } from '@/modules/cms/lib/map';
 import { GET_REFUND_PAGE_QUERY } from './queries/refund';
 import { GET_AFFILIATES_PAGE_QUERY } from './queries/affiliates';
 import { GET_FOR_SCHOOLS_PAGE_QUERY } from './queries/for-schools';
@@ -81,12 +81,9 @@ interface RefundResponse {
   readonly final_email_href: string | null;
 }
 
-const strs = (a: ReadonlyArray<string | null> | null | undefined): string[] =>
-  (a ?? []).filter((s): s is string => typeof s === 'string');
-
 function mapRefund(e: RefundResponse): RefundPage {
   return {
-    meta: { title: e.seo_title, description: e.meta_description },
+    meta: mapPageMeta(e),
     hero: {
       eyebrow: e.hero_eyebrow,
       h1: e.hero_h1,
@@ -115,8 +112,8 @@ function mapRefund(e: RefundResponse): RefundPage {
       headline: e.fineprint_headline,
       headlineAccent: e.fineprint_headline_accent ?? '',
       lead: e.fineprint_lead ?? '',
-      covered: strs(e.covered),
-      notCovered: strs(e.not_covered),
+      covered: filterStrings(e.covered),
+      notCovered: filterStrings(e.not_covered),
     },
     guarantee: {
       eyebrow: e.guarantee_eyebrow,
@@ -203,7 +200,7 @@ interface AffiliatesResponse {
 function mapAffiliates(e: AffiliatesResponse): AffiliatesPage {
   const icon = (lv0: LV): AffiliateIcon => oneOf<AffiliateIcon>(AFFILIATE_ICONS, lv(lv0), 'dollar');
   return {
-    meta: { title: e.seo_title, description: e.meta_description },
+    meta: mapPageMeta(e),
     hero: {
       eyebrow: e.hero_eyebrow,
       h1: e.hero_h1,
@@ -323,7 +320,7 @@ interface ForSchoolsResponse {
 function mapForSchools(e: ForSchoolsResponse): ForSchoolsPage {
   const icon = (lv0: LV): SchoolIcon => oneOf<SchoolIcon>(SCHOOL_ICONS, lv(lv0), 'chart');
   return {
-    meta: { title: e.seo_title, description: e.meta_description },
+    meta: mapPageMeta(e),
     hero: {
       eyebrow: e.hero_eyebrow,
       h1: e.hero_h1,
@@ -515,7 +512,7 @@ interface AboutResponse {
 function mapAbout(e: AboutResponse): AboutPage {
   const icon = (lv0: LV): AboutIcon => oneOf<AboutIcon>(ABOUT_ICONS, lv(lv0), 'shield');
   return {
-    meta: { title: e.seo_title, description: e.meta_description },
+    meta: mapPageMeta(e),
     hero: {
       eyebrow: e.hero_eyebrow,
       h1Pre: e.hero_h1_pre,
@@ -537,7 +534,7 @@ function mapAbout(e: AboutResponse): AboutPage {
       rating: e.trust_rating,
       ratingLabel: e.trust_rating_label,
       reviewCount: e.trust_review_count,
-      props: strs(e.ab_trust_props),
+      props: filterStrings(e.ab_trust_props),
     },
     press: {
       eyebrow: e.press_eyebrow,
@@ -583,7 +580,7 @@ function mapAbout(e: AboutResponse): AboutPage {
       eyebrow: e.letter_eyebrow,
       headline: e.letter_headline,
       headlineAccent: e.letter_headline_accent ?? '',
-      paragraphs: strs(e.ab_letter_paras),
+      paragraphs: filterStrings(e.ab_letter_paras),
       signatureNames: e.letter_signature_names,
       signatureCredentials: e.letter_signature_credentials,
       locationDate: e.letter_location_date,
@@ -637,7 +634,7 @@ function mapAbout(e: AboutResponse): AboutPage {
       headline: e.guarantee_headline,
       headlineAccent: e.guarantee_headline_accent ?? '',
       sealText: e.guarantee_seal_text,
-      bullets: strs(e.ab_guarantee_bullets),
+      bullets: filterStrings(e.ab_guarantee_bullets),
       footnote: e.guarantee_footnote,
     },
     testimonials: {
@@ -710,7 +707,7 @@ function mapHome(e: HomeResponse): HomeConfig {
       enabled: s.enabled ?? true,
     }));
   return {
-    meta: { title: e.seo_title ?? '', description: e.meta_description ?? '' },
+    meta: mapPageMeta(e),
     heroOverride: {
       eyebrow: e.hero_eyebrow ?? '',
       headline: e.hero_headline ?? '',
@@ -753,8 +750,6 @@ const WHYCHOOSE_ICONS: readonly CourseWhyChooseIcon[] = ['target', 'clock', 'shi
 const RATINGS: readonly CourseTestimonialRating[] = [1, 2, 3, 4, 5];
 
 const s = (v: string | null | undefined): string => v ?? '';
-const list = (a: ReadonlyArray<string | null> | null | undefined): string[] =>
-  (a ?? []).filter((x): x is string => typeof x === 'string');
 
 interface HubStatRes { readonly value: string; readonly label: string; readonly emphasis: boolean | null }
 interface HubPassEventRes { readonly name: string; readonly city: string | null; readonly outcome: string; readonly time: string | null }
@@ -801,7 +796,7 @@ interface NclexHubResponse {
 
 function mapSubExamCard(c: HubSubExamCardRes): SubExamCard {
   const stats = (c.card_stats ?? []).filter((x): x is HubCardStatRes => x !== null).map((x) => ({ value: x.value, label: x.label }));
-  const bullets = list(c.bullets);
+  const bullets = filterStrings(c.bullets);
   return {
     eyebrow: s(c.eyebrow),
     title: c.title,
@@ -818,7 +813,7 @@ function mapSubExamCard(c: HubSubExamCardRes): SubExamCard {
 
 function mapNclexHub(e: NclexHubResponse): NclexHubContent {
   return {
-    meta: { title: s(e.seo_title), description: s(e.meta_description) },
+    meta: mapPageMeta(e),
     hero: {
       eyebrow: s(e.hero_eyebrow),
       headline: e.hero_h,

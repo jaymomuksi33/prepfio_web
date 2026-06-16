@@ -7,6 +7,7 @@
  * directly so tables/images/marks come through natively) and mapping each set
  * to its `BannerBlock` by `__typename`.
  */
+import { filterStrings } from '@/modules/cms/lib/map';
 import type { Block } from '../types/blocks';
 import type { BannerBlock, CohortStatus, PriceTier } from '../types/banners';
 
@@ -43,9 +44,6 @@ export type PostBodyNode = BodyNode;
 
 const COHORT_STATUSES = ['open', 'filling', 'few-left', 'sold-out'] as const;
 
-const strs = (a: ReadonlyArray<string | null> | null | undefined): string[] =>
-  (a ?? []).filter((s): s is string => typeof s === 'string');
-
 const cta = (n: Cta): { readonly label: string; readonly href: string } => ({ label: n.cta_label, href: n.cta_href });
 
 const opt = (v: string | null): { italicAccent?: string } => (v ? { italicAccent: v } : {});
@@ -61,11 +59,11 @@ function bannerFromNode(n: Exclude<BodyNode, { __typename: 'BardText' | 'Set_Bod
     case 'Set_Body_Stat':
       return { kind: 'stat', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), value: n.value, label: n.label, caption: n.caption, cta: cta(n) };
     case 'Set_Body_Checklist':
-      return { kind: 'checklist', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), title: n.title, items: strs(n.items), cta: cta(n) };
+      return { kind: 'checklist', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), title: n.title, items: filterStrings(n.items), cta: cta(n) };
     case 'Set_Body_Diagnostic':
-      return { kind: 'diagnostic', badge: n.badge, headline: n.headline, ...opt(n.italic_accent), bullets: strs(n.bullets), cta: cta(n), ...(n.disclaimer ? { disclaimer: n.disclaimer } : {}) };
+      return { kind: 'diagnostic', badge: n.badge, headline: n.headline, ...opt(n.italic_accent), bullets: filterStrings(n.bullets), cta: cta(n), ...(n.disclaimer ? { disclaimer: n.disclaimer } : {}) };
     case 'Set_Body_Comparison':
-      return { kind: 'comparison', title: n.title, us: { label: n.us_label, items: strs(n.us_items) }, them: { label: n.them_label, items: strs(n.them_items) }, cta: cta(n) };
+      return { kind: 'comparison', title: n.title, us: { label: n.us_label, items: filterStrings(n.us_items) }, them: { label: n.them_label, items: filterStrings(n.them_items) }, cta: cta(n) };
     case 'Set_Body_CohortUrgency':
       return {
         kind: 'cohort-urgency', headline: n.headline, subline: n.cu_subline,
@@ -77,13 +75,13 @@ function bannerFromNode(n: Exclude<BodyNode, { __typename: 'BardText' | 'Set_Bod
     case 'Set_Body_Video':
       return { kind: 'video', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), title: n.title, subject: n.subject, duration: n.duration, ctaHref: n.cta_href, ...(n.thumbnail_src ? { thumbnailSrc: n.thumbnail_src } : {}) };
     case 'Set_Body_Newsletter':
-      return { kind: 'newsletter', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), headline: n.headline, ...opt(n.italic_accent), valueProps: strs(n.value_props), submitLabel: n.submit_label };
+      return { kind: 'newsletter', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), headline: n.headline, ...opt(n.italic_accent), valueProps: filterStrings(n.value_props), submitLabel: n.submit_label };
     case 'Set_Body_PassGuarantee':
-      return { kind: 'pass-guarantee', headline: n.headline, ...opt(n.italic_accent), body: n.body, proofPoints: strs(n.proof_points), cta: cta(n) };
+      return { kind: 'pass-guarantee', headline: n.headline, ...opt(n.italic_accent), body: n.body, proofPoints: filterStrings(n.proof_points), cta: cta(n) };
     case 'Set_Body_ClinicalCase':
-      return { kind: 'clinical-case', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), caseTitle: n.case_title, stem: n.stem, options: strs(n.options), correctIndex: n.correct_index, rationale: n.rationale, cta: cta(n) };
+      return { kind: 'clinical-case', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), caseTitle: n.case_title, stem: n.stem, options: filterStrings(n.options), correctIndex: n.correct_index, rationale: n.rationale, cta: cta(n) };
     case 'Set_Body_DrugCard':
-      return { kind: 'drug-card', drug: n.drug, drugClass: n.drug_class, mechanism: n.mechanism, keyTeaching: strs(n.key_teaching), watchFor: strs(n.watch_for), cta: cta(n) };
+      return { kind: 'drug-card', drug: n.drug, drugClass: n.drug_class, mechanism: n.mechanism, keyTeaching: filterStrings(n.key_teaching), watchFor: filterStrings(n.watch_for), cta: cta(n) };
     case 'Set_Body_LabPanel':
       return { kind: 'lab-panel', title: n.title, ...(n.lp_subline ? { subline: n.lp_subline } : {}), rows: (n.rows ?? []).filter((r): r is { label: string; normal: string; critical: string } => r !== null).map((r) => ({ label: r.label, normal: r.normal, critical: r.critical })), cta: cta(n) };
     case 'Set_Body_PriorityFramework': {
@@ -97,7 +95,7 @@ function bannerFromNode(n: Exclude<BodyNode, { __typename: 'BardText' | 'Set_Bod
     case 'Set_Body_CatBand':
       return { kind: 'cat-band', title: n.title, subline: n.cb_subline, currentBand: n.current_band, passingLine: n.passing_line, markerCaption: n.marker_caption, cta: cta(n) };
     case 'Set_Body_PriceTier': {
-      const t = (n.tiers ?? []).filter((x): x is { name: string; price: string; tagline: string; features: ReadonlyArray<string | null>; highlight: boolean | null } => x !== null).map((x): PriceTier => ({ name: x.name, price: x.price, tagline: x.tagline, features: strs(x.features), ...(x.highlight ? { highlight: true } : {}) }));
+      const t = (n.tiers ?? []).filter((x): x is { name: string; price: string; tagline: string; features: ReadonlyArray<string | null>; highlight: boolean | null } => x !== null).map((x): PriceTier => ({ name: x.name, price: x.price, tagline: x.tagline, features: filterStrings(x.features), ...(x.highlight ? { highlight: true } : {}) }));
       const blankTier: PriceTier = { name: '', price: '', tagline: '', features: [] };
       const tiers: readonly [PriceTier, PriceTier, PriceTier] = [t[0] ?? blankTier, t[1] ?? blankTier, t[2] ?? blankTier];
       return { kind: 'price-tier', headline: n.headline, ...(n.pt_subline ? { subline: n.pt_subline } : {}), tiers, cta: cta(n) };
@@ -105,7 +103,7 @@ function bannerFromNode(n: Exclude<BodyNode, { __typename: 'BardText' | 'Set_Bod
     case 'Set_Body_ExamCountdown':
       return { kind: 'exam-countdown', headline: n.headline, ...opt(n.italic_accent), daysOut: n.days_out, examLabel: n.exam_label, examDate: n.exam_date, body: n.body, cta: cta(n) };
     case 'Set_Body_RetakerSupport':
-      return { kind: 'retaker-support', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), headline: n.headline, ...opt(n.italic_accent), body: n.body, steps: strs(n.rs_steps), cta: cta(n) };
+      return { kind: 'retaker-support', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), headline: n.headline, ...opt(n.italic_accent), body: n.body, steps: filterStrings(n.rs_steps), cta: cta(n) };
     case 'Set_Body_InstructorSpotlight':
       return { kind: 'instructor-spotlight', ...(n.eyebrow ? { eyebrow: n.eyebrow } : {}), authorSlug: n.author?.slug ?? '', name: n.name, credentials: n.is_credentials, role: n.role, specialty: n.specialty, quote: n.quote, cta: cta(n) };
   }

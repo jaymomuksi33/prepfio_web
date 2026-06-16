@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
-import { type EntriesResult, type EntryResult, type LabeledValue, lv, oneOf, rows } from '@/modules/cms/lib/map';
+import { type EntriesResult, type EntryResult, type LabeledValue, lv, oneOf, rows, filterStrings } from '@/modules/cms/lib/map';
 import { GET_ALL_COURSES_QUERY, GET_COURSE_BY_SLUG_QUERY } from './queries/courses';
 import { HIDDEN_SERVICE_SLUGS, isServiceLive } from './service-availability';
 import { toOgType, robotsFlags } from '@/modules/seo/lib/cms-seo';
@@ -241,7 +241,6 @@ interface ModuleResponse { readonly name: string; readonly slug: string; readonl
 interface SubjectResponse { readonly icon: LV; readonly name: string; readonly meta: string; readonly question_count: string; readonly video_hours: string; readonly tested: string; readonly school_note: string | null }
 interface SchoolResponse { readonly school: string; readonly program_label: string; readonly location: string | null; readonly cutoff: number; readonly cutoff_label: string | null; readonly tier: LV; readonly note: string | null }
 
-const strs = (a: ReadonlyArray<string | null> | null | undefined): string[] => (a ?? []).filter((s): s is string => typeof s === 'string');
 const slugOrNull = (s: string | null | undefined): CourseSlug | null => SLUGS.find((x) => x === s) ?? null;
 const cta = (label: string, action: LV, href: string | null): CourseCta => ({ label, action: oneOf<CtaAction>(CTA_ACTIONS, lv(action), 'signup-modal'), ...(href ? { href } : {}) });
 const stat = (s: GridStat): CourseStat => ({ value: s.value, label: s.label, ...(s.emphasis ? { emphasis: true } : {}) });
@@ -285,7 +284,7 @@ function mapTier(t: PricingTierResponse): CoursePricingTier {
     name: t.name,
     ...(badge ? { badge: oneOf(BADGES, badge, 'Recommended') } : {}),
     description: t.description ?? '',
-    features: strs(t.features),
+    features: filterStrings(t.features),
     recommendedFor: t.recommended_for ?? '',
     prices: pricesMatrix(t.prices),
     recommendedDuration: oneOf<CoursePricingDuration>(DURATIONS, lv(t.recommended_duration), '30'),
@@ -343,7 +342,7 @@ function mapCourse(e: CourseResponse): Course {
       secondaryCta: cta(e.hero_secondary_label, e.hero_secondary_action, e.hero_secondary_href),
       ...(e.hero_video_url ? { heroVideoUrl: e.hero_video_url } : {}),
       ...(e.hero_video_poster ? { heroVideoPoster: e.hero_video_poster } : {}),
-      ...(e.hero_badges && e.hero_badges.length ? { badges: strs(e.hero_badges) } : {}),
+      ...(e.hero_badges && e.hero_badges.length ? { badges: filterStrings(e.hero_badges) } : {}),
       ...(e.hero_free_trial_headline
         ? { freeTrialOffer: { headline: e.hero_free_trial_headline, sublabel: e.hero_free_trial_sublabel ?? '' } }
         : {}),
@@ -394,8 +393,8 @@ function mapCourse(e: CourseResponse): Course {
     out.guarantee = {
       badgeText: e.guarantee_badge_text ?? '',
       headline: e.guarantee_headline,
-      bullets: strs(e.guarantee_bullets),
-      ...(e.guarantee_eligibility && e.guarantee_eligibility.length ? { eligibility: strs(e.guarantee_eligibility) } : {}),
+      bullets: filterStrings(e.guarantee_bullets),
+      ...(e.guarantee_eligibility && e.guarantee_eligibility.length ? { eligibility: filterStrings(e.guarantee_eligibility) } : {}),
     };
   }
   if (e.whofor_headline) {
@@ -461,14 +460,14 @@ function mapCourse(e: CourseResponse): Course {
       ...(e.authorship_headline_accent ? { headlineAccent: e.authorship_headline_accent } : {}),
       ...(e.authorship_subline ? { subline: e.authorship_subline } : {}),
       stats: (e.authorship_stats ?? []).filter((s): s is GridStat => s !== null).map(stat),
-      ...(e.authorship_qc_steps && e.authorship_qc_steps.length ? { qcSteps: strs(e.authorship_qc_steps) } : {}),
+      ...(e.authorship_qc_steps && e.authorship_qc_steps.length ? { qcSteps: filterStrings(e.authorship_qc_steps) } : {}),
     };
   }
   if (e.pass_feed_events && e.pass_feed_events.length) {
     out.passFeedEvents = e.pass_feed_events.filter((p): p is { name: string; city: string; outcome: string; time: string } => p !== null);
   }
   if (e.sub_product_cards && e.sub_product_cards.length) {
-    out.subProductCards = e.sub_product_cards.filter((s): s is SubProductResponse => s !== null).map((s, i) => ({ id: `sp-${i}`, slug: oneOf<CourseSlug>(SLUGS, s.course.slug, 'teas-7'), href: s.href ?? '', title: s.title, description: s.description ?? '', priceFrom: s.price_from ?? 0, ...(s.highlight ? { highlight: s.highlight } : {}), features: strs(s.features) }));
+    out.subProductCards = e.sub_product_cards.filter((s): s is SubProductResponse => s !== null).map((s, i) => ({ id: `sp-${i}`, slug: oneOf<CourseSlug>(SLUGS, s.course.slug, 'teas-7'), href: s.href ?? '', title: s.title, description: s.description ?? '', priceFrom: s.price_from ?? 0, ...(s.highlight ? { highlight: s.highlight } : {}), features: filterStrings(s.features) }));
   }
   if (e.specialty_tabs && e.specialty_tabs.length) {
     out.specialtyTabs = e.specialty_tabs.filter((t): t is SpecialtyTabResponse => t !== null).map(mapSpecialty);
@@ -502,10 +501,10 @@ function mapCourse(e: CourseResponse): Course {
     out.boardComparator = { headline: e.board_comparator_headline, rows: (e.board_comparator_rows ?? []).filter((r): r is { attribute: string; aanp: string; ancc: string } => r !== null).map((r) => ({ attribute: r.attribute, aanp: r.aanp, ancc: r.ancc })) };
   }
   if (e.employer_headline) {
-    out.employerReimbursement = { headline: e.employer_headline, description: e.employer_description ?? '', bullets: strs(e.employer_bullets), downloadLabel: e.employer_download_label ?? '', downloadHref: e.employer_download_href ?? '' };
+    out.employerReimbursement = { headline: e.employer_headline, description: e.employer_description ?? '', bullets: filterStrings(e.employer_bullets), downloadLabel: e.employer_download_label ?? '', downloadHref: e.employer_download_href ?? '' };
   }
   if (e.career_headline) {
-    out.careerRoi = { headline: e.career_headline, avgSalaryLift: e.career_avg_salary_lift ?? '', description: e.career_description ?? '', bullets: strs(e.career_bullets) };
+    out.careerRoi = { headline: e.career_headline, avgSalaryLift: e.career_avg_salary_lift ?? '', description: e.career_description ?? '', bullets: filterStrings(e.career_bullets) };
   }
   if (e.subject_matrix_headline) {
     out.subjectMatrix = {
@@ -566,7 +565,7 @@ function mapCourse(e: CourseResponse): Course {
       headline: e.final_cta_headline,
       ...(e.final_cta_headline_accent ? { headlineAccent: e.final_cta_headline_accent } : {}),
       ...(e.final_cta_body ? { body: e.final_cta_body } : {}),
-      bullets: strs(e.final_cta_bullets),
+      bullets: filterStrings(e.final_cta_bullets),
       primaryCta: cta(e.final_cta_primary_label ?? 'Get started free', e.final_cta_primary_action, e.final_cta_primary_href),
       secondaryCta: cta(e.final_cta_secondary_label ?? 'See pricing', e.final_cta_secondary_action, e.final_cta_secondary_href),
     };

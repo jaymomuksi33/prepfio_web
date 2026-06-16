@@ -53,6 +53,36 @@ export function lv(field: LabeledValue | null | undefined): string {
 }
 
 /**
+ * Drop the nulls from a Statamic list field (`[String]` columns surface as
+ * `(string | null)[] | null`), leaving a clean `string[]`. Every module's
+ * mapper needs this, so it lives here once instead of being re-declared per file.
+ */
+export function filterStrings(
+  values: ReadonlyArray<string | null> | null | undefined,
+): string[] {
+  return (values ?? []).filter((value): value is string => typeof value === 'string');
+}
+
+/** The two SEO fields every page/collection blueprint exposes for `<title>`/meta. */
+export interface CmsSeoMetaFields {
+  readonly seo_title: string | null;
+  readonly meta_description: string | null;
+}
+
+/**
+ * Project the shared `seo_title` / `meta_description` blueprint fields into the
+ * app's `{ title, description }` page-meta shape, coercing nulls to empty
+ * strings. Centralises the coercion decision that was copy-pasted across every
+ * page mapper.
+ */
+export function mapPageMeta(entry: CmsSeoMetaFields): { readonly title: string; readonly description: string } {
+  return {
+    title: entry.seo_title ?? '',
+    description: entry.meta_description ?? '',
+  };
+}
+
+/**
  * Narrow a free GraphQL string to a known string-literal union by membership,
  * falling back when the value isn't recognised. Avoids `as` casts at the I/O
  * boundary (engineering rules §3/§11): the union is enforced by the option list.
