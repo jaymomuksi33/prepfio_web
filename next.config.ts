@@ -162,6 +162,10 @@ const nextConfig: NextConfig = {
       // already exists as the hub route, so it needs no redirect.)
       { source: '/teas', destination: '/pre-nursing/teas-7', permanent: true },
       { source: '/nursing', destination: '/nursing-school', permanent: true },
+      // Legacy `/questions/*` answer pages (retired for thin content) funnel into
+      // the `/questions` marketing landing. `:path+` (one-or-more) leaves the bare
+      // `/questions` landing untouched so it renders instead of self-redirecting.
+      { source: '/questions/:path+', destination: '/questions', permanent: true },
       // NOTE: host canonicalization (www/preview/*.hosted.app → apex) lives in
       // `src/proxy.ts`, not here — `has:host` redirects do not fire reliably
       // behind App Hosting's proxy/CDN, whereas the proxy runs before render.
