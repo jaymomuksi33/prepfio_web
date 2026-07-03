@@ -11,6 +11,7 @@ import { PricingComparisonDrawer } from '@/modules/pricing/components/sections/p
 import { PricingFaq } from '@/modules/pricing/components/sections/pricing-faq';
 import { PricingFinalCta } from '@/modules/pricing/components/sections/pricing-final-cta';
 import { CourseLegalDisclaimer } from '@/modules/courses/components/sections/course-legal-disclaimer';
+import { PageEvent } from '@/modules/core/components/tracking/page-event';
 
 /**
  * Claims footnote for the /pricing page. Every asterisked stat above
@@ -31,6 +32,7 @@ export default async function PricingPage() {
 
   return (
     <>
+      <PageEvent name="view_pricing" params={{ catalog_count: catalog.length }} />
       <PricingHero catalogCount={catalog.length} />
       <CatalogTabs catalog={catalog} />
       <TestimonialsSection courses={courses} />

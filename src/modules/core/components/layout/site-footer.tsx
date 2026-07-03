@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Facebook, Globe, Instagram, Linkedin, X, Youtube, type LucideIcon } from 'lucide-react';
+import { Globe, X, type LucideIcon } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Youtube } from '@/modules/core/components/brand-icons';
 import { fetchSiteGlobals } from '@/modules/globals/lib/api-client';
 import { BrandMark } from './brand-mark';
 import { ThemeToggle } from '@/modules/core/components/theme/theme-toggle';

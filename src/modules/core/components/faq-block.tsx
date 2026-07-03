@@ -1,10 +1,5 @@
 import type { ReactNode } from 'react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/modules/core/components/ui/accordion';
+import { TrackedFaqAccordion } from '@/modules/core/components/tracking/tracked-faq-accordion';
 
 interface FaqBlockItem {
   readonly id: string;
@@ -39,17 +34,7 @@ export function FaqBlock({ items, eyebrow, headline, subline }: FaqBlockProps) {
           <h2 className="display-h2">{headline}</h2>
           {subline ? <p className="lead mx-auto text-center">{subline}</p> : null}
         </header>
-        <Accordion
-          defaultValue={items[0]?.id ? [items[0].id] : []}
-          className="rounded-3xl border border-border bg-card px-6 shadow-sm md:px-10"
-        >
-          {items.map((item) => (
-            <AccordionItem key={item.id} value={item.id}>
-              <AccordionTrigger>{item.question}</AccordionTrigger>
-              <AccordionContent>{item.answer}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        <TrackedFaqAccordion items={items} />
       </div>
     </section>
   );

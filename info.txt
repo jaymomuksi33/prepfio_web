@@ -1,0 +1,155 @@
+Here's a complete summary of everything that was configured and what you need to implement on your site:
+
+---
+
+## ✅ Google Analytics Setup — Complete Summary for Testavia
+
+### What was done in GA4 Admin:
+
+**1. Existing GA4 Property Confirmed**
+Your GA4 property (Testavia) was already created. Here are the key identifiers:
+- **Measurement ID:** `G-7BFKD2BGDY`
+- **Account ID:** 176657685 | **Property ID:** 505983836
+
+**2. Data Streams (3 existing streams)**
+- `https://www.testavia.com` → Stream ID: 12191986028 (main site)
+- `https://app.testavia.com/checkout` → Stream ID: 12358462234 (checkout)
+- `https://app.testavia.com/` → Stream ID: 12358526547 (sign up)
+
+**3. Enhanced Measurement — Enabled ✅**
+Now automatically tracking: Page views, Scrolls, Outbound clicks, Site search, Video engagement, File downloads.
+
+**4. Search Console Link — Created ✅**
+`sc-domain:testavia.com` (Domain property) is now linked to the Testavia web stream (Stream ID: 12191986028), dated July 3, 2026.
+
+---
+
+### 🔧 Step 1: Install the Base Google Tag
+
+Add this to the `<head>` of **every page** on testavia.com and app.testavia.com:
+
+```html
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7BFKD2BGDY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7BFKD2BGDY');
+</script>
+```
+
+> ⚠️ **Note:** The dashboard shows "No data received" for all streams, which means this tag is **not yet installed** on the site. This is your most urgent action item.
+
+---
+
+### 🎯 Step 2: Custom Event Tracking with gtag
+
+Add these event calls at the appropriate points in your code. Each one fires a custom event that will appear in GA4 Reports → Events.
+
+**Sign Up (account registration)**
+```javascript
+// Fire when a user successfully creates an account
+gtag('event', 'sign_up', {
+  method: 'Email', // or 'Google', 'Facebook', etc.
+});
+```
+
+**Login**
+```javascript
+gtag('event', 'login', {
+  method: 'Email',
+});
+```
+
+**Begin Checkout**
+```javascript
+// Fire when user lands on the checkout page
+gtag('event', 'begin_checkout', {
+  currency: 'USD',
+  value: 51.00,
+  items: [{
+    item_id: 'nclex_prep_plan',
+    item_name: 'NCLEX Prep Plan',
+    price: 51.00,
+    quantity: 1
+  }]
+});
+```
+
+**Purchase / Subscription Conversion**
+```javascript
+// Fire when payment is confirmed
+gtag('event', 'purchase', {
+  transaction_id: 'TXN_' + Date.now(), // unique transaction ID
+  currency: 'USD',
+  value: 51.00,
+  items: [{
+    item_id: 'nclex_prep_plan',
+    item_name: 'NCLEX Prep Plan',
+    price: 51.00,
+    quantity: 1
+  }]
+});
+```
+
+**Trial Start / Free Plan Activation**
+```javascript
+gtag('event', 'start_trial', {
+  value: 0,
+  currency: 'USD'
+});
+```
+
+**Subscription (recurring)**
+```javascript
+gtag('event', 'subscribe', {
+  value: 51.00,
+  currency: 'USD'
+});
+```
+
+**Quiz/Practice Question Started**
+```javascript
+gtag('event', 'quiz_start', {
+  quiz_name: 'NCLEX Practice Set 1'
+});
+```
+
+**Quiz Completed**
+```javascript
+gtag('event', 'quiz_complete', {
+  quiz_name: 'NCLEX Practice Set 1',
+  score: 85 // percentage or raw score
+});
+```
+
+---
+
+### 📌 Step 3: Mark Key Events as Conversions in GA4
+
+Once the tag is installed and events start flowing (within 24-48 hours), go to **Admin → Events**, find these events, and toggle "Mark as key event":
+- `sign_up`
+- `purchase`
+- `subscribe`
+- `start_trial`
+
+This makes them appear in your Conversions report and enables conversion tracking for ad campaigns.
+
+---
+
+### 🔗 Step 4: What the Search Console Link Enables
+
+Now that `sc-domain:testavia.com` is linked, you'll see a new **"Search Console"** section in GA4 Reports showing:
+- Organic search queries driving traffic
+- Landing pages from Google search
+- Clicks, impressions, CTR, and average position — all correlated with GA4 session data
+
+This data will start appearing within 24-48 hours in **Reports → Acquisition → Search Console**.
+
+---
+
+### ⚡ Next Action Required
+
+**Your developer needs to install the base `<script>` tag** (Step 1 above) in the `<head>` of both `testavia.com` and `app.testavia.com`. Without that, no data will be collected. All other event tracking calls (Step 2) should also be implemented at the appropriate points in your codebase. Let me know if you'd like help with any specific integration or framework (React, Next.js, etc.).

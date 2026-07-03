@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ArrowUpRight, Linkedin, BadgeCheck } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck } from 'lucide-react';
+import { Linkedin } from '@/modules/core/components/brand-icons';
 import type { Author } from '../../types';
 import { deriveInitials, pickAvatarPalette } from '../../lib/cover-art';
 import { MarkdownText } from '../../lib/markdown-lite';
