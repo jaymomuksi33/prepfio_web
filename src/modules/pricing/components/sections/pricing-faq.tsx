@@ -1,11 +1,4 @@
-'use client';
-
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/modules/core/components/ui/accordion';
+import { TrackedFaqAccordion } from '@/modules/core/components/tracking/tracked-faq-accordion';
 import type { Faq } from '@/modules/faqs/types';
 
 /**
@@ -76,17 +69,7 @@ export function PricingFaq() {
           </h2>
         </header>
 
-        <Accordion
-          defaultValue={['refund']}
-          className="rounded-3xl border border-border bg-card px-6 shadow-sm md:px-10"
-        >
-          {PRICING_FAQS.map((f) => (
-            <AccordionItem key={f.id} value={f.id}>
-              <AccordionTrigger>{f.question}</AccordionTrigger>
-              <AccordionContent>{f.answer}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        <TrackedFaqAccordion items={PRICING_FAQS} />
       </div>
     </section>
   );
