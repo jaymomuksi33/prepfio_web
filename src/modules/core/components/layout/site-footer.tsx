@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import { Globe, X, type LucideIcon } from 'lucide-react';
-import { Facebook, Instagram, Linkedin, Youtube } from '@/modules/core/components/brand-icons';
+import { Facebook, Instagram, Linkedin, Pinterest, Tiktok, Youtube } from '@/modules/core/components/brand-icons';
 import { fetchSiteGlobals } from '@/modules/globals/lib/api-client';
 import { BrandMark } from './brand-mark';
 import { ThemeToggle } from '@/modules/core/components/theme/theme-toggle';
 
 /**
  * Platform key (from the CP `footer_social` select) → icon + accessible label.
- * Lucide has no TikTok/Threads glyph, so those fall back to a generic globe;
- * the CP still lets a VA add the URL. Unknown keys also resolve to the globe.
+ * Lucide dropped brand glyphs in 1.0, so these come from `brand-icons`. Threads
+ * still has no glyph and falls back to a generic globe; the CP lets a VA add the
+ * URL regardless. Unknown keys also resolve to the globe.
  */
 const SOCIAL_META: Record<string, { label: string; Icon: LucideIcon }> = {
   instagram: { label: 'Instagram', Icon: Instagram },
@@ -16,6 +17,8 @@ const SOCIAL_META: Record<string, { label: string; Icon: LucideIcon }> = {
   x: { label: 'X (Twitter)', Icon: X },
   linkedin: { label: 'LinkedIn', Icon: Linkedin },
   facebook: { label: 'Facebook', Icon: Facebook },
+  tiktok: { label: 'TikTok', Icon: Tiktok },
+  pinterest: { label: 'Pinterest', Icon: Pinterest },
 };
 
 function socialMeta(platform: string): { label: string; Icon: LucideIcon } {
@@ -48,7 +51,7 @@ export async function SiteFooter() {
               {globals.footer.social.map(({ platform, href }) => {
                 const { label, Icon } = socialMeta(platform);
                 return (
-                  <li key={platform}>
+                  <li key={href}>
                     <a
                       href={href}
                       target="_blank"
