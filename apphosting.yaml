@@ -17,7 +17,8 @@ runConfig:
   minInstances: 1 # one always-warm instance to kill cold starts on the public marketing site. Set to 0 to trade snappiness for cost.
   maxInstances: 10
   cpu: 1
-  memoryMiB: 512
+  memoryMiB: 1024 # 512 OOM-killed under load (72 kills in the week to 2026-08-01);
+                  # Next.js SSR at concurrency 80 tips just past 512.
   concurrency: 80
 
 env:
