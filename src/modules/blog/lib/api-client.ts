@@ -272,7 +272,31 @@ export async function fetchPostsByAuthorPage(
   return toPaginatedCards(result);
 }
 
+/**
+ * Fetch a published post by slug, or `null` when no such post exists.
+ *
+ * Existence is checked against the slug directory — cached for
+ * `CACHE_DURATION_LISTINGS` (1h) — before the body is fetched, which stays
+ * cached for `CACHE_DURATION_CONTENT` (7d).
+ *
+ * The split is deliberate. Caching the whole lookup for the content lifetime
+ * also cached a `null` for that long, and `page.tsx` turns `null` into
+ * `notFound()`, so the 404 shipped with `s-maxage=604800`. CDN entries expire on
+ * elapsed time rather than on `revalidateTag`, so publishing the post afterwards
+ * could not dislodge one: a single request made before the content existed would
+ * 404 that URL for a week. Bounding the miss to the listing lifetime makes a
+ * newly published post reachable within the hour, while real posts keep the long
+ * content cache. Both inner lookups still carry the `posts` tag, so a publish
+ * webhook purges them immediately as before.
+ */
 export async function fetchPostBySlug(slug: string): Promise<BlogPost | null> {
+  const slugs = await fetchAllPostSlugs();
+  if (!slugs.includes(slug)) return null;
+  return fetchPublishedPostBySlug(slug);
+}
+
+/** Body for a slug already known to exist. Cached for the content lifetime. */
+async function fetchPublishedPostBySlug(slug: string): Promise<BlogPost | null> {
   'use cache';
   cacheTag('posts', `posts:${slug}`);
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
