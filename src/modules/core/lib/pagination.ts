@@ -12,9 +12,12 @@
  * @example parsePageParam('0') // 1
  * @example parsePageParam(undefined) // 1
  */
-export function parsePageParam(value: string | undefined): number {
-  if (!value) return 1;
-  const parsed = Number.parseInt(value, 10);
+export function parsePageParam(value: string | string[] | undefined): number {
+  // Next resolves a repeated query key to `string[]` (`?page=1&page=2`).
+  // Coercing the whole array would silently parse '1,2' as page 1.
+  const raw = Array.isArray(value) ? value[0] : value;
+  if (!raw) return 1;
+  const parsed = Number.parseInt(raw, 10);
   if (!Number.isFinite(parsed) || parsed < 1) return 1;
   return parsed;
 }

@@ -106,9 +106,37 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000,
   },
 
+  // Firebase App Hosting's CDN honours `stale-while-revalidate`, and Next's
+  // default `expireTime` is 31536000 — a full YEAR. A prerendered page can
+  // therefore be served stale from the edge indefinitely: revalidateTag purges
+  // Next's own cache but never the CDN copy.
+  //
+  // `s-maxage` (how often the edge revalidates) is unchanged, so this adds no
+  // origin load — it only bounds how stale a served copy may be while that
+  // revalidation is in flight. Matches `x-nextjs-stale-time: 300`.
+  expireTime: 300,
+
   cacheComponents: true,
 
   experimental: {
+    // Prerendering 205 posts saturated the CMS and tripped the 50s `use cache`
+    // timeout, killing the build. It looked like a code bug — Next's error names
+    // params/searchParams/cookies — but it is pure resource contention: a
+    // DIFFERENT page died each run, including a plain marketing page, and every
+    // cached function here takes primitives.
+    //
+    // Next's defaults are ~8 workers x 8 concurrency = up to 64 concurrent page
+    // renders, each firing several GraphQL calls, and `staticGenerationRetryCount`
+    // defaults to undefined — ZERO retries, so one slow response discards the
+    // entire run.
+    //
+    // Measured, nothing else running: default -> fails every time (3/3);
+    // concurrency 4 -> 3/3 pass in ~2 min. One of those runs hit 2 timeouts and
+    // still exited 0, which is the retry earning its place. Both settings are
+    // load-bearing: the cap makes timeouts rare, the retry absorbs the rest.
+    staticGenerationRetryCount: 2,
+    staticGenerationMaxConcurrency: 4,
+
     serverActions: { bodySizeLimit: '10mb' },
     inlineCss: true,
     webVitalsAttribution: ['FCP', 'LCP', 'CLS', 'TTFB', 'INP'],

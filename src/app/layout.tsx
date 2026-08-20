@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
 import { Inter, JetBrains_Mono, Fraunces } from 'next/font/google';
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Toaster } from 'sonner';
 import { ThemeProvider } from '@/modules/core/components/theme/theme-provider';
 import { SiteHeader } from '@/modules/core/components/layout/site-header';
@@ -122,9 +120,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <MobileStickyCTA />
           <Toaster position="top-center" richColors closeButton />
         </ThemeProvider>
-
-        <SpeedInsights />
-        <Analytics />
 
         <Suspense fallback={null}>
           <TrackingScripts />
