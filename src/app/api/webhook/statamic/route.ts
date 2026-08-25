@@ -7,6 +7,7 @@ import {
   computeInvalidations,
   type Collection,
 } from '@/modules/revalidation/lib/invalidations';
+import { secretMatches } from '@/modules/revalidation/lib/secret';
 
 const VALID_COLLECTIONS: readonly Collection[] = [
   'exams',
@@ -32,13 +33,6 @@ const WebhookPayloadSchema = z.object({
   slug: z.string().optional(),
 });
 
-function timingSafeEqual(a: string, b: string): boolean {
-  const aBuf = Buffer.from(a);
-  const bBuf = Buffer.from(b);
-  if (aBuf.length !== bBuf.length) return false;
-  return crypto.timingSafeEqual(aBuf, bBuf);
-}
-
 export async function POST(request: NextRequest) {
   const rawBody = await request.text();
   const signature = request.headers.get('x-statamic-signature') ?? '';
@@ -48,11 +42,23 @@ export async function POST(request: NextRequest) {
     .update(rawBody)
     .digest('hex');
 
-  if (!timingSafeEqual(signature, expected)) {
+  if (!secretMatches(signature, expected)) {
     return NextResponse.json({ ok: false, error: 'Invalid signature' }, { status: 401 });
   }
 
-  const parsed = WebhookPayloadSchema.safeParse(JSON.parse(rawBody));
+  // JSON.parse threw straight out of the handler on a malformed body, which
+  // Next surfaces as a 500 — an error class that says "this server is broken"
+  // when the truth is "that request was". Statamic retries 5xx and not 4xx, so
+  // the wrong code also bought an unbounded retry loop on a body that will
+  // never parse.
+  let body: unknown;
+  try {
+    body = JSON.parse(rawBody);
+  } catch {
+    return NextResponse.json({ ok: false, error: 'Invalid JSON' }, { status: 400 });
+  }
+
+  const parsed = WebhookPayloadSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ ok: true, ignored: true });
   }

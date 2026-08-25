@@ -7,6 +7,7 @@ import {
   type Collection,
 } from '@/modules/revalidation/lib/invalidations';
 import { pingIndexNow } from '@/modules/revalidation/lib/indexnow';
+import { secretMatches } from '@/modules/revalidation/lib/secret';
 
 const VALID_COLLECTIONS: readonly Collection[] = [
   'exams',
@@ -35,10 +36,17 @@ const RevalidateBodySchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  const url = new URL(request.url);
-  const secret = url.searchParams.get('secret') ?? request.headers.get('x-revalidate-secret');
-
-  if (secret !== ENV.REVALIDATE_SECRET) {
+  // Header only. The secret used to be accepted from `?secret=` as well, which
+  // put it in the request line of every access log this passes through — Cloud
+  // Run's, any CDN's — plus browser history and the `Referer` of any link
+  // followed from the response. Nothing was relying on it: the sole caller is
+  // testavia-cms-app's app/Services/FrontendRevalidator.php:33, which sends the
+  // header.
+  //
+  // Compared in constant time, matching the webhook route next door. `!==`
+  // returns as soon as two bytes differ, which leaks how much of the secret the
+  // caller guessed right.
+  if (!secretMatches(request.headers.get('x-revalidate-secret'), ENV.REVALIDATE_SECRET)) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -79,6 +87,6 @@ export async function POST(request: NextRequest) {
 export function GET() {
   return NextResponse.json({
     ok: true,
-    usage: 'POST with { collection, slug? } and ?secret=<REVALIDATE_SECRET>',
+    usage: 'POST with { collection, slug? } and the x-revalidate-secret header',
   });
 }
