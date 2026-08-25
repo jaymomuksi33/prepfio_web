@@ -59,6 +59,33 @@ env:
   # the two sides must hold identical values or every GraphQL call 401s.
   # Provision:
   #   firebase apphosting:secrets:grantaccess STATAMIC_GRAPHQL_AUTH_TOKEN --backend testavia-cms-web
+  #
+  # ROTATING THIS TOKEN
+  #
+  # There is no deploy order that works naively. This app PRERENDERS against
+  # the live CMS during `next build`, so a build fails outright if the CMS does
+  # not already accept the new token — while the running revision still needs
+  # the old one. Attempting frontend-first produced exactly that:
+  # build-2026-08-25-003 failed with HTTP 401 collecting /blog/category/[slug].
+  #
+  # The CMS therefore accepts two tokens for the duration of a rotation
+  # (App\Http\Middleware\GraphQLAuth reads services.statamic_graphql.token and
+  # .token_previous). The sequence:
+  #
+  #   1. New value into BOTH secrets — STATAMIC_GRAPHQL_AUTH_TOKEN here and
+  #      testavia-cms-staging-statamic-graphql-auth-token on the CMS. Put the
+  #      OUTGOING value into testavia-cms-staging-statamic-graphql-auth-token-previous.
+  #      Grant testavia-cms-staging-deploy@ secretAccessor on any NEW secret —
+  #      forgetting that is what failed the first attempt.
+  #   2. Deploy the CMS. Both tokens now work; this app keeps serving on the old.
+  #   3. Deploy this app. It builds against the new token, which the CMS accepts.
+  #   4. Empty the -previous secret and redeploy the CMS. One token valid again.
+  #
+  # Step 4 is not optional. While -previous holds a value, two credentials are
+  # live, and a rotation you never finish is a rotation you did not do.
+  #
+  # Note: App Hosting builds from a SOURCE DIFF, not from the push event. An
+  # empty commit records the rollout as SKIPPED and never rebuilds.
   - variable: STATAMIC_GRAPHQL_AUTH_TOKEN
     secret: STATAMIC_GRAPHQL_AUTH_TOKEN
     availability:
