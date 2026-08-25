@@ -10,8 +10,10 @@ import * as z from 'zod';
 
 const ServerEnvSchema = z.object({
   // Statamic CMS endpoints — required; the app reads all content live.
+  // Deliberately NOT a NEXT_PUBLIC_ var. Anything prefixed that way is
+  // inlined into the client bundle by the compiler, and the CMS origin is
+  // exactly what the proxy architecture exists to keep out of the browser.
   STATAMIC_BASE: z.url(),
-  NEXT_PUBLIC_STATAMIC_BASE: z.url(),
   STATAMIC_API_TOKEN: z.string().min(1),
 
   // Public site origin used for canonicals, sitemap, OG
@@ -71,13 +73,6 @@ export const ENV =
   typeof window === 'undefined' ? ServerEnvSchema.parse(process.env) : clientEnvTrap();
 
 const trimSlash = (u: string) => u.replace(/\/$/, '');
-
-/** Public Statamic origin (no trailing slash). Safe on server + client. */
-export const STATAMIC_PUBLIC = trimSlash(
-  typeof window === 'undefined'
-    ? ENV.NEXT_PUBLIC_STATAMIC_BASE ?? ''
-    : process.env.NEXT_PUBLIC_STATAMIC_BASE ?? '',
-);
 
 /** Server-only Statamic origin used for proxied requests (no trailing slash). */
 export const STATAMIC_SERVER =

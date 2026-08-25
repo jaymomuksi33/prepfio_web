@@ -45,7 +45,11 @@ const imageOrigins = Array.from(
   new Set(imageRemotePatterns.map((pattern) => `${pattern.protocol}://${pattern.hostname}`)),
 ).join(' ');
 
-const statamicOrigin = requiredOrigin('NEXT_PUBLIC_STATAMIC_BASE');
+// Asserted, not used. Nothing in the CSP names the CMS any more — the browser
+// never reaches it — but a build that cannot see STATAMIC_BASE would produce a
+// site with no content at all, and failing here is louder than discovering it
+// on the first request. `requiredOrigin` also rejects a malformed URL.
+void requiredOrigin('STATAMIC_BASE');
 
 // Fixed third-party service endpoints (universal hosts, not our infrastructure).
 const gtm = 'https://www.googletagmanager.com';
@@ -59,13 +63,17 @@ const contentSecurityPolicy = [
   `base-uri 'self'`,
   `object-src 'none'`,
   `frame-ancestors 'none'`,
-  `form-action 'self' ${statamicOrigin}`,
+  // No CMS origin here or in connect-src. Nothing in the browser fetches or
+  // posts to it — every read is a Server Component and every write goes
+  // through a route handler on this origin — so naming it only published the
+  // hostname in a response header on every request.
+  `form-action 'self'`,
   // GTM + inline JSON-LD/dataLayer need 'unsafe-inline'; no 'unsafe-eval' in prod.
   `script-src 'self' 'unsafe-inline' ${gtm} ${facebook.script} https://*.google-analytics.com`,
   `style-src 'self' 'unsafe-inline'`,
   `img-src 'self' data: blob: ${imageOrigins} ${gtm} https://*.google-analytics.com ${facebook.img}`,
   `font-src 'self' data:`,
-  `connect-src 'self' ${statamicOrigin} ${gtm} ${googleAnalytics} ${facebook.script}`,
+  `connect-src 'self' ${gtm} ${googleAnalytics} ${facebook.script}`,
   `frame-src ${gtm} ${youtube}`,
   `upgrade-insecure-requests`,
 ]
@@ -119,6 +127,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
 
   experimental: {
+    // Cap build parallelism. nproc reports 14 on this dev box but only 2 are
+    // P-cores (Core Ultra 7 155U: 2P + 8E + 2LP-E). Next sizes its worker pool
+    // from nproc, oversubscribing the fast cores ~3.5x and pushing the package
+    // into its thermal limit, where every core clocks down. Fewer workers
+    // finishes sooner. Raise this on a CI box with real sustained cores.
+    cpus: 4,
     // Prerendering 205 posts saturated the CMS and tripped the 50s `use cache`
     // timeout, killing the build. It looked like a code bug — Next's error names
     // params/searchParams/cookies — but it is pure resource contention: a

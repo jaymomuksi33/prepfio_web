@@ -37,16 +37,16 @@ env:
       - BUILD
       - RUNTIME
 
-  # Public-facing Statamic origin for CMS-managed asset URLs. No dedicated CDN
-  # host (cdn.testavia.com) exists yet — assets are served locally off the CMS
-  # box until real AWS creds are filled — so point at the same staging origin.
-  # Flip to https://cdn.testavia.com once the S3 + CloudFront asset stack is up.
-  - variable: NEXT_PUBLIC_STATAMIC_BASE
-    value: https://staging.testavia.com
-    availability:
-      - BUILD
-      - RUNTIME
-
+  # There is deliberately no NEXT_PUBLIC_STATAMIC_BASE. Anything prefixed that
+  # way is inlined into the client bundle by the compiler, and the CMS origin is
+  # exactly what the proxy architecture exists to keep out of the browser. The
+  # variable used to feed a preconnect tag and two CSP directives, which put the
+  # hostname in the HTML and the response headers of every page; src/modules/
+  # core/lib/env.ts no longer declares it, so leaving it here would only be a
+  # standing invitation to reference it again. CMS-managed asset URLs come back
+  # from GraphQL already absolute on cdn.testavia.com, which next.config.ts
+  # allows via imageRemotePatterns.
+  #
   # The Statamic GraphQL Bearer token (Authorization: Bearer). Mirrors the CMS's
   # API_KEY secret (testavia-cms-staging-api-key) so the two sides agree. Lives
   # in Secret Manager, not here.

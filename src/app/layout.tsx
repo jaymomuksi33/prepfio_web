@@ -8,7 +8,7 @@ import { SiteFooter } from '@/modules/core/components/layout/site-footer';
 import { MobileStickyCTA } from '@/modules/core/components/layout/mobile-sticky-cta';
 import { TrackingScripts } from '@/modules/core/components/layout/tracking-scripts';
 import { ScrollDepth } from '@/modules/core/components/tracking/scroll-depth';
-import { SITE_URL, STATAMIC_PUBLIC } from '@/modules/core/lib/env';
+import { SITE_URL } from '@/modules/core/lib/env';
 import './globals.css';
 
 const sans = Inter({
@@ -81,17 +81,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         {/*
-          Early-connect to the Statamic origin (GraphQL + image/asset host) so
-          the TLS handshake is already warm when the LCP image request fires.
-          dns-prefetch is the no-handshake fallback for browsers that ignore
-          preconnect; GTM is only ever dns-prefetched since it loads late.
+          No preconnect to the CMS. The browser never talks to it: every image
+          is optimised server-side and served from /_next/image on this origin,
+          and every CMS read happens in a Server Component. The tags that used
+          to be here therefore cost a TCP+TLS handshake to a host that is never
+          used — and printed the CMS hostname into the HTML of every page,
+          which is the one thing the proxy architecture exists to prevent.
+          Verified against the prerendered output: after removal the CMS
+          origin appears nowhere in the HTML or the client bundle.
         */}
-        {STATAMIC_PUBLIC ? (
-          <>
-            <link rel="preconnect" href={STATAMIC_PUBLIC} crossOrigin="anonymous" />
-            <link rel="dns-prefetch" href={STATAMIC_PUBLIC} />
-          </>
-        ) : null}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
       <body>
