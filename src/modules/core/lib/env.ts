@@ -14,7 +14,20 @@ const ServerEnvSchema = z.object({
   // inlined into the client bundle by the compiler, and the CMS origin is
   // exactly what the proxy architecture exists to keep out of the browser.
   STATAMIC_BASE: z.url(),
+
+  // Two DISTINCT credentials, not one value in two headers.
+  //
+  // STATAMIC_API_TOKEN is sent as X-API-Key and checked by the CMS's own
+  // ApiKeyAuth (fail-closed, hash_equals). STATAMIC_GRAPHQL_AUTH_TOKEN is sent
+  // as the Bearer token and checked by Statamic's HandleAuthentication, which
+  // fails OPEN when its configured token is falsy. They were the same value
+  // until 2026-08-25, which made the second header decorative: leaking one
+  // credential handed over both. Separate Secret Manager entries now.
+  //
+  // Both are `.min(1)` and required, so a build missing either fails here
+  // rather than serving a site with no content.
   STATAMIC_API_TOKEN: z.string().min(1),
+  STATAMIC_GRAPHQL_AUTH_TOKEN: z.string().min(1),
 
   // Public site origin used for canonicals, sitemap, OG
   NEXT_PUBLIC_SITE_URL: z.url(),

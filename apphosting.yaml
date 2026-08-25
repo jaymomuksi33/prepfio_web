@@ -46,10 +46,29 @@ env:
   # standing invitation to reference it again. CMS-managed asset URLs come back
   # from GraphQL already absolute on cdn.testavia.com, which next.config.ts
   # allows via imageRemotePatterns.
+
+  # The GraphQL Bearer token — a SEPARATE credential from STATAMIC_API_TOKEN.
   #
-  # The Statamic GraphQL Bearer token (Authorization: Bearer). Mirrors the CMS's
-  # API_KEY secret (testavia-cms-staging-api-key) so the two sides agree. Lives
-  # in Secret Manager, not here.
+  # These were the same value until 2026-08-25, which made sending both headers
+  # decorative: one leak handed over both. The CMS checks X-API-Key with its own
+  # ApiKeyAuth (fail-closed, hash_equals) and the Bearer with Statamic's
+  # HandleAuthentication, which fails OPEN when its token is falsy — so the two
+  # guards only add up while the two values differ.
+  #
+  # Mirrors the CMS's testavia-cms-staging-statamic-graphql-auth-token secret;
+  # the two sides must hold identical values or every GraphQL call 401s.
+  # Provision:
+  #   firebase apphosting:secrets:grantaccess STATAMIC_GRAPHQL_AUTH_TOKEN --backend testavia-cms-web
+  - variable: STATAMIC_GRAPHQL_AUTH_TOKEN
+    secret: STATAMIC_GRAPHQL_AUTH_TOKEN
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # The X-API-Key token, sent in the `X-API-Key` header (NOT as a Bearer — that
+  # is the separate token above). Checked by the CMS's own ApiKeyAuth and
+  # mirrors its API_KEY secret (testavia-cms-staging-api-key), so the two sides
+  # must agree. Lives in Secret Manager, not here.
   - variable: STATAMIC_API_TOKEN
     secret: STATAMIC_API_TOKEN
     availability:

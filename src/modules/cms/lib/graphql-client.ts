@@ -2,6 +2,7 @@ import { ENV, STATAMIC_SERVER } from '@/modules/core/lib/env';
 
 const STATAMIC_BASE = STATAMIC_SERVER;
 const STATAMIC_API_TOKEN = ENV.STATAMIC_API_TOKEN;
+const STATAMIC_GRAPHQL_AUTH_TOKEN = ENV.STATAMIC_GRAPHQL_AUTH_TOKEN;
 
 const GRAPHQL_ENDPOINT = STATAMIC_BASE ? `${STATAMIC_BASE}/graphql` : '';
 
@@ -56,17 +57,22 @@ async function delay(ms: number): Promise<void> {
  * `cacheTag(...)` and `cacheLife(...)`, and the entire result is cached
  * by Next at the function boundary.
  *
- * Throws if STATAMIC_BASE / STATAMIC_API_TOKEN are missing. The CP is the
- * single source of truth — there is no mock fallback, so a misconfigured
- * environment fails loudly here rather than serving stale placeholder copy.
+ * Throws if any of STATAMIC_BASE / STATAMIC_API_TOKEN /
+ * STATAMIC_GRAPHQL_AUTH_TOKEN are missing. The CP is the single source of
+ * truth — there is no mock fallback, so a misconfigured environment fails
+ * loudly here rather than serving stale placeholder copy.
  */
 export async function executeGraphQLQuery<TResult, TVariables = Record<string, unknown>>(
   query: string,
   variables?: TVariables,
 ): Promise<TResult> {
-  if (!STATAMIC_BASE || !STATAMIC_API_TOKEN) {
+  // All three, not two. The bearer token became a separate credential on
+  // 2026-08-25; omitting it here would send `Bearer undefined` and read, from
+  // the outside, as the CMS rejecting us rather than as this deploy being
+  // misconfigured.
+  if (!STATAMIC_BASE || !STATAMIC_API_TOKEN || !STATAMIC_GRAPHQL_AUTH_TOKEN) {
     throw new Error(
-      'Missing STATAMIC_BASE or STATAMIC_API_TOKEN. Set them in .env.local — the app reads all content live from the Statamic CP.',
+      'Missing STATAMIC_BASE, STATAMIC_API_TOKEN or STATAMIC_GRAPHQL_AUTH_TOKEN. Set them in .env.local — the app reads all content live from the Statamic CP.',
     );
   }
 
@@ -91,12 +97,10 @@ export async function executeGraphQLQuery<TResult, TVariables = Record<string, u
           // CLOSED on missing configuration and compares with hash_equals. It
           // is the guard that still holds in that situation.
           //
-          // Sent before the CMS requires it: an unrecognised header is ignored,
-          // so this ships first and the CMS starts enforcing afterwards. The
-          // reverse order blacks out the entire site between the two deploys.
-          // Both currently carry the same value; splitting them into separate
-          // secrets is the remaining half of this hardening.
-          Authorization: `Bearer ${STATAMIC_API_TOKEN}`,
+          // These are now DIFFERENT values, from different Secret Manager
+          // entries. While they were the same token the second header was
+          // decorative — one leak handed over both.
+          Authorization: `Bearer ${STATAMIC_GRAPHQL_AUTH_TOKEN}`,
           'X-API-Key': STATAMIC_API_TOKEN,
         },
         body: JSON.stringify({ query, variables: variables ?? {} }),

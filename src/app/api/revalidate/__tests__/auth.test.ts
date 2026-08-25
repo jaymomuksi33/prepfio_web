@@ -20,6 +20,7 @@ const SECRET = 'correct-horse-battery-staple-correct-horse';
 beforeAll(() => {
   process.env.STATAMIC_BASE = 'https://cms.example.test';
   process.env.STATAMIC_API_TOKEN = 'token';
+  process.env.STATAMIC_GRAPHQL_AUTH_TOKEN = 'a-different-bearer-token';
   process.env.NEXT_PUBLIC_SITE_URL = 'https://example.test';
   process.env.NEXT_PUBLIC_APP_URL = 'https://app.example.test';
   process.env.REVALIDATE_SECRET = SECRET;
