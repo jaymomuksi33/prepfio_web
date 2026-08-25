@@ -78,8 +78,26 @@ export async function executeGraphQLQuery<TResult, TVariables = Record<string, u
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          // Statamic 6 native GraphQL auth — STATAMIC_API_TOKEN holds the token value.
+          // Two headers, deliberately, and they are not redundant.
+          //
+          // The Bearer token is Statamic 6's native GraphQL auth. Its check
+          // (Statamic\GraphQL\Middleware\HandleAuthentication) FAILS OPEN: when
+          // the configured token is falsy it calls $next() instead of
+          // rejecting, so one unset STATAMIC_GRAPHQL_AUTH_TOKEN on the CMS
+          // would publish every field of every allowed collection with nothing
+          // to say so.
+          //
+          // X-API-Key is checked by the CMS's own ApiKeyAuth, which fails
+          // CLOSED on missing configuration and compares with hash_equals. It
+          // is the guard that still holds in that situation.
+          //
+          // Sent before the CMS requires it: an unrecognised header is ignored,
+          // so this ships first and the CMS starts enforcing afterwards. The
+          // reverse order blacks out the entire site between the two deploys.
+          // Both currently carry the same value; splitting them into separate
+          // secrets is the remaining half of this hardening.
           Authorization: `Bearer ${STATAMIC_API_TOKEN}`,
+          'X-API-Key': STATAMIC_API_TOKEN,
         },
         body: JSON.stringify({ query, variables: variables ?? {} }),
         cache: 'no-store',
