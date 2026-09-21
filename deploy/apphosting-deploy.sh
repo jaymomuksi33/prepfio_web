@@ -41,7 +41,11 @@ api() { # api METHOD URL [BODY]
 
 SHA=$(git -C "$REPO_ROOT" rev-parse --short "$REF")
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-ID="build-${STAMP}-${SHA}"
+# Build and rollout ids are validated as lowercase-digits-hyphens only, so the
+# ISO stamp's T and Z get a 400 from CreateBuildRequest. The zip keeps the
+# readable form; the resource ids get their own all-digits stamp.
+IDSTAMP="$(date -u +%Y%m%d%H%M%S)"
+ID="build-${IDSTAMP}-${SHA}"
 ZIP="/tmp/source-${STAMP}-${SHA}.zip"
 trap 'rm -f "$ZIP"' EXIT
 
@@ -113,7 +117,7 @@ done
 [ "$state" = "READY" ] || { echo "REFUSING: build did not reach READY (last state: ${state})" >&2; exit 1; }
 
 log "Roll out"
-RID="rollout-${STAMP}-${SHA}"
+RID="rollout-${IDSTAMP}-${SHA}"
 api POST "${BASE}/rollouts?rolloutId=${RID}" \
     "{\"build\":\"projects/${PROJECT}/locations/${REGION}/backends/${BACKEND}/builds/${ID}\"}" \
   | python3 -c 'import json,sys; d=json.load(sys.stdin); sys.exit("rollout create failed: "+json.dumps(d["error"])) if "error" in d else print("operation:", d["name"])'
