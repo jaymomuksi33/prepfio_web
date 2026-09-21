@@ -151,6 +151,30 @@ env:
   #
   # Grant the backend access if you decline the prompt:
   #   firebase apphosting:secrets:grantaccess <NAME> --backend prepfio-cms-web
+  #
+  # DOING THIS BY HAND: roles/secretmanager.secretAccessor IS NOT ENOUGH, and
+  # the error tells you the opposite. The build failed twice with "Error
+  # resolving secret version ... please grant your App Hosting backend access
+  # to it", while the runtime service account already held secretAccessor on
+  # every secret. The real error is only in the Cloud Build log:
+  #
+  #   PermissionDenied: Permission 'secretmanager.versions.get' denied
+  #
+  # Note GET, not ACCESS. secretAccessor grants secretmanager.versions.access
+  # and nothing else; versions.get lives in roles/secretmanager.viewer. The
+  # buildpack preparer calls both. So each secret needs BOTH roles on
+  # firebase-app-hosting-compute@<project>.iam.gserviceaccount.com:
+  #
+  #   gcloud secrets add-iam-policy-binding <NAME> \
+  #     --member=serviceAccount:firebase-app-hosting-compute@prepfio.iam.gserviceaccount.com \
+  #     --role=roles/secretmanager.secretAccessor
+  #   gcloud secrets add-iam-policy-binding <NAME> \
+  #     --member=serviceAccount:firebase-app-hosting-compute@prepfio.iam.gserviceaccount.com \
+  #     --role=roles/secretmanager.viewer
+  #
+  # The firebase CLI's grantaccess does both for you, which is why this only
+  # bites when the CLI cannot be used (here: it was authenticated as a
+  # different Google account).
   - variable: REVALIDATE_SECRET
     secret: REVALIDATE_SECRET
     availability:
