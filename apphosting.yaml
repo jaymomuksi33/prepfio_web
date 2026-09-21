@@ -8,10 +8,12 @@
 # plaintext. Anything sensitive MUST go through Cloud Secret Manager via
 # `secret:` refs (provisioned with `firebase apphosting:secrets:set`).
 #
-# Automatic deploys: the `testavia-cms-web` backend is linked to this GitHub repo
+# Automatic deploys: the `prepfio-cms-web` backend is linked to this GitHub repo
 # + branch (App Hosting → Connect, done once at backend creation). Every push to
 # the tracked branch triggers a Cloud Build → Cloud Run rollout. There is no
-# GitHub Actions workflow — the integration is server-side, not in the repo.
+# GitHub Actions workflow — the integration is server-side, not in the repo, so
+# it is unaffected by the GitHub billing suspension that forced the CMS onto a
+# manual deploy path.
 
 runConfig:
   minInstances: 1 # one always-warm instance to kill cold starts on the public marketing site. Set to 0 to trade snappiness for cost.
@@ -31,13 +33,12 @@ env:
   # STATAMIC_BASE is the server-side GraphQL origin (the CMS VM, HTTPS). The web
   # build prerenders blog/legal by fetching ${STATAMIC_BASE}/graphql, so the CMS
   # must be reachable over TLS at build time.
-  # NOT rebranded with the rest of the domain move, deliberately. This is the
-  # CMS VM's own hostname, and the build PRERENDERS against it — pointing it at
-  # staging.prepfio.com before that host has nginx config, a Let's Encrypt cert
-  # and DNS would fail the Cloud Build rollout, not merely degrade at runtime.
-  # Move it only together with deploy/nginx/ and certbot on the CMS VM.
+  # Moved 2026-09-21, once the thing it was waiting for existed. The CMS VM now
+  # serves cms.prepfio.com over Let's Encrypt TLS in the prepfio project, and
+  # GraphQL there answers 401 unauthenticated / 200 with the paired credentials.
+  # The old "staging." name is retired: that box was never staging.
   - variable: STATAMIC_BASE
-    value: https://staging.testavia.com
+    value: https://cms.prepfio.com
     availability:
       - BUILD
       - RUNTIME
@@ -49,7 +50,7 @@ env:
   # hostname in the HTML and the response headers of every page; src/modules/
   # core/lib/env.ts no longer declares it, so leaving it here would only be a
   # standing invitation to reference it again. CMS-managed asset URLs come back
-  # from GraphQL already absolute on cdn.testavia.com, which next.config.ts
+  # from GraphQL already absolute on cdn.prepfio.com, which next.config.ts
   # allows via imageRemotePatterns.
 
   # The GraphQL Bearer token — a SEPARATE credential from STATAMIC_API_TOKEN.
@@ -60,10 +61,10 @@ env:
   # HandleAuthentication, which fails OPEN when its token is falsy — so the two
   # guards only add up while the two values differ.
   #
-  # Mirrors the CMS's testavia-cms-staging-statamic-graphql-auth-token secret;
+  # Mirrors the CMS's prepfio-cms-statamic-graphql-auth-token secret;
   # the two sides must hold identical values or every GraphQL call 401s.
   # Provision:
-  #   firebase apphosting:secrets:grantaccess STATAMIC_GRAPHQL_AUTH_TOKEN --backend testavia-cms-web
+  #   firebase apphosting:secrets:grantaccess STATAMIC_GRAPHQL_AUTH_TOKEN --backend prepfio-cms-web
   #
   # ROTATING THIS TOKEN
   #
@@ -78,9 +79,9 @@ env:
   # .token_previous). The sequence:
   #
   #   1. New value into BOTH secrets — STATAMIC_GRAPHQL_AUTH_TOKEN here and
-  #      testavia-cms-staging-statamic-graphql-auth-token on the CMS. Put the
-  #      OUTGOING value into testavia-cms-staging-statamic-graphql-auth-token-previous.
-  #      Grant testavia-cms-staging-deploy@ secretAccessor on any NEW secret —
+  #      prepfio-cms-statamic-graphql-auth-token on the CMS. Put the
+  #      OUTGOING value into prepfio-cms-statamic-graphql-auth-token-previous.
+  #      Grant prepfio-cms-deploy@ secretAccessor on any NEW secret —
   #      forgetting that is what failed the first attempt.
   #   2. Deploy the CMS. Both tokens now work; this app keeps serving on the old.
   #   3. Deploy this app. It builds against the new token, which the CMS accepts.
@@ -99,7 +100,7 @@ env:
 
   # The X-API-Key token, sent in the `X-API-Key` header (NOT as a Bearer — that
   # is the separate token above). Checked by the CMS's own ApiKeyAuth and
-  # mirrors its API_KEY secret (testavia-cms-staging-api-key), so the two sides
+  # mirrors its API_KEY secret (prepfio-cms-api-key), so the two sides
   # must agree. Lives in Secret Manager, not here.
   - variable: STATAMIC_API_TOKEN
     secret: STATAMIC_API_TOKEN
@@ -109,13 +110,12 @@ env:
 
   # --- Public site identity --------------------------------------------------
   # Canonical origin for canonicals/sitemap/OG. z.url() requires a full origin.
-  # DEPLOY ORDER MATTERS. Everything canonical — canonicals, sitemap, OG,
-  # JSON-LD, and the proxy's redirect target — derives from this value, so
-  # shipping it before prepfio.com resolves to this backend hands Google a
-  # canonical pointing at a parked domain. Before the first deploy carrying
-  # this change: add prepfio.com (and www) as custom domains on the backend,
-  # point the Namecheap records at App Hosting, and leave testavia.com
-  # attached so src/proxy.ts can 308 it here.
+  # Everything canonical — canonicals, sitemap, OG, JSON-LD, and the proxy's
+  # redirect target — derives from this value, so prepfio.com must be attached
+  # to this backend as a custom domain with the Namecheap records pointing at
+  # it. Until then the site serves on the *.hosted.app origin while advertising
+  # prepfio.com as canonical, which is correct for a domain that has never been
+  # indexed but is not a state to leave sitting.
   - variable: NEXT_PUBLIC_SITE_URL
     value: https://prepfio.com
     availability:
@@ -125,12 +125,16 @@ env:
   # Customers' dashboard origin — the product app subdomain. Auth CTAs (register,
   # login) derive from this base. Required (no fallback in env.ts), so a missing
   # value fails the build loudly.
-  # Also NOT rebranded yet. This points at the customers' dashboard, which is a
-  # SEPARATE application, not this repo. app.prepfio.com currently resolves only
-  # to the registrar's parking wildcard, so switching it would send every
-  # register/login CTA to a parked page. Move it when that app moves.
+  # Points at the customers' dashboard, a SEPARATE application, not this repo.
+  # Moved to the PrepFio host 2026-09-21 on the following reasoning:
+  # app.testavia.com no longer resolves AT ALL (NXDOMAIN), so it was not the
+  # safe option, merely the off-brand broken one — it put 984 dead
+  # https://app.testavia.com/{login,register} links across 238 prerendered
+  # pages. app.prepfio.com at least resolves (registrar parking) and is the
+  # correct final value. Both are placeholders until the dashboard is deployed;
+  # only one of them is on-brand and forward-compatible.
   - variable: NEXT_PUBLIC_APP_URL
-    value: https://app.testavia.com
+    value: https://app.prepfio.com
     availability:
       - BUILD
       - RUNTIME
@@ -138,7 +142,7 @@ env:
   # --- Revalidation secrets (Cloud Secret Manager) ---------------------------
   # Both required by env.ts at BUILD (z.string().min(1)) and guard the on-demand
   # revalidation webhook at runtime. REVALIDATE_SECRET must equal the CMS's
-  # FRONTEND_REVALIDATE_SECRET (testavia-cms-staging-frontend-revalidate-secret)
+  # FRONTEND_REVALIDATE_SECRET (prepfio-cms-frontend-revalidate-secret)
   # so the CMS's save-time revalidation round-trip authenticates. Provision once:
   #
   #   firebase apphosting:secrets:set STATAMIC_API_TOKEN
@@ -146,7 +150,7 @@ env:
   #   firebase apphosting:secrets:set STATAMIC_WEBHOOK_SECRET
   #
   # Grant the backend access if you decline the prompt:
-  #   firebase apphosting:secrets:grantaccess <NAME> --backend testavia-cms-web
+  #   firebase apphosting:secrets:grantaccess <NAME> --backend prepfio-cms-web
   - variable: REVALIDATE_SECRET
     secret: REVALIDATE_SECRET
     availability:
@@ -159,22 +163,18 @@ env:
       - RUNTIME
 
   # --- Distributed "use cache" handler (Redis) -------------------------------
-  # Without REDIS_URL, Next's built-in in-memory cache handler is used and
-  # revalidateTag only reaches the one Cloud Run instance that caught the
-  # webhook — siblings serve stale content until their TTL lapses (the blog-
-  # index flapping bug). Set REDIS_URL to switch on the Redis-coordinated handler
-  # (cache-handlers/redis-cache-handler.cjs); see
-  # /var/www/docs/nextjs-firebase-cache-invalidation.md.
+  # DELIBERATELY ABSENT, and this costs something — say so plainly. Without
+  # REDIS_URL, Next's in-memory cache handler is used, so a revalidateTag from
+  # the CMS webhook only reaches the ONE Cloud Run instance that caught it and
+  # siblings serve stale content until their TTL lapses. That is the blog-index
+  # flapping bug. It is survivable at minInstances 1 and low traffic, and it is
+  # not survivable once maxInstances actually engages.
   #
-  # BUILD availability is required: next.config.ts gates registration on
-  # process.env.REDIS_URL at build time. Use a TLS `rediss://` URL for a public
-  # store (e.g. Upstash) or a private-IP `redis://` URL with a Serverless VPC
-  # Access connector for Memorystore. Provision once:
+  # The old backend pointed at Upstash us-east-1 DB modern-loon-146697. That DB
+  # is NOT reused: it still serves the old deployment, and two sites sharing one
+  # cache store risks tag invalidation crossing between them. PrepFio needs its
+  # own Upstash database. Once it exists:
   #   firebase apphosting:secrets:set REDIS_URL
-  #   firebase apphosting:secrets:grantaccess REDIS_URL --backend testavia-cms-web
-  # Provisioned: Upstash regional us-east-1, DB modern-loon-146697 (rediss://, noeviction).
-  - variable: REDIS_URL
-    secret: REDIS_URL
-    availability:
-      - BUILD
-      - RUNTIME
+  #   firebase apphosting:secrets:grantaccess REDIS_URL --backend prepfio-cms-web
+  # then restore the variable block with BUILD + RUNTIME availability —
+  # next.config.ts gates handler registration on it at BUILD time.

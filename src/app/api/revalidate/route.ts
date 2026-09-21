@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
   // put it in the request line of every access log this passes through — Cloud
   // Run's, any CDN's — plus browser history and the `Referer` of any link
   // followed from the response. Nothing was relying on it: the sole caller is
-  // testavia-cms-app's app/Services/FrontendRevalidator.php:33, which sends the
+  // prepfio-cms-app's app/Services/FrontendRevalidator.php:33, which sends the
   // header.
   //
   // Compared in constant time, matching the webhook route next door. `!==`

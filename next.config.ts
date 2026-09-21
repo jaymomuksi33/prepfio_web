@@ -35,17 +35,14 @@ function requiredOrigin(envKey: string): string {
 
 // Allowed remote image hosts — the single source for BOTH next/image and the
 // CSP `img-src` below, so the two can't drift.
-// Both brands' CDN hosts are listed on purpose. The ~205 asset URLs stored in
-// CMS content still point at cdn.testavia.com (see the CMS repo's
-// scripts/rebrand-cdn-urls.sh for why that rewrite is deferred), so removing
-// the old hosts would make next/image reject every existing content image and
-// the CSP block it. Both sets stay until that script has run, then the
-// testavia entries come out in one commit.
+// Only PrepFio hosts are listed. scripts/rebrand-cdn-urls.sh has now run, so
+// all 205 asset URLs in CMS content resolve to cdn.prepfio.com and the old
+// entries were removed in the same change — this list is what next/image will
+// accept and what the CSP img-src will allow, so a stale host here silently
+// breaks every content image.
 const imageRemotePatterns = [
   { protocol: 'https', hostname: 'cdn.prepfio.com' },
   { protocol: 'https', hostname: 'cms.prepfio.com' },
-  { protocol: 'https', hostname: 'cdn.testavia.com' },
-  { protocol: 'https', hostname: 'cms.testavia.com' },
   { protocol: 'http', hostname: 'prepfio-cms-app.test' },
   { protocol: 'https', hostname: 'prepfio-cms-app.test' },
 ] satisfies { protocol: 'http' | 'https'; hostname: string }[];

@@ -34,11 +34,20 @@ const canonicalHost: string = (() => {
  */
 const legacyHosts: readonly string[] = ['testavia.com', 'www.testavia.com'];
 
-/** Non-canonical public hosts that must 308 to the apex. */
+/**
+ * Non-canonical public hosts that must 308 to the apex.
+ *
+ * The `*.hosted.app` entry is the App Hosting backend's own default origin,
+ * which is publicly reachable and would otherwise serve the whole site as a
+ * duplicate of the apex. It is a literal rather than a construction because it
+ * identifies ONE backend in ONE project: it changes whenever the backend is
+ * recreated, and a stale value fails silently — the duplicate origin simply
+ * stays un-redirected. Verified against the live backend on 2026-09-21.
+ */
 const aliasHosts: ReadonlySet<string> = new Set([
   `www.${canonicalHost}`,
   `preview.${canonicalHost}`,
-  'testavia-cms-web--project-ad10d141-25fa-4afd-a37.us-east4.hosted.app',
+  'prepfio-cms-web--prepfio.us-east4.hosted.app',
   ...legacyHosts,
 ]);
 

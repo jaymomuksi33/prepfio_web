@@ -8,7 +8,7 @@
  * secret from a URL query string, where it lands in Cloud Run access logs, any
  * CDN log, `Referer` headers on outbound links and browser history (CWE-598).
  *
- * The only real caller is testavia-cms-app's
+ * The only real caller is prepfio-cms-app's
  * app/Services/FrontendRevalidator.php:33, which sends the `x-revalidate-secret`
  * header, so the query form was never load-bearing.
  */
