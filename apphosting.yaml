@@ -33,12 +33,14 @@ env:
   # STATAMIC_BASE is the server-side GraphQL origin (the CMS VM, HTTPS). The web
   # build prerenders blog/legal by fetching ${STATAMIC_BASE}/graphql, so the CMS
   # must be reachable over TLS at build time.
-  # Moved 2026-09-21, once the thing it was waiting for existed. The CMS VM now
-  # serves cms.prepfio.com over Let's Encrypt TLS in the prepfio project, and
-  # GraphQL there answers 401 unauthenticated / 200 with the paired credentials.
-  # The old "staging." name is retired: that box was never staging.
+  # Moved 2026-09-21, once the thing it was waiting for existed. The CMS VM
+  # serves staging.prepfio.com over Let's Encrypt TLS in the prepfio project,
+  # and GraphQL there answers 401 unauthenticated / 200 with the paired
+  # credentials. The "staging." name carries over from staging.testavia.com
+  # deliberately: this is the only CMS instance, and the convention is the one
+  # the operator already reads as "the box the CP lives on".
   - variable: STATAMIC_BASE
-    value: https://cms.prepfio.com
+    value: https://staging.prepfio.com
     availability:
       - BUILD
       - RUNTIME

@@ -42,7 +42,7 @@ function requiredOrigin(envKey: string): string {
 // breaks every content image.
 const imageRemotePatterns = [
   { protocol: 'https', hostname: 'cdn.prepfio.com' },
-  { protocol: 'https', hostname: 'cms.prepfio.com' },
+  { protocol: 'https', hostname: 'staging.prepfio.com' },
   { protocol: 'http', hostname: 'prepfio-cms-app.test' },
   { protocol: 'https', hostname: 'prepfio-cms-app.test' },
 ] satisfies { protocol: 'http' | 'https'; hostname: string }[];
