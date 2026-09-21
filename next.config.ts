@@ -46,8 +46,8 @@ const imageRemotePatterns = [
   { protocol: 'https', hostname: 'cms.prepfio.com' },
   { protocol: 'https', hostname: 'cdn.testavia.com' },
   { protocol: 'https', hostname: 'cms.testavia.com' },
-  { protocol: 'http', hostname: 'testavia-cms-app.test' },
-  { protocol: 'https', hostname: 'testavia-cms-app.test' },
+  { protocol: 'http', hostname: 'prepfio-cms-app.test' },
+  { protocol: 'https', hostname: 'prepfio-cms-app.test' },
 ] satisfies { protocol: 'http' | 'https'; hostname: string }[];
 const imageOrigins = Array.from(
   new Set(imageRemotePatterns.map((pattern) => `${pattern.protocol}://${pattern.hostname}`)),
@@ -164,7 +164,7 @@ const nextConfig: NextConfig = {
     webVitalsAttribution: ['FCP', 'LCP', 'CLS', 'TTFB', 'INP'],
   },
 
-  allowedDevOrigins: ['http://localhost:4062', 'http://testavia-cms-web.test'],
+  allowedDevOrigins: ['http://localhost:4062', 'http://prepfio-cms-web.test'],
 
   async headers() {
     return [
