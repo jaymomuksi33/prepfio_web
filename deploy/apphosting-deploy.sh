@@ -134,6 +134,29 @@ done
 [ "$state" = "SUCCEEDED" ] || { echo "REFUSING: rollout did not succeed (last state: ${state})" >&2; exit 1; }
 
 log "Verify what is actually being served"
-URL=$(api GET "$BASE" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("uri",""))')
-curl -fsS -o /dev/null -w "${URL} -> %{http_code}\n" --max-time 30 "$URL"
+# The backend's own uri comes back WITHOUT a scheme, and hitting it plainly is
+# a weak check: src/proxy.ts canonicalises every alias host, so the *.hosted.app
+# origin answers 308 to the apex and a bare curl would call that a pass. Send
+# the canonical Host instead, which is the request real traffic makes, and
+# require a 200.
+#
+# This is a serving check, not an identity check, and it cannot be made into
+# one by way of the hostname: *.hosted.app is a wildcard, and a made-up
+# nope-prepfio-cms-web--prepfio.us-east4.hosted.app answers 200 with this very
+# app. Identity comes from the rollout resource above, which names the build
+# this run created.
+ORIGIN=$(api GET "$BASE" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("uri",""))')
+ORIGIN=${ORIGIN#https://}
+[ -n "$ORIGIN" ] || { echo "REFUSING: the backend reported no uri" >&2; exit 1; }
+CANON=$(python3 - "$REPO_ROOT/apphosting.yaml" <<'PY2'
+import re, sys
+m = re.search(r'^\s*-\s*variable:\s*NEXT_PUBLIC_SITE_URL\s*\n\s*value:\s*https://(\S+)\s*$', open(sys.argv[1]).read(), re.M)
+if not m:
+    sys.exit("could not find NEXT_PUBLIC_SITE_URL in apphosting.yaml")
+print(m.group(1))
+PY2
+)
+code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -H "Host: ${CANON}" "https://${ORIGIN}/" || true)
+echo "https://${ORIGIN}/ as Host ${CANON} -> ${code:-000}"
+[ "$code" = "200" ] || { echo "REFUSING: the new revision does not serve 200 for ${CANON}" >&2; exit 1; }
 echo "Deployed ${ID}"
