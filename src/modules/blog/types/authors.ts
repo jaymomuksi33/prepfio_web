@@ -1,5 +1,5 @@
 /**
- * Author — a Testavia content contributor (nurse-educator, item writer, etc.).
+ * Author — a PrepFio content contributor (nurse-educator, item writer, etc.).
  *
  * Slug-keyed so posts reference authors via `BlogPost.authorSlug`. Avatar
  * is optional — when absent, components fall back to deterministic

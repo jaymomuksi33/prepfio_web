@@ -19,7 +19,7 @@ interface DaySchedule {
 
 /**
  * The visualised week. Each day mixes locked nursing-school
- * commitments (clinicals, lectures, labs) with Testavia study slots
+ * commitments (clinicals, lectures, labs) with PrepFio study slots
  * (accent-colored). The point isn't perfect realism — it's showing
  * the visitor that self-paced fits *between* the locked blocks they
  * already have, not into another locked block they don't.
@@ -134,9 +134,9 @@ function eventPosition(event: CalendarEvent): { left: number; width: number } {
  * Visual concept: rather than three abstract benefit cards, render an
  * actual nursing-student week as horizontal time-strips. Locked blocks
  * (clinical rotations, lectures, labs) render in muted card chrome;
- * Testavia study slots render in accent. The visualisation makes the
+ * PrepFio study slots render in accent. The visualisation makes the
  * argument the section is actually making: the student's week is
- * *already* full of fixed-time commitments — self-paced means Testavia
+ * *already* full of fixed-time commitments — self-paced means PrepFio
  * fits into the gaps they have, not into another locked block.
  *
  * Three under-the-week callouts ground the visualisation in concrete
@@ -174,7 +174,7 @@ export function CourseNursingSelfPaced() {
             <span className="display-accent">you actually have.</span>
           </h2>
           <p className="lead mx-auto text-center max-w-2xl">
-            Nursing school already locks your week. Self-paced means Testavia
+            Nursing school already locks your week. Self-paced means PrepFio
             fits the gaps you have — not into another fixed-time cohort block
             you don&rsquo;t.
           </p>
@@ -228,7 +228,7 @@ export function CourseNursingSelfPaced() {
                 className="block h-3 w-5 rounded-sm bg-accent"
               />
               <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
-                Flex · Testavia study slot
+                Flex · PrepFio study slot
               </span>
             </div>
           </div>

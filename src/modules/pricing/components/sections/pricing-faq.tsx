@@ -11,7 +11,7 @@ const PRICING_FAQS: readonly Faq[] = [
     id: 'refund',
     question: "What's the refund policy — and how exactly does it work?",
     answer:
-      "Email support@testavia.com within 30 days of purchase from any plan and we issue a full refund to your original card. No phone trees, no \"are you sure?\" screens, no requirement that you finish a percentage of the course. We'd rather refund a non-fit than keep someone unhappy.",
+      "Email support@prepfio.com within 30 days of purchase from any plan and we issue a full refund to your original card. No phone trees, no \"are you sure?\" screens, no requirement that you finish a percentage of the course. We'd rather refund a non-fit than keep someone unhappy.",
   },
   {
     id: 'expiry',
@@ -23,7 +23,7 @@ const PRICING_FAQS: readonly Faq[] = [
     id: 'switch',
     question: 'I bought TEAS and now I need HESI. Can I switch?',
     answer:
-      "You don't switch — you add. If your school changed its required exam, or you're applying to programs that want both, you can add the second course at the combo rate, which is less than buying it standalone. Email support@testavia.com and we'll credit what you've already paid toward the combo. Nobody pays twice for overlapping content.",
+      "You don't switch — you add. If your school changed its required exam, or you're applying to programs that want both, you can add the second course at the combo rate, which is less than buying it standalone. Email support@prepfio.com and we'll credit what you've already paid toward the combo. Nobody pays twice for overlapping content.",
   },
   {
     id: 'guarantee',
@@ -47,7 +47,7 @@ const PRICING_FAQS: readonly Faq[] = [
     id: 'schools',
     question: 'Do you offer institutional or group pricing for nursing schools?',
     answer:
-      "Yes. Schools, programs, and cohorts get volume pricing and a faculty dashboard that tracks student progress and readiness. We work with programs from small ADN cohorts to large BSN classes. Email schools@testavia.com or visit our For Schools page, and we'll build a quote around your headcount and exams.",
+      "Yes. Schools, programs, and cohorts get volume pricing and a faculty dashboard that tracks student progress and readiness. We work with programs from small ADN cohorts to large BSN classes. Email schools@prepfio.com or visit our For Schools page, and we'll build a quote around your headcount and exams.",
   },
   {
     id: 'payment-plan',

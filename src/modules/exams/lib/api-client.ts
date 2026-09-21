@@ -5,7 +5,7 @@ import { type EntriesResult, type LabeledValue, lv, oneOf, rows } from '@/module
 import { GET_ALL_EXAMS_QUERY } from './queries/exams';
 import type { Exam, ExamColor, ExamMockupVariant } from '../types';
 
-const EXAM_COLORS = ['cyan', 'violet', 'emerald', 'amber', 'rose', 'sky'] as const;
+const EXAM_COLORS = ['blue', 'violet', 'emerald', 'amber', 'rose', 'sky'] as const;
 const EXAM_MOCKUPS = ['nclex', 'teas', 'hesi', 'banks', 'exit', 'fnp', 'ccrn'] as const;
 
 interface ExamResponse {
@@ -27,7 +27,7 @@ function mapExam(e: ExamResponse): Exam {
     title: e.title,
     meta: e.meta,
     mockup: oneOf<ExamMockupVariant>(EXAM_MOCKUPS, lv(e.mockup), 'nclex'),
-    color: oneOf<ExamColor>(EXAM_COLORS, lv(e.color), 'cyan'),
+    color: oneOf<ExamColor>(EXAM_COLORS, lv(e.color), 'blue'),
     features: (e.features ?? []).filter((f): f is string => typeof f === 'string'),
   };
 }

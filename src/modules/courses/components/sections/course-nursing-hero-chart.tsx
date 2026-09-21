@@ -4,21 +4,21 @@ interface GpaPoint {
   readonly term: string;
   readonly gpa: number;
   readonly classHighlight: string;
-  readonly testaviaActive: boolean;
+  readonly prepfioActive: boolean;
 }
 
 /**
  * Synthetic GPA trajectory shown in the hero — 4 semesters from a 2.7
  * starting point up to a 3.8 senior-year exit. The "before" segment
- * (Fall Y1, Spring Y1) renders muted; the "with Testavia" segment
+ * (Fall Y1, Spring Y1) renders muted; the "with PrepFio" segment
  * (Fall Y2, Spring Y2) renders in the accent palette so the lift is
  * the unmistakable narrative beat of the chart.
  */
 const GPA_TRAJECTORY: readonly GpaPoint[] = [
-  { term: 'Fall Y1', gpa: 2.7, classHighlight: 'Pharm C+', testaviaActive: false },
-  { term: 'Spring Y1', gpa: 2.9, classHighlight: 'Med-Surg D', testaviaActive: false },
-  { term: 'Fall Y2', gpa: 3.4, classHighlight: 'Pharm A', testaviaActive: true },
-  { term: 'Spring Y2', gpa: 3.8, classHighlight: 'OB A-', testaviaActive: true },
+  { term: 'Fall Y1', gpa: 2.7, classHighlight: 'Pharm C+', prepfioActive: false },
+  { term: 'Spring Y1', gpa: 2.9, classHighlight: 'Med-Surg D', prepfioActive: false },
+  { term: 'Fall Y2', gpa: 3.4, classHighlight: 'Pharm A', prepfioActive: true },
+  { term: 'Spring Y2', gpa: 3.8, classHighlight: 'OB A-', prepfioActive: true },
 ];
 
 const GPA_MIN = 2.5;
@@ -46,12 +46,12 @@ function termToX(index: number, total: number): number {
 
 /**
  * Nursing School's distinctive hero visual — a GPA trajectory chart
- * across 4 semesters showing the lift from 2.7 (pre-Testavia) to 3.8
- * (with Testavia). The lift IS the value prop, so the chart is the
+ * across 4 semesters showing the lift from 2.7 (pre-PrepFio) to 3.8
+ * (with PrepFio). The lift IS the value prop, so the chart is the
  * hero's editorial moment instead of a generic portrait.
  *
  * The line is split into two segments: the muted "before" segment for
- * Fall Y1 / Spring Y1, and the accent-tinted "with Testavia" segment
+ * Fall Y1 / Spring Y1, and the accent-tinted "with PrepFio" segment
  * for Fall Y2 / Spring Y2. Each datapoint carries a class-grade
  * caption that grounds the abstract GPA number in a concrete subject.
  *
@@ -70,9 +70,9 @@ export function CourseNursingHeroChart() {
     y: gpaToY(p.gpa),
   }));
 
-  // Find the split between before/after Testavia. Used to render the line
+  // Find the split between before/after PrepFio. Used to render the line
   // as two visually distinct segments with a connector through the boundary.
-  const beforeIndex = positions.findIndex((p) => p.testaviaActive) - 1;
+  const beforeIndex = positions.findIndex((p) => p.prepfioActive) - 1;
   const beforeSegment = positions.slice(0, beforeIndex + 2);
   const afterSegment = positions.slice(beforeIndex + 1);
 
@@ -120,7 +120,7 @@ export function CourseNursingHeroChart() {
             GPA · 4 semesters
           </span>
           <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
-            with · Testavia
+            with · PrepFio
           </span>
         </header>
 
@@ -128,7 +128,7 @@ export function CourseNursingHeroChart() {
         <svg
           viewBox={`0 0 ${SVG_W} ${SVG_H}`}
           role="img"
-          aria-label="GPA improvement across four semesters from 2.7 to 3.8 with Testavia"
+          aria-label="GPA improvement across four semesters from 2.7 to 3.8 with PrepFio"
           className="block h-auto w-full"
         >
           {/* Horizontal gridlines — 4 levels (2.5 / 3.0 / 3.5 / 4.0). */}
@@ -157,13 +157,13 @@ export function CourseNursingHeroChart() {
             );
           })}
 
-          {/* Accent area fill under the "with Testavia" segment. */}
+          {/* Accent area fill under the "with PrepFio" segment. */}
           <polygon
             points={areaPolygon}
             fill="color-mix(in oklch, var(--accent) 18%, transparent)"
           />
 
-          {/* Before-Testavia line — muted. */}
+          {/* Before-PrepFio line — muted. */}
           <path
             d={beforePath}
             fill="none"
@@ -174,7 +174,7 @@ export function CourseNursingHeroChart() {
             strokeDasharray="4 3"
           />
 
-          {/* With-Testavia line — accent, solid. */}
+          {/* With-PrepFio line — accent, solid. */}
           <path
             d={afterPath}
             fill="none"
@@ -187,7 +187,7 @@ export function CourseNursingHeroChart() {
           {/* Datapoint dots with halos. */}
           {positions.map((p, i) => (
             <g key={p.term}>
-              {p.testaviaActive ? (
+              {p.prepfioActive ? (
                 <>
                   <circle
                     cx={p.x}
@@ -220,7 +220,7 @@ export function CourseNursingHeroChart() {
                 y={p.y - 12}
                 textAnchor="middle"
                 className={
-                  p.testaviaActive
+                  p.prepfioActive
                     ? 'fill-foreground font-display text-[11px] font-medium'
                     : 'fill-muted-foreground font-display text-[10px]'
                 }
@@ -242,20 +242,20 @@ export function CourseNursingHeroChart() {
         </svg>
 
         {/* Per-semester class-grade chips. Two columns; first row is before
-            Testavia (muted), second row is with Testavia (accent). */}
+            PrepFio (muted), second row is with PrepFio (accent). */}
         <ul className="mt-4 grid grid-cols-2 gap-2.5">
           {positions.map((p) => (
             <li
               key={p.term}
               className={
-                p.testaviaActive
+                p.prepfioActive
                   ? 'flex items-center justify-between gap-2 rounded-2xl border border-accent/40 bg-accent-soft/40 px-3 py-2'
                   : 'flex items-center justify-between gap-2 rounded-2xl border border-border bg-bg-tint/30 px-3 py-2'
               }
             >
               <span
                 className={
-                  p.testaviaActive
+                  p.prepfioActive
                     ? 'font-mono text-[0.6rem] uppercase tracking-widest text-accent'
                     : 'font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground'
                 }
@@ -264,7 +264,7 @@ export function CourseNursingHeroChart() {
               </span>
               <span
                 className={
-                  p.testaviaActive
+                  p.prepfioActive
                     ? 'font-display text-xs leading-none tracking-tight text-foreground'
                     : 'font-display text-xs leading-none tracking-tight text-foreground/70'
                 }

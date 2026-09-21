@@ -10,7 +10,7 @@ interface CourseFaqProps {
 export function CourseFaq({
   items,
   headline = "Everything you'd ask before paying.",
-  subline = "Don't see your question? Email support@testavia.com — we respond within 4 hours.",
+  subline = "Don't see your question? Email support@prepfio.com — we respond within 4 hours.",
 }: CourseFaqProps) {
   return <FaqBlock items={items} eyebrow="Frequently asked" headline={headline} subline={subline} />;
 }

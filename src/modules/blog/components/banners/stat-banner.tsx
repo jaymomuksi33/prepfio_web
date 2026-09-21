@@ -11,7 +11,7 @@ import { BannerShell, bannerEyebrowClass } from './banner-shell';
  *
  * @example
  *   { kind: 'stat', value: '92%',
- *     label: 'of Testavia students pass on first attempt',
+ *     label: 'of PrepFio students pass on first attempt',
  *     caption: 'Median question count: 89.',
  *     cta: { label: 'See the method', href: '/nclex-rn' } }
  */

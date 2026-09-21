@@ -1,8 +1,26 @@
-# app.testavia.com — Analytics integration guide (GTM / GA4)
+# app.prepfio.com — Analytics integration guide (GTM / GA4)
 
-**Audience:** the app.testavia.com engineering team.
+> **Rebrand note (PrepFio).** The hostnames below were updated from
+> testavia.com when the site rebranded. The GA4 data streams and the Search
+> Console property are **not** updated by editing this file — they are
+> configured in the Google UIs and still carry the old domain. Before trusting
+> any number here after the cutover:
+>
+> 1. GA4 → Admin → Data streams → edit each stream's URL to the prepfio.com host.
+>    Stream IDs stay the same; only the URL changes.
+> 2. Search Console → add `sc-domain:prepfio.com` as a new Domain property and
+>    re-link it to the GA4 web stream. A Domain property cannot be renamed, and
+>    the testavia.com property keeps its history — keep both while the 308s from
+>    the old domain are being crawled.
+> 3. GTM → the cross-domain "Configure your domains" list must name the new
+>    hosts, or the `_ga` cookie stops carrying across marketing → app and
+>    signups start attributing to a self-referral.
+
+
+
+**Audience:** the app.prepfio.com engineering team.
 **Goal:** wire the customer app into the **same** analytics pipeline the
-marketing site (`www.testavia.com`) already uses, so one GA4 property sees the
+marketing site (`www.prepfio.com`) already uses, so one GA4 property sees the
 whole funnel — ad click → marketing → signup → checkout → purchase → in‑app
 engagement — as **one session per user**.
 
@@ -13,7 +31,7 @@ configured inside GTM — **you never touch GA4 config or add `gtag.js`.**
 
 ## 0. TL;DR — what you must do
 
-1. Load **one GTM container** on every page of app.testavia.com:
+1. Load **one GTM container** on every page of app.prepfio.com:
    **`GTM-T7655RWJ`** (same container as the marketing site).
 2. Do **not** add a direct `gtag.js` / GA4 loader. GTM is the only GA path.
 3. Add the `trackEvent()` helper (§3) and fire the events in the contract (§4)
@@ -34,8 +52,8 @@ configured inside GTM — **you never touch GA4 config or add `gtag.js`.**
   **new events you push need no GTM change** as long as their param keys match
   existing Data Layer Variables (see the full list in the Appendix).
 - **One container, both subdomains.** The same `GTM-T7655RWJ` runs on
-  `www.testavia.com` and `app.testavia.com`. Same GA4 measurement id +
-  default `cookie_domain: auto` sets the `_ga` cookie on `.testavia.com`, so
+  `www.prepfio.com` and `app.prepfio.com`. Same GA4 measurement id +
+  default `cookie_domain: auto` sets the `_ga` cookie on `.prepfio.com`, so
   `client_id` carries across the subdomains and **one session spans the funnel.**
 - **DON'T create a second GA4 property or data stream.** A new stream/measurement
   id breaks session stitching. Reuse what exists.
@@ -217,13 +235,13 @@ trackEvent('quiz_complete', { quiz_name: 'NCLEX Practice Set 1', score: 85 });
 ## 6. Cross‑subdomain session stitching (already handled — don't break it)
 
 - Same container + same measurement id + `cookie_domain: auto` = automatic. A
-  user who clicks a `www.testavia.com` "Get started free" CTA (which fires
-  `cta_click` and links to `app.testavia.com/register`) keeps the same
+  user who clicks a `www.prepfio.com` "Get started free" CTA (which fires
+  `cta_click` and links to `app.prepfio.com/register`) keeps the same
   `client_id` into the app. **One session, one funnel.**
 - Call `identify()` on login so `user_id` also stitches across devices. Ask the
   analytics owner to set GA4 Reporting Identity to **Blended**.
 - Do not set a custom `cookie_domain`, and do not add cross‑domain linker params
-  by hand — the shared `.testavia.com` cookie already covers subdomains.
+  by hand — the shared `.prepfio.com` cookie already covers subdomains.
 
 ---
 
@@ -239,12 +257,12 @@ trackEvent('quiz_complete', { quiz_name: 'NCLEX Practice Set 1', score: 85 });
 
 ## 8. Verification checklist
 
-1. **GTM Preview / Tag Assistant** on app.testavia.com — confirm the GA4 config
+1. **GTM Preview / Tag Assistant** on app.prepfio.com — confirm the GA4 config
    tag + generic event tag fire for each event; `user_id` populates after login.
 2. **GA4 DebugView** — walk the full funnel (register → begin_checkout →
    purchase → quiz) and confirm each event + its params land.
-3. **GA4 Realtime** — confirm **one** session spans `www.testavia.com` →
-   `app.testavia.com` (click a marketing CTA, then complete signup in the app).
+3. **GA4 Realtime** — confirm **one** session spans `www.prepfio.com` →
+   `app.prepfio.com` (click a marketing CTA, then complete signup in the app).
 4. **Double‑count check** — exactly one `page_view` / `session_start` per load.
    If you see two, someone added a direct `gtag.js` — remove it (rule §1).
 5. **Revenue sanity** — `purchase` shows correct `value`/`currency` and no

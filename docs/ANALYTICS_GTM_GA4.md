@@ -1,18 +1,36 @@
-# Testavia analytics — GA4 / GTM / event contract & console setup
+# PrepFio analytics — GA4 / GTM / event contract & console setup
 
-How tracking is wired on **www.testavia.com** (this repo, the marketing site),
+> **Rebrand note (PrepFio).** The hostnames below were updated from
+> testavia.com when the site rebranded. The GA4 data streams and the Search
+> Console property are **not** updated by editing this file — they are
+> configured in the Google UIs and still carry the old domain. Before trusting
+> any number here after the cutover:
+>
+> 1. GA4 → Admin → Data streams → edit each stream's URL to the prepfio.com host.
+>    Stream IDs stay the same; only the URL changes.
+> 2. Search Console → add `sc-domain:prepfio.com` as a new Domain property and
+>    re-link it to the GA4 web stream. A Domain property cannot be renamed, and
+>    the testavia.com property keeps its history — keep both while the 308s from
+>    the old domain are being crawled.
+> 3. GTM → the cross-domain "Configure your domains" list must name the new
+>    hosts, or the `_ga` cookie stops carrying across marketing → app and
+>    signups start attributing to a self-referral.
+
+
+
+How tracking is wired on **www.prepfio.com** (this repo, the marketing site),
 the dataLayer event contract the code emits, and the GTM/GA4 **console** steps
 that turn those events into reports and conversions.
 
 > Sister doc for reference: `twigera-cms-web/docs/ANALYTICS_GTM_GA4.md`. Same
 > GTM-led pattern; different property and a different ID-injection mechanism
-> (Testavia reads IDs from the **CMS**, not env — see [How IDs are injected]).
+> (PrepFio reads IDs from the **CMS**, not env — see [How IDs are injected]).
 
 ## GA4 property (from GA admin)
 
 - **Measurement ID:** `G-7BFKD2BGDY`
 - **Account ID:** 176657685 · **Property ID:** 505983836
-- **Search Console** `sc-domain:testavia.com` linked to the web stream.
+- **Search Console** `sc-domain:prepfio.com` linked to the web stream.
 - Enhanced Measurement is **on** (page_view, scrolls, outbound clicks, site
   search, video, file downloads — all captured with **no code**).
 
@@ -24,12 +42,12 @@ that turn those events into reports and conversions.
   run GTM only. (This supersedes the raw-`gtag` snippet in the original
   `info.txt` handoff — that snippet is for a site with no tag pipeline; this
   repo already has one.)
-- **This repo is the marketing site only.** `www.testavia.com`. Account/paywall
+- **This repo is the marketing site only.** `www.prepfio.com`. Account/paywall
   events (`sign_up`, `login`, `begin_checkout`, `purchase`, `subscribe`,
-  `start_trial`, `quiz_*`) fire from **app.testavia.com** — a separate app, not
+  `start_trial`, `quiz_*`) fire from **app.prepfio.com** — a separate app, not
   in this repo or `testavia-cms-app` (the Statamic backend). See [App-side].
 - **Cross-subdomain stitching.** Use **one** GA4 web stream (one measurement
-  id) across `www.` and `app.`; the shared `_ga` cookie on `.testavia.com`
+  id) across `www.` and `app.`; the shared `_ga` cookie on `.prepfio.com`
   carries `client_id` across the funnel automatically. Prefer consolidating the
   3 streams currently in the property to one, or configure cross-domain, so one
   session spans marketing → app.
@@ -66,7 +84,7 @@ setting both would double-count).
 `session_start`, native scroll (25/50/75/90), outbound clicks (incl. the
 outbound `/register` links), site search, file downloads, video engagement.
 
-### App-side events (implement in app.testavia.com, NOT here) {#app-side}
+### App-side events (implement in app.prepfio.com, NOT here) {#app-side}
 
 `sign_up` `{method}` ★ · `login` `{method}` · `begin_checkout` ★ · `purchase`
 `{transaction_id, value, currency, items}` ★ · `subscribe` ★ · `start_trial` ★
@@ -76,11 +94,11 @@ server-side too (Measurement Protocol) for reliability.
 
 ## GTM console setup
 
-1. **Create a GTM container** for Testavia (`GTM-XXXXXXX`). Paste the ID into
+1. **Create a GTM container** for PrepFio (`GTM-XXXXXXX`). Paste the ID into
    the CMS Tracking tab (`gtm_id`). This is the only switch that turns tracking
    on.
 2. **GA4 Configuration tag** → `G-7BFKD2BGDY`, trigger **All Pages**. Under
-   "Configure your domains", list `testavia.com` + `app.testavia.com`.
+   "Configure your domains", list `prepfio.com` + `app.prepfio.com`.
 3. **One generic GA4 Event tag** → Event Name `{{Event}}`, on a **Custom Event**
    trigger matching `.*` (exclude `gtm.*` internals). Map the contract params as
    event parameters via Data Layer Variables. **New code events then need no GTM
@@ -93,7 +111,7 @@ server-side too (Measurement Protocol) for reliability.
    counted twice. Keep native scroll OR the code's `scroll_50/90`, not both
    double-reported (they use different names, so it's a reporting choice, not a
    dedupe bug).
-5. Install the **same container** on `app.testavia.com` for the full funnel.
+5. Install the **same container** on `app.prepfio.com` for the full funnel.
 
 ## GA4 console setup — "updating GA4 for all tracking"
 
@@ -115,7 +133,7 @@ server-side too (Measurement Protocol) for reliability.
    tag fire for `cta_click`, `view_pricing`, `view_post`, `faq_open`, scroll.
 2. **GA4 DebugView** — walk pricing → click a "Get started free" CTA → confirm
    `cta_click` with `cta_location`/`cta_text`.
-3. **GA4 Realtime** — confirm one session spans testavia.com → app.testavia.com.
+3. **GA4 Realtime** — confirm one session spans prepfio.com → app.prepfio.com.
 4. **Double-count check** — exactly one `page_view`/`session_start` per load
    (i.e. `ga4_id` in the CMS stays blank; GTM is the only GA path).
 
@@ -126,7 +144,7 @@ server-side too (Measurement Protocol) for reliability.
       Manager ID**; leave GA4 ID blank; Save. (No deploy.)
 - [ ] GTM: GA4 config tag (`G-7BFKD2BGDY`) + generic event tag + DLVs (above).
 - [ ] GA4: register custom dimensions; mark `cta_click` as Key Event.
-- [ ] Install the container on app.testavia.com; add app-side events.
+- [ ] Install the container on app.prepfio.com; add app-side events.
 - [ ] Consolidate to one web stream (or configure cross-domain) for the funnel.
 - [ ] Verify in GTM Preview + GA4 DebugView + Realtime.
 

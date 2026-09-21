@@ -45,7 +45,7 @@ export function AuthorCard({ author }: { readonly author: Author }) {
           Written by · Verified educator
         </p>
         <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-ink-soft">
-          Testavia editorial
+          PrepFio editorial
         </p>
       </div>
 

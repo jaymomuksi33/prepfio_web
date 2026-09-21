@@ -95,7 +95,7 @@ function Scribble({ className }: { className?: string }) {
 }
 
 /**
- * AboutPage — Testavia's editorial about surface.
+ * AboutPage — PrepFio's editorial about surface.
  *
  * Aesthetic direction: editorial-clinical. Big serif moments, asymmetric photo
  * collages, rotated stamp-style badges, hand-drawn SVG flourishes, polaroid
@@ -189,7 +189,7 @@ export default async function AboutPage() {
             <div className="absolute inset-0 overflow-hidden rounded-[2rem] border border-border bg-card shadow-2xl">
               <Image
                 src={hero.image}
-                alt="Three Testavia nurses in scrubs"
+                alt="Three PrepFio nurses in scrubs"
                 fill
                 priority
                 sizes="(min-width: 1024px) 480px, 90vw"
@@ -358,7 +358,7 @@ export default async function AboutPage() {
                   {/* HUGE serif year — ghosted */}
                   <div className={`relative ${flip ? 'md:text-right' : ''}`}>
                     <p
-                      className="font-serif font-semibold leading-none tracking-tighter tabular-nums"
+                      className="font-display font-bold leading-none tracking-tighter tabular-nums"
                       style={{
                         fontSize: 'clamp(4.5rem, 18vw, 14rem)',
                         background:
@@ -538,7 +538,7 @@ export default async function AboutPage() {
               <div className="relative aspect-[4/5] -rotate-3 overflow-hidden rounded-2xl border-[6px] border-card bg-card shadow-2xl">
                 <Image
                   src={letter.portrait}
-                  alt="Testavia founding team"
+                  alt="PrepFio founding team"
                   fill
                   sizes="(min-width: 768px) 280px, 80vw"
                   className="object-cover"
@@ -576,7 +576,7 @@ export default async function AboutPage() {
                 {letter.paragraphs.map((para, i) =>
                   i === 0 ? (
                     <p key={i}>
-                      <span className="float-left mr-3 mt-1 font-serif text-6xl font-semibold leading-[0.85] tracking-tighter text-accent md:text-7xl">
+                      <span className="float-left mr-3 mt-1 font-display text-6xl font-bold leading-[0.85] tracking-tighter text-accent md:text-7xl">
                         {para.charAt(0)}
                       </span>
                       {para.slice(1)}
@@ -590,7 +590,7 @@ export default async function AboutPage() {
               <footer className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-border pt-6">
                 <div>
                   <p
-                    className="font-serif text-3xl italic tracking-tight text-accent"
+                    className="font-sans text-3xl italic tracking-tight text-accent"
                     style={{ fontFeatureSettings: '"ss01"' }}
                   >
                     {letter.signatureNames}
@@ -749,7 +749,7 @@ export default async function AboutPage() {
                   {/* huge ghosted serif number watermark */}
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute -right-4 -top-12 font-serif font-semibold leading-none tracking-tighter text-foreground/5 md:-right-6 md:-top-16"
+                    className="pointer-events-none absolute -right-4 -top-12 font-display font-bold leading-none tracking-tighter text-foreground/5 md:-right-6 md:-top-16"
                     style={{ fontSize: 'clamp(8rem, 12vw, 14rem)' }}
                   >
                     {String(i + 1).padStart(2, '0')}
@@ -838,7 +838,7 @@ export default async function AboutPage() {
                   className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rounded-full bg-accent/10 blur-2xl"
                 />
                 <p
-                  className="font-serif font-semibold leading-none tracking-tighter tabular-nums text-accent"
+                  className="font-display font-bold leading-none tracking-tighter tabular-nums text-accent"
                   style={{ fontSize: 'clamp(3rem, 7vw, 5rem)' }}
                 >
                   {r.value}

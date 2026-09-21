@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * Nursing School landing page.
  *
  * Page personality: "in-school survival + GPA lift." The defining
- * value prop is that Testavia is the student's subject-by-subject
+ * value prop is that PrepFio is the student's subject-by-subject
  * companion DURING nursing school — not before (pre-nursing) and not
  * after (NCLEX). So the visual vocabulary borrows from the documents
  * nursing students actually live with: care plans, clinical rotations,
@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * - How-It-Works uses clinical-rotation cards with competency chips
  * - Who-For uses clinical shift-assignment sheets
  * - Curriculum-Navigator stays as the signature anchor (already strong)
- * - Color tint is cyan via `course.color: 'cyan'`
+ * - Color tint is blue via `course.color: 'blue'`
  */
 export default async function NursingSchoolPage() {
   const course = await fetchCourseBySlug(SLUG);

@@ -9,7 +9,7 @@ import { BannerShell, bannerEyebrowClass } from './banner-shell';
  * nurses returning after a failed first attempt.
  *
  * Visual identity: deliberately warm. Uses the `accent-soft` background
- * (a desaturated cyan wash) instead of stark cyan; rounded `LifeBuoy`
+ * (a desaturated blue wash) instead of stark blue; rounded `LifeBuoy`
  * icon; numbered steps rendered as soft pills rather than hard
  * tier-tiles. The tone is *we have you* — not *urgent, act now*.
  *

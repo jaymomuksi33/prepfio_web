@@ -60,7 +60,7 @@ export async function OutcomeBenefits() {
                 {/* big pull-stat — the visual anchor */}
                 <div>
                   <p
-                    className="font-serif font-semibold leading-none tracking-tighter tabular-nums text-accent"
+                    className="font-display font-bold leading-none tracking-tighter tabular-nums text-accent"
                     style={{ fontSize: 'clamp(3rem, 6vw, 4.5rem)' }}
                   >
                     {item.stat}

@@ -6,7 +6,7 @@ import { buildPricingCatalog } from '@/modules/pricing/lib/queries/pricing-catal
 import { PricingHero } from '@/modules/pricing/components/sections/pricing-hero';
 import { CatalogTabs } from '@/modules/pricing/components/sections/catalog-tabs';
 import { TestimonialsSection } from '@/modules/pricing/components/sections/testimonials-section';
-import { WhyTestavia } from '@/modules/pricing/components/sections/why-testavia';
+import { WhyPrepFio } from '@/modules/pricing/components/sections/why-prepfio';
 import { PricingComparisonDrawer } from '@/modules/pricing/components/sections/pricing-comparison-drawer';
 import { PricingFaq } from '@/modules/pricing/components/sections/pricing-faq';
 import { PricingFinalCta } from '@/modules/pricing/components/sections/pricing-final-cta';
@@ -19,7 +19,7 @@ import { PageEvent } from '@/modules/core/components/tracking/page-event';
  * the trademark line keeps the catalog clear of implied endorsement.
  */
 const PRICING_DISCLAIMER =
-  "* Pass rates, score lifts, and student counts are based on Testavia's internal data, reflecting students who completed their assigned program and sat the official exam within the access window. The 94% blended first-try pass rate spans all exam families; per-exam rates vary and are listed on each course page. National comparison figures are drawn from publicly published NCSBN, ATI, AANP, and ANCC data for the stated years. Individual results vary based on starting ability, study time, and program completion. Guarantees require meeting the criteria listed on each course page. Student stories reflect individual experiences and may not be typical. Testavia is not affiliated with or endorsed by NCSBN, ATI, Elsevier, AANP, or ANCC.";
+  "* Pass rates, score lifts, and student counts are based on PrepFio's internal data, reflecting students who completed their assigned program and sat the official exam within the access window. The 94% blended first-try pass rate spans all exam families; per-exam rates vary and are listed on each course page. National comparison figures are drawn from publicly published NCSBN, ATI, AANP, and ANCC data for the stated years. Individual results vary based on starting ability, study time, and program completion. Guarantees require meeting the criteria listed on each course page. Student stories reflect individual experiences and may not be typical. PrepFio is not affiliated with or endorsed by NCSBN, ATI, Elsevier, AANP, or ANCC.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await fetchPageSeo('pricing');
@@ -36,7 +36,7 @@ export default async function PricingPage() {
       <PricingHero catalogCount={catalog.length} />
       <CatalogTabs catalog={catalog} />
       <TestimonialsSection courses={courses} />
-      <WhyTestavia />
+      <WhyPrepFio />
       <PricingComparisonDrawer catalog={catalog} />
       <PricingFaq />
       <PricingFinalCta />

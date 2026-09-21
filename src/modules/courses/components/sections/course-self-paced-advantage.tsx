@@ -23,7 +23,7 @@ const DEFAULT_SECTION: CourseSelfPacedSection = {
   eyebrow: 'Self-paced advantage',
   headline: 'Why self-paced?',
   subline:
-    "Most prep providers gate their flagship review behind a 3-day live webinar you have to attend on their calendar. We don't. Every Testavia review, case study, and 1-on-1 is bookable on demand — because exam dates don't wait for the next cohort.",
+    "Most prep providers gate their flagship review behind a 3-day live webinar you have to attend on their calendar. We don't. Every PrepFio review, case study, and 1-on-1 is bookable on demand — because exam dates don't wait for the next cohort.",
   items: [
     {
       id: 'sp-default-0',

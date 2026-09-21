@@ -8,13 +8,13 @@ import { isHiddenServicePath } from '@/modules/courses/lib/service-availability'
  * `SidebarExamsCard` — exam/course discovery card in the post sidebar.
  *
  * Editorial sidebar real estate doubles as the funnel entry point on a
- * blog post. This card surfaces the full taxonomy of Testavia's exam
+ * blog post. This card surfaces the full taxonomy of PrepFio's exam
  * tracks grouped by family (NCLEX, Pre-nursing, NP, Critical care) and
  * highlights the track most relevant to the current post.
  *
  * The "active" track is the one whose `matchCategorySlug` equals the
  * post's `categorySlug` — when a reader is on an NCLEX-PN post, the
- * NCLEX-PN row gets a cyan rail + filled chevron; the others stay
+ * NCLEX-PN row gets a blue rail + filled chevron; the others stay
  * muted. Pure server-render; no client JS required.
  *
  * Track URLs are real money pages — verified against the marketing

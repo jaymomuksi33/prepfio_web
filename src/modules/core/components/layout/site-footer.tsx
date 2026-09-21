@@ -33,7 +33,7 @@ export async function SiteFooter() {
       <div className="container py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
           <div className="space-y-4">
-            <BrandMark name={globals.brand.name} mark={globals.brand.mark} />
+            <BrandMark name={globals.brand.name} />
             <p className="max-w-xs text-sm text-ink-soft leading-relaxed">
               {globals.footer.description}
             </p>

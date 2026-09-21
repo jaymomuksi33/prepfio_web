@@ -77,7 +77,7 @@ interface CourseNursingFeatureGridProps {
  * their pocket-spiral. Each card carries a reference number
  * (REF · 01), a category code (CAT · Q-Bank / CAT · Video Library),
  * a centered icon plate, a feature title, a description, and a
- * "Source · Testavia Clinical · v2026.1" signature footer with the
+ * "Source · PrepFio Clinical · v2026.1" signature footer with the
  * institutional formality of a real clinical-reference card.
  *
  * Structurally distinct from the care-plan cards (`why-prepare`,
@@ -230,7 +230,7 @@ function ReferenceCard({
       {/* Source-signature footer. */}
       <footer className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-dashed border-border/70 pt-3">
         <span className="font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-          Source · Testavia Clinical
+          Source · PrepFio Clinical
         </span>
         <span className="font-mono text-[0.6rem] uppercase tracking-widest text-accent">
           v2026.1

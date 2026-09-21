@@ -13,7 +13,7 @@ The homepage is **substantially more complete than most landing pages**. 12 of t
 
 1. **Trust signals are fragmented across 4 separate components** (LogosStrip, LiveTicker, StatsSection, RatedStrip) instead of consolidated into one strong credential block under the hero.
 2. **Block 3 (Problem statement) is missing entirely.** Page jumps from credential strip → comparison table without ever naming the reader's pain.
-3. **WhyChoose contains a false claim:** the comparison table at `why-choose.tsx:17` lists *"Free diagnostic before you pay"* as a Testavia feature. We don't have a diagnostic. This violates the editorial guardrail "do not fabricate" and needs to come out before next deploy.
+3. **WhyChoose contains a false claim:** the comparison table at `why-choose.tsx:17` lists *"Free diagnostic before you pay"* as a PrepFio feature. We don't have a diagnostic. This violates the editorial guardrail "do not fabricate" and needs to come out before next deploy.
 
 Plus a structural mismatch: **StepsSection sits AFTER ExamsSection** in the page. The "how it works" journey should set up the product depth, not follow it.
 
@@ -57,19 +57,19 @@ No section in `page.tsx` does this job. The page jumps from credential strip →
 
 **Recommendation:** Build a `ProblemStatement` section. Short (≤ 200 words). One persona — the NCLEX student. Voice in second person:
 
-> "You've passed every practice test on UWorld. The real exam shut off at 75 questions and you still don't know if you passed. That's the gap Testavia was built to close."
+> "You've passed every practice test on UWorld. The real exam shut off at 75 questions and you still don't know if you passed. That's the gap PrepFio was built to close."
 
 Optional small visual element (a tension-building stat: "73% pass NCLEX-RN. The other 27% study from the same books.").
 
 ### Block 4 — Outcome benefits — ⚠️ WRONG SHAPE
 
-`WhyChoose` is currently a **competitor comparison table** (Testavia vs UWorld vs Kaplan, 8 rows). It is NOT a 3–4 card outcome-benefit block.
+`WhyChoose` is currently a **competitor comparison table** (PrepFio vs UWorld vs Kaplan, 8 rows). It is NOT a 3–4 card outcome-benefit block.
 
 A comparison table is a perfectly valid block — it's just a **different** block. Comparison tables belong later in the page (Block 7 product depth / objection handling), not in the Block 4 slot.
 
 **Two real issues with this section:**
 
-1. **🚨 Diagnostic bug:** Row 7 lists `"Free diagnostic before you pay"` with Testavia marked ✓. **We don't have a diagnostic.** This is exactly the editorial-guardrail violation the blueprint warns against — a falsifiable, public-facing claim that isn't true. Must remove before next deploy.
+1. **🚨 Diagnostic bug:** Row 7 lists `"Free diagnostic before you pay"` with PrepFio marked ✓. **We don't have a diagnostic.** This is exactly the editorial-guardrail violation the blueprint warns against — a falsifiable, public-facing claim that isn't true. Must remove before next deploy.
 2. **Slot mismatch:** This needs to move later in the page.
 
 **Recommendation:**

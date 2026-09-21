@@ -1,7 +1,7 @@
 import type { CourseSlug } from '@/modules/courses/types';
 
 /**
- * Single source of truth for which services Testavia is *not* selling yet.
+ * Single source of truth for which services PrepFio is *not* selling yet.
  *
  * These services still exist in the CMS and the codebase (their content
  * entries, bespoke route pages, and components are all intact) — they are

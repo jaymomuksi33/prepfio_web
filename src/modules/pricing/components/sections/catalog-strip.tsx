@@ -134,8 +134,8 @@ export function CatalogStrip({ entry }: CatalogStripProps) {
 // arbitrary-value classes like `bg-[var(--course-color)]`).
 function courseColorToOklch(color: CourseColor): string {
   switch (color) {
-    case 'cyan':
-      return 'var(--exam-cyan-fg)';
+    case 'blue':
+      return 'var(--exam-blue-fg)';
     case 'violet':
       return 'var(--exam-violet-fg)';
     case 'emerald':

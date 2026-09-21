@@ -6,14 +6,17 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ==========================================================
-   Testavia — Original navy/cyan, refined
-   Dark-default (matches the source). Deep navy field,
-   cyan glow primary, gradient cyan accents.
-   Inter (body) + JetBrains Mono (labels). No serif.
+   PrepFio — Brand Identity System v1.0
+   Light-default. Cloud field, Prep Navy ink, PrepFio Blue
+   as the working accent, Aha Yellow reserved for the
+   moment of insight. Manrope (display) + Inter (body).
+
+   Every color below was converted from the brand hex with
+   scripts/brand-tokens.mjs and contrast-checked; the ratio
+   in each comment is measured, not estimated.
    ========================================================== */
 
-:root,
-.dark {
+:root {
   --spacing: 0.25rem;
 
   /* Type scale — 2026 conversion-tuned.
@@ -39,99 +42,196 @@
   --tracking-wider: 0.08em;
   --tracking-widest: 0.16em;
 
-  /* Editorial-clinical pairing.
-     - --font-sans (Inter) is the workhorse: body, UI, navigation, default headings.
-     - --font-display aliases sans by default so existing `font-display` usage
-       across hundreds of card titles stays Inter (no regression).
-     - --font-serif (Fraunces) is the *speaker*: reserved for hero displays
-       (`.display-h1` / `.display-h2`) and opt-in moments via `font-serif`.
-       next/font writes --next-font-* on the html element; we chain those
-       with system fallbacks so the cascade keeps working if a font fails. */
+  /* Brand pairing, per the identity system:
+     - --font-display (Manrope) is the speaker: headlines and branding.
+       Its wide, geometric bowls are what make the PrepFio wordmark read,
+       so the page and the logo share one voice.
+     - --font-sans (Inter) is the workhorse: product UI, body, navigation.
+     - --font-mono (JetBrains Mono) survives for code spans inside article
+       prose only. The brand defines no mono face, so it never carries
+       brand-level text — see .eyebrow, which moved to Inter. */
   --font-sans: var(--next-font-sans), "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--next-font-display), "Fraunces", "Iowan Old Style", "Source Serif Pro", "Georgia", "Cambria", serif;
-  --font-display: var(--next-font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--next-font-display), "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--next-font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  /* Not a brand face and deliberately not a webfont — no next/font entry,
+     so this costs nothing to download. It exists for one thing: the press
+     wall on /about, where PRESS_STYLE_CLASS renders stand-in wordmarks for
+     OTHER publications. Rendering those in Manrope would make third-party
+     logos look like PrepFio's own. */
+  --font-serif: ui-serif, "Iowan Old Style", "Source Serif Pro", Georgia, Cambria, serif;
 
-  --radius: 0.875rem;        /* 14px — matches source's --radius */
-  --radius-lg: 1.25rem;      /* 20px — matches source's --radius-lg */
-}
+  --radius: 0.875rem;        /* 14px */
+  --radius-lg: 1.25rem;      /* 20px — matches the logo tile's corner */
 
-/* ----------------------------------------------------
-   DARK (default) — Deep navy field, cyan glow accent
-   Mirrors the original source's --bg, --bg-2, --bg-3,
-   --text, --accent palette in OKLCH.
-   ---------------------------------------------------- */
-:root {
-  --background: oklch(0.165 0.025 250);              /* #07101c — deep navy */
-  --foreground: oklch(0.94 0.012 245);               /* #e6eef8 — cool bone */
+  /* ----------------------------------------------------
+     LIGHT (default) — Cloud field, navy ink, blue accent
+     ---------------------------------------------------- */
+  --background: oklch(0.9842 0.0034 247.86);         /* #F8FAFC — Cloud */
+  --foreground: oklch(0.2895 0.0656 248.28);         /* #0B2D4A — Prep Navy, 13.48:1 AAA */
 
-  --card: oklch(0.205 0.028 250);                    /* #0b1624 — elevated surface */
-  --card-foreground: oklch(0.94 0.012 245);
+  --card: oklch(1 0 0);                              /* #FFFFFF — cards lift off Cloud */
+  --card-foreground: oklch(0.2895 0.0656 248.28);
 
-  --popover: oklch(0.225 0.03 250);                  /* #0f1c2e */
-  --popover-foreground: oklch(0.94 0.012 245);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2895 0.0656 248.28);
 
-  --primary: oklch(0.78 0.13 200);                   /* #22d3ee — bright cyan */
-  --primary-foreground: oklch(0.165 0.025 250);
+  --primary: oklch(0.5278 0.2071 262.18);            /* #1F5FE0 — PrepFio Blue, 5.57:1 AA on white */
+  --primary-foreground: oklch(1 0 0);
 
-  --secondary: oklch(0.245 0.03 250);                /* #111e2f */
-  --secondary-foreground: oklch(0.94 0.012 245);
+  --secondary: oklch(0.9600 0.0110 250);             /* pale blue-gray chip */
+  --secondary-foreground: oklch(0.2895 0.0656 248.28);
 
-  --muted: oklch(0.235 0.028 250);
-  --muted-foreground: oklch(0.55 0.04 245);          /* #6e7f98 — tertiary */
+  --muted: oklch(0.9276 0.0058 264.53);              /* #E5E7EB — Soft Gray */
+  --muted-foreground: oklch(0.5510 0.0234 264.36);   /* #6B7280 — Text Gray, 4.62:1 AA */
 
-  --accent: oklch(0.78 0.13 200);                    /* same cyan — used on chips, glows */
-  --accent-foreground: oklch(0.165 0.025 250);
+  --accent: oklch(0.5278 0.2071 262.18);             /* blue — links, markers, eyebrows */
+  --accent-foreground: oklch(1 0 0);
 
-  --accent-soft: oklch(0.32 0.07 220);               /* desaturated cyan wash */
-  --accent-soft-foreground: oklch(0.84 0.13 200);
+  --accent-soft: oklch(0.9500 0.0300 262);           /* pale blue wash */
+  --accent-soft-foreground: oklch(0.4400 0.1900 262);
 
-  --destructive: oklch(0.7 0.18 25);                 /* #f87171 */
-  --destructive-foreground: oklch(0.165 0.025 250);
+  /* Aha Yellow is NOT --accent. It is the moment of insight: the dot on
+     the i, the underline swash, "Mark for Review". Used as a field it
+     cannot carry text (white on #FBBF24 is 1.67:1), so its foreground is
+     always Prep Navy — 8.45:1 AAA. Kept distinct from --warning, which is
+     a state; these share a hue and mean different things. */
+  --highlight: oklch(0.8369 0.1644 84.43);           /* #FBBF24 — Aha Yellow */
+  --highlight-foreground: oklch(0.2895 0.0656 248.28);
 
-  --success: oklch(0.7 0.13 165);                    /* #34d399 */
-  --warning: oklch(0.82 0.16 85);                    /* #fbbf24 */
+  --destructive: oklch(0.6368 0.2078 25.33);         /* #EF4444 — Alert */
+  --destructive-foreground: oklch(1 0 0);
 
-  --border: oklch(0.94 0.012 245 / 0.08);            /* white at 8% — matches source */
-  --input: oklch(0.94 0.012 245 / 0.1);
-  --ring: oklch(0.78 0.13 200);
+  --success: oklch(0.6959 0.1491 162.48);            /* #10B981 — fills and icons only */
+  --success-foreground: oklch(0.5081 0.1049 165.61); /* #047857 — 5.48:1 AA, for text */
+  --warning: oklch(0.8369 0.1644 84.43);
+  --warning-foreground: oklch(0.2895 0.0656 248.28);
 
-  --chart-1: oklch(0.78 0.13 200);
-  --chart-2: oklch(0.68 0.13 210);
-  --chart-3: oklch(0.7 0.13 165);
-  --chart-4: oklch(0.82 0.16 85);
-  --chart-5: oklch(0.5 0.1 220);
+  --border: oklch(0.9276 0.0058 264.53);             /* #E5E7EB — Soft Gray dividers */
+  --input: oklch(0.9276 0.0058 264.53);
+  --ring: oklch(0.5278 0.2071 262.18);
 
-  --ink: oklch(0.94 0.012 245);
-  --ink-soft: oklch(0.74 0.025 245);                 /* #a8b6cc — secondary text */
-  --bg-tint: oklch(0.205 0.028 250);                 /* alt section bg = card */
-  --bg-deep: oklch(0.225 0.03 250);                  /* deeper alt */
+  --ink: oklch(0.2895 0.0656 248.28);                /* headings */
+  --ink-soft: oklch(0.4461 0.0263 256.80);           /* #4B5563 — 7.22:1, secondary prose */
+  --bg-tint: oklch(1 0 0);                           /* alt section = white on Cloud */
+  --bg-deep: oklch(0.9650 0.0120 250);               /* deeper alt = pale blue */
 
   /* Exam-family palette — semantic per-exam accents used by the exams
      section + pricing catalog strips. Each family ships a `-bg` (the
      surface wash) and a `-fg` (the saturated hue used on chips, dots and
      gradient overlays). The `-hue` exposes the raw hue angle so dynamic
-     gradient styles can interpolate without re-declaring chroma/lightness. */
-  --exam-cyan-bg: oklch(0.32 0.06 200);
-  --exam-cyan-fg: oklch(0.78 0.13 200);
-  --exam-cyan-hue: 200;
+     gradient styles can interpolate without re-declaring chroma/lightness.
+     The cyan family was retired with the old brand and renamed to `blue`
+     at every layer that stores it — this token, the Tailwind utility, the
+     ExamColor/CourseColor unions, and the `blue: Blue` option in the CMS
+     course/exam blueprints. Renaming only the value would have left CP
+     editors picking "Cyan" from a dropdown and getting blue. */
+  --exam-blue-bg: oklch(0.9500 0.0300 262);
+  --exam-blue-fg: oklch(0.5278 0.2071 262.18);
+  --exam-blue-hue: 262;
+  --exam-violet-bg: oklch(0.94 0.04 310);
+  --exam-violet-fg: oklch(0.52 0.18 310);
+  --exam-violet-hue: 310;
+  --exam-emerald-bg: oklch(0.94 0.04 160);
+  --exam-emerald-fg: oklch(0.5081 0.1049 165.61);
+  --exam-emerald-hue: 160;
+  --exam-amber-bg: oklch(0.95 0.05 84);
+  --exam-amber-fg: oklch(0.58 0.14 70);
+  --exam-amber-hue: 84;
+  --exam-rose-bg: oklch(0.95 0.04 25);
+  --exam-rose-fg: oklch(0.5400 0.1900 25.33);
+  --exam-rose-hue: 25;
+  --exam-sky-bg: oklch(0.95 0.03 230);
+  --exam-sky-fg: oklch(0.5300 0.1400 230);
+  --exam-sky-hue: 230;
+
+  /* Navy-tinted shadows — a neutral gray shadow on a Cloud field reads as
+     dirt; tinting toward the ink color keeps the surface clean. */
+  --shadow-2xs: 0 1px rgb(11 45 74 / 0.04);
+  --shadow-xs: 0 1px 2px 0 rgb(11 45 74 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(11 45 74 / 0.06), 0 1px 2px -1px rgb(11 45 74 / 0.05);
+  --shadow: 0 4px 8px -2px rgb(11 45 74 / 0.06), 0 2px 4px -2px rgb(11 45 74 / 0.05);
+  --shadow-md: 0 12px 18px -4px rgb(11 45 74 / 0.08), 0 4px 6px -4px rgb(11 45 74 / 0.05);
+  --shadow-lg: 0 24px 36px -8px rgb(11 45 74 / 0.10), 0 8px 12px -8px rgb(11 45 74 / 0.05);
+  --shadow-xl: 0 30px 60px -16px rgb(11 45 74 / 0.16);
+  --shadow-2xl: 0 50px 100px -24px rgb(11 45 74 / 0.24);
+  --shadow-glow: 0 0 0 1px color-mix(in oklch, var(--primary) 22%, transparent),
+                 0 6px 24px -6px color-mix(in oklch, var(--primary) 32%, transparent);
+}
+
+/* ----------------------------------------------------
+   DARK (toggle) — Deep navy field, Prep Navy surfaces.
+   PrepFio Blue is UNUSABLE here: #1F5FE0 on #0B2D4A is
+   2.53:1. The primary therefore lifts to #6FA3FF (5.62:1)
+   and Aha Yellow (8.45:1) becomes the loudest thing on
+   the page — which is what the brand's reverse treatment
+   already does.
+   ---------------------------------------------------- */
+.dark {
+  --background: oklch(0.2200 0.0480 250);            /* #071E33 — deeper than brand navy */
+  --foreground: oklch(0.9700 0.0060 250);
+
+  --card: oklch(0.2895 0.0656 248.28);               /* #0B2D4A — Prep Navy as the surface */
+  --card-foreground: oklch(0.9700 0.0060 250);
+
+  --popover: oklch(0.3200 0.0650 248);
+  --popover-foreground: oklch(0.9700 0.0060 250);
+
+  --primary: oklch(0.7193 0.1459 261.13);            /* #6FA3FF — lifted blue, 5.62:1 on navy */
+  --primary-foreground: oklch(0.2895 0.0656 248.28);
+
+  --secondary: oklch(0.3200 0.0650 248);
+  --secondary-foreground: oklch(0.9700 0.0060 250);
+
+  --muted: oklch(0.3100 0.0600 248);
+  --muted-foreground: oklch(0.7000 0.0300 250);
+
+  --accent: oklch(0.7193 0.1459 261.13);
+  --accent-foreground: oklch(0.2895 0.0656 248.28);
+
+  --accent-soft: oklch(0.3600 0.0900 258);
+  --accent-soft-foreground: oklch(0.8200 0.1000 260);
+
+  --highlight: oklch(0.8369 0.1644 84.43);           /* unchanged — 8.45:1 on navy, the star */
+  --highlight-foreground: oklch(0.2895 0.0656 248.28);
+
+  --destructive: oklch(0.7000 0.1800 25.33);
+  --destructive-foreground: oklch(0.2200 0.0480 250);
+
+  --success: oklch(0.6959 0.1491 162.48);
+  --success-foreground: oklch(0.2200 0.0480 250);
+  --warning: oklch(0.8369 0.1644 84.43);
+  --warning-foreground: oklch(0.2895 0.0656 248.28);
+
+  --border: oklch(0.9700 0.0060 250 / 0.12);
+  --input: oklch(0.9700 0.0060 250 / 0.14);
+  --ring: oklch(0.7193 0.1459 261.13);
+
+  --ink: oklch(0.9700 0.0060 250);
+  --ink-soft: oklch(0.7600 0.0250 250);
+  --bg-tint: oklch(0.2895 0.0656 248.28);
+  --bg-deep: oklch(0.3200 0.0650 248);
+
+  /* Exam families — dark overrides. `-bg` becomes a deep tinted wash and
+     `-fg` lifts for contrast against it. */
+  --exam-blue-bg: oklch(0.3400 0.0800 262);
+  --exam-blue-fg: oklch(0.7193 0.1459 261.13);
+  --exam-blue-hue: 262;
   --exam-violet-bg: oklch(0.32 0.06 310);
-  --exam-violet-fg: oklch(0.7 0.18 310);
+  --exam-violet-fg: oklch(0.72 0.16 310);
   --exam-violet-hue: 310;
   --exam-emerald-bg: oklch(0.32 0.06 160);
-  --exam-emerald-fg: oklch(0.74 0.14 160);
+  --exam-emerald-fg: oklch(0.74 0.14 162);
   --exam-emerald-hue: 160;
-  --exam-amber-bg: oklch(0.34 0.06 75);
-  --exam-amber-fg: oklch(0.82 0.16 85);
-  --exam-amber-hue: 75;
-  --exam-rose-bg: oklch(0.32 0.06 15);
-  --exam-rose-fg: oklch(0.72 0.18 15);
-  --exam-rose-hue: 15;
-  --exam-sky-bg: oklch(0.32 0.06 220);
-  --exam-sky-fg: oklch(0.74 0.14 220);
-  --exam-sky-hue: 220;
+  --exam-amber-bg: oklch(0.34 0.06 84);
+  --exam-amber-fg: oklch(0.8369 0.1644 84.43);
+  --exam-amber-hue: 84;
+  --exam-rose-bg: oklch(0.32 0.06 25);
+  --exam-rose-fg: oklch(0.72 0.18 25);
+  --exam-rose-hue: 25;
+  --exam-sky-bg: oklch(0.32 0.06 230);
+  --exam-sky-fg: oklch(0.74 0.13 230);
+  --exam-sky-hue: 230;
 
-  /* Cyan-glow shadows — distinctive accent on dark fields */
   --shadow-2xs: 0 1px rgb(0 0 0 / 0.2);
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.3);
@@ -140,86 +240,8 @@
   --shadow-lg: 0 28px 40px -8px rgb(0 0 0 / 0.5), 0 8px 12px -8px rgb(0 0 0 / 0.35);
   --shadow-xl: 0 35px 65px -16px rgb(0 0 0 / 0.55);
   --shadow-2xl: 0 60px 110px -24px rgb(0 0 0 / 0.65);
-  --shadow-glow: 0 0 0 1px color-mix(in oklch, var(--accent) 30%, transparent),
-                 0 8px 32px -8px color-mix(in oklch, var(--accent) 50%, transparent);
-}
-
-/* ----------------------------------------------------
-   LIGHT (toggle) — Cool ivory, navy ink, deeper cyan
-   Functional inverse of the dark theme.
-   ---------------------------------------------------- */
-.light {
-  --background: oklch(0.985 0.005 240);              /* near-white, cool */
-  --foreground: oklch(0.18 0.025 250);               /* deep navy ink */
-
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.025 250);
-
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.025 250);
-
-  --primary: oklch(0.5 0.13 220);                    /* deeper cyan for AA on white */
-  --primary-foreground: oklch(0.985 0.005 240);
-
-  --secondary: oklch(0.96 0.012 240);
-  --secondary-foreground: oklch(0.22 0.04 250);
-
-  --muted: oklch(0.95 0.012 240);
-  --muted-foreground: oklch(0.5 0.025 250);
-
-  --accent: oklch(0.62 0.14 200);
-  --accent-foreground: oklch(0.985 0.005 240);
-
-  --accent-soft: oklch(0.94 0.04 200);
-  --accent-soft-foreground: oklch(0.32 0.1 220);
-
-  --destructive: oklch(0.585 0.205 28);
-  --destructive-foreground: oklch(0.985 0.005 240);
-
-  --success: oklch(0.55 0.14 165);
-  --warning: oklch(0.74 0.16 75);
-
-  --border: oklch(0.18 0.025 250 / 0.08);
-  --input: oklch(0.92 0.014 240);
-  --ring: oklch(0.5 0.13 220);
-
-  --ink: oklch(0.18 0.025 250);
-  --ink-soft: oklch(0.4 0.04 250);
-  --bg-tint: oklch(0.97 0.012 240);
-  --bg-deep: oklch(0.94 0.022 240);
-
-  /* Exam-family palette — light-mode overrides. The `-bg` flips to a pale
-     wash (near-white with a tint), the `-fg` keeps the saturated hue but
-     drops lightness a touch for AA contrast on white surfaces. */
-  --exam-cyan-bg: oklch(0.95 0.04 200);
-  --exam-cyan-fg: oklch(0.55 0.13 200);
-  --exam-cyan-hue: 200;
-  --exam-violet-bg: oklch(0.94 0.04 310);
-  --exam-violet-fg: oklch(0.52 0.18 310);
-  --exam-violet-hue: 310;
-  --exam-emerald-bg: oklch(0.94 0.04 160);
-  --exam-emerald-fg: oklch(0.5 0.13 160);
-  --exam-emerald-hue: 160;
-  --exam-amber-bg: oklch(0.95 0.05 75);
-  --exam-amber-fg: oklch(0.62 0.16 75);
-  --exam-amber-hue: 75;
-  --exam-rose-bg: oklch(0.95 0.04 15);
-  --exam-rose-fg: oklch(0.56 0.18 15);
-  --exam-rose-hue: 15;
-  --exam-sky-bg: oklch(0.95 0.03 220);
-  --exam-sky-fg: oklch(0.55 0.13 220);
-  --exam-sky-hue: 220;
-
-  --shadow-2xs: 0 1px rgb(13 25 56 / 0.04);
-  --shadow-xs: 0 1px 2px 0 rgb(13 25 56 / 0.05);
-  --shadow-sm: 0 1px 3px 0 rgb(13 25 56 / 0.06), 0 1px 2px -1px rgb(13 25 56 / 0.05);
-  --shadow: 0 4px 8px -2px rgb(13 25 56 / 0.06), 0 2px 4px -2px rgb(13 25 56 / 0.05);
-  --shadow-md: 0 12px 18px -4px rgb(13 25 56 / 0.08), 0 4px 6px -4px rgb(13 25 56 / 0.05);
-  --shadow-lg: 0 24px 36px -8px rgb(13 25 56 / 0.1), 0 8px 12px -8px rgb(13 25 56 / 0.05);
-  --shadow-xl: 0 30px 60px -16px rgb(13 25 56 / 0.16);
-  --shadow-2xl: 0 50px 100px -24px rgb(13 25 56 / 0.24);
-  --shadow-glow: 0 0 0 1px color-mix(in oklch, var(--accent) 25%, transparent),
-                 0 6px 24px -6px color-mix(in oklch, var(--accent) 35%, transparent);
+  --shadow-glow: 0 0 0 1px color-mix(in oklch, var(--primary) 30%, transparent),
+                 0 8px 32px -8px color-mix(in oklch, var(--primary) 50%, transparent);
 }
 
 @theme inline {
@@ -242,7 +264,11 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -250,11 +276,11 @@
   --color-ink-soft: var(--ink-soft);
   --color-bg-tint: var(--bg-tint);
   --color-bg-deep: var(--bg-deep);
-  /* Exam-family Tailwind utilities — usage: `bg-exam-cyan-bg`,
-     `text-exam-cyan-fg`, etc. The `-hue` is plain CSS, not a color, so
-     it's referenced via `var(--exam-cyan-hue)` inline (not Tailwind). */
-  --color-exam-cyan-bg: var(--exam-cyan-bg);
-  --color-exam-cyan-fg: var(--exam-cyan-fg);
+  /* Exam-family Tailwind utilities — usage: `bg-exam-blue-bg`,
+     `text-exam-blue-fg`, etc. The `-hue` is plain CSS, not a color, so
+     it's referenced via `var(--exam-blue-hue)` inline (not Tailwind). */
+  --color-exam-blue-bg: var(--exam-blue-bg);
+  --color-exam-blue-fg: var(--exam-blue-fg);
   --color-exam-violet-bg: var(--exam-violet-bg);
   --color-exam-violet-fg: var(--exam-violet-fg);
   --color-exam-emerald-bg: var(--exam-emerald-bg);
@@ -328,39 +354,44 @@
        and the 16-20px mobile band recommended for marketing reads. */
     font-size: 1rem;
     line-height: 1.55;
+    /* Cloud field warmed by a blue corner wash and, diagonally opposite,
+       the faintest Aha Yellow — the two brand hues bracketing the page
+       without either becoming a decorative gradient. */
     background-image:
-      radial-gradient(60% 50% at 0% 0%, color-mix(in oklch, var(--accent) 8%, transparent), transparent 60%),
-      radial-gradient(40% 40% at 100% 100%, color-mix(in oklch, var(--primary) 10%, transparent), transparent 65%);
+      radial-gradient(60% 40% at 0% 0%, color-mix(in oklch, var(--primary) 6%, transparent), transparent 60%),
+      radial-gradient(50% 40% at 100% 100%, color-mix(in oklch, var(--highlight) 7%, transparent), transparent 65%);
     background-attachment: fixed;
   }
 
-  .light body {
+  .dark body {
     background-image:
-      radial-gradient(60% 40% at 0% 0%, color-mix(in oklch, var(--accent) 8%, transparent), transparent 60%),
-      radial-gradient(50% 40% at 100% 100%, color-mix(in oklch, var(--primary) 6%, transparent), transparent 65%);
+      radial-gradient(60% 50% at 0% 0%, color-mix(in oklch, var(--primary) 10%, transparent), transparent 60%),
+      radial-gradient(40% 40% at 100% 100%, color-mix(in oklch, var(--highlight) 8%, transparent), transparent 65%);
   }
 
-  /* Subtle starfield grain — fits the dark navy field */
+  /* Paper grain. On the Cloud field this reads as a faint tooth rather
+     than the starfield it was on navy, so it sits lighter by default and
+     opens up again under .dark. */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.4;
+    opacity: 0.5;
     background-image: radial-gradient(
       circle at 1px 1px,
-      color-mix(in oklch, var(--foreground) 12%, transparent) 1px,
+      color-mix(in oklch, var(--ink) 8%, transparent) 1px,
       transparent 0
     );
     background-size: 32px 32px;
   }
 
-  .light body::before {
-    opacity: 0.5;
+  .dark body::before {
+    opacity: 0.4;
     background-image: radial-gradient(
       circle at 1px 1px,
-      color-mix(in oklch, var(--ink) 8%, transparent) 1px,
+      color-mix(in oklch, var(--foreground) 12%, transparent) 1px,
       transparent 0
     );
   }
@@ -530,13 +561,16 @@
     border-top: 1px solid var(--border);
   }
 
+  /* The brand defines exactly two faces, neither of them mono, so the
+     eyebrow moved off JetBrains Mono onto Inter. Mono now appears only
+     inside article code spans. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
     color: var(--accent);
@@ -555,38 +589,57 @@
     animation: pulse-dot 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
 
-  /* Hero / section-level speaker. Fraunces wants slightly less negative
-     tracking than Inter at display sizes — too tight and the serifs
-     collide; Fraunces' optical-size ("opsz") axis adapts stroke contrast
-     to the rendered size automatically. */
+  /* Hero / section-level speaker — Manrope Bold, the same face and weight
+     as the wordmark, so a headline and the logo read as one voice.
+     Manrope's bowls are wide and geometric, which tolerates tighter
+     tracking at display sizes than a serif would. */
   .display-h1 {
-    font-family: var(--font-serif);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: clamp(2.5rem, 5.4vw, 4.75rem);
-    line-height: 1.02;
-    letter-spacing: -0.028em;
+    /* 1.12, not the 1.02 this carried on the old dark design. The swash in
+       .display-accent is drawn below the baseline, and Manrope's descenders
+       already reach ~0.24em down; at 1.02 the next line's cap height starts
+       0.30em below the baseline, leaving no room for a stroke that clears
+       them. Measured, not guessed — at 1.02 the bar cut through the "y" in
+       "actually" and the "p" in "pass". */
+    line-height: 1.12;
+    letter-spacing: -0.032em;
     color: var(--ink);
-    font-feature-settings: "ss01", "ss03";
   }
 
   .display-h2 {
-    font-family: var(--font-serif);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.022em;
+    line-height: 1.14; /* same clearance requirement as .display-h1 */
+    letter-spacing: -0.026em;
     color: var(--ink);
-    font-feature-settings: "ss01";
   }
 
-  /* Cyan-gradient accent — kept italic-friendly so Fraunces' italic axis
-     can carry the brand voice when used as `<em>`/`<i>` inside a headline. */
+  /* The Aha Yellow swash — the brand's one signature typographic move,
+     lifted from the identity system's tagline lockup. The phrase keeps
+     full navy ink (a gradient-clipped headline is both lower contrast
+     and the house style of every generated landing page); the yellow
+     sits underneath it as a marker stroke.
+     Drawn as an underline rather than a background gradient because
+     `text-underline-offset` is measured from the BASELINE, while a
+     gradient's stops are measured from the line box. Those differ by
+     whatever the leading happens to be, so the gradient version sat in a
+     different place on every headline and sliced through descenders on
+     the tight-leading hero. An underline also wraps correctly for free,
+     with no `box-decoration-break` needed.
+
+     `skip-ink: none` keeps it a continuous marker stroke; the default
+     would break the bar around any glyph that dips into it. */
   .display-accent {
-    background: linear-gradient(135deg, var(--primary), color-mix(in oklch, var(--primary) 70%, white));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-weight: 600;
+    color: var(--ink);
+    font-weight: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--highlight);
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.24em;
+    text-decoration-skip-ink: none;
   }
 
   .lead {

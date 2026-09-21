@@ -140,7 +140,7 @@ function TabNav({ byFamily, familiesWithEntries }: TabNavProps) {
               // Base — mobile chip
               'group relative shrink-0 rounded-full border border-border bg-card px-5 py-2.5 text-left transition-all',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-              // ACTIVE — subtle cyan tint + cyan border (matches the site's
+              // ACTIVE — subtle blue tint + blue border (matches the site's
               // eyebrow-pill aesthetic, not a custom new color block). Text
               // stays at full foreground contrast so it always reads.
               'data-[active]:border-accent data-[active]:bg-accent/15',
@@ -151,7 +151,7 @@ function TabNav({ byFamily, familiesWithEntries }: TabNavProps) {
               'lg:data-[active]:border-transparent lg:data-[active]:bg-accent/10',
             )}
           >
-            {/* Active rail — vertical cyan bar on the left edge, desktop only */}
+            {/* Active rail — vertical blue bar on the left edge, desktop only */}
             <span
               aria-hidden="true"
               className="hidden lg:absolute lg:left-0 lg:top-2 lg:bottom-2 lg:w-1 lg:rounded-r-full lg:bg-accent lg:opacity-0 lg:transition-opacity group-data-[active]:lg:opacity-100"

@@ -31,7 +31,7 @@ const FAMILY_BY_SLUG: Readonly<Record<CourseSlug, ExamFamily>> = {
 };
 
 function stripBrandSuffix(title: string): string {
-  // Course titles include "<H1> | Testavia" — for the catalog tile we only
+  // Course titles include "<H1> | PrepFio" — for the catalog tile we only
   // want the H1 portion. Also drop everything after an em-dash sub-headline.
   const noBrand = title.split('|')[0]?.trim() ?? title;
   const noDash = noBrand.split('—')[0]?.trim() || noBrand;

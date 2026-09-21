@@ -16,7 +16,7 @@ const TRUST_ICONS = {
 /**
  * Career-track entry points. Mirrors the marketing route segments so each
  * card deep-links into a real landing page. NCLEX-RN is the flagship and
- * intentionally breaks the stack rhythm: centered, larger, cyan-glow.
+ * intentionally breaks the stack rhythm: centered, larger, blue-glow.
  */
 const TRACKS: ReadonlyArray<{
   code: string;
@@ -136,7 +136,7 @@ export function Hero({ hero }: HeroProps) {
  * Stair-step deck of career-track entry points. Each card is tilted/offset
  * at md+ to feel dealt rather than gridded. The featured card (NCLEX-RN)
  * sits straight to anchor the rhythm. Hover snaps the card to neutral and
- * adds a cyan glow.
+ * adds a blue glow.
  */
 function HeroCourseStack() {
   return (

@@ -42,8 +42,8 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     notFound();
   }
   return buildMetadata({
-    title: `${author.name} — Testavia${pageTitleSuffix(currentPage)}`,
-    description: `Posts written by ${author.name}, ${author.credentials}. ${author.role} at Testavia.`,
+    title: `${author.name} — PrepFio${pageTitleSuffix(currentPage)}`,
+    description: `Posts written by ${author.name}, ${author.credentials}. ${author.role} at PrepFio.`,
     path: pageCanonical(`/blog/author/${author.slug}`, currentPage),
   });
 }

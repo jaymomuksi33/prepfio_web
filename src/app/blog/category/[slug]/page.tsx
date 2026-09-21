@@ -44,7 +44,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   }
   const seo = category.seo;
   return buildMetadata({
-    title: `${seo?.title ?? `${category.name} — Testavia`}${pageTitleSuffix(currentPage)}`,
+    title: `${seo?.title ?? `${category.name} — PrepFio`}${pageTitleSuffix(currentPage)}`,
     description: seo?.description ?? category.description,
     path: pageCanonical(`/blog/category/${category.slug}`, currentPage),
     ogImage: seo?.ogImage,

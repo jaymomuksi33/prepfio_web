@@ -44,7 +44,7 @@ export function RelatedPosts({
           id="related"
           className="font-display text-[clamp(1.5rem,2.2vw,2rem)] font-medium tracking-tight"
         >
-          More from Testavia
+          More from PrepFio
         </h2>
       </header>
 

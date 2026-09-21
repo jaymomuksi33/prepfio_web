@@ -11,17 +11,17 @@ import {
 } from 'lucide-react';
 
 /**
- * "Why Testavia" — outcome proof + the floor that every plan ships with.
+ * "Why PrepFio" — outcome proof + the floor that every plan ships with.
  * Sits between the catalog hub and the FAQ. Two visual blocks:
  *   1. Three editorial tiles (big number, students passed, headshot quote).
  *   2. Six "every plan includes" chips for the universal feature floor.
  */
-export function WhyTestavia() {
+export function WhyPrepFio() {
   return (
     <section className="section">
       <div className="container space-y-12">
         <header className="space-y-3 text-center">
-          <span className="eyebrow">Why Testavia · The receipts</span>
+          <span className="eyebrow">Why PrepFio · The receipts</span>
           <h2 className="display-h2 mx-auto max-w-3xl">
             We measure ourselves by{' '}
             <span className="display-accent">first-try pass rates.</span>
@@ -53,7 +53,7 @@ export function WhyTestavia() {
         <div className="rounded-3xl border border-border bg-card/60 p-6 shadow-sm md:p-8">
           <header className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <h3 className="font-display text-xl tracking-tight">
-              Standard in every Testavia plan
+              Standard in every PrepFio plan
             </h3>
             <p className="font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
               No upsells for the basics
@@ -140,7 +140,7 @@ function QuoteTile() {
   return (
     <li className="relative isolate flex flex-col justify-between gap-5 overflow-hidden rounded-3xl border border-accent/40 bg-card p-7 shadow-glow">
       <Quote size={20} className="text-accent" aria-hidden="true" />
-      <blockquote className="font-serif text-2xl italic leading-snug text-foreground">
+      <blockquote className="font-sans text-2xl italic leading-snug text-foreground">
         &ldquo;Passed NCLEX in 85 questions. The CAT simulator felt identical to test day —
         and I&apos;d paid less than what I&apos;d spent on one textbook.&rdquo;
       </blockquote>

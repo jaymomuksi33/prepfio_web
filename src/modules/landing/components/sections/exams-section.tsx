@@ -25,7 +25,7 @@ interface ExamsSectionProps {
 // globals.css. Each family swaps automatically between dark + light themes
 // because the underlying `--exam-{color}-bg` token is theme-scoped.
 const ACCENT_BG: Record<ExamColor, string> = {
-  cyan: 'bg-exam-cyan-bg',
+  blue: 'bg-exam-blue-bg',
   violet: 'bg-exam-violet-bg',
   emerald: 'bg-exam-emerald-bg',
   amber: 'bg-exam-amber-bg',
@@ -37,7 +37,7 @@ const ACCENT_BG: Record<ExamColor, string> = {
 // can't reach (dynamic background-image with interpolated hue). The hue
 // token is just a number — it composes inside oklch() / color-mix().
 const ACCENT_HUE_VAR: Record<ExamColor, string> = {
-  cyan: 'var(--exam-cyan-hue)',
+  blue: 'var(--exam-blue-hue)',
   violet: 'var(--exam-violet-hue)',
   emerald: 'var(--exam-emerald-hue)',
   amber: 'var(--exam-amber-hue)',

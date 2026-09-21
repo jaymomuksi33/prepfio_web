@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { SITE_NAME } from '@/modules/seo/lib/site';
+import { OG_BRAND, OG_FIELD, OG_TAGLINE } from '@/modules/seo/lib/og-brand';
 
 /**
  * Dynamic Open Graph card — the single, parameterized social-image renderer for
@@ -22,12 +23,6 @@ import { SITE_NAME } from '@/modules/seo/lib/site';
  */
 
 const SIZE = { width: 1200, height: 630 } as const;
-
-/** Brand palette, mirrored from the root `opengraph-image.tsx` for one look. */
-const BG = '#07101c';
-const ACCENT = '#0f87a8';
-const TEXT = '#f6f8fc';
-const MUTED = '#5f7488';
 
 const DEFAULT_TITLE = 'Pass the NCLEX. Built by nurses who passed.';
 
@@ -58,8 +53,8 @@ export function GET(request: Request): ImageResponse {
         style={{
           width: '100%',
           height: '100%',
-          background: BG,
-          color: TEXT,
+          background: OG_FIELD,
+          color: OG_BRAND.ink,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -70,13 +65,23 @@ export function GET(request: Request): ImageResponse {
         <div
           style={{
             display: 'flex',
+            alignItems: 'center',
+            gap: 14,
             fontSize: 40,
-            fontWeight: 700,
-            letterSpacing: '-0.01em',
-            color: ACCENT,
+            fontWeight: 800,
+            letterSpacing: '-0.02em',
           }}
         >
           {SITE_NAME}
+          <div
+            style={{
+              display: 'flex',
+              width: 14,
+              height: 14,
+              borderRadius: 7,
+              background: OG_BRAND.yellow,
+            }}
+          />
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -89,7 +94,7 @@ export function GET(request: Request): ImageResponse {
                 fontWeight: 600,
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
-                color: ACCENT,
+                color: OG_BRAND.yellow,
               }}
             >
               {eyebrow}
@@ -99,9 +104,9 @@ export function GET(request: Request): ImageResponse {
             style={{
               display: 'flex',
               fontSize: titleFontSize(title.length),
-              fontWeight: 600,
+              fontWeight: 800,
               lineHeight: 1.04,
-              letterSpacing: '-0.02em',
+              letterSpacing: '-0.03em',
             }}
           >
             {title}
@@ -112,12 +117,12 @@ export function GET(request: Request): ImageResponse {
           style={{
             display: 'flex',
             fontSize: 24,
-            color: MUTED,
+            color: OG_BRAND.muted,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
           }}
         >
-          testavia.com
+          {OG_TAGLINE}
         </div>
       </div>
     ),

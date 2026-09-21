@@ -22,7 +22,7 @@ interface CoursePageTintProps {
  * without per-component changes.
  *
  * Brand CTA tokens (`--primary`) are intentionally NOT overridden — primary
- * buttons stay brand-cyan across every page to preserve a single recognizable
+ * buttons stay brand-blue across every page to preserve a single recognizable
  * "click here to convert" signal. Only ambient accents shift per exam.
  *
  * The mapping points back to the existing `--exam-{color}-fg/-bg` tokens

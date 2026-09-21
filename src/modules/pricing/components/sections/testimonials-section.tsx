@@ -99,7 +99,7 @@ function TestimonialCard({ course, familyLabel }: TestimonialCardProps) {
         </span>
       </div>
 
-      <blockquote className="font-serif text-lg italic leading-snug text-foreground md:text-xl">
+      <blockquote className="font-sans text-lg italic leading-snug text-foreground md:text-xl">
         &ldquo;{q.quote}&rdquo;
       </blockquote>
 

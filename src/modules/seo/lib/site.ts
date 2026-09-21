@@ -7,7 +7,7 @@ import { SITE_URL } from '@/modules/core/lib/env';
  */
 export const SITE = SITE_URL;
 
-export const SITE_NAME = 'Testavia';
+export const SITE_NAME = 'PrepFio';
 
 /** Open Graph locale (`og:locale` uses the underscore form). Single-language site for now. */
 export const SITE_LOCALE = 'en_US';

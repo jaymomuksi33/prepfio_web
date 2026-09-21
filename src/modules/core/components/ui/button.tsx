@@ -18,7 +18,7 @@ const buttonVariants = cva(
           'bg-accent text-accent-foreground hover:brightness-110 shadow-sm hover:shadow-md active:translate-y-px',
         // SECONDARY — the previous "primary" treatment (inverted foreground/
         // background pair). Use this for muted dark CTAs that should NOT
-        // compete with the brand cyan.
+        // compete with the brand blue.
         secondary:
           'bg-foreground text-background hover:opacity-90 shadow-sm hover:shadow-md active:translate-y-px',
         ghost:

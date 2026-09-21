@@ -34,7 +34,7 @@ export default async function CoursesIndexPage() {
         <div className="container space-y-7 pb-12 pt-14 md:pt-20">
           <span className="eyebrow">Every program. One place.</span>
           <h1 className="display-h1 max-w-[18ch]">
-            Find your <span className="display-accent">Testavia</span> prep.
+            Find your <span className="display-accent">PrepFio</span> prep.
           </h1>
           <p className="lead">
             Whatever you&apos;re sitting — TEAS, HESI, or NCLEX — we have a

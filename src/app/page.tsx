@@ -47,7 +47,7 @@ function mergeHero(base: HeroContent, override: HomeHeroOverride): HeroContent {
 export async function generateMetadata(): Promise<Metadata> {
   const home = await fetchHomeConfig();
   const base = await buildMetadata({ title: home.meta.title, description: home.meta.description, path: '/' });
-  // Home keeps its full title verbatim (no "· Testavia" template suffix), so
+  // Home keeps its full title verbatim (no "· PrepFio" template suffix), so
   // override with an absolute title; reuse buildMetadata for OG/Twitter/canonical.
   return { ...base, title: { absolute: home.meta.title } };
 }

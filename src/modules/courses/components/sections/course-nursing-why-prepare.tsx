@@ -76,7 +76,7 @@ interface CourseNursingWhyPrepareProps {
  * fields modeled on a real care plan:
  *
  * - ASSESSMENT (the identified gap)
- * - INTERVENTION (the benefit outcome — what Testavia does)
+ * - INTERVENTION (the benefit outcome — what PrepFio does)
  * - EXPECTED OUTCOME (the explainer — what the student gets)
  *
  * Plus a signature footer mimicking the "Signed · RN-faculty" footer
@@ -204,7 +204,7 @@ function CarePlanCard({
           <p className="text-sm leading-relaxed text-ink-soft">{assessment}</p>
         </CarePlanField>
 
-        {/* INTERVENTION field — the benefit outcome (what Testavia does). */}
+        {/* INTERVENTION field — the benefit outcome (what PrepFio does). */}
         <CarePlanField label="Intervention">
           <h3 className="font-display text-lg leading-tight tracking-tight text-foreground md:text-xl">
             {benefit.outcome}

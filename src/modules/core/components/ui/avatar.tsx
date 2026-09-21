@@ -10,7 +10,7 @@ import { cn } from '@/modules/core/lib/cn';
  * Vendors Base UI's Avatar primitive
  * (https://base-ui.com/react/components/avatar) so we get the built-in
  * loading-state machine (idle / loading / loaded / error) and automatic
- * fallback rendering for free, with Testavia styling defaults applied.
+ * fallback rendering for free, with PrepFio styling defaults applied.
  *
  * Usage — initials only (no photo):
  * ```tsx

@@ -2,31 +2,31 @@ Here's a complete summary of everything that was configured and what you need to
 
 ---
 
-## ✅ Google Analytics Setup — Complete Summary for Testavia
+## ✅ Google Analytics Setup — Complete Summary for PrepFio
 
 ### What was done in GA4 Admin:
 
 **1. Existing GA4 Property Confirmed**
-Your GA4 property (Testavia) was already created. Here are the key identifiers:
+Your GA4 property (PrepFio) was already created. Here are the key identifiers:
 - **Measurement ID:** `G-7BFKD2BGDY`
 - **Account ID:** 176657685 | **Property ID:** 505983836
 
 **2. Data Streams (3 existing streams)**
-- `https://www.testavia.com` → Stream ID: 12191986028 (main site)
-- `https://app.testavia.com/checkout` → Stream ID: 12358462234 (checkout)
-- `https://app.testavia.com/` → Stream ID: 12358526547 (sign up)
+- `https://www.prepfio.com` → Stream ID: 12191986028 (main site)
+- `https://app.prepfio.com/checkout` → Stream ID: 12358462234 (checkout)
+- `https://app.prepfio.com/` → Stream ID: 12358526547 (sign up)
 
 **3. Enhanced Measurement — Enabled ✅**
 Now automatically tracking: Page views, Scrolls, Outbound clicks, Site search, Video engagement, File downloads.
 
 **4. Search Console Link — Created ✅**
-`sc-domain:testavia.com` (Domain property) is now linked to the Testavia web stream (Stream ID: 12191986028), dated July 3, 2026.
+`sc-domain:prepfio.com` (Domain property) is now linked to the PrepFio web stream (Stream ID: 12191986028), dated July 3, 2026.
 
 ---
 
 ### 🔧 Step 1: Install the Base Google Tag
 
-Add this to the `<head>` of **every page** on testavia.com and app.testavia.com:
+Add this to the `<head>` of **every page** on prepfio.com and app.prepfio.com:
 
 ```html
 <!-- Google tag (gtag.js) -->
@@ -141,7 +141,7 @@ This makes them appear in your Conversions report and enables conversion trackin
 
 ### 🔗 Step 4: What the Search Console Link Enables
 
-Now that `sc-domain:testavia.com` is linked, you'll see a new **"Search Console"** section in GA4 Reports showing:
+Now that `sc-domain:prepfio.com` is linked, you'll see a new **"Search Console"** section in GA4 Reports showing:
 - Organic search queries driving traffic
 - Landing pages from Google search
 - Clicks, impressions, CTR, and average position — all correlated with GA4 session data
@@ -152,4 +152,4 @@ This data will start appearing within 24-48 hours in **Reports → Acquisition �
 
 ### ⚡ Next Action Required
 
-**Your developer needs to install the base `<script>` tag** (Step 1 above) in the `<head>` of both `testavia.com` and `app.testavia.com`. Without that, no data will be collected. All other event tracking calls (Step 2) should also be implemented at the appropriate points in your codebase. Let me know if you'd like help with any specific integration or framework (React, Next.js, etc.).
+**Your developer needs to install the base `<script>` tag** (Step 1 above) in the `<head>` of both `prepfio.com` and `app.prepfio.com`. Without that, no data will be collected. All other event tracking calls (Step 2) should also be implemented at the appropriate points in your codebase. Let me know if you'd like help with any specific integration or framework (React, Next.js, etc.).

@@ -142,7 +142,7 @@ async function BlogIndexContent({ searchParams }: { searchParams: Promise<Search
       <NewsletterBanner
         block={{
           kind: 'newsletter',
-          eyebrow: 'The Testavia digest',
+          eyebrow: 'The PrepFio digest',
           headline: 'One letter a month.',
           italicAccent: 'No filler.',
           valueProps: [

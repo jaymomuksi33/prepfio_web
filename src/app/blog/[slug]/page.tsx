@@ -135,7 +135,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 description={post.seo?.description ?? post.excerpt}
                 url={`${SITE_URL}/blog/${post.slug}`}
                 publishedAt={post.publishedAt}
-                authorName={author?.name ?? 'Testavia'}
+                authorName={author?.name ?? 'PrepFio'}
                 authorPath={author ? `/blog/author/${author.slug}` : undefined}
                 image={post.coverImage}
                 modifiedAt={post.seo?.lastModified}

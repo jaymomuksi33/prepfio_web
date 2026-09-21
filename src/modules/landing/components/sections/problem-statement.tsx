@@ -31,7 +31,7 @@ export async function ProblemStatement() {
               >
                 <span
                   aria-hidden
-                  className="font-serif font-semibold leading-none tracking-tighter tabular-nums text-accent"
+                  className="font-display font-bold leading-none tracking-tighter tabular-nums text-accent"
                   style={{ fontSize: 'clamp(3rem, 7vw, 5.5rem)' }}
                 >
                   {String(i + 1).padStart(2, '0')}

@@ -199,7 +199,7 @@ function TranscriptCard({ persona, index }: TranscriptCardProps) {
             Signed · admissions
           </span>
           <span className="font-display text-sm italic tracking-wide text-accent/80">
-            ⌁ Testavia
+            ⌁ PrepFio
           </span>
         </div>
       </div>

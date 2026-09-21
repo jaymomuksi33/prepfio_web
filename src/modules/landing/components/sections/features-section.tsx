@@ -35,7 +35,7 @@ interface FeaturesSectionProps {
 /**
  * FeaturesSection — 3-col grid of editorial feature cards.
  *
- * Each card has a huge cyan icon medallion in the top-left, a ghosted serif
+ * Each card has a huge blue icon medallion in the top-left, a ghosted serif
  * index numeral in the top-right, the feature title + body, and an underlined
  * footer hint. The card chrome (gradient halo, hover lift) gives every tile
  * its own atmosphere without sliding into a card-soup look.
@@ -81,7 +81,7 @@ export function FeaturesSection({ features }: FeaturesSectionProps) {
                   {/* large ghosted index numeral */}
                   <span
                     aria-hidden
-                    className="font-serif font-semibold leading-none tracking-tighter tabular-nums text-foreground/10"
+                    className="font-display font-bold leading-none tracking-tighter tabular-nums text-foreground/10"
                     style={{ fontSize: '4rem' }}
                   >
                     {String(i + 1).padStart(2, '0')}

@@ -2,7 +2,7 @@
  * `/llms.txt` — an LLM-readable index of the site (llmstxt.org convention).
  * --------------------------------------------------------------------------
  * Perplexity, ChatGPT Search, and Claude-with-web read this first when asked
- * about Testavia, so it's the canonical "what this site is + where everything
+ * about PrepFio, so it's the canonical "what this site is + where everything
  * lives" digest. Fully CP-driven: brand/nav/course catalog come from the
  * `settings` global, posts/categories from their collections — nothing is
  * hardcoded here, so it tracks the CMS automatically. Shares cache tags with

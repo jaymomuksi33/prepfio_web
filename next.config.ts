@@ -35,7 +35,15 @@ function requiredOrigin(envKey: string): string {
 
 // Allowed remote image hosts — the single source for BOTH next/image and the
 // CSP `img-src` below, so the two can't drift.
+// Both brands' CDN hosts are listed on purpose. The ~205 asset URLs stored in
+// CMS content still point at cdn.testavia.com (see the CMS repo's
+// scripts/rebrand-cdn-urls.sh for why that rewrite is deferred), so removing
+// the old hosts would make next/image reject every existing content image and
+// the CSP block it. Both sets stay until that script has run, then the
+// testavia entries come out in one commit.
 const imageRemotePatterns = [
+  { protocol: 'https', hostname: 'cdn.prepfio.com' },
+  { protocol: 'https', hostname: 'cms.prepfio.com' },
   { protocol: 'https', hostname: 'cdn.testavia.com' },
   { protocol: 'https', hostname: 'cms.testavia.com' },
   { protocol: 'http', hostname: 'testavia-cms-app.test' },
@@ -208,6 +216,15 @@ const nextConfig: NextConfig = {
       // the `/questions` marketing landing. `:path+` (one-or-more) leaves the bare
       // `/questions` landing untouched so it renders instead of self-redirecting.
       { source: '/questions/:path+', destination: '/questions', permanent: true },
+      // Rebrand slug move. The post's CMS filename — which is what Statamic
+      // derives the slug from — changed with the rebrand, so the indexed URL
+      // would otherwise 404 and drop its link equity. This is the only post
+      // whose slug carried the old brand name.
+      {
+        source: '/blog/testavia-vs-ati-teas',
+        destination: '/blog/prepfio-vs-ati-teas',
+        permanent: true,
+      },
       // NOTE: host canonicalization (www/preview/*.hosted.app → apex) lives in
       // `src/proxy.ts`, not here — `has:host` redirects do not fire reliably
       // behind App Hosting's proxy/CDN, whereas the proxy runs before render.

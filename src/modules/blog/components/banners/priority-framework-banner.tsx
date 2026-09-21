@@ -24,9 +24,9 @@ const TIER_TONES: readonly { readonly bar: string; readonly text: string; readon
   { bar: 'bg-destructive/20 border-destructive/40', text: 'text-destructive', dot: 'bg-destructive' },
   // Tier 2 — warning (yellow triage)
   { bar: 'bg-warning/20 border-warning/40', text: 'text-warning', dot: 'bg-warning' },
-  // Tier 3 — accent (cyan — safety)
+  // Tier 3 — accent (blue — safety)
   { bar: 'bg-accent/15 border-accent/40', text: 'text-accent', dot: 'bg-accent' },
-  // Tier 4 — primary (cyan-blue — physical)
+  // Tier 4 — primary (blue — physical)
   { bar: 'bg-primary/15 border-primary/40', text: 'text-primary', dot: 'bg-primary' },
   // Tier 5 — success (green — delegate/act)
   { bar: 'bg-success/15 border-success/40', text: 'text-success', dot: 'bg-success' },

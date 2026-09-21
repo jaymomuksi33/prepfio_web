@@ -17,8 +17,11 @@ export async function SiteHeader() {
           href="/"
           className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <BrandMark name={globals.brand.name} mark={globals.brand.mark} size="sm" />
-          <span className="sr-only">{globals.brand.name} home</span>
+          <BrandMark name={globals.brand.name} size="sm" />
+          {/* BrandMark's <img alt> already supplies the brand name, so this
+              only adds the destination — together the link reads
+              "<brand> home". */}
+          <span className="sr-only">home</span>
         </Link>
 
         <HeaderNav nav={globals.nav} courseMenu={globals.courseMenu} />

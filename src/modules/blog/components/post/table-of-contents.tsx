@@ -17,7 +17,7 @@ import { cn } from '@/modules/core/lib/cn';
  * bottom inset, several headings would qualify as visible at once and
  * the "active" state would jitter mid-scroll.
  *
- * The active entry gets a cyan left-border rail + foreground text;
+ * The active entry gets a blue left-border rail + foreground text;
  * inactive entries get a soft border and muted text. Clicking an entry
  * scrolls smoothly via the anchor (the article's heading IDs are minted
  * by `BlockRenderer` from the same `buildToc()` output).

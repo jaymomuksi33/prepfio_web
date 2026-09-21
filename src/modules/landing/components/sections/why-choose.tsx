@@ -5,7 +5,7 @@ import type { WhyOthers } from '@/modules/sections/types';
 /**
  * WhyChoose — competitor comparison table. Copy + rows sourced from the
  * `sections/why-choose` CMS singleton (reused on home, course pages, about);
- * the table/card layout stays in code. The Testavia column is always a check.
+ * the table/card layout stays in code. The PrepFio column is always a check.
  */
 function Cell({ value }: { value: true | WhyOthers }) {
   if (value === true) {
@@ -51,7 +51,7 @@ export async function WhyChoose() {
                 <th className="px-6 py-5 text-center font-display text-lg tracking-tight text-foreground">
                   <span className="inline-flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-accent" />
-                    Testavia
+                    PrepFio
                   </span>
                 </th>
                 <th className="px-6 py-5 text-center font-display text-lg tracking-tight text-muted-foreground">
@@ -86,7 +86,7 @@ export async function WhyChoose() {
               <dl className="grid grid-cols-2 gap-px border-t border-border bg-border">
                 <div className="flex items-center gap-3 bg-card px-4 py-3">
                   <dt className="font-mono text-[0.65rem] uppercase tracking-widest text-accent">
-                    Testavia
+                    PrepFio
                   </dt>
                   <dd className="ml-auto">
                     <Cell value={true} />

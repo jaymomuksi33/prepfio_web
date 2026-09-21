@@ -36,7 +36,7 @@ const ServerEnvSchema = z.object({
   REVALIDATE_SECRET: z.string().min(1),
   STATAMIC_WEBHOOK_SECRET: z.string().min(1),
 
-  // Customers' dashboard origin — the app subdomain (e.g. https://app.testavia.com)
+  // Customers' dashboard origin — the app subdomain (e.g. https://app.prepfio.com)
   // that auth CTAs (register, login) link out to. Required: every CTA derives its
   // destination from this base, so a missing value should fail the build, not fall back.
   NEXT_PUBLIC_APP_URL: z.url(),

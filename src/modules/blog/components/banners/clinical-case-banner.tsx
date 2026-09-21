@@ -8,7 +8,7 @@ import { BannerShell, bannerEyebrowClass } from './banner-shell';
  * `ClinicalCaseBanner` — NGN-style worked case study with answer reveal.
  *
  * Visual identity: styled like a medical chart page — header bar with a
- * "CASE #" label, a 4-option grid with one option marked correct (cyan
+ * "CASE #" label, a 4-option grid with one option marked correct (blue
  * tick + tinted background), and a "Rationale" sidebar treatment after
  * the reveal. Mono labels, generous spacing, white-on-tint chart aesthetic.
  *

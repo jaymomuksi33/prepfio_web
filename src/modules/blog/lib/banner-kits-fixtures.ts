@@ -69,7 +69,7 @@ export const BANNER_KITS: readonly BannerKitFixture[] = [
       eyebrow: 'By the numbers',
       value: '92%',
       label: 'of Yellow or Green readiness scorers pass NCLEX-RN first try',
-      caption: '3,200+ ratings averaging 4.9 stars. Real Testavia students. Real outcomes.',
+      caption: '3,200+ ratings averaging 4.9 stars. Real PrepFio students. Real outcomes.',
       cta: { label: 'See the method', href: '/nclex-rn' },
     },
   },
@@ -117,9 +117,9 @@ export const BANNER_KITS: readonly BannerKitFixture[] = [
     fields: ['title', 'us', 'them', 'cta'],
     block: {
       kind: 'comparison',
-      title: 'Testavia vs textbook prep',
+      title: 'PrepFio vs textbook prep',
       us: {
-        label: 'Testavia',
+        label: 'PrepFio',
         items: [
           'Adaptive planner — pulls you toward weak categories first',
           'Readiness assessment with Low → Very High score',
@@ -166,7 +166,7 @@ export const BANNER_KITS: readonly BannerKitFixture[] = [
       kind: 'roadmap',
       title: 'A six-week CAT-shaped plan',
       subline:
-        'Median Testavia student passes in six weeks. The shape works in 21 days or 60 — the dates change, the shape does not.',
+        'Median PrepFio student passes in six weeks. The shape works in 21 days or 60 — the dates change, the shape does not.',
       steps: [
         { week: 'Weeks 1–2', label: 'Diagnose + drill weak categories', note: 'Full-length adaptive mock. Tag every miss. Hammer the lowest two.' },
         { week: 'Weeks 3–4', label: 'Build the dial', note: 'Targeted sets at the top of your band. Spaced flashcards seal what you miss.' },
@@ -221,7 +221,7 @@ export const BANNER_KITS: readonly BannerKitFixture[] = [
       headline: 'Cancel anytime. 30-day money-back.',
       italicAccent: 'No claims process.',
       body:
-        'Try any Testavia plan for 30 days. If it is not working — refund. No call required, no clawback, no "completion" gotchas. Email refunds@testavia.com and you are out.',
+        'Try any PrepFio plan for 30 days. If it is not working — refund. No call required, no clawback, no "completion" gotchas. Email refunds@prepfio.com and you are out.',
       proofPoints: [
         '30-day window',
         'No claims process',
@@ -342,7 +342,7 @@ export const BANNER_KITS: readonly BannerKitFixture[] = [
     fields: ['headline', 'subline?', 'tiers[3]', 'cta'],
     block: {
       kind: 'price-tier',
-      headline: 'Three ways to prep with Testavia.',
+      headline: 'Three ways to prep with PrepFio.',
       subline:
         'Same curriculum. Different intensity. 30-day money-back on every plan.',
       tiers: [
@@ -396,7 +396,7 @@ export const BANNER_KITS: readonly BannerKitFixture[] = [
       examLabel: 'NCLEX-RN',
       examDate: 'Mon, Jul 6',
       body:
-        'Median Testavia student passes in six weeks. Tell us your date and we hand you a day-by-day schedule, shaped around the CAT engine.',
+        'Median PrepFio student passes in six weeks. Tell us your date and we hand you a day-by-day schedule, shaped around the CAT engine.',
       cta: { label: 'Get matched to a plan', href: '/nclex-rn' },
     },
   },
@@ -413,7 +413,7 @@ export const BANNER_KITS: readonly BannerKitFixture[] = [
       body:
         'Most students who pass on the second attempt did one thing differently: they diagnosed what went wrong the first time, then trained for that gap specifically. Intense PREP is built around that diagnosis.',
       steps: [
-        'Free 60-minute retaker consultation with a Testavia educator.',
+        'Free 60-minute retaker consultation with a PrepFio educator.',
         'Diagnostic mapping your first-attempt failure mode.',
         'Six-week plan built around your specific gaps.',
       ],

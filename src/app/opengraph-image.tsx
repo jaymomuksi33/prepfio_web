@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { SITE_NAME } from '@/modules/seo/lib/site';
+import { OG_BRAND, OG_FIELD, OG_TAGLINE } from '@/modules/seo/lib/og-brand';
 
 /**
  * Site-wide default Open Graph image.
@@ -13,7 +14,7 @@ import { SITE_NAME } from '@/modules/seo/lib/site';
  * Text-only by design — no logo asset dependency, so it can't silently break
  * if brand files move.
  */
-export const alt = 'Testavia — Pass the NCLEX. Built by nurses who passed.';
+export const alt = 'PrepFio — Pass the NCLEX. Built by nurses who passed.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -24,8 +25,8 @@ export default function SiteOgImage() {
         style={{
           width: '100%',
           height: '100%',
-          background: '#07101c',
-          color: '#f6f8fc',
+          background: OG_FIELD,
+          color: OG_BRAND.ink,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -36,13 +37,27 @@ export default function SiteOgImage() {
         <div
           style={{
             display: 'flex',
+            alignItems: 'center',
+            gap: 14,
             fontSize: 40,
-            fontWeight: 700,
-            letterSpacing: '-0.01em',
-            color: '#0f87a8',
+            fontWeight: 800,
+            letterSpacing: '-0.02em',
           }}
         >
           {SITE_NAME}
+          {/* The dot from the wordmark, standing in for the full lockup —
+              Satori cannot render the PNG tile at this size without a
+              network fetch, and the dot is the mark's most recognisable
+              element on its own. */}
+          <div
+            style={{
+              display: 'flex',
+              width: 14,
+              height: 14,
+              borderRadius: 7,
+              background: OG_BRAND.yellow,
+            }}
+          />
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -50,22 +65,34 @@ export default function SiteOgImage() {
             style={{
               display: 'flex',
               fontSize: 92,
-              fontWeight: 600,
+              fontWeight: 800,
               lineHeight: 1.02,
-              letterSpacing: '-0.02em',
+              letterSpacing: '-0.03em',
             }}
           >
             Pass the NCLEX.
           </div>
+          {/* The Aha Yellow swash, the same device .display-accent paints
+              under accented headlines on the site itself. */}
           <div
             style={{
               display: 'flex',
-              marginTop: 12,
-              fontSize: 56,
+              width: 268,
+              height: 10,
+              marginTop: 14,
+              borderRadius: 5,
+              background: OG_BRAND.yellow,
+            }}
+          />
+          <div
+            style={{
+              display: 'flex',
+              marginTop: 26,
+              fontSize: 52,
               fontWeight: 400,
               lineHeight: 1.05,
               letterSpacing: '-0.01em',
-              color: '#9fb4c7',
+              color: OG_BRAND.inkSoft,
             }}
           >
             Built by nurses who passed.
@@ -76,12 +103,12 @@ export default function SiteOgImage() {
           style={{
             display: 'flex',
             fontSize: 24,
-            color: '#5f7488',
+            color: OG_BRAND.muted,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
           }}
         >
-          testavia.com
+          {OG_TAGLINE}
         </div>
       </div>
     ),

@@ -79,7 +79,7 @@ export interface DiagnosticBannerBlock {
   readonly disclaimer?: string;
 }
 
-/** Testavia vs traditional study (us/them columns). */
+/** PrepFio vs traditional study (us/them columns). */
 export interface ComparisonBannerBlock {
   readonly kind: 'comparison';
   readonly title: string;

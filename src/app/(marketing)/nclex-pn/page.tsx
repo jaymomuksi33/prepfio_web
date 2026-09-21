@@ -63,7 +63,7 @@ export default async function NclexPnPage() {
         visualSlot={
           <CourseHeroPortrait
             src="/images/exams/teas.png"
-            alt="A Testavia student practicing on the NCLEX-PN question bank"
+            alt="A PrepFio student practicing on the NCLEX-PN question bank"
             stat={{ value: '3,000+', label: 'NGN-native PN questions' }}
             badge="2026 NGN"
           />

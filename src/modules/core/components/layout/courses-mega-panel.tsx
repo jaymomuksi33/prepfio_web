@@ -87,7 +87,7 @@ function DesktopPanel({
           onClick={onLinkClick}
           className="group col-span-full flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm font-medium transition-colors hover:border-accent/40"
         >
-          <span>See every Testavia program in one place</span>
+          <span>See every PrepFio program in one place</span>
           <span className="inline-flex shrink-0 items-center gap-1 text-accent">
             All courses
             <ArrowUpRight

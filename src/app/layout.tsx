@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
-import { Inter, JetBrains_Mono, Fraunces } from 'next/font/google';
+import { Inter, JetBrains_Mono, Manrope } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { ThemeProvider } from '@/modules/core/components/theme/theme-provider';
 import { SiteHeader } from '@/modules/core/components/layout/site-header';
@@ -19,14 +19,15 @@ const sans = Inter({
   axes: ['opsz'],
 });
 
-const display = Fraunces({
+// Manrope carries headlines and branding per the PrepFio identity system.
+// Variable font: `weight` is omitted so the wght axis (200-800) stays
+// addressable from CSS, which is what lets .display-h1 ask for 700 and the
+// wordmark for 800 off one download.
+const display = Manrope({
   subsets: ['latin'],
   variable: '--next-font-display',
   display: 'swap',
   preload: true,
-  // Variable font — next/font requires omitting `weight` when `axes`
-  // is set so the wght axis stays addressable via CSS font-weight.
-  axes: ['SOFT', 'WONK', 'opsz'],
 });
 
 const mono = JetBrains_Mono({
@@ -39,8 +40,8 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL || 'http://localhost:4062'),
   title: {
-    default: 'Testavia — Pass the NCLEX. Built by nurses who passed.',
-    template: '%s · Testavia',
+    default: 'PrepFio — Pass the NCLEX. Built by nurses who passed.',
+    template: '%s · PrepFio',
   },
   description:
     'Adaptive NCLEX, TEAS 7, and HESI A2 prep, written by practicing US nurses. Real-exam fidelity, video rationales, and an honest pass prediction.',
@@ -52,14 +53,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    siteName: 'Testavia',
+    siteName: 'PrepFio',
   },
   twitter: {
     card: 'summary_large_image',
   },
   // No `icons` block here — Next.js auto-generates <link rel="icon"> and
   // <link rel="apple-touch-icon"> from the file conventions in src/app/:
-  //   icon.svg         → /icon (theme-aware SVG, primary favicon)
+  //   icon.png         → /icon (512×512 PF tile, primary favicon)
   //   apple-icon.png   → /apple-icon (180×180, iOS home screen)
   //   favicon.ico      → /favicon.ico (legacy fallback)
   //   manifest.ts      → /manifest.webmanifest (PWA + Android icons)
@@ -67,8 +68,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f8fc' },
-    { media: '(prefers-color-scheme: dark)', color: '#07101c' },
+    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
+    { media: '(prefers-color-scheme: dark)', color: '#071E33' },
   ],
 };
 

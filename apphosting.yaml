@@ -1,9 +1,9 @@
 # Firebase App Hosting configuration
 # Docs: https://firebase.google.com/docs/app-hosting/configure
 #
-# Drives the Cloud Run service that runs the Next.js 16 server for the Testavia
+# Drives the Cloud Run service that runs the Next.js 16 server for the PrepFio
 # marketing site. Hosted in the ged/Twigera GCP project (the same project as the
-# Testavia Statamic CMS backend), funded by the free-trial billing credit — NOT
+# PrepFio Statamic CMS backend), funded by the free-trial billing credit — NOT
 # pinners' leinsberg project. Only PUBLIC, non-secret values live here as
 # plaintext. Anything sensitive MUST go through Cloud Secret Manager via
 # `secret:` refs (provisioned with `firebase apphosting:secrets:set`).
@@ -31,6 +31,11 @@ env:
   # STATAMIC_BASE is the server-side GraphQL origin (the CMS VM, HTTPS). The web
   # build prerenders blog/legal by fetching ${STATAMIC_BASE}/graphql, so the CMS
   # must be reachable over TLS at build time.
+  # NOT rebranded with the rest of the domain move, deliberately. This is the
+  # CMS VM's own hostname, and the build PRERENDERS against it — pointing it at
+  # staging.prepfio.com before that host has nginx config, a Let's Encrypt cert
+  # and DNS would fail the Cloud Build rollout, not merely degrade at runtime.
+  # Move it only together with deploy/nginx/ and certbot on the CMS VM.
   - variable: STATAMIC_BASE
     value: https://staging.testavia.com
     availability:
@@ -104,8 +109,15 @@ env:
 
   # --- Public site identity --------------------------------------------------
   # Canonical origin for canonicals/sitemap/OG. z.url() requires a full origin.
+  # DEPLOY ORDER MATTERS. Everything canonical — canonicals, sitemap, OG,
+  # JSON-LD, and the proxy's redirect target — derives from this value, so
+  # shipping it before prepfio.com resolves to this backend hands Google a
+  # canonical pointing at a parked domain. Before the first deploy carrying
+  # this change: add prepfio.com (and www) as custom domains on the backend,
+  # point the Namecheap records at App Hosting, and leave testavia.com
+  # attached so src/proxy.ts can 308 it here.
   - variable: NEXT_PUBLIC_SITE_URL
-    value: https://testavia.com
+    value: https://prepfio.com
     availability:
       - BUILD
       - RUNTIME
@@ -113,6 +125,10 @@ env:
   # Customers' dashboard origin — the product app subdomain. Auth CTAs (register,
   # login) derive from this base. Required (no fallback in env.ts), so a missing
   # value fails the build loudly.
+  # Also NOT rebranded yet. This points at the customers' dashboard, which is a
+  # SEPARATE application, not this repo. app.prepfio.com currently resolves only
+  # to the registrar's parking wildcard, so switching it would send every
+  # register/login CTA to a parked page. Move it when that app moves.
   - variable: NEXT_PUBLIC_APP_URL
     value: https://app.testavia.com
     availability:

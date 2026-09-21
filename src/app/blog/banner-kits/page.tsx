@@ -7,9 +7,9 @@ import { BannerKitCard } from '@/modules/blog/components/banner-kits/banner-kit-
 
 export function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: 'Banner kits — Testavia',
+    title: 'Banner kits — PrepFio',
     description:
-      'Every in-article banner variant available to Testavia editors, rendered with realistic mock data. A visual reference for the editorial team and a smoke test for every deploy.',
+      'Every in-article banner variant available to PrepFio editors, rendered with realistic mock data. A visual reference for the editorial team and a smoke test for every deploy.',
     path: '/blog/banner-kits',
     noIndex: true,
   });
@@ -72,7 +72,7 @@ export default function BannerKitsPage() {
             </div>
             <p className="max-w-md text-[14px] leading-relaxed text-ink-soft">
               Workhorse blocks that show up in most blog templates — adapted
-              for the Testavia voice and theme tokens.
+              for the PrepFio voice and theme tokens.
             </p>
           </header>
           <div className="grid gap-10">

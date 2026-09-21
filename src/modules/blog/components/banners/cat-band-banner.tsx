@@ -8,7 +8,7 @@ import { BannerShell } from './banner-shell';
  * `CATBandBanner` — visualises the NCLEX CAT engine\'s ability band.
  *
  * Visual identity: a horizontal scale runs across the banner, divided
- * into low-mid-high ability sections (red → amber → cyan → green
+ * into low-mid-high ability sections (red → amber → blue → green
  * gradient). A vertical "passing line" cuts the scale at the threshold.
  * A marker (`MapPin`) sits above the reader\'s current band with a
  * caption like "you are here." The line + marker treatment is a deliberate

@@ -12,7 +12,7 @@ import type {
   CourseStat, CourseSpecialtyTab, CourseSelfPacedIcon, CourseSectionHeader,
 } from '../types';
 
-const COLORS = ['cyan', 'violet', 'emerald', 'amber', 'rose', 'sky'] as const;
+const COLORS = ['blue', 'violet', 'emerald', 'amber', 'rose', 'sky'] as const;
 const SLUGS = ['pre-nursing', 'teas-7', 'hesi-a2', 'nursing-school', 'nclex-rn', 'nclex-pn', 'nurse-practitioner', 'fnp', 'agnp', 'pmhnp', 'ccrn'] as const;
 const DURATIONS = ['30', '60', '90', '180'] as const;
 const TRUST_BADGES = ['secure-checkout', 'money-back', 'accreditation', 'as-seen-in'] as const;
@@ -332,7 +332,7 @@ function mapCourse(e: CourseResponse): Course {
     title: e.title,
     metaDescription: e.meta_description ?? '',
     ...(seo ? { seo } : {}),
-    color: oneOf<CourseColor>(COLORS, lv(e.color), 'cyan'),
+    color: oneOf<CourseColor>(COLORS, lv(e.color), 'blue'),
     hero: {
       ...(e.hero_eyebrow ? { eyebrow: e.hero_eyebrow } : {}),
       h1: e.hero_h1,

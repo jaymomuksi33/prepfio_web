@@ -7,7 +7,7 @@ import { BannerShell } from './banner-shell';
 /**
  * `PassGuaranteeBanner` — trust badge / money-back guarantee.
  *
- * Visual identity: cyan rosette stamp top-right, slim 3-column proof
+ * Visual identity: blue rosette stamp top-right, slim 3-column proof
  * footer (each proof point flanked by a thin vertical rule). Reads like
  * an insurance certificate, not a banner ad — which is the point. The
  * shape signals durability of the offer.

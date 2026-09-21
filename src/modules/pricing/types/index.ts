@@ -24,7 +24,7 @@ export interface PricingCatalogQuote {
 
 export interface PricingCatalogEntry {
   readonly slug: CourseSlug;
-  /** Clean display title with the " | Testavia" suffix stripped. */
+  /** Clean display title with the " | PrepFio" suffix stripped. */
   readonly title: string;
   /** One-line value prop pulled from the course hero subline. */
   readonly blurb: string;

@@ -40,7 +40,7 @@ export type CourseSlug =
   | 'ccrn';
 
 export type CourseColor =
-  | 'cyan'
+  | 'blue'
   | 'violet'
   | 'emerald'
   | 'amber'

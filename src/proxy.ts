@@ -21,11 +21,25 @@ const canonicalHost: string = (() => {
   return new URL(siteUrl).host;
 })();
 
+/**
+ * Pre-rebrand hosts. These are NOT derived from `canonicalHost` — that is the
+ * point: they are a different registrable domain, kept here so every inbound
+ * link, backlink and indexed URL from the Testavia era lands on the PrepFio
+ * apex instead of dying.
+ *
+ * This only fires if testavia.com is still attached to this App Hosting
+ * backend as a custom domain. Detach it and these become dead entries, and the
+ * old domain's traffic and search equity go with it — so the domain stays
+ * attached until the redirects have been crawled through.
+ */
+const legacyHosts: readonly string[] = ['testavia.com', 'www.testavia.com'];
+
 /** Non-canonical public hosts that must 308 to the apex. */
 const aliasHosts: ReadonlySet<string> = new Set([
   `www.${canonicalHost}`,
   `preview.${canonicalHost}`,
   'testavia-cms-web--project-ad10d141-25fa-4afd-a37.us-east4.hosted.app',
+  ...legacyHosts,
 ]);
 
 /**
