@@ -23,6 +23,7 @@ beforeAll(() => {
   process.env.STATAMIC_GRAPHQL_AUTH_TOKEN = 'a-different-bearer-token';
   process.env.NEXT_PUBLIC_SITE_URL = 'https://example.test';
   process.env.NEXT_PUBLIC_APP_URL = 'https://app.example.test';
+  process.env.PREPFIO_API_URL = 'https://study.example.test';
   process.env.REVALIDATE_SECRET = SECRET;
   process.env.STATAMIC_WEBHOOK_SECRET = 'webhook-secret';
 });

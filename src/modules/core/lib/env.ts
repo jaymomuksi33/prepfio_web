@@ -41,6 +41,12 @@ const ServerEnvSchema = z.object({
   // destination from this base, so a missing value should fail the build, not fall back.
   NEXT_PUBLIC_APP_URL: z.url(),
 
+  // Origin of the PrepFio study app (e.g. https://study.prepfio.com) whose open
+  // `GET /api/v1/catalog` says which programs are really running. The site only
+  // advertises what that answers with. Server-only and required: pointing at the
+  // wrong app would advertise the wrong exams, so a missing value fails the build.
+  PREPFIO_API_URL: z.url(),
+
   // Optional analytics
   NEXT_PUBLIC_GA_MEASUREMENT_ID: z.string().optional(),
 

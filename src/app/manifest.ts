@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { fetchLiveCatalog } from '@/modules/catalog/lib/api-client';
+import { joinNames, liveExamNames } from '@/modules/catalog/lib/format';
 
 /**
  * PWA web manifest — served at /manifest.webmanifest via Next.js file convention.
@@ -11,12 +13,12 @@ import type { MetadataRoute } from 'next';
  * `background_color` is Cloud — the light-default `--background` — so the
  * splash screen matches the first paint instead of flashing a different field.
  */
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const exams = joinNames(liveExamNames(await fetchLiveCatalog()));
   return {
     name: 'PrepFio — Nursing exam prep',
     short_name: 'PrepFio',
-    description:
-      'Adaptive prep for TEAS, HESI, and NCLEX-RN/PN — built by US-licensed RNs. Pass-guarantee included.',
+    description: `Adaptive prep for ${exams ?? 'nursing exams'} — built by US-licensed RNs. Pass-guarantee included.`,
     start_url: '/',
     scope: '/',
     display: 'standalone',

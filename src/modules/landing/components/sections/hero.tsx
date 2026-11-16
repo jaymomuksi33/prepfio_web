@@ -4,7 +4,8 @@ import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 import { cn } from '@/modules/core/lib/cn';
 import { routes } from '@/modules/core/lib/routes';
-import { isHiddenServicePath } from '@/modules/courses/lib/service-availability';
+import type { ServiceAvailability } from '@/modules/courses/lib/service-availability';
+import type { CourseSlug } from '@/modules/courses/types';
 import type { HeroContent } from '@/modules/globals/types';
 
 const TRUST_ICONS = {
@@ -25,11 +26,17 @@ const TRACKS: ReadonlyArray<{
   href: string;
   tilt: string;
   featured?: boolean;
+  /** Services a hub stands for: its meta lists only the ones the app runs. */
+  includes?: ReadonlyArray<{ slug: CourseSlug; label: string }>;
 }> = [
   {
     code: 'PRE-NURSING',
     title: 'Pre-nursing',
     meta: 'TEAS 7 · HESI A2',
+    includes: [
+      { slug: 'teas-7', label: 'TEAS 7' },
+      { slug: 'hesi-a2', label: 'HESI A2' },
+    ],
     href: routes.preNursing,
     tilt: 'md:translate-x-6 md:-rotate-[1.5deg]',
   },
@@ -71,11 +78,20 @@ const TRACKS: ReadonlyArray<{
   },
 ];
 
-interface HeroProps {
-  hero: HeroContent;
+/** A hub's meta names only the services under it that the app runs. */
+function trackMeta(track: (typeof TRACKS)[number], availability: ServiceAvailability): string {
+  if (!track.includes) return track.meta;
+  const live = track.includes.filter((service) => availability.isCourseLive(service.slug));
+  return live.length > 0 ? live.map((service) => service.label).join(' · ') : track.meta;
 }
 
-export function Hero({ hero }: HeroProps) {
+interface HeroProps {
+  hero: HeroContent;
+  /** Which services the app really runs: tracks it does not are not offered. */
+  availability: ServiceAvailability;
+}
+
+export function Hero({ hero, availability }: HeroProps) {
   return (
     <section className="relative isolate overflow-hidden">
       {/* Atmospheric background — radial wash + soft blob */}
@@ -126,7 +142,7 @@ export function Hero({ hero }: HeroProps) {
           </ul>
         </div>
 
-        <HeroCourseStack />
+        <HeroCourseStack availability={availability} />
       </div>
     </section>
   );
@@ -138,7 +154,7 @@ export function Hero({ hero }: HeroProps) {
  * sits straight to anchor the rhythm. Hover snaps the card to neutral and
  * adds a blue glow.
  */
-function HeroCourseStack() {
+function HeroCourseStack({ availability }: { readonly availability: ServiceAvailability }) {
   return (
     <div className="relative animate-in-up [animation-delay:120ms]">
       {/* Cyan halo behind the stack */}
@@ -161,7 +177,7 @@ function HeroCourseStack() {
       </div>
 
       <ul className="relative space-y-3">
-        {TRACKS.filter((track) => !isHiddenServicePath(track.href)).map((track) => (
+        {TRACKS.filter((track) => !availability.isHiddenServicePath(track.href)).map((track) => (
           <li key={track.code} className={cn('relative', track.tilt)}>
             <Link
               href={track.href}
@@ -193,7 +209,7 @@ function HeroCourseStack() {
                   {track.title}
                 </div>
                 <div className="truncate font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground sm:text-[0.75rem]">
-                  {track.meta}
+                  {trackMeta(track, availability)}
                 </div>
               </div>
               <ChevronRight

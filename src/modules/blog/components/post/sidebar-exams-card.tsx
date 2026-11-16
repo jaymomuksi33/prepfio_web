@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Activity } from 'lucide-react';
 import { cn } from '@/modules/core/lib/cn';
 import { routes } from '@/modules/core/lib/routes';
-import { isHiddenServicePath } from '@/modules/courses/lib/service-availability';
+import { getServiceAvailability } from '@/modules/catalog/lib/service-availability';
 
 /**
  * `SidebarExamsCard` — exam/course discovery card in the post sidebar.
@@ -102,16 +102,17 @@ const EXAM_GROUPS: readonly ExamGroup[] = [
   },
 ];
 
-export function SidebarExamsCard({
+export async function SidebarExamsCard({
   categorySlug,
 }: {
   readonly categorySlug: string | null;
 }) {
-  // Hide tracks for services we don't sell yet, drop families left empty, and
+  // Hide tracks for services the app does not run, drop families left empty, and
   // keep the headline count honest — all driven by service-availability.ts.
+  const availability = await getServiceAvailability();
   const liveGroups = EXAM_GROUPS.map((group) => ({
     ...group,
-    tracks: group.tracks.filter((track) => !isHiddenServicePath(track.href)),
+    tracks: group.tracks.filter((track) => !availability.isHiddenServicePath(track.href)),
   })).filter((group) => group.tracks.length > 0);
   const trackCount = liveGroups.reduce((total, group) => total + group.tracks.length, 0);
 
