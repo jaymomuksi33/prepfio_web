@@ -117,7 +117,7 @@ function setupRepo(): void {
   git(box.work, 'add', '-A');
   git(box.work, 'commit', '-q', '-m', 'feat: first release');
   git(box.work, 'remote', 'add', 'origin', box.remote);
-  git(box.work, 'push', '-q', 'origin', 'master');
+  git(box.work, 'push', '-q', 'origin', 'staging');
 }
 
 function run(args: string[], env: Record<string, string> = {}): Outcome {
@@ -168,8 +168,8 @@ beforeEach(() => {
     store: path.join(base, 'store'),
   };
   for (const dir of [box.work, box.state, box.stubs]) mkdirSync(dir, { recursive: true });
-  execFileSync('git', ['init', '-q', '--bare', '-b', 'master', box.remote]);
-  git(box.work, 'init', '-q', '-b', 'master');
+  execFileSync('git', ['init', '-q', '--bare', '-b', 'staging', box.remote]);
+  git(box.work, 'init', '-q', '-b', 'staging');
   writeFileSync(
     path.join(box.state, 'vm-env'),
     `NODE_ENV=production\nSTATAMIC_API_TOKEN=${SECRET}\nNEXT_PUBLIC_SITE_URL=https://prepfio.example.test\n`,
@@ -328,7 +328,7 @@ describe('manual-release.sh dry run', () => {
     git(box.work, 'tag', '-a', 'v0.1.0', '-m', 'released');
     writeFileSync(path.join(box.work, 'public', 'logo.txt'), 'changed');
     git(box.work, 'commit', '-q', '-am', 'fix: a small fix');
-    git(box.work, 'push', '-q', 'origin', 'master');
+    git(box.work, 'push', '-q', 'origin', 'staging');
 
     const result = run(['stage', '--dry-run']);
 
@@ -405,7 +405,7 @@ describe('manual-release.sh stage', () => {
     git(box.work, 'tag', '-a', 'v0.1.0-rc.1', '-m', 'first candidate');
     writeFileSync(path.join(box.work, 'public', 'logo.txt'), 'changed');
     git(box.work, 'commit', '-q', '-am', 'fix: another change');
-    git(box.work, 'push', '-q', 'origin', 'master');
+    git(box.work, 'push', '-q', 'origin', 'staging');
 
     const result = run(['stage', '--dry-run']);
 
@@ -517,7 +517,7 @@ describe('manual-release.sh prod', () => {
     const staged = git(box.work, 'rev-parse', 'HEAD');
     writeFileSync(path.join(box.work, 'public', 'logo.txt'), 'moved on');
     git(box.work, 'commit', '-q', '-am', 'fix: work that was never staged');
-    git(box.work, 'push', '-q', 'origin', 'master');
+    git(box.work, 'push', '-q', 'origin', 'staging');
 
     const result = run(['prod', '--yes']);
 
@@ -586,7 +586,7 @@ describe('manual-release.sh prod', () => {
     run(['prod', '--yes']);
     writeFileSync(path.join(box.work, 'public', 'logo.txt'), 'changed');
     git(box.work, 'commit', '-q', '-am', 'fix: a second change');
-    git(box.work, 'push', '-q', 'origin', 'master');
+    git(box.work, 'push', '-q', 'origin', 'staging');
     expect(run(['stage']).status).toBe(0);
     rmSync(path.join(box.state, 'gcloud.log'), { force: true });
 
