@@ -19,6 +19,7 @@ export default defineConfig({
     // @vitejs/plugin-react) the day a component test lands.
     environment: 'node',
     globals: true,
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    // `deploy/` holds the release tooling (bash). Its tests run the real scripts against throwaway git repos and directories.
+    include: ['src/**/*.{test,spec}.{ts,tsx}', 'deploy/**/*.test.ts'],
   },
 });

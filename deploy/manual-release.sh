@@ -1,0 +1,209 @@
+#!/usr/bin/env bash
+#
+# manual-release.sh: release the PrepFio marketing site (prepfio.com) from an operator machine.
+# It does what a pipeline would: gate -> build ONCE -> ship -> smoke test -> switch -> health check.
+#
+#   deploy/manual-release.sh [--ref <git-ref>] [--skip-gates] [--dry-run] [--yes]
+#                            [--allow-unpushed] [--allow-no-catalog]
+#
+#   --ref                what to release (default origin/main). It is built in a throwaway worktree, so
+#                        your branch and uncommitted work are never touched.
+#   --dry-run            gate and build the artifact, ship nothing, tag nothing.
+#   --skip-gates         skip type-check, lint and tests (the build still runs).
+#   --yes                do not ask for confirmation.
+#   --allow-unpushed     release a commit that is on no remote branch (it cannot be rebuilt later).
+#   --allow-no-catalog   release although the PrepFio app catalog is not answering. The site then falls
+#                        back to its safe default (it hides the unfinished services).
+#
+# Nothing is pushed: the release tag is created locally and the push command is printed.
+# Artifacts and logs live in $PREPFIO_RELEASE_HOME (default ~/.prepfio-web-releases).
+#
+# The live settings (CMS tokens and the like) are read from the VM into the build process memory only.
+# They are never written to disk, to a log, or to a command line.
+#
+set -euo pipefail
+
+GCLOUD_ACCOUNT="${PREPFIO_GCLOUD_ACCOUNT:-iriswest03@gmail.com}"
+GCP_PROJECT="${PREPFIO_GCP_PROJECT:-prepfio-main}"
+GCP_ZONE="${PREPFIO_GCP_ZONE:-us-east4-b}"
+VM="${PREPFIO_WEB_VM:-prepfio-cms-vm}"
+VM_ENV_FILE="/var/www/prepfio-web/shared/.env"
+SITE_URL="${PREPFIO_WEB_URL:-https://prepfio.com}"
+API_URL_DEFAULT="https://study.prepfio.com"
+NODE_MAJOR="${PREPFIO_NODE_MAJOR:-24}"
+MIN_RAM_GB="${PREPFIO_MIN_RAM_GB:-4}"
+MAX_LOAD="${PREPFIO_MAX_LOAD:-8}"
+
+say()  { printf '==> %s\n' "$*"; }
+warn() { printf '  ! %s\n' "$*" >&2; }
+die()  { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
+usage() { sed -n '3,19p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+
+DRY_RUN=0; ASSUME_YES=0; SKIP_GATES=0; ALLOW_UNPUSHED=0; ALLOW_NO_CATALOG=0; REF="origin/main"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --dry-run) DRY_RUN=1 ;;
+    --yes) ASSUME_YES=1 ;;
+    --skip-gates) SKIP_GATES=1 ;;
+    --allow-unpushed) ALLOW_UNPUSHED=1 ;;
+    --allow-no-catalog) ALLOW_NO_CATALOG=1 ;;
+    --ref) REF="${2:-}"; [ -n "$REF" ] || usage; shift ;;
+    *) usage ;;
+  esac
+  shift
+done
+[ "$SKIP_GATES" = 0 ] || warn "--skip-gates: type-check, lint and tests will NOT run"
+
+REPO="$(git -C "$(dirname "$0")/.." rev-parse --show-toplevel)"
+TOOLS="$REPO/deploy"
+STORE="${PREPFIO_RELEASE_HOME:-$HOME/.prepfio-web-releases}"
+LOGS="$STORE/logs"
+mkdir -p "$LOGS"
+
+exec 9>"$STORE/.lock"
+flock -n 9 || die "another release is running (lock: $STORE/.lock)"
+
+# Node 24 is what the server runs and what the lockfile was resolved with: use the nvm one when the shell has another.
+node_major() { node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0; }
+if [ "$(node_major)" != "$NODE_MAJOR" ]; then
+  NVM_NODE="$(ls -d "$HOME"/.nvm/versions/node/v${NODE_MAJOR}.*/bin 2>/dev/null | sort -V | tail -1 || true)"
+  [ -z "$NVM_NODE" ] || export PATH="$NVM_NODE:$PATH"
+fi
+for t in git node tar python3 sha256sum flock gcloud curl; do command -v "$t" >/dev/null || die "missing tool: $t"; done
+[ "$(node_major)" = "$NODE_MAJOR" ] || die "Node $NODE_MAJOR.x required; have $(node -v)"
+if command -v pnpm >/dev/null; then PNPM=(pnpm); else PNPM=(npx --yes pnpm@10); fi
+
+# Workstation discipline: one heavy job at a time, and never on a loaded machine.
+AVAIL_GB="$(free -g | awk '/^Mem:/{print $7}')"; LOAD="$(cut -d' ' -f1 /proc/loadavg)"
+[ "$AVAIL_GB" -ge "$MIN_RAM_GB" ] || die "only ${AVAIL_GB} GB RAM available (need $MIN_RAM_GB): stop something first"
+awk -v l="$LOAD" -v m="$MAX_LOAD" 'BEGIN{exit !(l > m)}' && die "load average $LOAD is above $MAX_LOAD: wait for the machine to settle"
+
+GCLOUD_ERR="$LOGS/gcloud.err"
+gc() { gcloud "$@" --project="$GCP_PROJECT" --account="$GCLOUD_ACCOUNT" 2>>"$GCLOUD_ERR"; }
+vm()  { gc compute ssh "$VM" --zone="$GCP_ZONE" --tunnel-through-iap --quiet --command="$1"; }
+vm_copy() { gc compute scp --zone="$GCP_ZONE" --tunnel-through-iap --quiet "$@" "$VM:/tmp/"; }
+
+# run <step> <command...>: the full output goes to a log, and only its tail is shown when the step fails.
+run() {
+  local step="$1"; shift
+  "$@" >"$LOGS/$VERSION-$step.log" 2>&1 || { tail -n 40 "$LOGS/$VERSION-$step.log" >&2; die "$step failed (full log: $LOGS/$VERSION-$step.log)"; }
+}
+
+WT=""
+cleanup() {
+  [ -n "$WT" ] || return 0
+  git -C "$REPO" worktree remove --force "$WT" >/dev/null 2>&1 || true
+  rm -rf "$WT"; git -C "$REPO" worktree prune
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+
+say "fetching origin (branches and tags)"
+git -C "$REPO" fetch origin --tags --prune --quiet || die "git fetch origin failed: is the remote set up and pushed?"
+SHA="$(git -C "$REPO" rev-parse --verify "$REF^{commit}" 2>/dev/null)" \
+  || die "unknown ref: $REF. Push the branch to origin first, or pass --ref."
+if [ "$ALLOW_UNPUSHED" = 0 ] && [ -z "$(git -C "$REPO" branch -r --contains "$SHA" 2>/dev/null)" ]; then
+  die "$REF (${SHA:0:9}) is on no remote branch: push it first so the release can be rebuilt. (--allow-unpushed overrides.)"
+fi
+EXISTING="$(git -C "$REPO" tag -l --points-at "$SHA" 'v[0-9]*.[0-9]*.[0-9]*' | head -1)"
+[ -z "$EXISTING" ] || die "${SHA:0:9} is already released as $EXISTING"
+
+# A disposable detached worktree: the checkout and its uncommitted work are never touched.
+WT="$(mktemp -d "${TMPDIR:-/tmp}/prepfio-web-release.XXXXXX")"; rmdir "$WT"
+git -C "$REPO" worktree add --detach --quiet "$WT" "$SHA"
+VERSION="$(cd "$WT" && "$TOOLS/next-version.sh")"
+[[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "next-version.sh printed '$VERSION'"
+git -C "$REPO" rev-parse -q --verify "refs/tags/$VERSION" >/dev/null && die "tag $VERSION already exists"
+say "releasing $VERSION  ($REF @ ${SHA:0:9})"
+
+# The live settings, held in a shell variable: never exported to children until the build step, never on disk.
+say "reading the live site settings from $VM"
+RAW_ENV="$(vm "sudo cat $VM_ENV_FILE")" || { tail -n 5 "$GCLOUD_ERR" >&2; die "could not read $VM_ENV_FILE on $VM"; }
+API_URL="${PREPFIO_API_URL:-}"
+[ -n "$API_URL" ] || API_URL="$(sed -n 's/^PREPFIO_API_URL=//p' <<<"$RAW_ENV" | head -1 | tr -d "\"'")"
+[ -n "$API_URL" ] || API_URL="$API_URL_DEFAULT"
+
+say "checking the PrepFio app catalog at $API_URL/api/v1/catalog"
+CATALOG_PROGRAMS="$(curl -fsS --max-time 20 "$API_URL/api/v1/catalog" 2>/dev/null \
+  | python3 -c 'import json,sys;print(len(json.load(sys.stdin)["data"]["programs"]))' 2>/dev/null || true)"
+if [ -z "$CATALOG_PROGRAMS" ]; then
+  [ "$ALLOW_NO_CATALOG" = 1 ] || die "the app catalog is not answering at $API_URL/api/v1/catalog. Release the app first. (--allow-no-catalog overrides.)"
+  warn "catalog not answering: the site will use its safe default"
+else
+  say "catalog answers: $CATALOG_PROGRAMS live program(s)"
+fi
+
+cd "$WT"
+run install "${PNPM[@]}" install --frozen-lockfile
+if [ "$SKIP_GATES" = 0 ]; then
+  say "gates: type-check, lint, tests"
+  run type-check "${PNPM[@]}" run type-check
+  run lint "${PNPM[@]}" run lint
+  run test "${PNPM[@]}" exec vitest run --maxWorkers=2
+fi
+
+say "building the production artifact"
+(
+  while IFS= read -r line; do
+    case "$line" in ''|'#'*) continue ;; esac
+    key="${line%%=*}"; val="${line#*=}"
+    [[ "$key" =~ ^[A-Z][A-Z0-9_]*$ ]] || continue
+    [ "$key" = NODE_ENV ] && continue
+    val="${val%\"}"; val="${val#\"}"; val="${val%\'}"; val="${val#\'}"
+    export "$key=$val"
+  done <<<"$RAW_ENV"
+  export PREPFIO_API_URL="$API_URL" NEXT_TELEMETRY_DISABLED=1
+  run build "${PNPM[@]}" run build
+)
+unset RAW_ENV
+[ -f .next/BUILD_ID ] || die "the build produced no .next/BUILD_ID"
+
+# Ship only what `next start` needs: production dependencies, never the dev tooling.
+rm -rf node_modules
+run prod-install "${PNPM[@]}" install --prod --frozen-lockfile
+ls node_modules/.pnpm | grep -q '^@img+sharp-linux-x64' || die "the sharp native binary is missing from the production install"
+[ -f node_modules/next/package.json ] || die "next is missing from the production install"
+
+python3 - "$VERSION" "$SHA" "$NODE_MAJOR" <<'PY'
+import json, platform, sys, time
+version, sha, node_major = sys.argv[1:4]
+doc = {
+    "version": version,
+    "commit": sha,
+    "node_major": node_major,
+    "arch": platform.machine(),
+    "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+}
+with open("version.json", "w") as handle:
+    json.dump(doc, handle)
+PY
+
+ART="$STORE/prepfio-web-$VERSION.tar.gz"
+tar -czf "$ART" --exclude='.next/cache' --exclude='.next/dev' \
+  .next public node_modules package.json next.config.ts tsconfig.json cache-handlers version.json
+(cd "$STORE" && sha256sum "$(basename "$ART")" > "$(basename "$ART").sha256")
+say "artifact: $ART ($(du -h "$ART" | cut -f1))"
+
+if [ "$DRY_RUN" = 1 ]; then say "dry run: gated and built, nothing shipped, no tag"; exit 0; fi
+
+if [ "$ASSUME_YES" = 0 ]; then
+  [ -t 0 ] || die "production needs confirmation: run in a terminal, or pass --yes"
+  read -r -p "Deploy $VERSION to PRODUCTION ($SITE_URL)? Type $VERSION to continue: " ANSWER
+  [ "$ANSWER" = "$VERSION" ] || die "not confirmed: nothing deployed"
+fi
+
+BASE="$(basename "$ART")"
+say "shipping to $VM"
+vm_copy "$ART" "$ART.sha256" "$TOOLS/bin/prepfio-web-release" || { tail -n 5 "$GCLOUD_ERR" >&2; die "copy to the VM failed"; }
+vm "set -e; sudo install -m 0755 -o root -g root /tmp/prepfio-web-release /usr/local/bin/prepfio-web-release; rm -f /tmp/prepfio-web-release; \
+  sudo prepfio-web-release ensure-env PREPFIO_API_URL '$API_URL'; \
+  rc=0; sudo prepfio-web-release install /tmp/$BASE $VERSION || rc=\$?; rm -f /tmp/$BASE /tmp/$BASE.sha256; exit \$rc" \
+  || die "the install on the VM failed (it rolls back by itself; see the output above)"
+
+CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/" || true)"
+[ "$CODE" = 200 ] || die "$SITE_URL answered '$CODE' from this machine. On the VM: sudo prepfio-web-release rollback"
+say "$SITE_URL answers 200 and the VM confirmed it serves $VERSION"
+
+git -C "$REPO" tag -a "$VERSION" "$SHA" -m "$VERSION (production, manual release)"
+say "tagged $VERSION locally. Operator follow-up (this script never pushes):"
+echo "    git -C $REPO push origin $VERSION"

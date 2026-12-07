@@ -1,0 +1,225 @@
+#!/usr/bin/env bash
+#
+# prepfio-web-release: server side of the PrepFio marketing site release.
+# Runs on the VM as root (via sudo). deploy/manual-release.sh ships it with every release,
+# so the installer on the VM always comes from the same commit as the artifact it installs.
+#
+#   sudo prepfio-web-release install <artifact.tar.gz> <vX.Y.Z>
+#   sudo prepfio-web-release rollback [vX.Y.Z]
+#   sudo prepfio-web-release status
+#   sudo prepfio-web-release ensure-env <KEY> <VALUE>
+#
+# Layout, one tree:
+#   /var/www/prepfio-web/releases/<version>/   unpacked artifact (.next, node_modules, public, version.json)
+#   /var/www/prepfio-web/shared/.env           secrets and runtime settings, survive releases (0600)
+#   /var/www/prepfio-web/current -> releases/<version>
+#
+# Nothing is compiled here. The artifact was built once on the operator machine. Order for install:
+# verify checksum -> unpack beside the live release -> smoke-test the NEW release on a spare port with
+# the real env file -> switch the `current` symlink (one atomic rename) -> restart the service ->
+# health check. Any failure before the switch leaves the live release untouched; a failure after the
+# switch relinks the previous release.
+#
+set -euo pipefail
+
+ROOT="${PREPFIO_WEB_ROOT:-/var/www/prepfio-web}"
+RUNAS="${PREPFIO_WEB_USER:-prepfio-web}"
+NODE="${PREPFIO_WEB_NODE:-/usr/local/bin/node}"
+SERVICE="${PREPFIO_WEB_SERVICE:-prepfio-web}"
+PORT="${PREPFIO_WEB_PORT:-3062}"
+SMOKE_PORT="${PREPFIO_WEB_SMOKE_PORT:-3063}"
+HOST="${PREPFIO_WEB_HOST:-prepfio.com}"
+SMOKE_TRIES="${PREPFIO_WEB_SMOKE_TRIES:-30}"
+HEALTH_TRIES="${PREPFIO_WEB_HEALTH_TRIES:-8}"
+PAUSE="${PREPFIO_WEB_PAUSE:-2}"
+KEEP_RELEASES=5
+
+SHARED="$ROOT/shared"
+RELEASES="$ROOT/releases"
+ENVF="$SHARED/.env"
+VERSION_RE='^v[0-9]+\.[0-9]+\.[0-9]+$'
+
+say()  { printf '==> %s\n' "$*"; }
+warn() { printf '  ! %s\n' "$*" >&2; }
+die()  { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
+usage() { sed -n '3,15p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+
+[ "$(id -u)" = 0 ] || die "run with sudo"
+[ $# -ge 1 ] || usage
+CMD="$1"; shift
+
+exec 9>"$ROOT/.release.lock"
+flock -n 9 || die "another release is running"
+
+SMOKE_UNIT=""
+cleanup() {
+  [ -z "$SMOKE_UNIT" ] || systemctl stop "$SMOKE_UNIT" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
+http_code() { curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$@" || true; }
+
+live_dir() { if [ -L "$ROOT/current" ]; then readlink -f "$ROOT/current"; fi; }
+
+# One atomic rename over `current`, then restart so the service runs the new tree.
+switch_to() {
+  ln -sfn "$1" "$ROOT/current.tmp"
+  mv -T "$ROOT/current.tmp" "$ROOT/current"
+  systemctl restart "$SERVICE"
+}
+
+# Healthy means: the running process lives in that release, and the site answers 200 both locally and through nginx.
+healthy() {
+  local pid cwd
+  pid="$(systemctl show -p MainPID --value "$SERVICE" 2>/dev/null || true)"
+  [ -n "$pid" ] && [ "$pid" != 0 ] || return 1
+  cwd="$(readlink -f "/proc/$pid/cwd" 2>/dev/null || true)"
+  [ "$cwd" = "$(readlink -f "$1")" ] || return 1
+  [ "$(http_code "http://127.0.0.1:$PORT/")" = 200 ] || return 1
+  [ "$(http_code -k --resolve "$HOST:443:127.0.0.1" "https://$HOST/")" = 200 ]
+}
+
+wait_healthy() {
+  local i
+  for i in $(seq 1 "$HEALTH_TRIES"); do
+    if healthy "$1"; then return 0; fi
+    sleep "$PAUSE"
+  done
+  return 1
+}
+
+# Run the release on a spare port with the real env file: proves it boots with the live settings before anything is swapped.
+smoke() {
+  local i
+  SMOKE_UNIT="prepfio-web-smoke-$$"
+  systemd-run --quiet --collect --unit="$SMOKE_UNIT" --uid="$RUNAS" --gid="$RUNAS" \
+    -p EnvironmentFile="$ENVF" -p WorkingDirectory="$1" \
+    -p NoNewPrivileges=true -p PrivateTmp=true -p ProtectSystem=strict -p ReadWritePaths="$ROOT" \
+    -p MemoryMax=900M -E NODE_OPTIONS=--max-old-space-size=768 \
+    "$NODE" node_modules/next/dist/bin/next start -p "$SMOKE_PORT" -H 127.0.0.1 || return 1
+  for i in $(seq 1 "$SMOKE_TRIES"); do
+    # The unit must still be alive: a 200 from some other process on that port proves nothing about this release.
+    if systemctl is-active --quiet "$SMOKE_UNIT" && [ "$(http_code "http://127.0.0.1:$SMOKE_PORT/")" = 200 ]; then
+      systemctl stop "$SMOKE_UNIT" >/dev/null 2>&1 || true; SMOKE_UNIT=""
+      return 0
+    fi
+    sleep "$PAUSE"
+  done
+  return 1
+}
+
+prune() {
+  local live="$1" prev="$2" old
+  find "$RELEASES" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -rn | cut -d' ' -f2- \
+    | tail -n +$((KEEP_RELEASES + 1)) | while read -r old; do
+      [ "$old" = "$live" ] || [ "$old" = "$prev" ] || { rm -rf "$old"; echo "pruned $(basename "$old")"; }
+    done
+}
+
+json_field() { python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$1" "$2"; }
+
+do_install() {
+  local artifact="${1:-}" version="${2:-}" new prev prev_label stamped node_major arch
+  [ -n "$artifact" ] && [ -n "$version" ] || usage
+  # $version lands in filesystem paths: pin its shape instead of trusting the caller.
+  printf '%s' "$version" | grep -qE "$VERSION_RE" || { echo "refusing version '$version': expected vMAJOR.MINOR.PATCH" >&2; exit 2; }
+  [ -f "$artifact" ] || die "artifact not found: $artifact"
+  [ -f "$ENVF" ] || die "$ENVF is missing"
+
+  if [ -f "$artifact.sha256" ]; then
+    say "checking sha256"
+    (cd "$(dirname "$artifact")" && sha256sum -c --quiet "$(basename "$artifact").sha256") || die "checksum mismatch"
+  else
+    die "no $(basename "$artifact").sha256 next to the artifact: integrity cannot be checked"
+  fi
+  if tar -tzf "$artifact" | grep -qE '(^/|(^|/)\.\.(/|$))'; then die "artifact has absolute or parent paths"; fi
+
+  new="$RELEASES/$version"
+  prev="$(live_dir)"
+  [ "$prev" != "$new" ] || die "$version is already the live release"
+
+  say "unpacking $version"
+  rm -rf "$new"
+  mkdir -p "$new"
+  tar -xzf "$artifact" -C "$new" --no-same-owner --no-same-permissions
+  chown -R "$RUNAS:$RUNAS" "$new"
+  chmod -R g+rX,o-rwx "$new"
+
+  [ -f "$new/.next/BUILD_ID" ] && [ -f "$new/node_modules/next/package.json" ] && [ -f "$new/package.json" ] \
+    || { rm -rf "$new"; die "artifact is incomplete (needs .next/BUILD_ID, node_modules/next, package.json)"; }
+  stamped="$(json_field "$new/version.json" version 2>/dev/null || true)"
+  [ "$stamped" = "$version" ] || { rm -rf "$new"; die "version.json says '${stamped:-nothing}', expected $version"; }
+  node_major="$(json_field "$new/version.json" node_major)"
+  arch="$(json_field "$new/version.json" arch)"
+  [ "$node_major" = "$("$NODE" -p 'process.versions.node.split(".")[0]')" ] \
+    || { rm -rf "$new"; die "built for Node $node_major but this server runs Node $("$NODE" -v)"; }
+  [ "$arch" = "$(uname -m)" ] || { rm -rf "$new"; die "built for $arch but this server is $(uname -m)"; }
+
+  say "smoke test: booting $version on port $SMOKE_PORT with the live settings"
+  smoke "$new" || { rm -rf "$new"; die "$version did not answer 200 on the smoke port. The live release is untouched."; }
+
+  say "switching current -> $version"
+  switch_to "$new"
+  if ! wait_healthy "$new"; then
+    warn "health check failed for $version"
+    if [ -n "$prev" ] && [ -d "$prev" ]; then
+      warn "rolling back to $(basename "$prev")"
+      switch_to "$prev"
+    fi
+    die "release $version failed its health check and was rolled back"
+  fi
+
+  prune "$(live_dir)" "$prev"
+  prev_label="none"
+  [ -z "$prev" ] || prev_label="$(basename "$prev")"
+  say "prepfio.com is serving $version (previous: $prev_label)"
+}
+
+do_rollback() {
+  local target="${1:-}" live dest
+  live="$(live_dir)"
+  if [ -n "$target" ]; then
+    printf '%s' "$target" | grep -qE "$VERSION_RE" || { echo "refusing version '$target'" >&2; exit 2; }
+    dest="$RELEASES/$target"
+  else
+    dest="$(find "$RELEASES" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -rn | cut -d' ' -f2- | grep -vxF "$live" | head -1 || true)"
+  fi
+  [ -n "$dest" ] && [ -d "$dest" ] || die "no release to roll back to"
+  [ "$dest" != "$live" ] || die "$(basename "$dest") is already live"
+  say "rolling back to $(basename "$dest")"
+  switch_to "$dest"
+  wait_healthy "$dest" || die "rolled back to $(basename "$dest") but it is not healthy. Inspect: systemctl status $SERVICE"
+  say "prepfio.com is serving $(basename "$dest")"
+}
+
+do_status() {
+  local live
+  live="$(live_dir)"
+  echo "live: ${live:-none}"
+  if [ -n "$live" ] && [ -f "$live/version.json" ]; then cat "$live/version.json"; echo; fi
+  echo "releases (newest first):"
+  find "$RELEASES" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\n' | sort -rn | cut -d' ' -f2-
+}
+
+# Adds a setting only when it is absent. Never rewrites an existing value, and never prints values.
+do_ensure_env() {
+  local key="${1:-}" value="${2:-}"
+  [[ "$key" =~ ^[A-Z][A-Z0-9_]*$ ]] || { echo "refusing key '$key'" >&2; exit 2; }
+  [ -n "$value" ] && [[ "$value" != *$'\n'* ]] || { echo "refusing an empty or multi-line value" >&2; exit 2; }
+  [ -f "$ENVF" ] || die "$ENVF is missing"
+  if grep -q "^${key}=" "$ENVF"; then
+    echo "$key is already set; left unchanged"
+    return 0
+  fi
+  if [ -s "$ENVF" ] && [ -n "$(tail -c1 "$ENVF")" ]; then printf '\n' >> "$ENVF"; fi
+  printf '%s=%s\n' "$key" "$value" >> "$ENVF"
+  echo "added $key"
+}
+
+case "$CMD" in
+  install)    do_install "$@" ;;
+  rollback)   do_rollback "$@" ;;
+  status)     do_status ;;
+  ensure-env) do_ensure_env "$@" ;;
+  *)          usage ;;
+esac
