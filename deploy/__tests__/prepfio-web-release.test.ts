@@ -469,3 +469,112 @@ describe('prepfio-web-release usage', () => {
     expect(readlinkSync(path.join(box.root, 'current'))).toBe(path.join(box.root, 'releases', 'v0.1.0'));
   });
 });
+
+describe('prepfio-web-release stage', () => {
+  it('unpacks a release candidate, smoke-tests it with the live settings and leaves the live release serving', () => {
+    installLive('v0.0.1');
+    const artifact = makeArtifact('v0.1.0-rc.1');
+
+    const result = run(['stage', artifact, 'v0.1.0-rc.1']);
+
+    expect(result.status).toBe(0);
+    expect(releases()).toEqual(['v0.0.1', 'v0.1.0-rc.1']);
+    expect(liveVersion()).toBe('v0.0.1');
+    expect(existsSync(path.join(box.state, 'pids'))).toBe(false);
+    expect(result.out).toContain('staged v0.1.0-rc.1');
+    expect(result.out).toContain('not serving');
+  });
+
+  it('stages when nothing is live yet', () => {
+    const artifact = makeArtifact('v0.1.0-rc.1');
+
+    const result = run(['stage', artifact, 'v0.1.0-rc.1']);
+
+    expect(result.status).toBe(0);
+    expect(releases()).toEqual(['v0.1.0-rc.1']);
+  });
+
+  it('removes the candidate and leaves the live release alone when it fails its smoke test', () => {
+    installLive('v0.0.1');
+    setCode('smoke', 500);
+    const artifact = makeArtifact('v0.1.0-rc.1');
+
+    const result = run(['stage', artifact, 'v0.1.0-rc.1']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('did not answer 200 on the smoke port');
+    expect(releases()).toEqual(['v0.0.1']);
+    expect(liveVersion()).toBe('v0.0.1');
+  });
+
+  it.each(['v0.1.0', 'v0.1.0-rc', 'v0.1.0-rc.1; rm -rf /', '../v0.1.0-rc.1', 'v0.1.0-rc.x'])(
+    'refuses %s as a release candidate version',
+    (version) => {
+      const artifact = makeArtifact('v0.1.0-rc.1');
+
+      const result = run(['stage', artifact, version]);
+
+      expect(result.status).toBe(2);
+      expect(result.out).toContain('refusing version');
+      expect(releases()).toEqual([]);
+    },
+  );
+
+  it('refuses a candidate version when asked to install it, so only a promoted release can go live', () => {
+    const artifact = makeArtifact('v0.1.0-rc.1');
+
+    const result = run(['install', artifact, 'v0.1.0-rc.1']);
+
+    expect(result.status).toBe(2);
+    expect(releases()).toEqual([]);
+  });
+
+  it('refuses an artifact whose checksum does not match', () => {
+    const artifact = makeArtifact('v0.1.0-rc.1', { wrongChecksum: true });
+
+    const result = run(['stage', artifact, 'v0.1.0-rc.1']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('checksum mismatch');
+    expect(releases()).toEqual([]);
+  });
+
+  it('refuses an artifact stamped with another version, and removes it', () => {
+    const artifact = makeArtifact('v0.1.0-rc.1', { stampedVersion: 'v0.1.0-rc.2' });
+
+    const result = run(['stage', artifact, 'v0.1.0-rc.1']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain("version.json says 'v0.1.0-rc.2'");
+    expect(releases()).toEqual([]);
+  });
+
+  it('refuses an incomplete artifact', () => {
+    const artifact = makeArtifact('v0.1.0-rc.1', { omit: '.next' });
+
+    const result = run(['stage', artifact, 'v0.1.0-rc.1']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('artifact is incomplete');
+    expect(releases()).toEqual([]);
+  });
+
+  it('restages the same candidate by replacing it', () => {
+    const artifact = makeArtifact('v0.1.0-rc.1');
+    run(['stage', artifact, 'v0.1.0-rc.1']);
+
+    const result = run(['stage', artifact, 'v0.1.0-rc.1']);
+
+    expect(result.status).toBe(0);
+    expect(releases()).toEqual(['v0.1.0-rc.1']);
+  });
+
+  it('refuses to run without root', () => {
+    const artifact = makeArtifact('v0.1.0-rc.1');
+
+    const result = run(['stage', artifact, 'v0.1.0-rc.1'], { FAKE_UID: '1000' });
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('run with sudo');
+  });
+});

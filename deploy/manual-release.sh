@@ -3,10 +3,15 @@
 # manual-release.sh: release the PrepFio marketing site (prepfio.com) from an operator machine.
 # It does what a pipeline would: gate -> build ONCE -> ship -> smoke test -> switch -> health check.
 #
+#   deploy/manual-release.sh stage [--ref <git-ref>] [--skip-gates] [--dry-run] [--allow-unpushed]
+#                                  [--allow-no-catalog]
 #   deploy/manual-release.sh [--ref <git-ref>] [--skip-gates] [--dry-run] [--yes]
 #                            [--allow-unpushed] [--allow-no-catalog]
 #
-#   --ref                what to release (default origin/main). It is built in a throwaway worktree, so
+#   stage                build the next version as a numbered release candidate (vX.Y.Z-rc.N), ship it to the
+#                        VM and prove it boots there with the live settings, without serving it. It asks for
+#                        no confirmation because nothing goes live, and tags vX.Y.Z-rc.N locally.
+#   --ref                what to release (default origin/master). It is built in a throwaway worktree, so
 #                        your branch and uncommitted work are never touched.
 #   --dry-run            gate and build the artifact, ship nothing, tag nothing.
 #   --skip-gates         skip type-check, lint and tests (the build still runs).
@@ -37,9 +42,10 @@ MAX_LOAD="${PREPFIO_MAX_LOAD:-8}"
 say()  { printf '==> %s\n' "$*"; }
 warn() { printf '  ! %s\n' "$*" >&2; }
 die()  { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
-usage() { sed -n '3,19p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '3,24p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
-DRY_RUN=0; ASSUME_YES=0; SKIP_GATES=0; ALLOW_UNPUSHED=0; ALLOW_NO_CATALOG=0; REF="origin/main"
+DRY_RUN=0; ASSUME_YES=0; SKIP_GATES=0; ALLOW_UNPUSHED=0; ALLOW_NO_CATALOG=0; REF="origin/master"; MODE=release
+if [ "${1:-}" = stage ]; then MODE=stage; shift; fi
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
@@ -105,14 +111,21 @@ SHA="$(git -C "$REPO" rev-parse --verify "$REF^{commit}" 2>/dev/null)" \
 if [ "$ALLOW_UNPUSHED" = 0 ] && [ -z "$(git -C "$REPO" branch -r --contains "$SHA" 2>/dev/null)" ]; then
   die "$REF (${SHA:0:9}) is on no remote branch: push it first so the release can be rebuilt. (--allow-unpushed overrides.)"
 fi
-EXISTING="$(git -C "$REPO" tag -l --points-at "$SHA" 'v[0-9]*.[0-9]*.[0-9]*' | head -1)"
+EXISTING="$(git -C "$REPO" tag -l --points-at "$SHA" 'v[0-9]*.[0-9]*.[0-9]*' | grep -v -- '-' | head -1 || true)"
 [ -z "$EXISTING" ] || die "${SHA:0:9} is already released as $EXISTING"
+STAGED="$(git -C "$REPO" tag -l --points-at "$SHA" 'v[0-9]*.[0-9]*.[0-9]*-rc.*' | head -1)"
+[ "$MODE" != stage ] || [ -z "$STAGED" ] || die "${SHA:0:9} is already staged as $STAGED"
 
 # A disposable detached worktree: the checkout and its uncommitted work are never touched.
 WT="$(mktemp -d "${TMPDIR:-/tmp}/prepfio-web-release.XXXXXX")"; rmdir "$WT"
 git -C "$REPO" worktree add --detach --quiet "$WT" "$SHA"
 VERSION="$(cd "$WT" && "$TOOLS/next-version.sh")"
 [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "next-version.sh printed '$VERSION'"
+if [ "$MODE" = stage ]; then
+  # The next free candidate number of that version: rc.1, then rc.2 for another commit, and so on.
+  LAST_RC="$(git -C "$REPO" tag -l "$VERSION-rc.*" | sed 's/.*-rc\.//' | sort -n | tail -1)"
+  VERSION="$VERSION-rc.$(( ${LAST_RC:-0} + 1 ))"
+fi
 git -C "$REPO" rev-parse -q --verify "refs/tags/$VERSION" >/dev/null && die "tag $VERSION already exists"
 say "releasing $VERSION  ($REF @ ${SHA:0:9})"
 
@@ -186,7 +199,7 @@ say "artifact: $ART ($(du -h "$ART" | cut -f1))"
 
 if [ "$DRY_RUN" = 1 ]; then say "dry run: gated and built, nothing shipped, no tag"; exit 0; fi
 
-if [ "$ASSUME_YES" = 0 ]; then
+if [ "$MODE" = release ] && [ "$ASSUME_YES" = 0 ]; then
   [ -t 0 ] || die "production needs confirmation: run in a terminal, or pass --yes"
   read -r -p "Deploy $VERSION to PRODUCTION ($SITE_URL)? Type $VERSION to continue: " ANSWER
   [ "$ANSWER" = "$VERSION" ] || die "not confirmed: nothing deployed"
@@ -195,6 +208,18 @@ fi
 BASE="$(basename "$ART")"
 say "shipping to $VM"
 vm_copy "$ART" "$ART.sha256" "$TOOLS/bin/prepfio-web-release" || { tail -n 5 "$GCLOUD_ERR" >&2; die "copy to the VM failed"; }
+
+if [ "$MODE" = stage ]; then
+  vm "set -e; sudo install -m 0755 -o root -g root /tmp/prepfio-web-release /usr/local/bin/prepfio-web-release; rm -f /tmp/prepfio-web-release; \
+    sudo prepfio-web-release ensure-env PREPFIO_API_URL '$API_URL'; \
+    rc=0; sudo prepfio-web-release stage /tmp/$BASE $VERSION || rc=\$?; rm -f /tmp/$BASE /tmp/$BASE.sha256; exit \$rc" \
+    || die "staging on the VM failed (nothing was switched; see the output above)"
+  git -C "$REPO" tag -a "$VERSION" "$SHA" -m "$VERSION (staging candidate, manual release)"
+  say "staged $VERSION on $VM: it boots with the live settings and is not serving. Tagged locally. Operator follow-up (this script never pushes):"
+  echo "    git -C $REPO push origin $VERSION"
+  exit 0
+fi
+
 vm "set -e; sudo install -m 0755 -o root -g root /tmp/prepfio-web-release /usr/local/bin/prepfio-web-release; rm -f /tmp/prepfio-web-release; \
   sudo prepfio-web-release ensure-env PREPFIO_API_URL '$API_URL'; \
   rc=0; sudo prepfio-web-release install /tmp/$BASE $VERSION || rc=\$?; rm -f /tmp/$BASE /tmp/$BASE.sha256; exit \$rc" \
