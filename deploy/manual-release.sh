@@ -1,26 +1,31 @@
 #!/usr/bin/env bash
 #
-# manual-release.sh: release the PrepFio marketing site (prepfio.com) from an operator machine.
-# It does what a pipeline would: gate -> build ONCE -> ship -> smoke test -> switch -> health check.
+# manual-release.sh: release the PrepFio marketing site (prepfio.com) from an operator machine, in two steps.
+# Nothing goes live without having been staged first.
 #
 #   deploy/manual-release.sh stage [--ref <git-ref>] [--skip-gates] [--dry-run] [--allow-unpushed]
 #                                  [--allow-no-catalog]
-#   deploy/manual-release.sh [--ref <git-ref>] [--skip-gates] [--dry-run] [--yes]
-#                            [--allow-unpushed] [--allow-no-catalog]
+#   deploy/manual-release.sh prod  [--from vX.Y.Z-rc.N] [--yes] [--dry-run] [--allow-no-catalog]
 #
-#   stage                build the next version as a numbered release candidate (vX.Y.Z-rc.N), ship it to the
-#                        VM and prove it boots there with the live settings, without serving it. It asks for
-#                        no confirmation because nothing goes live, and tags vX.Y.Z-rc.N locally.
-#   --ref                what to release (default origin/master). It is built in a throwaway worktree, so
-#                        your branch and uncommitted work are never touched.
-#   --dry-run            gate and build the artifact, ship nothing, tag nothing.
+#   stage  gates and builds ONCE the next version as a numbered release candidate (vX.Y.Z-rc.N), ships it to
+#          the VM and proves it boots there with the live settings, without serving it. It asks for no
+#          confirmation because nothing goes live, and tags vX.Y.Z-rc.N locally.
+#   prod   promotes a staged candidate (the newest one not released yet, or --from) to PRODUCTION as vX.Y.Z.
+#          Nothing is rebuilt or uploaded: the VM re-stamps the very bytes it staged, boots them once more
+#          with the live settings, switches, checks health and rolls back by itself. It asks you to type the
+#          version, unless --yes. It tags vX.Y.Z locally on the candidate's commit.
+#
+#   --ref                what to stage (default origin/master). It is built in a throwaway worktree, so your
+#                        branch and uncommitted work are never touched.
+#   --dry-run            stage: gate and build the artifact, ship nothing, tag nothing.
+#                        prod: show what would be promoted, change nothing.
 #   --skip-gates         skip type-check, lint and tests (the build still runs).
 #   --yes                do not ask for confirmation.
-#   --allow-unpushed     release a commit that is on no remote branch (it cannot be rebuilt later).
-#   --allow-no-catalog   release although the PrepFio app catalog is not answering. The site then falls
-#                        back to its safe default (it hides the unfinished services).
+#   --allow-unpushed     stage a commit that is on no remote branch (it cannot be rebuilt later).
+#   --allow-no-catalog   go on although the PrepFio app catalog is not answering. The site then falls back to
+#                        its safe default (it hides the unfinished services).
 #
-# Nothing is pushed: the release tag is created locally and the push command is printed.
+# Nothing is pushed: tags are created locally and the push commands are printed.
 # Artifacts and logs live in $PREPFIO_RELEASE_HOME (default ~/.prepfio-web-releases).
 #
 # The live settings (CMS tokens and the like) are read from the VM into the build process memory only.
@@ -42,10 +47,10 @@ MAX_LOAD="${PREPFIO_MAX_LOAD:-8}"
 say()  { printf '==> %s\n' "$*"; }
 warn() { printf '  ! %s\n' "$*" >&2; }
 die()  { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
-usage() { sed -n '3,24p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '3,33p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
-DRY_RUN=0; ASSUME_YES=0; SKIP_GATES=0; ALLOW_UNPUSHED=0; ALLOW_NO_CATALOG=0; REF="origin/master"; MODE=release
-if [ "${1:-}" = stage ]; then MODE=stage; shift; fi
+DRY_RUN=0; ASSUME_YES=0; SKIP_GATES=0; ALLOW_UNPUSHED=0; ALLOW_NO_CATALOG=0; REF="origin/master"; MODE=""; FROM=""
+case "${1:-}" in stage|prod) MODE="$1"; shift ;; *) usage ;; esac
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
@@ -54,10 +59,13 @@ while [ $# -gt 0 ]; do
     --allow-unpushed) ALLOW_UNPUSHED=1 ;;
     --allow-no-catalog) ALLOW_NO_CATALOG=1 ;;
     --ref) REF="${2:-}"; [ -n "$REF" ] || usage; shift ;;
+    --from) FROM="${2:-}"; [ -n "$FROM" ] || usage; shift ;;
     *) usage ;;
   esac
   shift
 done
+[ -z "$FROM" ] || [ "$MODE" = prod ] || usage
+[ "$MODE" = stage ] || { [ "$SKIP_GATES" = 0 ] && [ "$ALLOW_UNPUSHED" = 0 ] || usage; }
 [ "$SKIP_GATES" = 0 ] || warn "--skip-gates: type-check, lint and tests will NOT run"
 
 REPO="$(git -C "$(dirname "$0")/.." rev-parse --show-toplevel)"
@@ -104,6 +112,76 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT TERM
 
+# The live settings, held in a shell variable: never exported to children until the build step, never on disk.
+# Sets RAW_ENV and API_URL.
+read_settings() {
+  say "reading the live site settings from $VM"
+  RAW_ENV="$(vm "sudo cat $VM_ENV_FILE")" || { tail -n 5 "$GCLOUD_ERR" >&2; die "could not read $VM_ENV_FILE on $VM"; }
+  API_URL="${PREPFIO_API_URL:-}"
+  [ -n "$API_URL" ] || API_URL="$(sed -n 's/^PREPFIO_API_URL=//p' <<<"$RAW_ENV" | head -1 | tr -d "\"'")"
+  [ -n "$API_URL" ] || API_URL="$API_URL_DEFAULT"
+}
+
+# The site is only as good as the app it reads: refuse to go on while the app's catalog is not answering.
+check_catalog() {
+  local programs
+  say "checking the PrepFio app catalog at $API_URL/api/v1/catalog"
+  programs="$(curl -fsS --max-time 20 "$API_URL/api/v1/catalog" 2>/dev/null \
+    | python3 -c 'import json,sys;print(len(json.load(sys.stdin)["data"]["programs"]))' 2>/dev/null || true)"
+  if [ -z "$programs" ]; then
+    [ "$ALLOW_NO_CATALOG" = 1 ] || die "the app catalog is not answering at $API_URL/api/v1/catalog. Release the app first. (--allow-no-catalog overrides.)"
+    warn "catalog not answering: the site will use its safe default"
+  else
+    say "catalog answers: $programs live program(s)"
+  fi
+}
+
+if [ "$MODE" = prod ]; then
+  say "fetching origin (branches and tags)"
+  git -C "$REPO" fetch origin --tags --prune --quiet || die "git fetch origin failed: is the remote set up and pushed?"
+  CAND="$FROM"
+  if [ -n "$CAND" ]; then
+    [[ "$CAND" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]] || die "--from must be a release candidate (vX.Y.Z-rc.N), not '$CAND'"
+    git -C "$REPO" rev-parse -q --verify "refs/tags/$CAND" >/dev/null || die "no staged release candidate $CAND (no such local tag)"
+  else
+    # The newest candidate whose final version has not been tagged yet.
+    while read -r tag; do
+      [ -n "$tag" ] || continue
+      git -C "$REPO" rev-parse -q --verify "refs/tags/${tag%-rc.*}" >/dev/null || { CAND="$tag"; break; }
+    done < <(git -C "$REPO" tag -l 'v[0-9]*-rc.*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$' | sort -V -r)
+    [ -n "$CAND" ] || die "no staged release candidate to promote. Stage one first: deploy/manual-release.sh stage"
+  fi
+  VERSION="${CAND%-rc.*}"
+  git -C "$REPO" rev-parse -q --verify "refs/tags/$VERSION" >/dev/null && die "$CAND is already released as $VERSION"
+
+  read_settings
+  unset RAW_ENV
+  check_catalog
+  if [ "$DRY_RUN" = 1 ]; then say "dry run: would promote $CAND to $VERSION on $VM, nothing changed"; exit 0; fi
+
+  if [ "$ASSUME_YES" = 0 ]; then
+    [ -t 0 ] || die "production needs confirmation: run in a terminal, or pass --yes"
+    read -r -p "Promote $CAND to PRODUCTION as $VERSION ($SITE_URL)? Type $VERSION to continue: " ANSWER
+    [ "$ANSWER" = "$VERSION" ] || die "not confirmed: nothing promoted"
+  fi
+
+  say "promoting $CAND to $VERSION on $VM (nothing is rebuilt or uploaded)"
+  vm_copy "$TOOLS/bin/prepfio-web-release" || { tail -n 5 "$GCLOUD_ERR" >&2; die "copy to the VM failed"; }
+  vm "set -e; sudo install -m 0755 -o root -g root /tmp/prepfio-web-release /usr/local/bin/prepfio-web-release; rm -f /tmp/prepfio-web-release; \
+    sudo prepfio-web-release ensure-env PREPFIO_API_URL '$API_URL'; \
+    sudo prepfio-web-release promote $CAND $VERSION" \
+    || die "promotion on the VM failed (it rolls back by itself; see the output above)"
+
+  CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/" || true)"
+  [ "$CODE" = 200 ] || die "$SITE_URL answered '$CODE' from this machine. On the VM: sudo prepfio-web-release rollback"
+  say "$SITE_URL answers 200 and the VM confirmed it serves $VERSION"
+
+  git -C "$REPO" tag -a "$VERSION" "$(git -C "$REPO" rev-list -n1 "$CAND")" -m "$VERSION (production, promoted from $CAND)"
+  say "tagged $VERSION locally. Operator follow-up (this script never pushes):"
+  echo "    git -C $REPO push origin $VERSION"
+  exit 0
+fi
+
 say "fetching origin (branches and tags)"
 git -C "$REPO" fetch origin --tags --prune --quiet || die "git fetch origin failed: is the remote set up and pushed?"
 SHA="$(git -C "$REPO" rev-parse --verify "$REF^{commit}" 2>/dev/null)" \
@@ -129,22 +207,8 @@ fi
 git -C "$REPO" rev-parse -q --verify "refs/tags/$VERSION" >/dev/null && die "tag $VERSION already exists"
 say "releasing $VERSION  ($REF @ ${SHA:0:9})"
 
-# The live settings, held in a shell variable: never exported to children until the build step, never on disk.
-say "reading the live site settings from $VM"
-RAW_ENV="$(vm "sudo cat $VM_ENV_FILE")" || { tail -n 5 "$GCLOUD_ERR" >&2; die "could not read $VM_ENV_FILE on $VM"; }
-API_URL="${PREPFIO_API_URL:-}"
-[ -n "$API_URL" ] || API_URL="$(sed -n 's/^PREPFIO_API_URL=//p' <<<"$RAW_ENV" | head -1 | tr -d "\"'")"
-[ -n "$API_URL" ] || API_URL="$API_URL_DEFAULT"
-
-say "checking the PrepFio app catalog at $API_URL/api/v1/catalog"
-CATALOG_PROGRAMS="$(curl -fsS --max-time 20 "$API_URL/api/v1/catalog" 2>/dev/null \
-  | python3 -c 'import json,sys;print(len(json.load(sys.stdin)["data"]["programs"]))' 2>/dev/null || true)"
-if [ -z "$CATALOG_PROGRAMS" ]; then
-  [ "$ALLOW_NO_CATALOG" = 1 ] || die "the app catalog is not answering at $API_URL/api/v1/catalog. Release the app first. (--allow-no-catalog overrides.)"
-  warn "catalog not answering: the site will use its safe default"
-else
-  say "catalog answers: $CATALOG_PROGRAMS live program(s)"
-fi
+read_settings
+check_catalog
 
 cd "$WT"
 run install "${PNPM[@]}" install --frozen-lockfile
@@ -199,36 +263,15 @@ say "artifact: $ART ($(du -h "$ART" | cut -f1))"
 
 if [ "$DRY_RUN" = 1 ]; then say "dry run: gated and built, nothing shipped, no tag"; exit 0; fi
 
-if [ "$MODE" = release ] && [ "$ASSUME_YES" = 0 ]; then
-  [ -t 0 ] || die "production needs confirmation: run in a terminal, or pass --yes"
-  read -r -p "Deploy $VERSION to PRODUCTION ($SITE_URL)? Type $VERSION to continue: " ANSWER
-  [ "$ANSWER" = "$VERSION" ] || die "not confirmed: nothing deployed"
-fi
-
 BASE="$(basename "$ART")"
 say "shipping to $VM"
 vm_copy "$ART" "$ART.sha256" "$TOOLS/bin/prepfio-web-release" || { tail -n 5 "$GCLOUD_ERR" >&2; die "copy to the VM failed"; }
 
-if [ "$MODE" = stage ]; then
-  vm "set -e; sudo install -m 0755 -o root -g root /tmp/prepfio-web-release /usr/local/bin/prepfio-web-release; rm -f /tmp/prepfio-web-release; \
-    sudo prepfio-web-release ensure-env PREPFIO_API_URL '$API_URL'; \
-    rc=0; sudo prepfio-web-release stage /tmp/$BASE $VERSION || rc=\$?; rm -f /tmp/$BASE /tmp/$BASE.sha256; exit \$rc" \
-    || die "staging on the VM failed (nothing was switched; see the output above)"
-  git -C "$REPO" tag -a "$VERSION" "$SHA" -m "$VERSION (staging candidate, manual release)"
-  say "staged $VERSION on $VM: it boots with the live settings and is not serving. Tagged locally. Operator follow-up (this script never pushes):"
-  echo "    git -C $REPO push origin $VERSION"
-  exit 0
-fi
-
 vm "set -e; sudo install -m 0755 -o root -g root /tmp/prepfio-web-release /usr/local/bin/prepfio-web-release; rm -f /tmp/prepfio-web-release; \
   sudo prepfio-web-release ensure-env PREPFIO_API_URL '$API_URL'; \
-  rc=0; sudo prepfio-web-release install /tmp/$BASE $VERSION || rc=\$?; rm -f /tmp/$BASE /tmp/$BASE.sha256; exit \$rc" \
-  || die "the install on the VM failed (it rolls back by itself; see the output above)"
-
-CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/" || true)"
-[ "$CODE" = 200 ] || die "$SITE_URL answered '$CODE' from this machine. On the VM: sudo prepfio-web-release rollback"
-say "$SITE_URL answers 200 and the VM confirmed it serves $VERSION"
-
-git -C "$REPO" tag -a "$VERSION" "$SHA" -m "$VERSION (production, manual release)"
-say "tagged $VERSION locally. Operator follow-up (this script never pushes):"
+  rc=0; sudo prepfio-web-release stage /tmp/$BASE $VERSION || rc=\$?; rm -f /tmp/$BASE /tmp/$BASE.sha256; exit \$rc" \
+  || die "staging on the VM failed (nothing was switched; see the output above)"
+git -C "$REPO" tag -a "$VERSION" "$SHA" -m "$VERSION (staging candidate, manual release)"
+say "staged $VERSION on $VM: it boots with the live settings and is not serving. Tagged locally. Operator follow-up (this script never pushes):"
 echo "    git -C $REPO push origin $VERSION"
+exit 0
