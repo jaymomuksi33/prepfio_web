@@ -1,0 +1,112 @@
+{
+  "data": {
+    "generated_at": "2026-11-16T10:42:34+00:00",
+    "features": {
+      "flashcards": true,
+      "video_library": true
+    },
+    "programs": [
+      {
+        "slug": "ati-teas-7",
+        "name": "ATI TEAS 7",
+        "exam_short_name": "TEAS",
+        "counts": {
+          "subjects": 4,
+          "topics": 12,
+          "lessons": 70,
+          "questions": 1005
+        },
+        "subjects": [
+          {
+            "slug": "science",
+            "name": "Science",
+            "topics_count": 4,
+            "lessons_count": 21
+          },
+          {
+            "slug": "reading",
+            "name": "Reading",
+            "topics_count": 3,
+            "lessons_count": 21
+          },
+          {
+            "slug": "english-and-language-usage",
+            "name": "English and Language Usage",
+            "topics_count": 3,
+            "lessons_count": 8
+          },
+          {
+            "slug": "maths",
+            "name": "MATHS",
+            "topics_count": 2,
+            "lessons_count": 20
+          }
+        ],
+        "top_topics": [
+          {
+            "slug": "key-ideas-and-details",
+            "name": "Key Ideas and Details",
+            "subject": "Reading",
+            "lessons_count": 8
+          },
+          {
+            "slug": "integration-of-knowledge-and-ideas",
+            "name": "Integration of Knowledge and Ideas",
+            "subject": "Reading",
+            "lessons_count": 5
+          },
+          {
+            "slug": "craft-and-structure",
+            "name": "Craft and Structure",
+            "subject": "Reading",
+            "lessons_count": 8
+          },
+          {
+            "slug": "biology",
+            "name": "Biology",
+            "subject": "Science",
+            "lessons_count": 5
+          },
+          {
+            "slug": "numbers-and-algebra",
+            "name": "NUMBERS AND ALGEBRA",
+            "subject": "MATHS",
+            "lessons_count": 10
+          }
+        ],
+        "top_lessons": [
+          {
+            "slug": "35-evaluating-and-integrating-data-from-multiple-sources",
+            "title": "3.5 Evaluating and Integrating Data from Multiple Sources",
+            "topic": "Integration of Knowledge and Ideas",
+            "estimated_minutes": 4
+          },
+          {
+            "slug": "11-identifying-the-topic-main-idea-and-supporting-details",
+            "title": "1.1 Identifying the Topic, Main Idea, and Supporting Details",
+            "topic": "Key Ideas and Details",
+            "estimated_minutes": 4
+          },
+          {
+            "slug": "13-inferring-logical-conclusions-from-a-text",
+            "title": "1.3 Inferring Logical Conclusions from a Text",
+            "topic": "Key Ideas and Details",
+            "estimated_minutes": 6
+          },
+          {
+            "slug": "15-locating-specific-information-in-a-text",
+            "title": "1.5 Locating Specific Information in a Text",
+            "topic": "Key Ideas and Details",
+            "estimated_minutes": 4
+          },
+          {
+            "slug": "14-demonstrating-comprehension-of-written-directions",
+            "title": "1.4 Demonstrating Comprehension of Written Directions",
+            "topic": "Key Ideas and Details",
+            "estimated_minutes": 9
+          }
+        ]
+      }
+    ]
+  }
+}

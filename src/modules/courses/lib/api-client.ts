@@ -3,7 +3,7 @@ import { CACHE_DURATION_CONTENT } from '@/modules/core/lib/cache';
 import { executeGraphQLQuery } from '@/modules/cms/lib/graphql-client';
 import { type EntriesResult, type EntryResult, type LabeledValue, lv, oneOf, rows, filterStrings } from '@/modules/cms/lib/map';
 import { GET_ALL_COURSES_QUERY, GET_COURSE_BY_SLUG_QUERY } from './queries/courses';
-import { HIDDEN_SERVICE_SLUGS, isServiceLive } from './service-availability';
+import { getServiceAvailability } from '@/modules/catalog/lib/service-availability';
 import { toOgType, robotsFlags } from '@/modules/seo/lib/cms-seo';
 import type {
   Course, CourseCta, CourseColor, CoursePricingDuration, CoursePriceMatrix, CoursePricingTier,
@@ -594,29 +594,46 @@ function mapCourse(e: CourseResponse): Course {
   return out;
 }
 
-export async function fetchAllCourses(): Promise<readonly Course[]> {
+/** Every course in the CMS, cached for a week. Not filtered: what may be advertised changes faster than that. */
+async function fetchEveryCourse(): Promise<readonly Course[]> {
   'use cache';
   cacheTag('courses');
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
   const result = await executeGraphQLQuery<EntriesResult<CourseResponse>>(GET_ALL_COURSES_QUERY);
-  // Hide services we don't sell yet — see service-availability.ts. Cascades to
-  // every listing (courses hub, pricing catalog) and the sitemap-derived feeds.
-  return rows(result).map(mapCourse).filter((course) => isServiceLive(course.slug));
+  return rows(result).map(mapCourse);
 }
 
-export async function fetchCourseBySlug(slug: CourseSlug): Promise<Course | null> {
+async function fetchCmsCourse(slug: CourseSlug): Promise<Course | null> {
   'use cache';
   cacheTag('courses');
   cacheTag(`course:${slug}`);
   cacheLife({ revalidate: CACHE_DURATION_CONTENT });
 
-  // Hidden services 404 at their bespoke route rather than rendering a page for
-  // something that isn't purchasable yet.
-  if (HIDDEN_SERVICE_SLUGS.has(slug)) {
-    return null;
-  }
-
   const result = await executeGraphQLQuery<EntryResult<CourseResponse>>(GET_COURSE_BY_SLUG_QUERY, { slug });
   return result.entry ? mapCourse(result.entry) : null;
+}
+
+/**
+ * The courses PrepFio may sell today. Services the app does not run are left out — see service-availability.ts.
+ * Cascades to every listing (courses hub, pricing catalog) and the sitemap-derived feeds.
+ */
+export async function fetchAllCourses(): Promise<readonly Course[]> {
+  const [courses, availability] = await Promise.all([fetchEveryCourse(), getServiceAvailability()]);
+  return courses.filter((course) => availability.isCourseLive(course.slug));
+}
+
+/**
+ * One course by slug, or null when it does not exist or the app does not run it: its bespoke route then 404s rather
+ * than render a page for something that cannot be studied.
+ */
+export async function fetchCourseBySlug(slug: CourseSlug): Promise<Course | null> {
+  const availability = await getServiceAvailability();
+  if (!availability.isCourseLive(slug)) return null;
+
+  const course = await fetchCmsCourse(slug);
+  if (!course?.subProductCards) return course;
+
+  // A hub page lists its services as cards; a card for one the app does not run is not shown.
+  return { ...course, subProductCards: course.subProductCards.filter((card) => !availability.isHiddenServicePath(card.href)) };
 }

@@ -5,7 +5,7 @@ import {
   fetchAllCategorySlugs,
   fetchAllAuthorSlugs,
 } from '@/modules/blog/lib/api-client';
-import { isHiddenServicePath } from '@/modules/courses/lib/service-availability';
+import { getServiceAvailability } from '@/modules/catalog/lib/service-availability';
 
 const STATIC_PATHS = [
   '/',
@@ -39,10 +39,11 @@ const COURSE_PATHS = [
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, categorySlugs, authorSlugs] = await Promise.all([
+  const [posts, categorySlugs, authorSlugs, availability] = await Promise.all([
     fetchAllPosts(),
     fetchAllCategorySlugs(),
     fetchAllAuthorSlugs(),
+    getServiceAvailability(),
   ]);
   const now = new Date();
 
@@ -53,9 +54,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: path === '/' ? 1 : 0.7,
     })),
-    // Hidden services (NP, CCRN) are excluded so we don't advertise unbuyable
-    // routes to crawlers — see service-availability.ts.
-    ...COURSE_PATHS.filter((path) => !isHiddenServicePath(path)).map((path) => ({
+    // Services the app does not run are excluded so we don't advertise
+    // unbuyable routes to crawlers — see service-availability.ts.
+    ...COURSE_PATHS.filter((path) => !availability.isHiddenServicePath(path)).map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,

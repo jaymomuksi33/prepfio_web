@@ -2,7 +2,8 @@ import { Fragment, type ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
 import { fetchAllCourses } from '@/modules/courses/lib/api-client';
-import { isHiddenServiceExamLabel, isHiddenServiceSlug } from '@/modules/courses/lib/service-availability';
+import { fetchLiveCatalog } from '@/modules/catalog/lib/api-client';
+import { buildServiceAvailability } from '@/modules/courses/lib/service-availability';
 import { fetchAllExams } from '@/modules/exams/lib/api-client';
 import { fetchAllFaqs } from '@/modules/faqs/lib/api-client';
 import { fetchAllFeatures } from '@/modules/features/lib/api-client';
@@ -53,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [globals, seoGlobals, exams, features, stats, testimonials, faqs, courses, home] = await Promise.all([
+  const [globals, seoGlobals, exams, features, stats, testimonials, faqs, courses, home, liveCatalog] = await Promise.all([
     fetchSiteGlobals(),
     fetchSeoGlobals(),
     fetchAllExams(),
@@ -63,14 +64,17 @@ export default async function HomePage() {
     fetchAllFaqs(),
     fetchAllCourses(),
     fetchHomeConfig(),
+    fetchLiveCatalog(),
   ]);
+  // The app decides which services may be advertised — see service-availability.ts.
+  const availability = buildServiceAvailability(liveCatalog);
   const catalog = buildPricingCatalog(courses);
-  // Drop exam rows for services we don't sell yet (fnp, ccrn) — see
-  // service-availability.ts. Courses are already filtered in their fetcher.
-  const liveExams = exams.filter((exam) => !isHiddenServiceSlug(exam.slug));
-  // Drop testimonials whose exam names a service we don't sell (e.g. FNP boards).
+  // Drop exam rows for services the app does not run. Courses are already
+  // filtered in their fetcher.
+  const liveExams = exams.filter((exam) => !availability.isHiddenServiceSlug(exam.slug));
+  // Drop testimonials whose exam names a service the app does not run.
   const liveTestimonials = testimonials.filter(
-    (testimonial) => !isHiddenServiceExamLabel(testimonial.exam),
+    (testimonial) => !availability.isHiddenServiceExamLabel(testimonial.exam),
   );
   const hero = mergeHero(globals.hero, home.heroOverride);
 
@@ -79,7 +83,7 @@ export default async function HomePage() {
   const sectionEls: Record<HomeSectionKey, ReactNode> = {
     'credential-strip': <CredentialStrip />,
     problem: <ProblemStatement />,
-    exams: <ExamsSection exams={liveExams} />,
+    exams: <ExamsSection exams={liveExams} catalog={liveCatalog} />,
     steps: <StepsSection />,
     outcomes: <OutcomeBenefits />,
     testimonials: <TestimonialsSection testimonials={liveTestimonials} />,
@@ -105,7 +109,7 @@ export default async function HomePage() {
       <OrganizationJsonLd org={organization} />
       <WebSiteJsonLd brand={globals.brand} />
 
-      <Hero hero={hero} />
+      <Hero hero={hero} availability={availability} />
 
       {home.sections
         .filter((section) => section.enabled)

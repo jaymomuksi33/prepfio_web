@@ -6,6 +6,10 @@ import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-
 import { routes } from '@/modules/core/lib/routes';
 import { cn } from '@/modules/core/lib/cn';
 import type { Exam, ExamColor } from '@/modules/exams/types';
+import { LiveProgramFacts } from '@/modules/catalog/components/live-program';
+import { questionBankSize, withLiveQuestionCount } from '@/modules/catalog/lib/format';
+import { programForService, serviceOfSlug } from '@/modules/courses/lib/service-availability';
+import type { LiveCatalog } from '@/modules/catalog/types';
 
 /**
  * Per-exam hero photos (nurse + result card). Drop in `/public/images/exams/<code>.png`
@@ -19,6 +23,8 @@ const EXAM_IMAGES: Partial<Record<string, { src: string; alt: string }>> = {};
 
 interface ExamsSectionProps {
   exams: readonly Exam[];
+  /** What the PrepFio app runs today; null while it cannot be reached. */
+  catalog: LiveCatalog | null;
 }
 
 // Tailwind utility classes generated from the exam-family tokens in
@@ -61,7 +67,9 @@ const COURSE_HREF_BY_SLUG: Record<string, string> = {
   ccrn: routes.ccrn,
 };
 
-export function ExamsSection({ exams }: ExamsSectionProps) {
+export function ExamsSection({ exams, catalog }: ExamsSectionProps) {
+  const bankSize = questionBankSize(catalog);
+
   return (
     <section id="exams" className="section">
       <div className="container space-y-12">
@@ -72,15 +80,19 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
             <span className="display-accent">Here&apos;s how we get you to pass.</span>
           </h2>
           <p className="lead mx-auto text-center">
-            Every prep course ships with a massive question bank — 1,500 to 4,200 practice items,
+            Every prep course ships with a deep question bank{bankSize ? ` — ${bankSize} practice questions` : ''},
             all written by US-licensed RNs who passed before you. Same item formats, same pacing,
             same pressure as the real test. You don&apos;t run out of practice before test day.
           </p>
         </header>
 
         <div className="space-y-16">
-          {exams.map((ex, i) => {
+          {exams.map((source, i) => {
             const reverse = i % 2 === 1;
+            // What the app really holds replaces the question count the CMS copy states.
+            const service = serviceOfSlug(source.slug);
+            const program = service ? programForService(catalog, service) : null;
+            const ex = program ? { ...source, meta: withLiveQuestionCount(source.meta, program) } : source;
             return (
               <article
                 key={ex.id}
@@ -108,6 +120,7 @@ export function ExamsSection({ exams }: ExamsSectionProps) {
                       </li>
                     ))}
                   </ul>
+                  {program ? <LiveProgramFacts program={program} /> : null}
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <SignupTrigger size="md" variant="primary">
                       Get started free

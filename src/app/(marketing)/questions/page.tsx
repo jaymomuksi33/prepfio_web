@@ -16,6 +16,8 @@ import { Button } from '@/modules/core/components/ui/button';
 import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-trigger';
 import { routes } from '@/modules/core/lib/routes';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { fetchLiveCatalog } from '@/modules/catalog/lib/api-client';
+import { joinNames, liveExamNames, questionBankSize } from '@/modules/catalog/lib/format';
 
 /**
  * `/questions` — the destination for every retired legacy `/questions/*` answer
@@ -28,42 +30,44 @@ import { buildMetadata } from '@/modules/seo/lib/metadata';
  * the old slug (those strings are ugly and off-brand). One clean, rankable page.
  */
 
-const BANK_FEATURES: ReadonlyArray<{
+function bankFeatures(bankSize: string | null): ReadonlyArray<{
   icon: typeof Brain;
   title: string;
   body: string;
-}> = [
-  {
-    icon: ListChecks,
-    title: 'Thousands of exam-real questions',
-    body: '1,500–4,200+ questions per exam, every one written and verified by US-licensed RNs — not scraped, not recycled.',
-  },
-  {
-    icon: PlayCircle,
-    title: 'A video rationale on every question',
-    body: 'Miss one and an RN walks you through the why — the reasoning that actually moves your score, not just the correct letter.',
-  },
-  {
-    icon: CircleHelp,
-    title: 'Next-Gen (NGN) item types',
-    body: 'Bow-tie, matrix, drag-and-drop and case studies built to the current NCLEX blueprint, so exam day feels like practice.',
-  },
-  {
-    icon: Brain,
-    title: 'Adaptive CAT engine',
-    body: 'Our simulator mirrors the real computerized-adaptive algorithm, escalating difficulty exactly like the board exam.',
-  },
-  {
-    icon: LineChart,
-    title: 'A readiness score you can trust',
-    body: 'A pass-probability model trained on 412,000+ attempts shows a confidence band — not just a number — and your weak topics.',
-  },
-  {
-    icon: GraduationCap,
-    title: 'Built for how you actually study',
-    body: 'Timed mode, tutor mode, topic drills and a mobile app with offline access, so a spare 10 minutes still counts.',
-  },
-];
+}> {
+  return [
+    {
+      icon: ListChecks,
+      title: bankSize ? 'Exam-real questions' : 'A deep bank of exam-real questions',
+      body: `${bankSize ? `${bankSize} questions` : 'Questions'} for every exam we run, each written and verified by US-licensed RNs — not scraped, not recycled.`,
+    },
+    {
+      icon: PlayCircle,
+      title: 'A video rationale on every question',
+      body: 'Miss one and an RN walks you through the why — the reasoning that actually moves your score, not just the correct letter.',
+    },
+    {
+      icon: CircleHelp,
+      title: 'Next-Gen (NGN) item types',
+      body: 'Bow-tie, matrix, drag-and-drop and case studies built to the current NCLEX blueprint, so exam day feels like practice.',
+    },
+    {
+      icon: Brain,
+      title: 'Adaptive CAT engine',
+      body: 'Our simulator mirrors the real computerized-adaptive algorithm, escalating difficulty exactly like the board exam.',
+    },
+    {
+      icon: LineChart,
+      title: 'A readiness score you can trust',
+      body: 'A pass-probability model trained on 412,000+ attempts shows a confidence band — not just a number — and your weak topics.',
+    },
+    {
+      icon: GraduationCap,
+      title: 'Built for how you actually study',
+      body: 'Timed mode, tutor mode, topic drills and a mobile app with offline access, so a spare 10 minutes still counts.',
+    },
+  ];
+}
 
 /**
  * A single showcased question — OUR vetted content, shown to demonstrate the
@@ -97,15 +101,18 @@ const TRUST: ReadonlyArray<{ icon: typeof Star; text: string }> = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
+  const catalog = await fetchLiveCatalog();
+  const exams = joinNames(liveExamNames(catalog));
+  const bankSize = questionBankSize(catalog);
   return buildMetadata({
-    title: 'Free Nursing Practice Questions — NCLEX, TEAS, HESI & ATI Question Banks',
-    description:
-      'Practice with thousands of RN-written nursing questions, each with a video rationale. NCLEX-RN/PN, TEAS 7, HESI A2 and ATI question banks with an adaptive CAT simulator. Start free — no credit card.',
+    title: `Free Nursing Practice Questions — ${exams ?? 'Nursing Exam'} Question Bank`,
+    description: `Practice with ${bankSize ?? 'thousands of'} RN-written nursing questions, each with a video rationale${exams ? `, for ${exams}` : ''}. Start free — no credit card.`,
     path: '/questions',
   });
 }
 
-export default function QuestionsLandingPage() {
+export default async function QuestionsLandingPage() {
+  const bankFeaturesList = bankFeatures(questionBankSize(await fetchLiveCatalog()));
   return (
     <>
       {/* Hero */}
@@ -213,7 +220,7 @@ export default function QuestionsLandingPage() {
             </p>
           </div>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {BANK_FEATURES.map(({ icon: Icon, title, body }) => (
+            {bankFeaturesList.map(({ icon: Icon, title, body }) => (
               <li
                 key={title}
                 className="rounded-2xl border border-border bg-card/60 p-6 transition-colors hover:border-accent/40"

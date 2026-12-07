@@ -27,6 +27,9 @@ import { CourseLegalDisclaimer } from '@/modules/courses/components/sections/cou
 import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
 import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed';
 import { FinalCta } from '@/modules/landing/components/sections/final-cta';
+import { LiveCurriculumSection } from '@/modules/catalog/components/live-program';
+import { fetchLiveCatalog } from '@/modules/catalog/lib/api-client';
+import { programForService } from '@/modules/courses/lib/service-availability';
 
 const SLUG = 'teas-7' as const;
 const PATH = '/pre-nursing/teas-7';
@@ -54,8 +57,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * - Color tint is violet via `course.color: 'violet'`
  */
 export default async function Teas7Page() {
-  const course = await fetchCourseBySlug(SLUG);
+  const [course, catalog] = await Promise.all([fetchCourseBySlug(SLUG), fetchLiveCatalog()]);
   if (!course) notFound();
+  const program = programForService(catalog, SLUG);
 
   return (
     <CoursePageTint color={course.color}>
@@ -80,6 +84,9 @@ export default async function Teas7Page() {
       {course.schoolCutoffs ? (
         <CourseSchoolCutoffExplorer section={course.schoolCutoffs} />
       ) : null}
+
+      {/* What is open to students today, counted live from the app. */}
+      {program ? <LiveCurriculumSection program={program} /> : null}
 
       {course.hero.heroVideoUrl && course.hero.heroVideoPoster ? (
         <CourseVideoEmbed
