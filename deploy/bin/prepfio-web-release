@@ -5,6 +5,7 @@
 # so the installer on the VM always comes from the same commit as the artifact it installs.
 #
 #   sudo prepfio-web-release stage <artifact.tar.gz> <vX.Y.Z-rc.N>
+#   sudo prepfio-web-release promote <vX.Y.Z-rc.N> <vX.Y.Z>
 #   sudo prepfio-web-release install <artifact.tar.gz> <vX.Y.Z>
 #   sudo prepfio-web-release rollback [vX.Y.Z]
 #   sudo prepfio-web-release status
@@ -44,7 +45,7 @@ CANDIDATE_RE='^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$'
 say()  { printf '==> %s\n' "$*"; }
 warn() { printf '  ! %s\n' "$*" >&2; }
 die()  { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
-usage() { sed -n '3,16p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '3,17p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
 [ "$(id -u)" = 0 ] || die "run with sudo"
 [ $# -ge 1 ] || usage
@@ -168,15 +169,9 @@ do_stage() {
   say "staged $version: it passed its smoke test and is not serving (prepfio.com still runs $(basename "$(live_dir)"))"
 }
 
-do_install() {
-  local artifact="${1:-}" version="${2:-}" new prev prev_label
-  [ -n "$artifact" ] && [ -n "$version" ] || usage
-  # $version lands in filesystem paths: pin its shape instead of trusting the caller.
-  printf '%s' "$version" | grep -qE "$VERSION_RE" || { echo "refusing version '$version': expected vMAJOR.MINOR.PATCH" >&2; exit 2; }
-  prev="$(live_dir)"
-  prepare_release "$artifact" "$version"
-  new="$NEW_DIR"
-
+# Switches `current` to a verified release, restarts, proves it healthy, and relinks the previous release when it is not.
+go_live() {
+  local new="$1" version="$2" prev="$3" prev_label
   say "switching current -> $version"
   switch_to "$new"
   if ! wait_healthy "$new"; then
@@ -192,6 +187,57 @@ do_install() {
   prev_label="none"
   [ -z "$prev" ] || prev_label="$(basename "$prev")"
   say "prepfio.com is serving $version (previous: $prev_label)"
+}
+
+do_install() {
+  local artifact="${1:-}" version="${2:-}" prev
+  [ -n "$artifact" ] && [ -n "$version" ] || usage
+  # $version lands in filesystem paths: pin its shape instead of trusting the caller.
+  printf '%s' "$version" | grep -qE "$VERSION_RE" || { echo "refusing version '$version': expected vMAJOR.MINOR.PATCH" >&2; exit 2; }
+  prev="$(live_dir)"
+  prepare_release "$artifact" "$version"
+  go_live "$NEW_DIR" "$version" "$prev"
+}
+
+# Promotes a staged candidate: the SAME bytes that were staged become the final release, with only version.json
+# re-stamped. The candidate stays beside it, untouched, so a failed promotion can be tried again.
+do_promote() {
+  local candidate="${1:-}" version="${2:-}" src new prev stamped
+  [ -n "$candidate" ] && [ -n "$version" ] || usage
+  printf '%s' "$candidate" | grep -qE "$CANDIDATE_RE" || { echo "refusing version '$candidate': expected vMAJOR.MINOR.PATCH-rc.N" >&2; exit 2; }
+  printf '%s' "$version" | grep -qE "$VERSION_RE" || { echo "refusing version '$version': expected vMAJOR.MINOR.PATCH" >&2; exit 2; }
+  [ "${candidate%-rc.*}" = "$version" ] || { echo "$candidate is not a candidate of $version" >&2; exit 2; }
+  [ -f "$ENVF" ] || die "$ENVF is missing"
+
+  src="$RELEASES/$candidate"
+  new="$RELEASES/$version"
+  [ -d "$src" ] || die "no staged release $candidate on this server. Stage it first."
+  prev="$(live_dir)"
+  [ "$prev" != "$new" ] || die "$version is already the live release"
+  stamped="$(json_field "$src/version.json" version 2>/dev/null || true)"
+  [ "$stamped" = "$candidate" ] || die "version.json says '${stamped:-nothing}', expected $candidate"
+
+  say "promoting $candidate -> $version (same bytes, new stamp)"
+  rm -rf "$new"
+  cp -al "$src" "$new"
+  python3 - "$src/version.json" "$new/version.json.next" "$version" "$candidate" <<'PY'
+import json, sys, time
+source, target, version, candidate = sys.argv[1:5]
+with open(source) as handle:
+    doc = json.load(handle)
+doc["version"] = version
+doc["promoted_from"] = candidate
+doc["promoted_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+with open(target, "w") as handle:
+    json.dump(doc, handle)
+PY
+  # A new file, not a write through the hard link: the candidate's own stamp must stay what it was.
+  mv -f "$new/version.json.next" "$new/version.json"
+  chown -R "$RUNAS:$RUNAS" "$new"
+
+  say "smoke test: booting $version on port $SMOKE_PORT with the live settings"
+  smoke "$new" || { rm -rf "$new"; die "$version did not answer 200 on the smoke port. The live release is untouched."; }
+  go_live "$new" "$version" "$prev"
 }
 
 do_rollback() {
@@ -237,6 +283,7 @@ do_ensure_env() {
 
 case "$CMD" in
   stage)      do_stage "$@" ;;
+  promote)    do_promote "$@" ;;
   install)    do_install "$@" ;;
   rollback)   do_rollback "$@" ;;
   status)     do_status ;;

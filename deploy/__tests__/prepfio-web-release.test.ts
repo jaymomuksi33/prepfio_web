@@ -578,3 +578,148 @@ describe('prepfio-web-release stage', () => {
     expect(result.out).toContain('run with sudo');
   });
 });
+
+describe('prepfio-web-release promote', () => {
+  /** A candidate staged earlier, laid out the way `stage` leaves it. */
+  function stageCandidate(version: string): string {
+    const dir = path.join(box.root, 'releases', version);
+    makeRelease(dir, version);
+    return dir;
+  }
+
+  function stamp(dir: string): Record<string, unknown> {
+    const parsed: unknown = JSON.parse(readFileSync(path.join(dir, 'version.json'), 'utf8'));
+    if (typeof parsed !== 'object' || parsed === null) throw new Error('version.json is not an object');
+    return Object.fromEntries(Object.entries(parsed));
+  }
+
+  it('promotes the staged candidate to the final version without unpacking anything again', () => {
+    installLive('v0.0.1');
+    stageCandidate('v0.1.0-rc.1');
+
+    const result = run(['promote', 'v0.1.0-rc.1', 'v0.1.0']);
+
+    expect(result.status).toBe(0);
+    expect(liveVersion()).toBe('v0.1.0');
+    expect(releases()).toEqual(['v0.0.1', 'v0.1.0', 'v0.1.0-rc.1']);
+    expect(result.out).toContain('serving v0.1.0 (previous: v0.0.1)');
+    expect(result.out).not.toContain('unpacking');
+  });
+
+  it('re-stamps only the final release and records where it came from, leaving the candidate as it was', () => {
+    installLive('v0.0.1');
+    const candidate = stageCandidate('v0.1.0-rc.1');
+
+    run(['promote', 'v0.1.0-rc.1', 'v0.1.0']);
+
+    expect(stamp(path.join(box.root, 'releases', 'v0.1.0'))).toMatchObject({ version: 'v0.1.0', promoted_from: 'v0.1.0-rc.1', commit: 'abc123' });
+    expect(stamp(candidate)).toMatchObject({ version: 'v0.1.0-rc.1' });
+    expect(stamp(candidate)).not.toHaveProperty('promoted_from');
+  });
+
+  it('serves the same bytes that were staged', () => {
+    installLive('v0.0.1');
+    const candidate = stageCandidate('v0.1.0-rc.1');
+    writeFileSync(path.join(candidate, '.next', 'BUILD_ID'), 'the-staged-build');
+
+    run(['promote', 'v0.1.0-rc.1', 'v0.1.0']);
+
+    expect(readFileSync(path.join(box.root, 'releases', 'v0.1.0', '.next', 'BUILD_ID'), 'utf8')).toBe('the-staged-build');
+  });
+
+  it('refuses a candidate that was never staged', () => {
+    installLive('v0.0.1');
+
+    const result = run(['promote', 'v0.1.0-rc.1', 'v0.1.0']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('no staged release v0.1.0-rc.1');
+    expect(liveVersion()).toBe('v0.0.1');
+  });
+
+  it('refuses a final version that is not the candidate\'s own', () => {
+    installLive('v0.0.1');
+    stageCandidate('v0.1.0-rc.1');
+
+    const result = run(['promote', 'v0.1.0-rc.1', 'v0.2.0']);
+
+    expect(result.status).toBe(2);
+    expect(result.out).toContain('is not a candidate of v0.2.0');
+    expect(liveVersion()).toBe('v0.0.1');
+  });
+
+  it.each([
+    ['v0.1.0', 'v0.1.0'],
+    ['v0.1.0-rc.1', 'v0.1.0-rc.1'],
+    ['v0.1.0-rc.1; rm -rf /', 'v0.1.0'],
+    ['v0.1.0-rc.1', 'v0.1.0; rm -rf /'],
+    ['../v0.1.0-rc.1', 'v0.1.0'],
+  ])('refuses the versions %s and %s', (candidate, final) => {
+    installLive('v0.0.1');
+
+    const result = run(['promote', candidate, final]);
+
+    expect(result.status).toBe(2);
+    expect(result.out).toContain('refusing version');
+    expect(liveVersion()).toBe('v0.0.1');
+  });
+
+  it('refuses a staged directory whose stamp is not the candidate it claims to be', () => {
+    installLive('v0.0.1');
+    const dir = path.join(box.root, 'releases', 'v0.1.0-rc.1');
+    makeRelease(dir, 'v0.9.9-rc.7');
+
+    const result = run(['promote', 'v0.1.0-rc.1', 'v0.1.0']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain("version.json says 'v0.9.9-rc.7'");
+    expect(liveVersion()).toBe('v0.0.1');
+    expect(releases()).toEqual(['v0.0.1', 'v0.1.0-rc.1']);
+  });
+
+  it('leaves the live release untouched and removes the final directory when the smoke test fails', () => {
+    installLive('v0.0.1');
+    stageCandidate('v0.1.0-rc.1');
+    setCode('smoke', 500);
+
+    const result = run(['promote', 'v0.1.0-rc.1', 'v0.1.0']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('live release is untouched');
+    expect(liveVersion()).toBe('v0.0.1');
+    expect(releases()).toEqual(['v0.0.1', 'v0.1.0-rc.1']);
+  });
+
+  it('rolls back to the previous release when the promoted one is unhealthy, keeping the candidate to try again', () => {
+    installLive('v0.0.1');
+    stageCandidate('v0.1.0-rc.1');
+    setCode('local', 500);
+
+    const result = run(['promote', 'v0.1.0-rc.1', 'v0.1.0']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('rolled back');
+    expect(liveVersion()).toBe('v0.0.1');
+    expect(releases()).toContain('v0.1.0-rc.1');
+  });
+
+  it('refuses when the final version is already the live release', () => {
+    installLive('v0.1.0');
+    stageCandidate('v0.1.0-rc.1');
+
+    const result = run(['promote', 'v0.1.0-rc.1', 'v0.1.0']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('already the live release');
+  });
+
+  it('refuses to run without root', () => {
+    installLive('v0.0.1');
+    stageCandidate('v0.1.0-rc.1');
+
+    const result = run(['promote', 'v0.1.0-rc.1', 'v0.1.0'], { FAKE_UID: '1000' });
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('run with sudo');
+  });
+});
