@@ -165,7 +165,7 @@ pnpm dev              # http://localhost:4062  (Turbopack; build dir .next-dev)
 | `pnpm test` | Vitest, one run (`vitest run`, Node environment). `pnpm test:watch` for watch mode. |
 
 CI (`.github/workflows/ci.yml`) runs install (frozen lockfile), type-check, lint
-and test on pull requests and on pushes to `master`.
+and test on pull requests and on pushes to `staging` and `production`.
 
 Troubleshooting:
 
