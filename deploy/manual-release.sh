@@ -15,7 +15,7 @@
 #          with the live settings, switches, checks health and rolls back by itself. It asks you to type the
 #          version, unless --yes. It tags vX.Y.Z locally on the candidate's commit.
 #
-#   --ref                what to stage (default origin/master). It is built in a throwaway worktree, so your
+#   --ref                what to stage (default origin/staging). It is built in a throwaway worktree, so your
 #                        branch and uncommitted work are never touched.
 #   --dry-run            stage: gate and build the artifact, ship nothing, tag nothing.
 #                        prod: show what would be promoted, change nothing.
@@ -49,7 +49,7 @@ warn() { printf '  ! %s\n' "$*" >&2; }
 die()  { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 usage() { sed -n '3,33p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
-DRY_RUN=0; ASSUME_YES=0; SKIP_GATES=0; ALLOW_UNPUSHED=0; ALLOW_NO_CATALOG=0; REF="origin/master"; MODE=""; FROM=""
+DRY_RUN=0; ASSUME_YES=0; SKIP_GATES=0; ALLOW_UNPUSHED=0; ALLOW_NO_CATALOG=0; REF="origin/staging"; MODE=""; FROM=""
 case "${1:-}" in stage|prod) MODE="$1"; shift ;; *) usage ;; esac
 while [ $# -gt 0 ]; do
   case "$1" in
