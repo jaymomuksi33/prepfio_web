@@ -46,3 +46,6 @@ next-env.d.ts
 
 # visual evidence is delivered to the user, never committed or pushed
 /screenshots/
+
+# JetBrains IDE settings (local only)
+.idea/
