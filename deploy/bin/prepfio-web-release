@@ -4,6 +4,7 @@
 # Runs on the VM as root (via sudo). deploy/manual-release.sh ships it with every release,
 # so the installer on the VM always comes from the same commit as the artifact it installs.
 #
+#   sudo prepfio-web-release stage <artifact.tar.gz> <vX.Y.Z-rc.N>
 #   sudo prepfio-web-release install <artifact.tar.gz> <vX.Y.Z>
 #   sudo prepfio-web-release rollback [vX.Y.Z]
 #   sudo prepfio-web-release status
@@ -38,11 +39,12 @@ SHARED="$ROOT/shared"
 RELEASES="$ROOT/releases"
 ENVF="$SHARED/.env"
 VERSION_RE='^v[0-9]+\.[0-9]+\.[0-9]+$'
+CANDIDATE_RE='^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$'
 
 say()  { printf '==> %s\n' "$*"; }
 warn() { printf '  ! %s\n' "$*" >&2; }
 die()  { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
-usage() { sed -n '3,15p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '3,16p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
 [ "$(id -u)" = 0 ] || die "run with sudo"
 [ $# -ge 1 ] || usage
@@ -118,11 +120,10 @@ prune() {
 
 json_field() { python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$1" "$2"; }
 
-do_install() {
-  local artifact="${1:-}" version="${2:-}" new prev prev_label stamped node_major arch
-  [ -n "$artifact" ] && [ -n "$version" ] || usage
-  # $version lands in filesystem paths: pin its shape instead of trusting the caller.
-  printf '%s' "$version" | grep -qE "$VERSION_RE" || { echo "refusing version '$version': expected vMAJOR.MINOR.PATCH" >&2; exit 2; }
+# Verifies and unpacks an artifact into releases/<version>, leaving NEW_DIR set. Nothing is switched or restarted.
+# Any defect removes what it unpacked, so a refused artifact leaves no trace.
+prepare_release() {
+  local artifact="${1:-}" version="${2:-}" stamped node_major arch
   [ -f "$artifact" ] || die "artifact not found: $artifact"
   [ -f "$ENVF" ] || die "$ENVF is missing"
 
@@ -134,29 +135,47 @@ do_install() {
   fi
   if tar -tzf "$artifact" | grep -qE '(^/|(^|/)\.\.(/|$))'; then die "artifact has absolute or parent paths"; fi
 
-  new="$RELEASES/$version"
-  prev="$(live_dir)"
-  [ "$prev" != "$new" ] || die "$version is already the live release"
+  NEW_DIR="$RELEASES/$version"
+  [ "$(live_dir)" != "$NEW_DIR" ] || die "$version is already the live release"
 
   say "unpacking $version"
-  rm -rf "$new"
-  mkdir -p "$new"
-  tar -xzf "$artifact" -C "$new" --no-same-owner --no-same-permissions
-  chown -R "$RUNAS:$RUNAS" "$new"
-  chmod -R g+rX,o-rwx "$new"
+  rm -rf "$NEW_DIR"
+  mkdir -p "$NEW_DIR"
+  tar -xzf "$artifact" -C "$NEW_DIR" --no-same-owner --no-same-permissions
+  chown -R "$RUNAS:$RUNAS" "$NEW_DIR"
+  chmod -R g+rX,o-rwx "$NEW_DIR"
 
-  [ -f "$new/.next/BUILD_ID" ] && [ -f "$new/node_modules/next/package.json" ] && [ -f "$new/package.json" ] \
-    || { rm -rf "$new"; die "artifact is incomplete (needs .next/BUILD_ID, node_modules/next, package.json)"; }
-  stamped="$(json_field "$new/version.json" version 2>/dev/null || true)"
-  [ "$stamped" = "$version" ] || { rm -rf "$new"; die "version.json says '${stamped:-nothing}', expected $version"; }
-  node_major="$(json_field "$new/version.json" node_major)"
-  arch="$(json_field "$new/version.json" arch)"
+  [ -f "$NEW_DIR/.next/BUILD_ID" ] && [ -f "$NEW_DIR/node_modules/next/package.json" ] && [ -f "$NEW_DIR/package.json" ] \
+    || { rm -rf "$NEW_DIR"; die "artifact is incomplete (needs .next/BUILD_ID, node_modules/next, package.json)"; }
+  stamped="$(json_field "$NEW_DIR/version.json" version 2>/dev/null || true)"
+  [ "$stamped" = "$version" ] || { rm -rf "$NEW_DIR"; die "version.json says '${stamped:-nothing}', expected $version"; }
+  node_major="$(json_field "$NEW_DIR/version.json" node_major)"
+  arch="$(json_field "$NEW_DIR/version.json" arch)"
   [ "$node_major" = "$("$NODE" -p 'process.versions.node.split(".")[0]')" ] \
-    || { rm -rf "$new"; die "built for Node $node_major but this server runs Node $("$NODE" -v)"; }
-  [ "$arch" = "$(uname -m)" ] || { rm -rf "$new"; die "built for $arch but this server is $(uname -m)"; }
+    || { rm -rf "$NEW_DIR"; die "built for Node $node_major but this server runs Node $("$NODE" -v)"; }
+  [ "$arch" = "$(uname -m)" ] || { rm -rf "$NEW_DIR"; die "built for $arch but this server is $(uname -m)"; }
 
   say "smoke test: booting $version on port $SMOKE_PORT with the live settings"
-  smoke "$new" || { rm -rf "$new"; die "$version did not answer 200 on the smoke port. The live release is untouched."; }
+  smoke "$NEW_DIR" || { rm -rf "$NEW_DIR"; die "$version did not answer 200 on the smoke port. The live release is untouched."; }
+}
+
+# A release candidate is unpacked and proven to boot with the live settings, and that is all: it never serves.
+do_stage() {
+  local artifact="${1:-}" version="${2:-}"
+  [ -n "$artifact" ] && [ -n "$version" ] || usage
+  printf '%s' "$version" | grep -qE "$CANDIDATE_RE" || { echo "refusing version '$version': expected vMAJOR.MINOR.PATCH-rc.N" >&2; exit 2; }
+  prepare_release "$artifact" "$version"
+  say "staged $version: it passed its smoke test and is not serving (prepfio.com still runs $(basename "$(live_dir)"))"
+}
+
+do_install() {
+  local artifact="${1:-}" version="${2:-}" new prev prev_label
+  [ -n "$artifact" ] && [ -n "$version" ] || usage
+  # $version lands in filesystem paths: pin its shape instead of trusting the caller.
+  printf '%s' "$version" | grep -qE "$VERSION_RE" || { echo "refusing version '$version': expected vMAJOR.MINOR.PATCH" >&2; exit 2; }
+  prev="$(live_dir)"
+  prepare_release "$artifact" "$version"
+  new="$NEW_DIR"
 
   say "switching current -> $version"
   switch_to "$new"
@@ -217,6 +236,7 @@ do_ensure_env() {
 }
 
 case "$CMD" in
+  stage)      do_stage "$@" ;;
   install)    do_install "$@" ;;
   rollback)   do_rollback "$@" ;;
   status)     do_status ;;

@@ -117,7 +117,7 @@ function setupRepo(): void {
   git(box.work, 'add', '-A');
   git(box.work, 'commit', '-q', '-m', 'feat: first release');
   git(box.work, 'remote', 'add', 'origin', box.remote);
-  git(box.work, 'push', '-q', 'origin', 'main');
+  git(box.work, 'push', '-q', 'origin', 'master');
 }
 
 function run(args: string[], env: Record<string, string> = {}): Outcome {
@@ -168,8 +168,8 @@ beforeEach(() => {
     store: path.join(base, 'store'),
   };
   for (const dir of [box.work, box.state, box.stubs]) mkdirSync(dir, { recursive: true });
-  execFileSync('git', ['init', '-q', '--bare', '-b', 'main', box.remote]);
-  git(box.work, 'init', '-q', '-b', 'main');
+  execFileSync('git', ['init', '-q', '--bare', '-b', 'master', box.remote]);
+  git(box.work, 'init', '-q', '-b', 'master');
   writeFileSync(
     path.join(box.state, 'vm-env'),
     `NODE_ENV=production\nSTATAMIC_API_TOKEN=${SECRET}\nNEXT_PUBLIC_SITE_URL=https://prepfio.example.test\n`,
@@ -328,7 +328,7 @@ describe('manual-release.sh dry run', () => {
     git(box.work, 'tag', '-a', 'v0.1.0', '-m', 'released');
     writeFileSync(path.join(box.work, 'public', 'logo.txt'), 'changed');
     git(box.work, 'commit', '-q', '-am', 'fix: a small fix');
-    git(box.work, 'push', '-q', 'origin', 'main');
+    git(box.work, 'push', '-q', 'origin', 'master');
 
     const result = run(['--dry-run']);
 
@@ -385,5 +385,134 @@ describe('manual-release.sh release', () => {
     expect(result.out).toContain("answered '502'");
     expect(result.out).toContain('rollback');
     expect(git(box.work, 'tag', '-l')).toBe('');
+  });
+});
+
+describe('manual-release.sh stage', () => {
+  it('builds the next version as a numbered release candidate and ships nothing on a dry run', () => {
+    const result = run(['stage', '--dry-run']);
+
+    expect(result.status).toBe(0);
+    expect(existsSync(path.join(box.store, 'prepfio-web-v0.1.0-rc.1.tar.gz'))).toBe(true);
+    const stamp: unknown = JSON.parse(
+      execFileSync('tar', ['-xzOf', path.join(box.store, 'prepfio-web-v0.1.0-rc.1.tar.gz'), 'version.json'], { encoding: 'utf8' }),
+    );
+    expect(stamp).toMatchObject({ version: 'v0.1.0-rc.1' });
+    expect(gcloudCalls()).not.toContain('scp');
+    expect(git(box.work, 'tag', '-l')).toBe('');
+  });
+
+  it('runs the gates and the build like a release does', () => {
+    run(['stage', '--dry-run']);
+
+    expect(pnpmCalls()).toEqual(
+      expect.arrayContaining(['run type-check', 'run lint', 'exec vitest run --maxWorkers=2', 'run build']),
+    );
+  });
+
+  it('ships the candidate and asks the VM to stage it, never to install it', () => {
+    const result = run(['stage']);
+
+    expect(result.status).toBe(0);
+    const calls = gcloudCalls();
+    expect(calls).toContain('prepfio-web-v0.1.0-rc.1.tar.gz');
+    expect(calls).toContain('stage /tmp/prepfio-web-v0.1.0-rc.1.tar.gz v0.1.0-rc.1');
+    expect(calls).not.toContain('install /tmp/');
+  });
+
+  it('needs no confirmation, because a candidate serves nothing', () => {
+    const result = run(['stage']);
+
+    expect(result.status).toBe(0);
+    expect(result.out).not.toContain('needs confirmation');
+  });
+
+  it('tags the candidate locally and never pushes', () => {
+    const result = run(['stage']);
+
+    expect(result.status).toBe(0);
+    expect(git(box.work, 'tag', '-l')).toBe('v0.1.0-rc.1');
+    expect(git(box.work, 'cat-file', '-t', 'v0.1.0-rc.1')).toBe('tag');
+    expect(git(box.work, 'ls-remote', '--tags', 'origin')).toBe('');
+    expect(result.out).toContain('push origin v0.1.0-rc.1');
+  });
+
+  it('does not tag the candidate when the VM refuses it', () => {
+    const result = run(['stage'], { FAIL_SHIP: '1' });
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('staging on the VM failed');
+    expect(git(box.work, 'tag', '-l')).toBe('');
+  });
+
+  it('does not tag the candidate when the copy to the VM fails', () => {
+    const result = run(['stage'], { FAIL_COPY: '1' });
+
+    expect(result.status).not.toBe(0);
+    expect(git(box.work, 'tag', '-l')).toBe('');
+  });
+
+  it('numbers a second candidate of the same version rc.2', () => {
+    git(box.work, 'tag', '-a', 'v0.1.0-rc.1', '-m', 'first candidate');
+    writeFileSync(path.join(box.work, 'public', 'logo.txt'), 'changed');
+    git(box.work, 'commit', '-q', '-am', 'fix: another change');
+    git(box.work, 'push', '-q', 'origin', 'master');
+
+    const result = run(['stage', '--dry-run']);
+
+    expect(result.status).toBe(0);
+    expect(existsSync(path.join(box.store, 'prepfio-web-v0.1.0-rc.2.tar.gz'))).toBe(true);
+  });
+
+  it('refuses a commit that is already staged', () => {
+    git(box.work, 'tag', '-a', 'v0.1.0-rc.1', '-m', 'candidate');
+
+    const result = run(['stage', '--dry-run']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('already staged as v0.1.0-rc.1');
+    expect(pnpmCalls()).toEqual([]);
+  });
+
+  it('refuses a commit that is already released', () => {
+    git(box.work, 'tag', '-a', 'v0.1.0', '-m', 'released');
+
+    const result = run(['stage', '--dry-run']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('already released as v0.1.0');
+  });
+
+  it('refuses a commit that is on no remote branch', () => {
+    git(box.work, 'switch', '-q', '-c', 'local-only');
+    writeFileSync(path.join(box.work, 'public', 'logo.txt'), 'changed');
+    git(box.work, 'commit', '-q', '-am', 'fix: local change');
+
+    const result = run(['stage', '--ref', 'local-only', '--dry-run']);
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('is on no remote branch');
+  });
+
+  it('stops with no artifact when a gate fails', () => {
+    const result = run(['stage', '--dry-run'], { FAIL_STEP: 'lint' });
+
+    expect(result.status).not.toBe(0);
+    expect(existsSync(path.join(box.store, 'prepfio-web-v0.1.0-rc.1.tar.gz'))).toBe(false);
+  });
+
+  it('refuses when the app catalog is not answering, like a release does', () => {
+    const result = run(['stage', '--dry-run'], { CATALOG_DOWN: '1' });
+
+    expect(result.status).not.toBe(0);
+    expect(result.out).toContain('catalog is not answering');
+  });
+
+  it('does not change what a plain release does', () => {
+    const result = run(['--yes']);
+
+    expect(result.status).toBe(0);
+    expect(gcloudCalls()).toContain('install /tmp/prepfio-web-v0.1.0.tar.gz v0.1.0');
+    expect(git(box.work, 'tag', '-l')).toBe('v0.1.0');
   });
 });
