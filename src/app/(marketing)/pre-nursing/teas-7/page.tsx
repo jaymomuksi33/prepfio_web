@@ -29,7 +29,8 @@ import { ExamPassFeed } from '@/modules/exams/components/sections/exam-pass-feed
 import { FinalCta } from '@/modules/landing/components/sections/final-cta';
 import { LiveCurriculumSection } from '@/modules/catalog/components/live-program';
 import { fetchLiveCatalog } from '@/modules/catalog/lib/api-client';
-import { programForService } from '@/modules/courses/lib/service-availability';
+import { programForService, SERVICE_PROGRAM_SLUGS } from '@/modules/courses/lib/service-availability';
+import { DiagnosticPromo } from '@/modules/diagnostic/components/diagnostic-promo';
 
 const SLUG = 'teas-7' as const;
 const PATH = '/pre-nursing/teas-7';
@@ -77,6 +78,7 @@ export default async function Teas7Page() {
         }
       />
       <CourseSocialProofBar proof={course.socialProof} />
+      <DiagnosticPromo programSlug={SERVICE_PROGRAM_SLUGS['teas-7'][0]} />
       {course.passFeedEvents ? <ExamPassFeed events={course.passFeedEvents} /> : null}
 
       {/* SIGNATURE SECTION — placed high so the "where can my score get me"

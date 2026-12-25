@@ -12,6 +12,7 @@ const STATIC_PATHS = [
   '/about',
   '/pricing',
   '/questions',
+  '/free-diagnostic',
   '/refund',
   '/affiliates',
   '/for-schools',
