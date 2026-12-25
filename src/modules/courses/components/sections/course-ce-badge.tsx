@@ -17,7 +17,7 @@ export function CourseCeBadge({
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-2 rounded-full border border-warning/40 bg-warning/10 px-3.5 py-1.5 text-xs font-semibold text-warning',
+          'inline-flex items-center gap-2 rounded-full border border-warning/40 bg-warning/10 px-3.5 py-1.5 text-xs font-semibold text-warning-text',
           className,
         )}
         aria-label={credits.badgeImageAlt}
@@ -36,15 +36,15 @@ export function CourseCeBadge({
       )}
     >
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-        <span className="grid h-16 w-16 place-items-center rounded-2xl bg-warning/20 text-warning">
+        <span className="grid h-16 w-16 place-items-center rounded-2xl bg-warning/20 text-warning-text">
           <Award size={28} aria-hidden="true" />
         </span>
         <div className="flex-1 space-y-2">
-          <p className="font-mono text-xs uppercase tracking-widest text-warning">
+          <p className="font-mono text-xs uppercase tracking-widest text-warning-text">
             {credits.accreditation}
           </p>
           <h3 className="font-display text-2xl leading-tight tracking-tight">
-            Earn <span className="text-warning">{credits.contactHours} contact hours</span> on
+            Earn <span className="text-warning-text">{credits.contactHours} contact hours</span> on
             completion
           </h3>
           <p className="text-base text-ink-soft md:text-md">            Certificate downloadable from your dashboard. Accepted in all 50 state nursing

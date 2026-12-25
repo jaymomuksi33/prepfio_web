@@ -26,8 +26,8 @@ const STATUS_LABEL: Record<CohortStatus, string> = {
 };
 
 const STATUS_STYLE: Record<CohortStatus, { readonly chip: string; readonly dot: string }> = {
-  open: { chip: 'text-success border-success/30 bg-success/10', dot: 'bg-success' },
-  filling: { chip: 'text-warning border-warning/30 bg-warning/10', dot: 'bg-warning' },
+  open: { chip: 'text-success-text border-success/30 bg-success/10', dot: 'bg-success' },
+  filling: { chip: 'text-warning-text border-warning/30 bg-warning/10', dot: 'bg-warning' },
   'few-left': { chip: 'text-destructive border-destructive/30 bg-destructive/10', dot: 'bg-destructive' },
   'sold-out': { chip: 'text-ink-soft border-border bg-background/10', dot: 'bg-ink-soft' },
 };

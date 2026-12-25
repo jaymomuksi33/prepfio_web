@@ -203,7 +203,7 @@ export function CoursePricingTiers({
                   )}
 
                   {guarantee ? (
-                    <p className="flex items-center gap-1.5 text-[0.75rem] leading-snug text-success">
+                    <p className="flex items-center gap-1.5 text-[0.75rem] leading-snug text-success-text">
                       <ShieldCheck size={12} aria-hidden="true" />
                       {guarantee.badgeText} included
                     </p>

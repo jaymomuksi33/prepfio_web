@@ -68,9 +68,9 @@ export async function SiteFooter() {
           </div>
           {globals.footer.columns.map((col) => (
             <div key={col.title}>
-              <h4 className="mb-4 font-mono text-[0.75rem] font-medium uppercase tracking-widest text-muted-foreground">
+              <h2 className="mb-4 font-mono text-[0.75rem] font-medium uppercase tracking-widest text-muted-foreground">
                 {col.title}
-              </h4>
+              </h2>
               <ul className="space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link.href}>

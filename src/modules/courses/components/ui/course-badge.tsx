@@ -11,7 +11,7 @@ const courseBadgeVariants = cva(
         recommended:
           'border border-accent/40 bg-accent-soft text-accent-soft-foreground',
         bestValue:
-          'bg-success/15 text-success border border-success/40',
+          'bg-success/15 text-success-text border border-success/40',
         free:
           'border border-border bg-card text-ink-soft',
         neutral:
