@@ -1,23 +1,34 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { trackEvent } from '@/modules/core/lib/analytics';
 import { Button } from '@/modules/core/components/ui/button';
 import { cn } from '@/modules/core/lib/cn';
 import { handoffUrl, toggleAnswer } from '../lib/preview';
-import type { DiagnosticPreview, PreviewAnswers } from '../types';
+import { readProgress, saveProgress, START, type PreviewState } from '../lib/progress';
+import type { DiagnosticPreview } from '../types';
 
 const LABEL = 'font-mono text-[0.75rem] uppercase tracking-[0.18em] text-muted-foreground';
+
+const subscribeNever = () => () => {};
+
+/**
+ * The server and the first client render show the start; once mounted, the quiz reopens where this browser left off.
+ */
+export function PreviewQuiz({ previews }: { readonly previews: readonly DiagnosticPreview[] }) {
+  const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
+
+  return <Quiz key={mounted ? 'resumed' : 'start'} previews={previews} initial={mounted ? readProgress(window.localStorage, previews) : START} />;
+}
 
 /**
  * The first questions of a program's diagnostic, one at a time. No answer is marked right or wrong here: asking for the
  * next question after the last one takes the visitor to the app, where they continue and see their results.
  */
-export function PreviewQuiz({ previews }: { readonly previews: readonly DiagnosticPreview[] }) {
-  const [program, setProgram] = useState(0);
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<PreviewAnswers>({});
+function Quiz({ previews, initial }: { readonly previews: readonly DiagnosticPreview[]; readonly initial: PreviewState }) {
+  const [state, setState] = useState(initial);
+  const { program, index, answers } = state;
   const preview = previews[program];
   const question = preview?.questions[index];
 
@@ -28,9 +39,17 @@ export function PreviewQuiz({ previews }: { readonly previews: readonly Diagnost
   const chosen = answers[question.id] ?? [];
   const isLast = index === preview.questions.length - 1;
 
+  function update(next: PreviewState) {
+    setState(next);
+    const slug = previews[next.program]?.program.slug;
+    if (slug) {
+      saveProgress(window.localStorage, { program: slug, index: next.index, answers: next.answers });
+    }
+  }
+
   function next() {
     if (!preview || !isLast) {
-      setIndex(index + 1);
+      update({ program, index: index + 1, answers });
       return;
     }
 
@@ -49,11 +68,7 @@ export function PreviewQuiz({ previews }: { readonly previews: readonly Diagnost
               size="sm"
               variant={position === program ? 'primary' : 'ghost'}
               aria-pressed={position === program}
-              onClick={() => {
-                setProgram(position);
-                setIndex(0);
-                setAnswers({});
-              }}
+              onClick={() => update({ program: position, index: 0, answers: {} })}
             >
               {option.program.name}
             </Button>
@@ -90,7 +105,7 @@ export function PreviewQuiz({ previews }: { readonly previews: readonly Diagnost
                 name={question.id}
                 value={option.label}
                 checked={chosen.includes(option.label)}
-                onChange={() => setAnswers(toggleAnswer(answers, question, option.label))}
+                onChange={() => update({ program, index, answers: toggleAnswer(answers, question, option.label) })}
                 className="size-4 shrink-0 accent-primary"
               />
               <span dangerouslySetInnerHTML={{ __html: option.text }} />
@@ -100,7 +115,7 @@ export function PreviewQuiz({ previews }: { readonly previews: readonly Diagnost
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           {index > 0 ? (
-            <Button type="button" variant="ghost" onClick={() => setIndex(index - 1)}>
+            <Button type="button" variant="ghost" onClick={() => update({ program, index: index - 1, answers })}>
               Back
             </Button>
           ) : (
