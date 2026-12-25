@@ -6,7 +6,7 @@ sign up. Next.js 16 (App Router, React 19, Tailwind 4), content from a Statamic
 headless CMS, hosted on Firebase App Hosting (Cloud Run).
 
 > **This is not the study app.** Accounts, practice questions and checkout live
-> in a separate application (`app.prepfio.com`) that is **not** in this repo.
+> in a separate application (`study.prepfio.com`) that is **not** in this repo.
 > This repo only presents, explains and links to it.
 
 > **Next.js 16 differs from older versions** in APIs, conventions and file
@@ -116,7 +116,7 @@ fails the dev server, the build and the tests**, by design.
 | `STATAMIC_API_TOKEN` | yes | Sent as the `X-API-Key` header. Secret. |
 | `STATAMIC_GRAPHQL_AUTH_TOKEN` | yes | Sent as the `Bearer` token. A **different** credential from the one above. Secret. |
 | `NEXT_PUBLIC_SITE_URL` | yes | Canonical origin (canonicals, sitemap, OG, JSON-LD, host redirects). Production: `https://prepfio.com`. |
-| `NEXT_PUBLIC_APP_URL` | yes | Study-app origin that signup/login CTAs point to. Production: `https://app.prepfio.com`. |
+| `NEXT_PUBLIC_APP_URL` | yes | Study-app origin that signup/login CTAs point to. Production: `https://study.prepfio.com`. |
 | `PREPFIO_API_URL` | yes | Origin of the PrepFio study app that serves `/api/v1/catalog` (the example in `env.ts` is `https://study.prepfio.com`). Server-only. |
 | `REVALIDATE_SECRET` | yes | Guards `POST /api/revalidate`; must equal the CMS's `FRONTEND_REVALIDATE_SECRET`. Secret. |
 | `STATAMIC_WEBHOOK_SECRET` | yes | HMAC secret for `POST /api/webhook/statamic`. Secret. |
@@ -133,7 +133,7 @@ STATAMIC_BASE=https://staging.prepfio.com
 STATAMIC_API_TOKEN=<from the team>
 STATAMIC_GRAPHQL_AUTH_TOKEN=<from the team>
 NEXT_PUBLIC_SITE_URL=http://localhost:4062
-NEXT_PUBLIC_APP_URL=https://app.prepfio.com
+NEXT_PUBLIC_APP_URL=https://study.prepfio.com
 PREPFIO_API_URL=<origin of the PrepFio study app>
 REVALIDATE_SECRET=<any non-empty string for local use>
 STATAMIC_WEBHOOK_SECRET=<any non-empty string for local use>
