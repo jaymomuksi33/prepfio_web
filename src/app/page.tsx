@@ -27,6 +27,7 @@ import { TestimonialsSection } from '@/modules/landing/components/sections/testi
 import { CatalogTabs } from '@/modules/pricing/components/sections/catalog-tabs';
 import { buildPricingCatalog } from '@/modules/pricing/lib/queries/pricing-catalog';
 import { FaqSection } from '@/modules/landing/components/sections/faq-section';
+import { DiagnosticPromo } from '@/modules/diagnostic/components/diagnostic-promo';
 import { FinalCta } from '@/modules/landing/components/sections/final-cta';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/modules/seo/components/json-ld';
 
@@ -110,6 +111,7 @@ export default async function HomePage() {
       <WebSiteJsonLd brand={globals.brand} />
 
       <Hero hero={hero} availability={availability} />
+      <DiagnosticPromo />
 
       {home.sections
         .filter((section) => section.enabled)

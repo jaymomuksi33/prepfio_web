@@ -60,6 +60,7 @@ export const routes = {
   home: '/',
   pricing: '/pricing',
   courses: '/courses',
+  freeDiagnostic: '/free-diagnostic',
   preNursing: '/pre-nursing',
   teas7: '/pre-nursing/teas-7',
   hesiA2: '/pre-nursing/hesi-a2',
