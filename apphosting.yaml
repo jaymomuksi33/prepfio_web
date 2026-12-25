@@ -124,19 +124,11 @@ env:
       - BUILD
       - RUNTIME
 
-  # Customers' dashboard origin — the product app subdomain. Auth CTAs (register,
-  # login) derive from this base. Required (no fallback in env.ts), so a missing
-  # value fails the build loudly.
-  # Points at the customers' dashboard, a SEPARATE application, not this repo.
-  # Moved to the PrepFio host 2026-09-21 on the following reasoning:
-  # app.testavia.com no longer resolves AT ALL (NXDOMAIN), so it was not the
-  # safe option, merely the off-brand broken one — it put 984 dead
-  # https://app.testavia.com/{login,register} links across 238 prerendered
-  # pages. app.prepfio.com at least resolves (registrar parking) and is the
-  # correct final value. Both are placeholders until the dashboard is deployed;
-  # only one of them is on-brand and forward-compatible.
+  # Origin of the study app, a SEPARATE application, not this repo. Signup and login
+  # CTAs derive from this base. It is the same app that serves the public catalog.
+  # Required (no fallback in env.ts), so a missing value fails the build loudly.
   - variable: NEXT_PUBLIC_APP_URL
-    value: https://app.prepfio.com
+    value: https://study.prepfio.com
     availability:
       - BUILD
       - RUNTIME
