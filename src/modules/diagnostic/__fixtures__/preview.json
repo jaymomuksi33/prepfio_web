@@ -1,0 +1,137 @@
+{
+    "data": {
+        "program": {
+            "slug": "ati-teas-7",
+            "name": "ATI TEAS 7"
+        },
+        "question_count": 7,
+        "start_url": "http://127.0.0.1:8000/diagnostic/start",
+        "questions": [
+            {
+                "id": "01a2acb5-3d34-7753-a61d-5fa606773b73",
+                "type": "MSA",
+                "question": "<p>Fixture: which is correct about Chemistry?</p>",
+                "options": [
+                    {
+                        "label": "A",
+                        "text": "<p>First choice</p>"
+                    },
+                    {
+                        "label": "B",
+                        "text": "<p>Second choice</p>"
+                    },
+                    {
+                        "label": "C",
+                        "text": "<p>Third choice</p>"
+                    },
+                    {
+                        "label": "D",
+                        "text": "<p>Fourth choice</p>"
+                    }
+                ],
+                "subject": "Science",
+                "topic": "Chemistry"
+            },
+            {
+                "id": "01a2acb5-3d76-710a-a250-ae32c3bf20d5",
+                "type": "MSA",
+                "question": "<p>Fixture: which is correct about UNIT 1: CONVENTIONS OF STANDARD ENGLISH?</p>",
+                "options": [
+                    {
+                        "label": "A",
+                        "text": "<p>First choice</p>"
+                    },
+                    {
+                        "label": "B",
+                        "text": "<p>Second choice</p>"
+                    },
+                    {
+                        "label": "C",
+                        "text": "<p>Third choice</p>"
+                    },
+                    {
+                        "label": "D",
+                        "text": "<p>Fourth choice</p>"
+                    }
+                ],
+                "subject": "English and Language Usage",
+                "topic": "UNIT 1: CONVENTIONS OF STANDARD ENGLISH"
+            },
+            {
+                "id": "01a2acb5-3bcd-7e56-ae88-2a15f388b7f5",
+                "type": "MMA",
+                "question": "<p>Fixture: which is correct about SCIENTIFIC REASONING?</p>",
+                "options": [
+                    {
+                        "label": "A",
+                        "text": "<p>First choice</p>"
+                    },
+                    {
+                        "label": "B",
+                        "text": "<p>Second choice</p>"
+                    },
+                    {
+                        "label": "C",
+                        "text": "<p>Third choice</p>"
+                    },
+                    {
+                        "label": "D",
+                        "text": "<p>Fourth choice</p>"
+                    }
+                ],
+                "subject": "Science",
+                "topic": "SCIENTIFIC REASONING"
+            },
+            {
+                "id": "01a2acb5-3d65-7970-b564-e9a6037ea388",
+                "type": "MSA",
+                "question": "<p>Fixture: which is correct about UNIT 2: Knowledge of language?</p>",
+                "options": [
+                    {
+                        "label": "A",
+                        "text": "<p>First choice</p>"
+                    },
+                    {
+                        "label": "B",
+                        "text": "<p>Second choice</p>"
+                    },
+                    {
+                        "label": "C",
+                        "text": "<p>Third choice</p>"
+                    },
+                    {
+                        "label": "D",
+                        "text": "<p>Fourth choice</p>"
+                    }
+                ],
+                "subject": "English and Language Usage",
+                "topic": "UNIT 2: Knowledge of language"
+            },
+            {
+                "id": "01a2acb5-3d44-7f85-ab1c-bdb28a7e26ef",
+                "type": "MSA",
+                "question": "<p>Fixture: which is correct about Biology?</p>",
+                "options": [
+                    {
+                        "label": "A",
+                        "text": "<p>First choice</p>"
+                    },
+                    {
+                        "label": "B",
+                        "text": "<p>Second choice</p>"
+                    },
+                    {
+                        "label": "C",
+                        "text": "<p>Third choice</p>"
+                    },
+                    {
+                        "label": "D",
+                        "text": "<p>Fourth choice</p>"
+                    }
+                ],
+                "subject": "Science",
+                "topic": "Biology"
+            }
+        ]
+    }
+}
