@@ -1,0 +1,167 @@
+{
+    "data": {
+        "program": {
+            "slug": "ati-teas-7",
+            "name": "ATI TEAS 7"
+        },
+        "subject": {
+            "slug": "science",
+            "name": "Science"
+        },
+        "question_count": 5,
+        "free_question_count": 8,
+        "start_url": "http://localhost:8000/practice/start?program=ati-teas-7&subject=science&seen=eyIwMWEyYjBhYy0yNmJiLTcyY2MtOGVhNC1lODBmYjk5OGY3ZjQiOjEsIjAxYTJiMGFjLTI2ZTItN2Y2Yy05MTBhLTNjNGIyZDhlNmI1MCI6MSwiMDFhMmIwYWMtMjZmZi03MmM4LWEwNDktNWRjNDg1NjQyNDA2IjoxLCIwMWEyYjBhYy0yNzIyLTdiNWMtYmUxYy0wYWYyNmVhYzY5YjkiOjEsIjAxYTJiMGFjLTI3NGQtNzA0NS05M2M3LTEyODk2ZGY1NTlmYSI6MX0.c2ea4f6a7217fdfb9092cc4db9e2083291d1ffa7231cfab7736eaaeea3918f18",
+        "questions": [
+            {
+                "id": "01a2b0ac-26bb-72cc-8ea4-e80fb998f7f4",
+                "question": "<p>Which organ pumps blood through the body?</p>",
+                "options": [
+                    {
+                        "label": "A",
+                        "text": "<p>Heart</p>",
+                        "correct": true
+                    },
+                    {
+                        "label": "B",
+                        "text": "<p>Liver</p>",
+                        "correct": false
+                    },
+                    {
+                        "label": "C",
+                        "text": "<p>Kidney</p>",
+                        "correct": false
+                    },
+                    {
+                        "label": "D",
+                        "text": "<p>Lung</p>",
+                        "correct": false
+                    }
+                ],
+                "explanation": "<p>The answer is Heart.</p>",
+                "fio": null,
+                "subject": "Science",
+                "topic": "SCIENTIFIC REASONING"
+            },
+            {
+                "id": "01a2b0ac-26e2-7f6c-910a-3c4b2d8e6b50",
+                "question": "<p>What is the basic unit of life?</p>",
+                "options": [
+                    {
+                        "label": "A",
+                        "text": "<p>Cell</p>",
+                        "correct": true
+                    },
+                    {
+                        "label": "B",
+                        "text": "<p>Tissue</p>",
+                        "correct": false
+                    },
+                    {
+                        "label": "C",
+                        "text": "<p>Organ</p>",
+                        "correct": false
+                    },
+                    {
+                        "label": "D",
+                        "text": "<p>Atom</p>",
+                        "correct": false
+                    }
+                ],
+                "explanation": "<p>The answer is Cell.</p>",
+                "fio": null,
+                "subject": "Science",
+                "topic": "SCIENTIFIC REASONING"
+            },
+            {
+                "id": "01a2b0ac-26ff-72c8-a049-5dc485642406",
+                "question": "<p>Which gas do red blood cells carry to the tissues?</p>",
+                "options": [
+                    {
+                        "label": "A",
+                        "text": "<p>Oxygen</p>",
+                        "correct": true
+                    },
+                    {
+                        "label": "B",
+                        "text": "<p>Nitrogen</p>",
+                        "correct": false
+                    },
+                    {
+                        "label": "C",
+                        "text": "<p>Helium</p>",
+                        "correct": false
+                    },
+                    {
+                        "label": "D",
+                        "text": "<p>Argon</p>",
+                        "correct": false
+                    }
+                ],
+                "explanation": "<p>The answer is Oxygen.</p>",
+                "fio": null,
+                "subject": "Science",
+                "topic": "SCIENTIFIC REASONING"
+            },
+            {
+                "id": "01a2b0ac-2722-7b5c-be1c-0af26eac69b9",
+                "question": "<p>Where does gas exchange happen in the lungs?</p>",
+                "options": [
+                    {
+                        "label": "A",
+                        "text": "<p>Alveoli</p>",
+                        "correct": true
+                    },
+                    {
+                        "label": "B",
+                        "text": "<p>Trachea</p>",
+                        "correct": false
+                    },
+                    {
+                        "label": "C",
+                        "text": "<p>Bronchus</p>",
+                        "correct": false
+                    },
+                    {
+                        "label": "D",
+                        "text": "<p>Larynx</p>",
+                        "correct": false
+                    }
+                ],
+                "explanation": "<p>The answer is Alveoli.</p>",
+                "fio": null,
+                "subject": "Science",
+                "topic": "SCIENTIFIC REASONING"
+            },
+            {
+                "id": "01a2b0ac-274d-7045-93c7-12896df559fa",
+                "question": "<p>Which body system includes the brain?</p>",
+                "options": [
+                    {
+                        "label": "A",
+                        "text": "<p>Nervous</p>",
+                        "correct": true
+                    },
+                    {
+                        "label": "B",
+                        "text": "<p>Digestive</p>",
+                        "correct": false
+                    },
+                    {
+                        "label": "C",
+                        "text": "<p>Skeletal</p>",
+                        "correct": false
+                    },
+                    {
+                        "label": "D",
+                        "text": "<p>Urinary</p>",
+                        "correct": false
+                    }
+                ],
+                "explanation": "<p>The answer is Nervous.</p>",
+                "fio": null,
+                "subject": "Science",
+                "topic": "SCIENTIFIC REASONING"
+            }
+        ]
+    }
+}

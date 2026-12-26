@@ -10,6 +10,9 @@ import { SignupTrigger } from '@/modules/landing/components/signup-modal/signup-
  */
 const DIAGNOSTIC_ROUTE = '/free-diagnostic';
 
+/** Pages drawn from the approved design carry their own calls to action, and the design has no floating one. */
+const DESIGNED_ROUTES: ReadonlySet<string> = new Set(['/', '/about', '/fio-method']);
+
 /**
  * Course routes render their own responsive sticky CTA bar
  * (`course-sticky-cta-bar.tsx`), so suppress the global mobile CTA
@@ -35,7 +38,7 @@ function isCourseRoute(pathname: string | null): boolean {
 export function MobileStickyCTA() {
   const pathname = usePathname();
 
-  if (pathname === DIAGNOSTIC_ROUTE || isCourseRoute(pathname)) return null;
+  if (pathname === DIAGNOSTIC_ROUTE || isCourseRoute(pathname) || DESIGNED_ROUTES.has(pathname ?? '')) return null;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">

@@ -1,0 +1,28 @@
+{
+    "data": [
+        {
+            "slug": "ati-teas-7",
+            "name": "ATI TEAS 7",
+            "website_question_count": 5,
+            "free_question_count": 8,
+            "subjects": [
+                {
+                    "slug": "science",
+                    "name": "Science"
+                },
+                {
+                    "slug": "reading",
+                    "name": "Reading"
+                },
+                {
+                    "slug": "english-and-language-usage",
+                    "name": "English and Language Usage"
+                },
+                {
+                    "slug": "maths",
+                    "name": "MATHS"
+                }
+            ]
+        }
+    ]
+}
