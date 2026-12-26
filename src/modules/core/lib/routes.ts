@@ -16,7 +16,7 @@
  * CTA must land on `/register` (legacy bug: they pointed at the app home, which
  * breaks signup conversion tracking), and every "Log in" CTA on `/login`.
  */
-import { APP_URL } from './env';
+import { APP_URL } from './public-env';
 
 /**
  * Auth destinations on the customers' dashboard. External — use `<a href>`.

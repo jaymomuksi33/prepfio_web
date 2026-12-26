@@ -125,7 +125,7 @@ export async function ProblemStatement() {
 
               {/* waiting-period badge — bottom-right. */}
               <div className="absolute bottom-3 right-3 rotate-2 rounded-xl border border-border bg-card/95 px-3 py-2 shadow-xl backdrop-blur sm:bottom-4 sm:right-4 sm:rounded-2xl sm:px-4 sm:py-3 md:bottom-6 md:right-6">
-                <p className="font-display text-xl leading-none tracking-tight tabular-nums text-warning sm:text-2xl md:text-3xl">
+                <p className="font-display text-xl leading-none tracking-tight tabular-nums text-warning-text sm:text-2xl md:text-3xl">
                   {content.waitValue}
                 </p>
                 <p className="mt-1 font-mono text-[0.55rem] uppercase tracking-widest text-ink-soft sm:text-[0.6rem]">

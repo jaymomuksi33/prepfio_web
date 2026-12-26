@@ -97,25 +97,7 @@ const trimSlash = (u: string) => u.replace(/\/$/, '');
 export const STATAMIC_SERVER =
   typeof window === 'undefined' ? trimSlash(ENV.STATAMIC_BASE ?? '') : '';
 
-/** Public site origin (no trailing slash). Safe on server + client. */
-export const SITE_URL = trimSlash(
-  typeof window === 'undefined'
-    ? ENV.NEXT_PUBLIC_SITE_URL
-    : process.env.NEXT_PUBLIC_SITE_URL ?? '',
-);
-
-/**
- * Customers' dashboard origin — the app subdomain (no trailing slash). Auth CTAs
- * (register, login) derive their destinations from this base; see
- * {@link import('./routes').appUrls}. Required env, validated at boot; no
- * hardcoded fallback, so a missing value fails loudly instead of pointing users
- * at a wrong/dead host.
- */
-export const APP_URL = trimSlash(
-  typeof window === 'undefined'
-    ? ENV.NEXT_PUBLIC_APP_URL
-    : process.env.NEXT_PUBLIC_APP_URL ?? '',
-);
+export { SITE_URL, APP_URL } from './public-env';
 
 export {
   CACHE_DURATION_PAGE,

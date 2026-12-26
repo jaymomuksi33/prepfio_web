@@ -54,7 +54,7 @@ const PRIORITY_STYLE: Record<
   },
   high: {
     label: 'Priority · High',
-    tone: 'border-warning/50 bg-warning/15 text-warning',
+    tone: 'border-warning/50 bg-warning/15 text-warning-text',
   },
   moderate: {
     label: 'Priority · Moderate',

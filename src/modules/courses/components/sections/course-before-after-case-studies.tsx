@@ -70,10 +70,10 @@ export function CourseBeforeAfterCaseStudies({
                 </div>
                 <ArrowRight size={16} className="text-accent" aria-hidden="true" />
                 <div className="text-center">
-                  <div className="font-mono text-[0.75rem] uppercase tracking-widest text-success">
+                  <div className="font-mono text-[0.75rem] uppercase tracking-widest text-success-text">
                     After
                   </div>
-                  <div className="mt-0.5 font-display text-lg leading-none tracking-tight text-success">
+                  <div className="mt-0.5 font-display text-lg leading-none tracking-tight text-success-text">
                     {c.afterScore}
                   </div>
                 </div>

@@ -22,7 +22,7 @@ export function CourseGuaranteeBadge({
     return (
       <div
         className={cn(
-          'inline-flex items-center gap-2 rounded-full border border-success/40 bg-success/10 px-3 py-1.5 text-xs font-medium text-success',
+          'inline-flex items-center gap-2 rounded-full border border-success/40 bg-success/10 px-3 py-1.5 text-xs font-medium text-success-text',
           className,
         )}
       >
@@ -46,10 +46,10 @@ export function CourseGuaranteeBadge({
       />
       <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
         <div className="flex shrink-0 items-center gap-3">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-success/20 text-success">
+          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-success/20 text-success-text">
             <ShieldCheck size={28} aria-hidden="true" />
           </span>
-          <span className="font-mono text-xs uppercase tracking-widest text-success">
+          <span className="font-mono text-xs uppercase tracking-widest text-success-text">
             {guarantee.badgeText}
           </span>
         </div>
@@ -73,11 +73,11 @@ export function CourseGuaranteeBadge({
           </ul>
           {guarantee.eligibility && guarantee.eligibility.length > 0 ? (
             <details className="group rounded-2xl border border-success/20 bg-card/60 open:bg-card/80">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 font-mono text-[0.75rem] uppercase tracking-widest text-success">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 font-mono text-[0.75rem] uppercase tracking-widest text-success-text">
                 <span>How to qualify · {guarantee.eligibility.length} conditions</span>
                 <span
                   aria-hidden
-                  className="text-success/70 transition-transform group-open:rotate-180"
+                  className="text-success-text/70 transition-transform group-open:rotate-180"
                 >
                   ▾
                 </span>
@@ -87,7 +87,7 @@ export function CourseGuaranteeBadge({
                   <li key={e} className="flex items-start gap-2">
                     <Check
                       size={14}
-                      className="mt-0.5 shrink-0 text-success"
+                      className="mt-0.5 shrink-0 text-success-text"
                       aria-hidden="true"
                     />
                     <span>{e}</span>

@@ -24,11 +24,11 @@ const TIER_COPY: Record<
   },
   reach: {
     label: 'Reach',
-    tone: 'border-warning/40 bg-warning/10 text-warning',
+    tone: 'border-warning/40 bg-warning/10 text-warning-text',
   },
   target: {
     label: 'Target',
-    tone: 'border-success/40 bg-success/10 text-success',
+    tone: 'border-success/40 bg-success/10 text-success-text',
   },
   safety: {
     label: 'Safety',

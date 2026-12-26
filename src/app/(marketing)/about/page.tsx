@@ -504,7 +504,7 @@ export default async function AboutPage() {
                               aria-hidden
                             />
                           </div>
-                          <span className="font-mono text-[0.7rem] uppercase tracking-widest text-success">
+                          <span className="font-mono text-[0.7rem] uppercase tracking-widest text-success-text">
                             {product.stat}
                           </span>
                           <p className="text-sm leading-relaxed text-ink-soft">
@@ -549,7 +549,7 @@ export default async function AboutPage() {
                 {letter.caption}
               </div>
               {/* rotated stamp */}
-              <div className="absolute -right-3 -top-3 grid h-16 w-16 rotate-12 place-items-center rounded-full border-2 border-warning/70 bg-card font-mono text-[0.5rem] uppercase tracking-widest text-warning shadow-lg md:-right-6 md:-top-6 md:h-20 md:w-20 md:text-[0.55rem]">
+              <div className="absolute -right-3 -top-3 grid h-16 w-16 rotate-12 place-items-center rounded-full border-2 border-warning/70 bg-card font-mono text-[0.5rem] uppercase tracking-widest text-warning-text shadow-lg md:-right-6 md:-top-6 md:h-20 md:w-20 md:text-[0.55rem]">
                 <span className="leading-tight text-center">{letter.stamp}</span>
               </div>
             </div>
@@ -978,7 +978,7 @@ export default async function AboutPage() {
                     aria-hidden
                     className="absolute -left-3 -top-3 opacity-70"
                   />
-                  <span className="ml-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-widest text-success">
+                  <span className="ml-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-widest text-success-text">
                     {t.score}
                   </span>
                   <blockquote className="font-display text-lg leading-snug tracking-tight text-foreground md:text-xl">

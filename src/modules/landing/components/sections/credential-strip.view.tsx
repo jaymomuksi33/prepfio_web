@@ -28,7 +28,7 @@ export function CredentialStripView({ content }: { readonly content: CredentialS
         {/* Row 1 — rating · platforms · live ticker */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1 text-warning">
+            <div className="flex items-center gap-1 text-warning-text">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} size={18} fill="currentColor" strokeWidth={0} />
               ))}
