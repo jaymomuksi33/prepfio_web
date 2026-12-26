@@ -8,7 +8,7 @@ const link = (label: string, href: string) => ({ label, href });
 
 const GLOBALS = {
   brand: { name: 'PrepFio', mark: 'P', tagline: '', contactEmail: '' },
-  nav: [link('Courses', '/courses'), link('NCLEX', '/nclex'), link('Pricing', '/pricing')],
+  nav: [link('Courses', '/courses'), link('NCLEX', '/nclex'), link('Pricing', '/pricing'), link('About', '/about')],
   courseMenu: {
     groups: [
       { label: 'NCLEX', icon: 'book', hubHref: '/nclex', links: [{ ...link('NCLEX-RN', '/nclex-rn'), meta: '' }] },
@@ -21,7 +21,7 @@ const GLOBALS = {
           { ...link('HESI A2', '/pre-nursing/hesi-a2'), meta: '' },
         ],
       },
-      { label: 'Hub only', icon: 'book', hubHref: '/pre-nursing', links: [] },
+      { label: 'Hub only', icon: 'book', hubHref: '/pre-nursing/teas-7', links: [] },
     ],
     featured: { eyebrow: '', href: '', title: '', titleAccent: '', description: '', ctaLabel: '' },
   },
@@ -42,7 +42,7 @@ describe('withAvailability (the app runs only ATI TEAS 7)', () => {
   const shown = withAvailability(GLOBALS, buildServiceAvailability(REAL_CATALOG));
 
   it('leaves links to services the app does not run out of the navigation', () => {
-    expect(shown.nav.map((l) => l.label)).toEqual(['Courses', 'Pricing']);
+    expect(shown.nav.map((l) => l.label)).toEqual(['About']);
   });
 
   it('drops a menu group once its links are gone and its hub is hidden, and keeps one whose hub is live', () => {
@@ -64,7 +64,7 @@ describe('withAvailability (the app runs only ATI TEAS 7)', () => {
   it('keeps everything the site showed before when the app is unknown, except the nurse practitioner and CCRN services', () => {
     const unknown = withAvailability(GLOBALS, buildServiceAvailability(null));
 
-    expect(unknown.nav).toHaveLength(3);
+    expect(unknown.nav.map((l) => l.label)).toEqual(['About']);
     expect(unknown.footer.columns).toHaveLength(2);
   });
 });

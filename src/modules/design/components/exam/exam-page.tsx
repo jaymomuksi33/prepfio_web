@@ -5,13 +5,14 @@ import type { LiveProgram } from '@/modules/catalog/types';
 import { appUrls } from '@/modules/core/lib/routes';
 import type { PracticeProgram } from '@/modules/practice/types';
 import { linkedSubjectPath, type ExamPage } from '../../lib/exams';
-import { cardPrice, inWords } from '../../lib/format';
+import { inWords } from '../../lib/format';
 import type { MarketingProof } from '../../lib/proof';
 import { FaqList } from '../faq';
 import { Icon, type IconName } from '../icon';
 import { Tabs } from '../tabs';
 import { Experience } from './experience';
-import { FioQuiz } from './fio-quiz';
+import { PlanCards } from './plan-cards';
+import { FioSection } from '../fio-section';
 import { OutcomeReviews } from './outcome-reviews';
 import '../../styles/teas.css';
 import '../../styles/exam.css';
@@ -28,12 +29,6 @@ interface ExamPageViewProps {
   /** A block in the site's own style, placed after the sample question; the design's styles would undo it inside them. */
   readonly afterQuiz?: ReactNode;
 }
-
-const FIO_STEPS = [
-  ['F', 'Find', 'Identify what the question is asking and the key information provided.'],
-  ['I', 'Identify', 'Recognize the relevant concepts, clues and reasoning.'],
-  ['O', 'Optimize', 'Evaluate the choices and select the best-supported answer.'],
-] as const;
 
 export function practicePath(page: ExamPage): string {
   return page.key === 'teas' ? `${page.path}/free-practice-test` : `${page.path}/practice`;
@@ -135,27 +130,13 @@ function Outcomes({ page, proof }: { page: ExamPage; proof: MarketingProof }) {
 }
 
 function Pricing({ page, program }: { page: ExamPage; program: LiveProgram }) {
-  // The design singles out the middle of its three plans.
-  const singled = program.plans.length === 3 ? 1 : -1;
-
   return (
     <section id="pricing" className="section wrap">
       <div className="heading">
         <h2><span className="brand-underline">Choose your time to prepare.</span></h2>
         <p>{page.pricingText}</p>
       </div>
-      <div className="plans">
-        {program.plans.map((plan, index) => (
-          <article key={plan.name} className={index === singled ? 'preferred' : undefined}>
-            {index === singled ? <div className="popular">Recommended</div> : null}
-            <h3>{plan.name}</h3>
-            {plan.description ? <p>{plan.description}</p> : null}
-            <div className="price">{cardPrice(plan.price)}</div>
-            <small>{plan.interval} of access</small>
-            <a className={index === singled ? 'btn' : 'btn secondary'} href={plan.checkout_url}>Choose {plan.name}</a>
-          </article>
-        ))}
-      </div>
+      <PlanCards plans={program.plans} />
       <div className="included">
         <h3>Everything included in every plan.</h3>
         <ul className="checks">
@@ -260,31 +241,7 @@ export function ExamPageView({ page, program, practice, proof, afterQuiz = null 
           </div>
         </section>
 
-        <section id="fio" className="section wrap">
-          <div className="fio-grid">
-            <div className="fio-copy">
-              <div className="kicker">THE PREPFIO METHOD</div>
-              <h2>
-                Don&apos;t just memorize.
-                <br />
-                <span>Figure it out.</span>
-              </h2>
-              <p>{page.quizIntro}</p>
-              <div className="fio-steps">
-                {FIO_STEPS.map(([letter, title, text]) => (
-                  <div key={letter}>
-                    <b>{letter}</b>
-                    <span>
-                      <strong>{title}</strong>
-                      <small>{text}</small>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <FioQuiz quiz={page.quiz} />
-          </div>
-        </section>
+        <FioSection intro={page.quizIntro} quiz={page.quiz} />
       </div>
       {afterQuiz}
       <div className={page.theme}>

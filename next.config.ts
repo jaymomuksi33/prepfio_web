@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module';
 import type { NextConfig } from 'next';
+import { hiddenPageRedirects, standInFor } from './src/modules/core/lib/hidden-pages';
 
 const requireFrom = createRequire(import.meta.url);
 
@@ -196,7 +197,7 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
-    return [
+    const moved = [
       { source: '/exams', destination: '/courses', permanent: true },
       { source: '/exams/nclex', destination: '/nclex', permanent: true },
       { source: '/exams/nclex/rn', destination: '/nclex-rn', permanent: true },
@@ -234,6 +235,9 @@ const nextConfig: NextConfig = {
       // `src/proxy.ts`, not here — `has:host` redirects do not fire reliably
       // behind App Hosting's proxy/CDN, whereas the proxy runs before render.
     ];
+
+    // A hidden page is never the end of an older address: it leads to whatever stands in for the page.
+    return [...hiddenPageRedirects(), ...moved.map((rule) => ({ ...rule, destination: standInFor(rule.destination) }))];
   },
 };
 

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import sitemap from '@/app/sitemap';
+import { HIDDEN_PAGES } from '@/modules/core/lib/hidden-pages';
 import { REAL_CATALOG } from '@/modules/catalog/__fixtures__';
 import { REAL_PRACTICE } from '@/modules/practice/__fixtures__';
 
@@ -30,5 +31,13 @@ describe('the sitemap', () => {
 
     expect(urls).toContain('https://prepfio.com/pre-nursing/teas-7/free-practice-test');
     expect(urls).not.toContain('https://prepfio.com/nclex-rn/practice');
+  });
+
+  it('lists no hidden page', async () => {
+    const paths = (await sitemap()).map((entry) => new URL(entry.url).pathname);
+
+    for (const page of HIDDEN_PAGES) expect(paths).not.toContain(page.path);
+    expect(paths.filter((path) => path.startsWith('/nurse-practitioner'))).toEqual([]);
+    for (const shown of ['/', '/about', '/fio-method', '/pre-nursing/teas-7', '/blog', '/free-diagnostic', '/privacy']) expect(paths).toContain(shown);
   });
 });

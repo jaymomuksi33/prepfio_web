@@ -1,5 +1,6 @@
 'use client';
 
+import { isHiddenPage } from '@/modules/core/lib/hidden-pages';
 import Link from 'next/link';
 import {
   Activity,
@@ -82,21 +83,23 @@ function DesktopPanel({
           />
         ))}
 
-        <Link
-          href={routes.courses}
-          onClick={onLinkClick}
-          className="group col-span-full flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm font-medium transition-colors hover:border-accent/40"
-        >
-          <span>See every PrepFio program in one place</span>
-          <span className="inline-flex shrink-0 items-center gap-1 text-accent">
-            All courses
-            <ArrowUpRight
-              size={14}
-              className="transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </span>
-        </Link>
+        {isHiddenPage(routes.courses) ? null : (
+          <Link
+            href={routes.courses}
+            onClick={onLinkClick}
+            className="group col-span-full flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm font-medium transition-colors hover:border-accent/40"
+          >
+            <span>See every PrepFio program in one place</span>
+            <span className="inline-flex shrink-0 items-center gap-1 text-accent">
+              All courses
+              <ArrowUpRight
+                size={14}
+                className="transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </Link>
+        )}
       </div>
     </div>
   );
@@ -193,14 +196,16 @@ function MobilePanel({
         })}
       </BaseAccordion.Root>
 
-      <Link
-        href={routes.courses}
-        onClick={onLinkClick}
-        className="mt-3 mx-2 flex min-h-[3rem] items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-sm font-medium hover:border-accent/40"
-      >
-        <span>All courses</span>
-        <ArrowUpRight size={14} className="text-accent" aria-hidden="true" />
-      </Link>
+      {isHiddenPage(routes.courses) ? null : (
+        <Link
+          href={routes.courses}
+          onClick={onLinkClick}
+          className="mt-3 mx-2 flex min-h-[3rem] items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-sm font-medium hover:border-accent/40"
+        >
+          <span>All courses</span>
+          <ArrowUpRight size={14} className="text-accent" aria-hidden="true" />
+        </Link>
+      )}
     </div>
   );
 }

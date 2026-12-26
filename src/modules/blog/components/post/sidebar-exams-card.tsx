@@ -1,3 +1,4 @@
+import { isHiddenPage } from '@/modules/core/lib/hidden-pages';
 import Link from 'next/link';
 import { ArrowUpRight, Activity } from 'lucide-react';
 import { cn } from '@/modules/core/lib/cn';
@@ -112,7 +113,7 @@ export async function SidebarExamsCard({
   const availability = await getServiceAvailability();
   const liveGroups = EXAM_GROUPS.map((group) => ({
     ...group,
-    tracks: group.tracks.filter((track) => !availability.isHiddenServicePath(track.href)),
+    tracks: group.tracks.filter((track) => !availability.isHiddenServicePath(track.href) && !isHiddenPage(track.href)),
   })).filter((group) => group.tracks.length > 0);
   const trackCount = liveGroups.reduce((total, group) => total + group.tracks.length, 0);
 
@@ -210,15 +211,17 @@ export async function SidebarExamsCard({
           ))}
         </ul>
 
-        <div className="border-t border-border pt-4">
-          <Link
-            href={routes.pricing}
-            className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.22em] text-accent underline-offset-4 hover:underline"
-          >
-            Compare all plans
-            <ArrowUpRight size={11} aria-hidden="true" />
-          </Link>
-        </div>
+        {isHiddenPage(routes.pricing) ? null : (
+          <div className="border-t border-border pt-4">
+            <Link
+              href={routes.pricing}
+              className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.22em] text-accent underline-offset-4 hover:underline"
+            >
+              Compare all plans
+              <ArrowUpRight size={11} aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,60 +1,14 @@
-import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { fetchCourseBySlug } from '@/modules/courses/lib/api-client';
-import { buildCourseMetadata } from '@/modules/courses/lib/course-metadata';
-import { CourseHero } from '@/modules/courses/components/sections/course-hero';
-import { CourseSocialProofBar } from '@/modules/courses/components/sections/course-social-proof-bar';
-import { CourseSubProductCards } from '@/modules/courses/components/sections/course-sub-product-cards';
-import { CourseGuaranteeBadgeSection } from '@/modules/courses/components/sections/course-guarantee-badge';
-import { CourseVideoEmbed } from '@/modules/courses/components/sections/course-video-embed';
-import { CourseBeforeAfterCaseStudies } from '@/modules/courses/components/sections/course-before-after-case-studies';
-import { CoursePricingTiers } from '@/modules/courses/components/sections/course-pricing-tiers';
-import { CourseComparisonTable } from '@/modules/courses/components/sections/course-comparison-table';
-import { CourseInstructorProfiles } from '@/modules/courses/components/sections/course-instructor-profiles';
-import { CourseFaq } from '@/modules/courses/components/sections/course-faq';
-import { CoursePageEphemera } from '@/modules/courses/components/sections/course-page-ephemera';
+import { fetchLiveCatalog } from '@/modules/catalog/lib/api-client';
+import { PreNursingView } from '@/modules/design/components/listing/catalog-views';
+import { buildMetadata } from '@/modules/seo/lib/metadata';
+import { SITE_DESCRIPTION } from '@/modules/seo/lib/site';
 
-const SLUG = 'pre-nursing' as const;
-const PATH = '/pre-nursing';
-
+// Hidden: see modules/core/lib/hidden-pages.ts.
 export async function generateMetadata(): Promise<Metadata> {
-  const course = await fetchCourseBySlug(SLUG);
-  if (!course) return {};
-  return buildCourseMetadata(course, PATH);
+  return buildMetadata({ title: 'Pre-nursing exam preparation', description: SITE_DESCRIPTION, path: '/pre-nursing' });
 }
 
 export default async function PreNursingPage() {
-  const course = await fetchCourseBySlug(SLUG);
-  if (!course) notFound();
-
-  return (
-    <>
-      <CourseHero hero={course.hero} statsStrip={course.statsStrip} guarantee={course.guarantee} />
-      <CourseSocialProofBar proof={course.socialProof} />
-      {course.subProductCards ? (
-        <CourseSubProductCards cards={course.subProductCards} />
-      ) : null}
-      <CourseGuaranteeBadgeSection guarantee={course.guarantee} />
-      {course.hero.heroVideoUrl && course.hero.heroVideoPoster ? (
-        <CourseVideoEmbed
-          url={course.hero.heroVideoUrl}
-          posterSrc={course.hero.heroVideoPoster}
-          title={course.title}
-        />
-      ) : null}
-      <CourseBeforeAfterCaseStudies caseStudies={course.caseStudies} />
-      <CoursePricingTiers tiers={course.pricingTiers} guarantee={course.guarantee} />
-      <CourseComparisonTable tiers={course.pricingTiers} rows={course.comparisonRows} />
-      <CourseInstructorProfiles instructors={course.instructors} />
-      <CourseFaq items={course.faq} />
-      <CoursePageEphemera
-        course={course}
-        path={PATH}
-        breadcrumbs={[
-          { name: 'Courses', path: '/courses' },
-          { name: 'Pre-Nursing', path: PATH },
-        ]}
-      />
-    </>
-  );
+  return <PreNursingView catalog={await fetchLiveCatalog()} />;
 }
