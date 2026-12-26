@@ -209,7 +209,7 @@ function ReadinessPanel({
         <span className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
           ▸ {channelLabel}
         </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-widest text-success">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-widest text-success-text">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
           Ready · {totalCode}
         </span>

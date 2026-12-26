@@ -69,7 +69,7 @@ export function EditorialCard({
       {/* Header strip — only shown when there is a review date to report. */}
       {latestDate ? (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-success/20 bg-success/10 px-4 py-2.5">
-          <p className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-success">
+          <p className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-success-text">
             <ShieldCheck size={12} aria-hidden="true" strokeWidth={2.5} />
             Editorial
           </p>
@@ -137,7 +137,7 @@ function ReviewerPanel({
 }) {
   return (
     <div className="p-4">
-      <p className="mb-3 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-success">
+      <p className="mb-3 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] text-success-text">
         <ShieldCheck size={11} aria-hidden="true" strokeWidth={2.5} />
         Medically reviewed
       </p>

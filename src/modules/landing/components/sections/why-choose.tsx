@@ -10,7 +10,7 @@ import type { WhyOthers } from '@/modules/sections/types';
 function Cell({ value }: { value: true | WhyOthers }) {
   if (value === true) {
     return (
-      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-success/15 text-success">
+      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-success/15 text-success-text">
         <Check size={15} strokeWidth={2.5} />
       </span>
     );
@@ -19,7 +19,7 @@ function Cell({ value }: { value: true | WhyOthers }) {
     return <span className="font-mono text-sm text-muted-foreground">—</span>;
   }
   return (
-    <span className="inline-block rounded-full bg-warning/15 px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-wide text-warning">
+    <span className="inline-block rounded-full bg-warning/15 px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-wide text-warning-text">
       {value}
     </span>
   );

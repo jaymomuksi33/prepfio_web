@@ -153,7 +153,7 @@ export default async function AffiliatesPage() {
         <div className="container max-w-3xl">
           <div className="rounded-3xl border border-border bg-card p-6 shadow-sm md:p-8">
             <header className="mb-5 flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-success/15 text-success">
+              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-success/15 text-success-text">
                 <CheckCircle2 size={18} aria-hidden="true" />
               </span>
               <h3 className="font-display text-xl tracking-tight">{fairPrint.heading}</h3>
@@ -164,7 +164,7 @@ export default async function AffiliatesPage() {
                   <CheckCircle2
                     size={14}
                     strokeWidth={2.5}
-                    className="mt-0.5 shrink-0 text-success"
+                    className="mt-0.5 shrink-0 text-success-text"
                     aria-hidden="true"
                   />
                   <span>

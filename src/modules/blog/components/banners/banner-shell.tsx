@@ -31,7 +31,9 @@ interface BannerShellProps {
 
 const TONE_CLASSES: Record<Tone, string> = {
   surface: 'bg-card text-foreground',
-  inverted: 'bg-foreground text-background',
+  // Dark in the light theme and light in the dark one, so words on it take the other theme's colours.
+  inverted:
+    'bg-foreground text-background [--accent:oklch(0.7193_0.1459_261.13)] [--muted-foreground:oklch(0.78_0.03_250)] [--success-text:oklch(0.6959_0.1491_162.48)] [--warning-text:oklch(0.8369_0.1644_84.43)] dark:[--accent:oklch(0.5278_0.2071_262.18)] dark:[--muted-foreground:oklch(0.52_0.0234_264.36)] dark:[--success-text:oklch(0.48_0.1049_165.61)] dark:[--warning-text:oklch(0.4732_0.1247_46.2)]',
   tinted: 'bg-bg-tint text-foreground',
 };
 

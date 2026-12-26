@@ -6,8 +6,9 @@ import { fetchSiteGlobals } from '@/modules/globals/lib/api-client';
  * (`settings` global → Tracking tab). Each block is gated on a non-empty ID,
  * so a VA enables a tool simply by pasting its ID — no code change, no deploy.
  *
- * Scripts use `next/script` with the default `afterInteractive` strategy, which
- * guarantees execution (unlike raw `<script>` tags injected via innerHTML, which
+ * Tag Manager waits for the page to finish loading (`lazyOnload`): loaded any
+ * earlier it was most of the time the page could not respond. The rest use
+ * `next/script`'s default `afterInteractive`. Either guarantees execution (unlike raw `<script>` tags injected via innerHTML, which
  * browsers refuse to run). Google Tag Manager alone can drive every other tag
  * from its own dashboard once its container ID is set here.
  */
@@ -35,7 +36,7 @@ export async function TrackingScripts() {
     <>
       {gtmId ? (
         <>
-          <Script id="gtm-init">
+          <Script id="gtm-init" strategy="lazyOnload">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
           </Script>
           <noscript>

@@ -70,7 +70,7 @@ export default async function RefundPage() {
             </Button>
           </div>
 
-          <p className="mt-6 inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-widest text-success">
+          <p className="mt-6 inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-widest text-success-text">
             <ShieldCheck size={14} aria-hidden="true" />
             {hero.trustLine}
           </p>
@@ -127,7 +127,7 @@ export default async function RefundPage() {
           <div className="grid gap-4 md:grid-cols-2 md:gap-5">
             <div className="rounded-3xl border border-success/30 bg-success/5 p-6 shadow-sm md:p-7">
               <header className="mb-5 flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-success/15 text-success">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-success/15 text-success-text">
                   <CheckCircle2 size={18} aria-hidden="true" />
                 </span>
                 <h3 className="font-display text-xl tracking-tight">Refundable</h3>
@@ -138,7 +138,7 @@ export default async function RefundPage() {
                     <CheckCircle2
                       size={14}
                       strokeWidth={2.5}
-                      className="mt-0.5 shrink-0 text-success"
+                      className="mt-0.5 shrink-0 text-success-text"
                       aria-hidden="true"
                     />
                     <span>{item}</span>

@@ -1,4 +1,3 @@
-import * as z from 'zod';
 import type { DiagnosticPreview, PreviewAnswers } from '../types';
 
 /**
@@ -21,12 +20,28 @@ export interface PreviewState {
 
 export const START: PreviewState = { program: 0, index: 0, answers: {} };
 
-const SavedSchema = z.object({
-  program: z.string(),
-  index: z.number().int().nonnegative(),
-  answers: z.record(z.string(), z.array(z.string())),
-  savedAt: z.number(),
-});
+interface Saved {
+  readonly program: string;
+  readonly index: number;
+  readonly answers: Record<string, readonly string[]>;
+  readonly savedAt: number;
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Anyone can edit what a browser holds, so it is checked before it is believed. */
+function isSaved(value: unknown): value is Saved {
+  return (
+    isRecord(value) &&
+    typeof value.program === 'string' &&
+    typeof value.index === 'number' &&
+    Number.isInteger(value.index) &&
+    value.index >= 0 &&
+    typeof value.savedAt === 'number' &&
+    isRecord(value.answers) &&
+    Object.values(value.answers).every((labels) => Array.isArray(labels) && labels.every((label) => typeof label === 'string'))
+  );
+}
 
 export function saveProgress(
   storage: ProgressStorage,
@@ -42,10 +57,13 @@ export function saveProgress(
 
 /** What was saved, as far as the questions offered now still match it. */
 export function readProgress(storage: ProgressStorage, previews: readonly DiagnosticPreview[], now: number = Date.now()): PreviewState {
-  let saved: z.infer<typeof SavedSchema>;
+  let saved: unknown;
   try {
-    saved = SavedSchema.parse(JSON.parse(storage.getItem(PROGRESS_KEY) ?? 'null'));
+    saved = JSON.parse(storage.getItem(PROGRESS_KEY) ?? 'null');
   } catch {
+    return START;
+  }
+  if (!isSaved(saved)) {
     return START;
   }
 

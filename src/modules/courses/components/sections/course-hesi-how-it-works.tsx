@@ -216,9 +216,9 @@ interface SubjectMicroTileProps {
 function SubjectMicroTile({ label, state }: SubjectMicroTileProps) {
   const stateClass =
     state === 'mastered'
-      ? 'border-success/50 bg-success/15 text-success'
+      ? 'border-success/50 bg-success/15 text-success-text'
       : state === 'weak'
-        ? 'border-warning/50 bg-warning/15 text-warning'
+        ? 'border-warning/50 bg-warning/15 text-warning-text'
         : 'border-border bg-bg-tint/30 text-muted-foreground';
 
   return (

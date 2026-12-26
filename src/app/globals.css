@@ -82,7 +82,7 @@
   --secondary-foreground: oklch(0.2895 0.0656 248.28);
 
   --muted: oklch(0.9276 0.0058 264.53);              /* #E5E7EB — Soft Gray */
-  --muted-foreground: oklch(0.5510 0.0234 264.36);   /* #6B7280 — Text Gray, 4.62:1 AA */
+  --muted-foreground: oklch(0.5200 0.0234 264.36);   /* Text Gray, a shade deeper so it stays AA on the tinted surfaces */
 
   --accent: oklch(0.5278 0.2071 262.18);             /* blue — links, markers, eyebrows */
   --accent-foreground: oklch(1 0 0);
@@ -103,8 +103,10 @@
 
   --success: oklch(0.6959 0.1491 162.48);            /* #10B981 — fills and icons only */
   --success-foreground: oklch(0.5081 0.1049 165.61); /* #047857 — 5.48:1 AA, for text */
+  --success-text: oklch(0.4800 0.1049 165.61);      /* words, icons on light surfaces; the bright tone is for fills */
   --warning: oklch(0.8369 0.1644 84.43);
   --warning-foreground: oklch(0.2895 0.0656 248.28);
+  --warning-text: oklch(0.4732 0.1247 46.2);       /* as above: the bright amber is unreadable as text */
 
   --border: oklch(0.9276 0.0058 264.53);             /* #E5E7EB — Soft Gray dividers */
   --input: oklch(0.9276 0.0058 264.53);
@@ -199,8 +201,10 @@
 
   --success: oklch(0.6959 0.1491 162.48);
   --success-foreground: oklch(0.2200 0.0480 250);
+  --success-text: var(--success);
   --warning: oklch(0.8369 0.1644 84.43);
   --warning-foreground: oklch(0.2895 0.0656 248.28);
+  --warning-text: var(--warning);
 
   --border: oklch(0.9700 0.0060 250 / 0.12);
   --input: oklch(0.9700 0.0060 250 / 0.14);
@@ -264,8 +268,10 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
+  --color-success-text: var(--success-text);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
   --color-warning-foreground: var(--warning-foreground);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
@@ -574,7 +580,7 @@
     letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
     color: var(--accent);
-    background: color-mix(in oklch, var(--accent) 10%, transparent);
+    background: color-mix(in oklch, var(--accent) 5%, transparent);
     padding: 0.4rem 0.85rem;
     border-radius: 999px;
     border: 1px solid color-mix(in oklch, var(--accent) 28%, transparent);
