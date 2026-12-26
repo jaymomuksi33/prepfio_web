@@ -67,10 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
-    { media: '(prefers-color-scheme: dark)', color: '#071E33' },
-  ],
+  themeColor: '#F8FAFC',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -97,7 +94,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
-          enableSystem
+          // The approved design is light only and carries no theme switch, so no visitor can be left in dark.
+          forcedTheme="light"
           disableTransitionOnChange
         >
           <a href="#main" className="skip-to-content">

@@ -17,7 +17,11 @@ function at(pathname: string): string {
 
 describe('the floating signup button', () => {
   it('floats on an ordinary page', () => {
-    expect(at('/about')).toContain('Get started free');
+    expect(at('/pricing')).toContain('Get started free');
+  });
+
+  it.each(['/', '/about', '/fio-method'])('stays off the designed page %s, which has its own calls to action', (pathname) => {
+    expect(at(pathname)).toBe('');
   });
 
   it('stays off the diagnostic, where it would cover the answers and lose them on a tap', () => {
