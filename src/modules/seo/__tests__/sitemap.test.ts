@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import sitemap from '@/app/sitemap';
 import { REAL_CATALOG } from '@/modules/catalog/__fixtures__';
+import { REAL_PRACTICE } from '@/modules/practice/__fixtures__';
 
 vi.mock('@/modules/core/lib/env', () => ({ SITE_URL: 'https://prepfio.com', ENV: {} }));
 vi.mock('@/modules/blog/lib/api-client', () => ({
@@ -11,6 +12,7 @@ vi.mock('@/modules/blog/lib/api-client', () => ({
 vi.mock('@/modules/catalog/lib/service-availability', () => ({
   getServiceAvailability: () => Promise.resolve({ isHiddenServicePath: () => false }),
 }));
+vi.mock('@/modules/practice/lib/api-client', () => ({ fetchPracticeList: () => Promise.resolve(REAL_PRACTICE) }));
 vi.mock('@/modules/catalog/lib/api-client', () => ({ fetchLiveCatalog: () => Promise.resolve(REAL_CATALOG) }));
 
 describe('the sitemap', () => {
@@ -21,5 +23,12 @@ describe('the sitemap', () => {
       expect(urls).toContain(`https://prepfio.com/pre-nursing/teas-7/${slug}-curriculum`);
     }
     expect(urls.filter((url) => url.includes('/nclex-rn/'))).toEqual([]);
+  });
+
+  it('lists the practice pages the app has questions for', async () => {
+    const urls = (await sitemap()).map((entry) => entry.url);
+
+    expect(urls).toContain('https://prepfio.com/pre-nursing/teas-7/free-practice-test');
+    expect(urls).not.toContain('https://prepfio.com/nclex-rn/practice');
   });
 });

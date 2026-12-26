@@ -8,6 +8,8 @@ import {
 import { fetchLiveCatalog } from '@/modules/catalog/lib/api-client';
 import { getServiceAvailability } from '@/modules/catalog/lib/service-availability';
 import { subjectPagePaths } from '@/modules/design/lib/exams';
+import { practicePagePaths } from '@/modules/design/lib/practice-pages';
+import { fetchPracticeList } from '@/modules/practice/lib/api-client';
 
 const STATIC_PATHS = [
   '/',
@@ -43,12 +45,13 @@ const COURSE_PATHS = [
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, categorySlugs, authorSlugs, availability, catalog] = await Promise.all([
+  const [posts, categorySlugs, authorSlugs, availability, catalog, offers] = await Promise.all([
     fetchAllPosts(),
     fetchAllCategorySlugs(),
     fetchAllAuthorSlugs(),
     getServiceAvailability(),
     fetchLiveCatalog(),
+    fetchPracticeList(),
   ]);
   const now = new Date();
 
@@ -67,7 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     })),
-    ...subjectPagePaths(catalog).map((path) => ({
+    ...[...subjectPagePaths(catalog), ...practicePagePaths(offers)].map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,
