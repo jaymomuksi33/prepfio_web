@@ -222,7 +222,7 @@ function TermSheet({ section, termIndex, meta }: TermSheetProps) {
         </div>
         {section.bundlePrice ? (
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-success/40 bg-success/10 px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-widest text-success">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-success/40 bg-success/10 px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-widest text-success-text">
               Save ${section.bundleSavings}
             </span>
             <Button variant="primary" asChild size="sm">
@@ -267,7 +267,7 @@ function DesktopModuleRow({ module: m, code, isLast }: ModuleRowProps) {
           {m.name}
         </p>
         {m.outcomeProof ? (
-          <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-widest text-success">
+          <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-widest text-success-text">
             ↗ {m.outcomeProof}
           </p>
         ) : null}
@@ -338,7 +338,7 @@ function MobileModuleCard({ module: m, code }: MobileModuleCardProps) {
         ) : null}
       </div>
       {m.outcomeProof ? (
-        <p className="font-mono text-[0.6rem] uppercase tracking-widest text-success">
+        <p className="font-mono text-[0.6rem] uppercase tracking-widest text-success-text">
           ↗ {m.outcomeProof}
         </p>
       ) : null}

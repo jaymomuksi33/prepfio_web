@@ -33,9 +33,9 @@ const SCHOOL_ICONS: Record<SchoolIcon, LucideIcon> = {
 
 /** Trust-strip tone → text-color utility class. */
 const TRUST_TONE_CLASS: Record<SchoolTrustTone, string> = {
-  success: 'text-success',
+  success: 'text-success-text',
   accent: 'text-accent',
-  warning: 'text-warning',
+  warning: 'text-warning-text',
 };
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -54,7 +54,7 @@ export function CatalogStrip({ entry }: CatalogStripProps) {
                 {entry.title}
               </h3>
               {hasDiscount && entry.maxSavingsPct >= 20 ? (
-                <span className="shrink-0 rounded-full bg-success/15 px-2 py-0.5 font-mono text-[0.65rem] font-semibold uppercase tracking-widest text-success">
+                <span className="shrink-0 rounded-full bg-success/15 px-2 py-0.5 font-mono text-[0.65rem] font-semibold uppercase tracking-widest text-success-text">
                   Save {entry.maxSavingsPct}%
                 </span>
               ) : null}
@@ -75,7 +75,7 @@ export function CatalogStrip({ entry }: CatalogStripProps) {
                 {entry.tierCount} {entry.tierCount === 1 ? 'tier' : 'tiers'}
               </li>
               {entry.headline ? (
-                <li className="rounded-full border border-success/40 bg-success/10 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-widest text-success">
+                <li className="rounded-full border border-success/40 bg-success/10 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-widest text-success-text">
                   {entry.headline}
                 </li>
               ) : null}
@@ -98,7 +98,7 @@ export function CatalogStrip({ entry }: CatalogStripProps) {
               </span>
             </div>
             {hasDiscount ? (
-              <span className="font-mono text-[0.65rem] uppercase tracking-widest text-success">
+              <span className="font-mono text-[0.65rem] uppercase tracking-widest text-success-text">
                 Save ${savingsDollars}
               </span>
             ) : null}

@@ -47,7 +47,7 @@ export function PricingFinalCta() {
                 </a>
               </div>
 
-              <p className="flex items-center gap-2 text-xs text-success">
+              <p className="flex items-center gap-2 text-xs text-success-text">
                 <ShieldCheck size={14} aria-hidden="true" />
                 30-day money-back · Secure Stripe checkout · Pay once, no auto-renew
               </p>

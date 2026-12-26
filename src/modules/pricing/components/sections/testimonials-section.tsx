@@ -120,7 +120,7 @@ function TestimonialCard({ course, familyLabel }: TestimonialCardProps) {
               <span className="ml-1 text-sm text-ink-soft">{q.credentials}</span>
             ) : null}
           </p>
-          <p className="truncate font-mono text-[0.65rem] uppercase tracking-widest text-success">
+          <p className="truncate font-mono text-[0.65rem] uppercase tracking-widest text-success-text">
             {q.title}
           </p>
         </span>

@@ -58,7 +58,7 @@ function CountUp({ stat }: { stat: Stat }) {
       <span
         className={
           stat.format === 'rating'
-            ? 'ml-1 text-2xl text-warning'
+            ? 'ml-1 text-2xl text-warning-text'
             : 'text-3xl text-accent'
         }
       >

@@ -268,7 +268,7 @@ function OptionRow({
       className={cn(
         'flex items-start gap-2 rounded-lg border px-3 py-2 text-xs',
         correct
-          ? 'border-success/40 bg-success/10 text-success'
+          ? 'border-success/40 bg-success/10 text-success-text'
           : 'border-border text-foreground',
       )}
     >
@@ -417,7 +417,7 @@ function BowtieCornerBox({
     return <div aria-hidden="true" />;
   }
   return (
-    <div className="flex flex-col gap-1 rounded-xl border border-success/40 bg-success/10 px-3 py-2.5 text-success">
+    <div className="flex flex-col gap-1 rounded-xl border border-success/40 bg-success/10 px-3 py-2.5 text-success-text">
       <span className="font-mono text-[0.75rem] uppercase tracking-widest opacity-80">
         {label}
       </span>
@@ -505,7 +505,7 @@ function ClozeBody({
             return (
               <span
                 key={i}
-                className="mx-0.5 inline-flex items-center rounded-md border border-success/50 bg-success/15 px-2 py-0.5 font-mono text-[0.75rem] font-semibold uppercase tracking-wide text-success"
+                className="mx-0.5 inline-flex items-center rounded-md border border-success/50 bg-success/15 px-2 py-0.5 font-mono text-[0.75rem] font-semibold uppercase tracking-wide text-success-text"
               >
                 {value}
               </span>
@@ -527,7 +527,7 @@ function ClozeBody({
                 className={cn(
                   'inline-flex items-center rounded-full border px-2.5 py-1 text-[0.75rem]',
                   isCorrect
-                    ? 'border-success/40 bg-success/10 text-success'
+                    ? 'border-success/40 bg-success/10 text-success-text'
                     : 'border-border bg-card text-foreground',
                 )}
               >
@@ -622,7 +622,7 @@ function TrendBody({
             className={cn(
               'flex flex-col items-center rounded-md border px-2 py-1.5',
               point.flag
-                ? 'border-success/40 bg-success/10 text-success'
+                ? 'border-success/40 bg-success/10 text-success-text'
                 : 'border-border text-foreground',
             )}
           >
@@ -662,7 +662,7 @@ function HighlightBody({ text }: { text: string }) {
             return (
               <mark
                 key={i}
-                className="rounded bg-success/20 px-0.5 text-success"
+                className="rounded bg-success/20 px-0.5 text-success-text"
               >
                 {match[1]}
               </mark>
@@ -702,7 +702,7 @@ function ClusterBody({
             <p className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
               Step {i + 1} · {s.label}
             </p>
-            <p className="text-success">{s.outcome}</p>
+            <p className="text-success-text">{s.outcome}</p>
           </div>
         </li>
       ))}
