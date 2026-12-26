@@ -1,0 +1,11 @@
+/* The design's own Manrope. It sets narrower than the current Google release, which changes where headings wrap. */
+@font-face {
+  font-family: 'PrepFio Manrope';
+  src: url('../fonts/manrope-bold.woff2') format('woff2');
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+.pfd, .pfd-teas, .pfd-exam {
+  --next-font-display: 'PrepFio Manrope';
+}

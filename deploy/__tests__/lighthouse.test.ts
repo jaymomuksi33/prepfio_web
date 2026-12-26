@@ -79,8 +79,10 @@ describe('what every page sends to the browser', () => {
     expect(chainsFromTheBrowserTo('zod')).toEqual([]);
   });
 
-  it('loads Tag Manager after the page has finished loading', () => {
-    expect(read('src/modules/core/components/layout/tracking-scripts.tsx')).toContain('<Script id="gtm-init" strategy="lazyOnload">');
+  // Delaying it to `lazyOnload` was measured on the live page: the blocking time and the score did not improve, and a
+  // visitor who left early was never counted.
+  it('loads Tag Manager as soon as the page is interactive, so short visits are counted', () => {
+    expect(read('src/modules/core/components/layout/tracking-scripts.tsx')).toContain('<Script id="gtm-init">');
   });
 });
 
@@ -127,5 +129,20 @@ describe('text can be read', () => {
 describe('page structure', () => {
   it('does not jump heading levels in the footer', () => {
     expect(read('src/modules/core/components/layout/site-footer.tsx')).not.toMatch(/<h[3-6]/);
+  });
+});
+
+describe('the picture each redesigned page opens with', () => {
+  it.each([
+    'src/modules/design/components/home/home-page.tsx',
+    'src/modules/design/components/about/about-page.tsx',
+    'src/modules/design/components/exam/exam-page.tsx',
+  ])('is fetched first and not lazily: %s', (path) => {
+    const hero = read(path)
+      .split('\n')
+      .find((line) => /<Image[^>]*(student-cutout|hero-student)/.test(line));
+
+    expect(hero).toContain('fetchPriority="high"');
+    expect(hero).toContain('loading="eager"');
   });
 });

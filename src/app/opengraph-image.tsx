@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { SITE_NAME } from '@/modules/seo/lib/site';
+import { SITE_NAME, SITE_TITLE } from '@/modules/seo/lib/site';
 import { OG_BRAND, OG_FIELD, OG_TAGLINE } from '@/modules/seo/lib/og-brand';
 
 /**
@@ -14,7 +14,7 @@ import { OG_BRAND, OG_FIELD, OG_TAGLINE } from '@/modules/seo/lib/og-brand';
  * Text-only by design — no logo asset dependency, so it can't silently break
  * if brand files move.
  */
-export const alt = 'PrepFio — Pass the NCLEX. Built by nurses who passed.';
+export const alt = SITE_TITLE;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -64,13 +64,13 @@ export default function SiteOgImage() {
           <div
             style={{
               display: 'flex',
-              fontSize: 92,
+              fontSize: 80,
               fontWeight: 800,
               lineHeight: 1.02,
               letterSpacing: '-0.03em',
             }}
           >
-            Pass the NCLEX.
+            Nursing Exam
           </div>
           {/* The Aha Yellow swash, the same device .display-accent paints
               under accented headlines on the site itself. */}
@@ -95,7 +95,7 @@ export default function SiteOgImage() {
               color: OG_BRAND.inkSoft,
             }}
           >
-            Built by nurses who passed.
+            Preparation Academy
           </div>
         </div>
 

@@ -1,112 +1,212 @@
 {
-  "data": {
-    "generated_at": "2026-11-16T10:42:34+00:00",
-    "features": {
-      "flashcards": true,
-      "video_library": true
-    },
-    "programs": [
-      {
-        "slug": "ati-teas-7",
-        "name": "ATI TEAS 7",
-        "exam_short_name": "TEAS",
-        "counts": {
-          "subjects": 4,
-          "topics": 12,
-          "lessons": 70,
-          "questions": 1005
+    "data": {
+        "generated_at": "2026-12-26T04:46:42+00:00",
+        "features": {
+            "flashcards": true,
+            "video_library": true
         },
-        "subjects": [
-          {
-            "slug": "science",
-            "name": "Science",
-            "topics_count": 4,
-            "lessons_count": 21
-          },
-          {
-            "slug": "reading",
-            "name": "Reading",
-            "topics_count": 3,
-            "lessons_count": 21
-          },
-          {
-            "slug": "english-and-language-usage",
-            "name": "English and Language Usage",
-            "topics_count": 3,
-            "lessons_count": 8
-          },
-          {
-            "slug": "maths",
-            "name": "MATHS",
-            "topics_count": 2,
-            "lessons_count": 20
-          }
-        ],
-        "top_topics": [
-          {
-            "slug": "key-ideas-and-details",
-            "name": "Key Ideas and Details",
-            "subject": "Reading",
-            "lessons_count": 8
-          },
-          {
-            "slug": "integration-of-knowledge-and-ideas",
-            "name": "Integration of Knowledge and Ideas",
-            "subject": "Reading",
-            "lessons_count": 5
-          },
-          {
-            "slug": "craft-and-structure",
-            "name": "Craft and Structure",
-            "subject": "Reading",
-            "lessons_count": 8
-          },
-          {
-            "slug": "biology",
-            "name": "Biology",
-            "subject": "Science",
-            "lessons_count": 5
-          },
-          {
-            "slug": "numbers-and-algebra",
-            "name": "NUMBERS AND ALGEBRA",
-            "subject": "MATHS",
-            "lessons_count": 10
-          }
-        ],
-        "top_lessons": [
-          {
-            "slug": "35-evaluating-and-integrating-data-from-multiple-sources",
-            "title": "3.5 Evaluating and Integrating Data from Multiple Sources",
-            "topic": "Integration of Knowledge and Ideas",
-            "estimated_minutes": 4
-          },
-          {
-            "slug": "11-identifying-the-topic-main-idea-and-supporting-details",
-            "title": "1.1 Identifying the Topic, Main Idea, and Supporting Details",
-            "topic": "Key Ideas and Details",
-            "estimated_minutes": 4
-          },
-          {
-            "slug": "13-inferring-logical-conclusions-from-a-text",
-            "title": "1.3 Inferring Logical Conclusions from a Text",
-            "topic": "Key Ideas and Details",
-            "estimated_minutes": 6
-          },
-          {
-            "slug": "15-locating-specific-information-in-a-text",
-            "title": "1.5 Locating Specific Information in a Text",
-            "topic": "Key Ideas and Details",
-            "estimated_minutes": 4
-          },
-          {
-            "slug": "14-demonstrating-comprehension-of-written-directions",
-            "title": "1.4 Demonstrating Comprehension of Written Directions",
-            "topic": "Key Ideas and Details",
-            "estimated_minutes": 9
-          }
+        "programs": [
+            {
+                "slug": "ati-teas-7",
+                "name": "ATI TEAS 7",
+                "exam_short_name": "TEAS",
+                "counts": {
+                    "subjects": 4,
+                    "topics": 12,
+                    "lessons": 70,
+                    "questions": 1031
+                },
+                "subjects": [
+                    {
+                        "slug": "science",
+                        "name": "Science",
+                        "topics_count": 4,
+                        "topics": [
+                            {
+                                "slug": "chemistry",
+                                "name": "Chemistry"
+                            },
+                            {
+                                "slug": "scientific-reasoning",
+                                "name": "SCIENTIFIC REASONING"
+                            },
+                            {
+                                "slug": "biology",
+                                "name": "Biology"
+                            },
+                            {
+                                "slug": "human-anatomy-and-physiology",
+                                "name": "Human Anatomy and Physiology"
+                            }
+                        ],
+                        "lessons_count": 21
+                    },
+                    {
+                        "slug": "reading",
+                        "name": "Reading",
+                        "topics_count": 3,
+                        "topics": [
+                            {
+                                "slug": "key-ideas-and-details",
+                                "name": "Key Ideas and Details"
+                            },
+                            {
+                                "slug": "craft-and-structure",
+                                "name": "Craft and Structure"
+                            },
+                            {
+                                "slug": "integration-of-knowledge-and-ideas",
+                                "name": "Integration of Knowledge and Ideas"
+                            }
+                        ],
+                        "lessons_count": 21
+                    },
+                    {
+                        "slug": "english-and-language-usage",
+                        "name": "English and Language Usage",
+                        "topics_count": 3,
+                        "topics": [
+                            {
+                                "slug": "unit-1-conventions-of-standard-english",
+                                "name": "UNIT 1: CONVENTIONS OF STANDARD ENGLISH"
+                            },
+                            {
+                                "slug": "unit-2-knowledge-of-language",
+                                "name": "UNIT 2: Knowledge of language"
+                            },
+                            {
+                                "slug": "unit-3-vocabulary-acquisition",
+                                "name": "UNIT 3: Vocabulary Acquisition"
+                            }
+                        ],
+                        "lessons_count": 8
+                    },
+                    {
+                        "slug": "maths",
+                        "name": "MATHS",
+                        "topics_count": 2,
+                        "topics": [
+                            {
+                                "slug": "numbers-and-algebra",
+                                "name": "NUMBERS AND ALGEBRA"
+                            },
+                            {
+                                "slug": "measurement-and-data",
+                                "name": "MEASUREMENT AND DATA"
+                            }
+                        ],
+                        "lessons_count": 20
+                    }
+                ],
+                "top_topics": [
+                    {
+                        "slug": "key-ideas-and-details",
+                        "name": "Key Ideas and Details",
+                        "subject": "Reading",
+                        "lessons_count": 8
+                    },
+                    {
+                        "slug": "integration-of-knowledge-and-ideas",
+                        "name": "Integration of Knowledge and Ideas",
+                        "subject": "Reading",
+                        "lessons_count": 5
+                    },
+                    {
+                        "slug": "craft-and-structure",
+                        "name": "Craft and Structure",
+                        "subject": "Reading",
+                        "lessons_count": 8
+                    },
+                    {
+                        "slug": "biology",
+                        "name": "Biology",
+                        "subject": "Science",
+                        "lessons_count": 5
+                    },
+                    {
+                        "slug": "numbers-and-algebra",
+                        "name": "NUMBERS AND ALGEBRA",
+                        "subject": "MATHS",
+                        "lessons_count": 10
+                    }
+                ],
+                "top_lessons": [
+                    {
+                        "slug": "35-evaluating-and-integrating-data-from-multiple-sources",
+                        "title": "3.5 Evaluating and Integrating Data from Multiple Sources",
+                        "topic": "Integration of Knowledge and Ideas",
+                        "estimated_minutes": 4
+                    },
+                    {
+                        "slug": "11-identifying-the-topic-main-idea-and-supporting-details",
+                        "title": "1.1 Identifying the Topic, Main Idea, and Supporting Details",
+                        "topic": "Key Ideas and Details",
+                        "estimated_minutes": 4
+                    },
+                    {
+                        "slug": "13-inferring-logical-conclusions-from-a-text",
+                        "title": "1.3 Inferring Logical Conclusions from a Text",
+                        "topic": "Key Ideas and Details",
+                        "estimated_minutes": 6
+                    },
+                    {
+                        "slug": "15-locating-specific-information-in-a-text",
+                        "title": "1.5 Locating Specific Information in a Text",
+                        "topic": "Key Ideas and Details",
+                        "estimated_minutes": 4
+                    },
+                    {
+                        "slug": "14-demonstrating-comprehension-of-written-directions",
+                        "title": "1.4 Demonstrating Comprehension of Written Directions",
+                        "topic": "Key Ideas and Details",
+                        "estimated_minutes": 9
+                    }
+                ],
+                "plans": [
+                    {
+                        "name": "1 month",
+                        "description": null,
+                        "features": [
+                            "All lessons and study guides",
+                            "Practice questions",
+                            "Full-length mock exams",
+                            "Progress tracking and analytics",
+                            "Study plan and guidance"
+                        ],
+                        "price": "$39.00",
+                        "interval": "1 month",
+                        "checkout_url": "http://localhost:8000/checkout?plan=eyJpdiI6IlpQNzhEOXRxZ2RCR25VenB2NFozNGc9PSIsInZhbHVlIjoibXFFbE1JODU2dWR3T1JaUzZGZ3NwU05FYVRwVThoQktVZU5PWE5yczZPUjJCdld4V1FUVUVEc09DMFByREJaWSIsIm1hYyI6ImQwMDNiYzhhNjA0ZWI4YzZkM2ZhYTI1ZDJkNTY1NjJhMDNmZjNkNTFhOWI3YmFhZWU3ZTlhMWUxMzAxZGFlZjgiLCJ0YWciOiIifQ%3D%3D"
+                    },
+                    {
+                        "name": "3 months",
+                        "description": null,
+                        "features": [
+                            "All lessons and study guides",
+                            "Practice questions",
+                            "Full-length mock exams",
+                            "Progress tracking and analytics",
+                            "Study plan and guidance"
+                        ],
+                        "price": "$79.00",
+                        "interval": "3 months",
+                        "checkout_url": "http://localhost:8000/checkout?plan=eyJpdiI6ImFSMDVOQ1ZYTUhEVWdLV1QyNTBkS0E9PSIsInZhbHVlIjoiT3I4MTM3ZDI0VEltVCtBVm1IQWM0aFFqbng5dnQrVS85MUlHUXZqWk4yN252Z2lpcmdpU0lrQTFvWE44N3RuNSIsIm1hYyI6IjdkZTQyMDI5YWUyNjIwMzc3Yzg4YTQxZTg0MzBkODY0MjhhNmFjMGU1M2IzZmNjODExYThjNTZkNjBkOGFlMzYiLCJ0YWciOiIifQ%3D%3D"
+                    },
+                    {
+                        "name": "6 months",
+                        "description": null,
+                        "features": [
+                            "All lessons and study guides",
+                            "Practice questions",
+                            "Full-length mock exams",
+                            "Progress tracking and analytics",
+                            "Study plan and guidance"
+                        ],
+                        "price": "$119.00",
+                        "interval": "6 months",
+                        "checkout_url": "http://localhost:8000/checkout?plan=eyJpdiI6ImJoRy9RK0JVUWNtdnpFRGJIbkoyRFE9PSIsInZhbHVlIjoiQVY0ZjFOa2MzaThIdzdZeFdNMFFqd1RJRXRNRURWZHJQbklUamxKckVDUTNDeDhXbW1wRzhtMGIyUjl2U0xsSyIsIm1hYyI6IjFmMDMwNDIyNjAxMWRkNDUwMjg5MjEzMWU4ZjQ3Yjk0MWVhNjIwNTRiZGMwMzMxMmVmYmFhN2U0YmM1YzJkMjEiLCJ0YWciOiIifQ%3D%3D"
+                    }
+                ]
+            }
         ]
-      }
-    ]
-  }
+    }
 }

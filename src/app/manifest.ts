@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { fetchLiveCatalog } from '@/modules/catalog/lib/api-client';
 import { joinNames, liveExamNames } from '@/modules/catalog/lib/format';
+import { SITE_TITLE } from '@/modules/seo/lib/site';
 
 /**
  * PWA web manifest — served at /manifest.webmanifest via Next.js file convention.
@@ -16,9 +17,9 @@ import { joinNames, liveExamNames } from '@/modules/catalog/lib/format';
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const exams = joinNames(liveExamNames(await fetchLiveCatalog()));
   return {
-    name: 'PrepFio — Nursing exam prep',
+    name: SITE_TITLE,
     short_name: 'PrepFio',
-    description: `Adaptive prep for ${exams ?? 'nursing exams'} — built by US-licensed RNs. Pass-guarantee included.`,
+    description: `Structured lessons, practice and clear explanations for ${exams ?? 'nursing exams'}.`,
     start_url: '/',
     scope: '/',
     display: 'standalone',

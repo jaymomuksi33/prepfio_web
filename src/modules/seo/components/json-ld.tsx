@@ -257,3 +257,53 @@ export function BreadcrumbJsonLd({
   };
   return <JsonLdScript schema={schema} />;
 }
+
+/** The questions a page answers, for the answer boxes of search engines. */
+export function FaqJsonLd({ questions }: { questions: readonly { question: string; answer: string }[] }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: questions.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+  return <JsonLdScript schema={schema} />;
+}
+
+/** The course an exam page sells, with the offers on sale for it. */
+export function ExamCourseJsonLd({
+  name,
+  description,
+  path,
+  offers,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  offers: readonly { name: string; price: string; url: string }[];
+}) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    inLanguage: SITE_LANGUAGE,
+    provider: organizationRef(),
+    ...(offers.length > 0
+      ? {
+          offers: offers.map((offer) => ({
+            '@type': 'Offer',
+            category: 'Paid',
+            name: offer.name,
+            price: offer.price.replace(/[^0-9.]/g, ''),
+            priceCurrency: 'USD',
+            url: offer.url,
+          })),
+        }
+      : {}),
+  };
+  return <JsonLdScript schema={schema} />;
+}
