@@ -56,6 +56,9 @@ const imageOrigins = Array.from(
 // on the first request. `requiredOrigin` also rejects a malformed URL.
 void requiredOrigin('STATAMIC_BASE');
 
+// The study app serves the diagrams of the sample lessons shown on the curriculum pages. Images only.
+const appOrigin = requiredOrigin('NEXT_PUBLIC_APP_URL');
+
 // Fixed third-party service endpoints (universal hosts, not our infrastructure).
 const gtm = 'https://www.googletagmanager.com';
 // What Google Analytics reports to, from https://developers.google.com/tag-platform/security/guides/csp. It posts to
@@ -81,7 +84,7 @@ const contentSecurityPolicy = [
   // GTM + inline JSON-LD/dataLayer need 'unsafe-inline'; no 'unsafe-eval' in prod.
   `script-src 'self' 'unsafe-inline' ${gtm} ${facebook.script} https://*.google-analytics.com`,
   `style-src 'self' 'unsafe-inline'`,
-  `img-src 'self' data: blob: ${imageOrigins} ${gtm} ${googleAnalytics} ${facebook.img}`,
+  `img-src 'self' data: blob: ${imageOrigins} ${appOrigin} ${gtm} ${googleAnalytics} ${facebook.img}`,
   `font-src 'self' data:`,
   `connect-src 'self' ${gtm} ${googleAnalytics} ${googleAdsBeacon} ${facebook.script}`,
   `frame-src ${gtm} ${youtube}`,
