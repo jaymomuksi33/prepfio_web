@@ -10,6 +10,7 @@ import { getServiceAvailability } from '@/modules/catalog/lib/service-availabili
 const STATIC_PATHS = [
   '/',
   '/about',
+  '/fio-method',
   '/pricing',
   '/questions',
   '/free-diagnostic',
