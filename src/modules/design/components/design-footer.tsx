@@ -17,7 +17,7 @@ export function DesignFooter({ columns, year }: { columns: readonly FooterColumn
           </div>
           {columns.map((column) => (
             <div key={column.title}>
-              <h3>{column.title}</h3>
+              <h2>{column.title}</h2>
               {column.links.map((link) => (
                 <Link key={link.label} href={link.href}>
                   {link.label}

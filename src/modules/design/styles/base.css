@@ -151,7 +151,7 @@
 .pfd .footer{background:#f8fafc;padding:48px 0 20px;border-top:1px solid var(--line)}
 .pfd .footer-grid{display:grid;grid-template-columns:1.45fr repeat(4,1fr);gap:26px}
 .pfd .footer-grid p{font-size:.9rem;margin-top:12px}
-.pfd .footer-grid h3{font-size:1rem;letter-spacing:0;margin-bottom:14px}
+.pfd .footer-grid h2{font-size:1rem;letter-spacing:0;margin-bottom:14px}
 .pfd .footer-grid a:not(.logo),.pfd .footer-grid button{display:block;font-size:.9rem;color:var(--muted);margin:8px 0;border:0;background:none;padding:0;text-align:left}
 .pfd .footer-grid a:hover,.pfd .footer-grid button:hover{color:var(--blue);text-decoration:underline}
 .pfd .footer-bottom{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:20px;font-size:.8rem;color:var(--muted);flex-wrap:wrap}
