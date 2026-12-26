@@ -257,7 +257,8 @@ PY
 
 ART="$STORE/prepfio-web-$VERSION.tar.gz"
 tar -czf "$ART" --exclude='.next/cache' --exclude='.next/dev' \
-  .next public node_modules package.json next.config.ts tsconfig.json cache-handlers version.json
+  .next public node_modules package.json next.config.ts tsconfig.json cache-handlers version.json \
+  src/modules/core/lib/hidden-pages.ts
 (cd "$STORE" && sha256sum "$(basename "$ART")" > "$(basename "$ART").sha256")
 say "artifact: $ART ($(du -h "$ART" | cut -f1))"
 
