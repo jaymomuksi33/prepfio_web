@@ -123,7 +123,7 @@ export function HomePageView({ catalog, proof }: { catalog: LiveCatalog | null; 
             </div>
           </div>
           <div className="hero-art">
-            <Image src="/images/design/student-cutout.webp" alt="Smiling aspiring nurse in blue scrubs holding a tablet" width={640} height={780} priority sizes="(max-width: 850px) 70vw, 420px" />
+            <Image src="/images/design/student-cutout.webp" alt="Smiling aspiring nurse in blue scrubs holding a tablet" width={640} height={780} loading="eager" fetchPriority="high" sizes="(max-width: 850px) 70vw, 420px" />
           </div>
           <Link className="fio-panel" id="fio" href="/fio-method">
             <h2>The FIO™ Method</h2>

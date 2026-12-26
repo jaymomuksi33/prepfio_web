@@ -62,7 +62,7 @@ export function AboutPageView({ catalog, proof }: { catalog: LiveCatalog | null;
             </div>
           </div>
           <div className="about-hero-art">
-            <Image src="/images/design/hero-student.webp" alt="Illustrative photograph of a nursing student in blue scrubs studying" width={900} height={700} priority sizes="(max-width: 850px) 100vw, 560px" />
+            <Image src="/images/design/hero-student.webp" alt="Illustrative photograph of a nursing student in blue scrubs studying" width={900} height={700} loading="eager" fetchPriority="high" sizes="(max-width: 850px) 100vw, 560px" />
             <div className="accent-line" />
           </div>
         </div>
