@@ -20,3 +20,10 @@
 
 /* A sample lesson without a diagram: the takeaway has no picture to stand off from. */
 .pfd.pfd-curriculum .sample-card figure .takeaway:first-child{margin-top:0}
+
+/* The app sends question and option text as paragraphs; they read as the text around them. */
+.pfd.pfd-practice .question-box legend p,.pfd.pfd-practice .answer-option p,.pfd-exam .practice-shell .quiz legend p,.pfd-exam .practice-shell .quiz label p{color:inherit;margin:0;font-size:inherit;line-height:inherit}
+.pfd-exam .practice-shell .quiz legend,.pfd-exam .practice-shell .quiz label{color:var(--navy)}
+
+/* The design draws a chevron and a plus on the same spot of a question; the chevron stays, as on its other pages. */
+.pfd.pfd-practice .faq-section .faq-list summary:after,.pfd.pfd-practice .faq-section .faq-list details[open] summary:after{content:''}
