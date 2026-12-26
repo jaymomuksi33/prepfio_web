@@ -89,8 +89,8 @@
 .pfd-exam .browserbar span{font-size:.72rem;color:var(--muted);margin-left:10px}
 .pfd-exam .product-preview img{width:100%;aspect-ratio:1.5;object-fit:contain;object-position:center}
 .pfd-exam .fio-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
-.pfd-exam .eyebrow{font-size:.81rem;font-weight:700;letter-spacing:.08em;margin-bottom:15px}
-.pfd-exam .eyebrow:before{content:"";display:inline-block;background:var(--yellow);width:25px;height:3px;vertical-align:middle;margin-right:9px}
+.pfd-exam .kicker{font-size:.81rem;font-weight:700;letter-spacing:.08em;margin-bottom:15px}
+.pfd-exam .kicker:before{content:"";display:inline-block;background:var(--yellow);width:25px;height:3px;vertical-align:middle;margin-right:9px}
 .pfd-exam .fio-copy>p{margin:20px 0 25px}
 .pfd-exam .fio-steps{display:grid;gap:18px}
 .pfd-exam .fio-steps>div{display:flex;gap:15px;align-items:flex-start}

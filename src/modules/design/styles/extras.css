@@ -4,3 +4,7 @@
   .pfd .trust-grid[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
 }
 .pfd .trust-grid[data-count="2"] .trust-item:nth-child(2) { border: 0; }
+
+/* The exam pages' four facts likewise: fewer are centred rather than left in the first columns. */
+.pfd-teas .factgrid[data-count="1"], .pfd-exam .factgrid[data-count="1"] { grid-template-columns: 1fr; justify-items: center; }
+.pfd-teas .factgrid[data-count="1"] > div, .pfd-exam .factgrid[data-count="1"] > div { border: 0; }

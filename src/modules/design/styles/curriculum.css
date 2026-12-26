@@ -56,7 +56,7 @@
 .pfd.pfd-curriculum .sample-intro p{margin-top:10px}
 .pfd.pfd-curriculum .sample-card{border:1px solid #dde5ee;border-radius:14px;padding:32px;background:white;display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:start}
 .pfd.pfd-curriculum .sample-copy h3{font-size:1.7rem}
-.pfd.pfd-curriculum .sample-copy p:not(.eyebrow){margin-top:14px}
+.pfd.pfd-curriculum .sample-copy p:not(.kicker){margin-top:14px}
 .pfd.pfd-curriculum .sample-copy h4{margin:20px 0 0;font-size:1.04rem}
 .pfd.pfd-curriculum .sample-card figure{margin:0;border:1px solid #e3eaf1;padding:18px;border-radius:10px;align-self:center}
 .pfd.pfd-curriculum .sample-card figure img{margin:auto;max-width:100%;height:auto}
