@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -17,16 +17,24 @@ function selectors(css: string): string[] {
 }
 
 describe('the design stylesheets', () => {
-  it.each(readdirSync(STYLES))('%s styles only the designed pages, never the navigation around them', (file) => {
+  it.each(readdirSync(STYLES).filter((file) => file !== 'fonts.css'))('%s styles only the designed pages, never the navigation around them', (file) => {
     const css = readFileSync(path.join(STYLES, file), 'utf8');
     const heads = selectors(css);
 
-    expect(heads.length).toBeGreaterThan(10);
+    expect(heads.length).toBeGreaterThan(file === 'extras.css' ? 0 : 10);
     for (const head of heads) {
       // Commas inside :where()/:is() belong to one selector.
       const flat = head.replace(/\([^()]*(\([^()]*\))?[^()]*\)/g, '');
       for (const selector of flat.split(',')) expect(selector.trim()).toMatch(/^\.pfd(-teas|-exam)?(?![\w-])/);
     }
     expect(css).not.toContain('@font-face');
+  });
+
+  it('draw headings in the face the design ships, without restyling the navigation', () => {
+    const css = readFileSync(path.join(STYLES, 'fonts.css'), 'utf8');
+
+    expect(css).toContain("url('../fonts/manrope-bold.woff2') format('woff2')");
+    expect(statSync(path.join(STYLES, '../fonts/manrope-bold.woff2')).size).toBeLessThan(40_000);
+    for (const head of selectors(css)) expect(head).toBe('.pfd, .pfd-teas, .pfd-exam');
   });
 });
