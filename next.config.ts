@@ -58,7 +58,12 @@ void requiredOrigin('STATAMIC_BASE');
 
 // Fixed third-party service endpoints (universal hosts, not our infrastructure).
 const gtm = 'https://www.googletagmanager.com';
-const googleAnalytics = 'https://*.google-analytics.com https://*.analytics.google.com';
+// What Google Analytics reports to, from https://developers.google.com/tag-platform/security/guides/csp. It posts to
+// analytics.google.com itself, which `*.analytics.google.com` does not match, and with ad features on to google.com and
+// DoubleClick as well. Google's per-country domains (google.co.ke and the like) cannot be wildcarded in a policy, so
+// the audience pixel sent to them stays blocked; it does not affect what Analytics records.
+const googleAnalytics = 'https://*.google-analytics.com https://*.google.com https://*.g.doubleclick.net';
+const googleAdsBeacon = 'https://pagead2.googlesyndication.com';
 const facebook = { script: 'https://connect.facebook.net', img: 'https://www.facebook.com' };
 // Course walkthrough videos are embedded as YouTube iframes (hero.heroVideoUrl).
 const youtube = 'https://www.youtube.com https://www.youtube-nocookie.com';
@@ -76,9 +81,9 @@ const contentSecurityPolicy = [
   // GTM + inline JSON-LD/dataLayer need 'unsafe-inline'; no 'unsafe-eval' in prod.
   `script-src 'self' 'unsafe-inline' ${gtm} ${facebook.script} https://*.google-analytics.com`,
   `style-src 'self' 'unsafe-inline'`,
-  `img-src 'self' data: blob: ${imageOrigins} ${gtm} https://*.google-analytics.com ${facebook.img}`,
+  `img-src 'self' data: blob: ${imageOrigins} ${gtm} ${googleAnalytics} ${facebook.img}`,
   `font-src 'self' data:`,
-  `connect-src 'self' ${gtm} ${googleAnalytics} ${facebook.script}`,
+  `connect-src 'self' ${gtm} ${googleAnalytics} ${googleAdsBeacon} ${facebook.script}`,
   `frame-src ${gtm} ${youtube}`,
   `upgrade-insecure-requests`,
 ]
