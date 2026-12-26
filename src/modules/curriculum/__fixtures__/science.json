@@ -1,0 +1,309 @@
+{
+    "data": {
+        "program": {
+            "slug": "ati-teas-7",
+            "name": "ATI TEAS 7"
+        },
+        "subject": {
+            "slug": "science",
+            "name": "Science"
+        },
+        "units": [
+            {
+                "name": "Chemistry",
+                "summary": "This course introduces students to the fundamental principles of chemistry needed for the ATI TEAS 7 examination.",
+                "lessons": [
+                    {
+                        "title": "1.1 Atomic Structure and Chemical Bonds",
+                        "objectives": [
+                            "Identify and describe the properties, states, and classification of matter.",
+                            "Explain the structure of atoms and the organization of elements in the periodic table.",
+                            "Differentiate between ionic, covalent, and hydrogen bonds.",
+                            "Identify types of chemical reactions and interpret basic chemical equations.",
+                            "Explain the factors that affect the rates of chemical reactions.",
+                            "Describe solutions, solutes, solvents, concentration, and solubility.",
+                            "Explain the properties of acids and bases and interpret the pH scale.",
+                            "Apply basic chemistry concepts to biological processes and healthcare-related situations.",
+                            "Identify the structure of an atom and its subatomic particles.",
+                            "Determine atomic number, mass number, and electrical charge.",
+                            "Differentiate between elements, isotopes, and ions.",
+                            "Explain the organization of the periodic table.",
+                            "Identify valence electrons and explain their role in bonding.",
+                            "Differentiate between ionic, covalent, and hydrogen bonds.",
+                            "Describe how atoms combine to form molecules and compounds."
+                        ],
+                        "estimated_minutes": 12
+                    },
+                    {
+                        "title": "1.2 Physical Properties and Changes of Matter",
+                        "objectives": [
+                            "Define matter and identify its basic characteristics.",
+                            "Distinguish between pure substances and mixtures.",
+                            "Differentiate elements from compounds.",
+                            "Identify homogeneous and heterogeneous mixtures.",
+                            "Explain physical properties and physical changes of matter.",
+                            "Compare the characteristics of solids, liquids, and gases.",
+                            "Describe particle movement in different states of matter.",
+                            "Identify melting, freezing, evaporation, condensation, sublimation, and deposition.",
+                            "Explain how heat energy affects changes of state."
+                        ],
+                        "estimated_minutes": 16
+                    },
+                    {
+                        "title": "1.3 Chemical Reactions",
+                        "objectives": [
+                            "Define chemical reactions and explain how new substances form.",
+                            "Identify reactants and products in chemical reactions.",
+                            "Recognize common signs of chemical reactions.",
+                            "Distinguish chemical reactions from physical changes.",
+                            "Identify symbols, coefficients, and subscripts in chemical equations.",
+                            "Explain the law of conservation of mass.",
+                            "Count atoms on both sides of an equation.",
+                            "Balance simple chemical equations."
+                        ],
+                        "estimated_minutes": 24
+                    },
+                    {
+                        "title": "1.4 Solutions, Concentrations, and pH",
+                        "objectives": [
+                            "Define solutions and identify solutes and solvents.",
+                            "Explain why water dissolves many substances.",
+                            "Differentiate between dilute, concentrated, saturated, unsaturated, and supersaturated solutions.",
+                            "Explain solubility and factors that affect dissolving.",
+                            "Calculate basic solution concentrations and explain dilution.",
+                            "Describe diffusion and osmosis in biological systems.",
+                            "Identify acids, bases, and their common properties.",
+                            "Interpret the pH scale and compare the acidity and basicity of solutions.",
+                            "Explain how buffers help maintain a stable pH in the human body.",
+                            "Recognize neutralization reactions and identify their products."
+                        ],
+                        "estimated_minutes": 25
+                    }
+                ]
+            },
+            {
+                "name": "SCIENTIFIC REASONING",
+                "summary": "This course introduces you to the essential scientific reasoning skills needed for the ATI TEAS 7 examination.",
+                "lessons": [
+                    {
+                        "title": "Lesson 1. Scientific Measurements, SI Units, and Tools",
+                        "objectives": [
+                            "Identify common scientific measurements, their units and appropriate tools",
+                            "Explain accuracy, precision, and common measurement errors.",
+                            "Record, convert, and interpret measurements correctly."
+                        ],
+                        "estimated_minutes": 31
+                    },
+                    {
+                        "title": "Lesson 2.  Scientific Observations, Inferences, and Evidence",
+                        "objectives": [
+                            "Identify qualitative and quantitative observations.",
+                            "Distinguish observations from inferences.",
+                            "Use scientific evidence to support explanations."
+                        ],
+                        "estimated_minutes": 31
+                    },
+                    {
+                        "title": "Lesson3.: Patterns, Trends, Relationships, and Predictions",
+                        "objectives": [
+                            "Evaluate scientific claims using reliable evidence.",
+                            "Recognize bias and weaknesses in scientific investigations.",
+                            "Draw logical conclusions supported by scientific data."
+                        ],
+                        "estimated_minutes": 18
+                    },
+                    {
+                        "title": "Lesson 4:Scientific Patterns, Relationships, and Predictions",
+                        "objectives": [
+                            "Identify patterns and relationships in scientific data.",
+                            "Distinguish correlation from cause and effect.",
+                            "Make and evaluate predictions using scientific evidence."
+                        ],
+                        "estimated_minutes": 16
+                    },
+                    {
+                        "title": "5 Experimental Design and Procedures",
+                        "objectives": [
+                            "Identify patterns, trends, and relationships in scientific data.",
+                            "Distinguish correlation from cause-and-effect relationships.",
+                            "Make and evaluate scientific predictions using evidence."
+                        ],
+                        "estimated_minutes": 35
+                    }
+                ]
+            },
+            {
+                "name": "Biology",
+                "summary": "Build a strong understanding of life and how living organisms function as you prepare for the ATI TEAS 7 exam.",
+                "lessons": [
+                    {
+                        "title": "LESSON 1: CELL STRUCTURE AND FUNCTION",
+                        "objectives": [
+                            "Explain cell theory and distinguish between prokaryotic and eukaryotic cells, including the major differences between plant and animal cells.",
+                            "Identify major cell organelles and describe their structures and functions.",
+                            "Explain how organelles work together to support cellular activities, including protein production, transport, and secretion.",
+                            "Describe the structure and function of the cell membrane and differentiate between passive, active, and bulk transport.",
+                            "Identify the levels of biological organization, from atoms to organisms, and explain how specialized cells contribute to tissues and organs."
+                        ],
+                        "estimated_minutes": 47
+                    },
+                    {
+                        "title": "LESSON 2: CELL CYCLE AND CELL DIVISION",
+                        "objectives": [
+                            "Define the cell cycle and describe the stages of interphase.",
+                            "Explain the functions of cell-cycle checkpoints.",
+                            "Identify the stages of mitosis and describe chromosome movement.",
+                            "Explain cytokinesis in animal and plant cells.",
+                            "Describe meiosis I, meiosis II, and gamete formation.",
+                            "Explain crossing over, independent assortment, and genetic variation.",
+                            "Compare the purposes and results of mitosis and meiosis."
+                        ],
+                        "estimated_minutes": 13
+                    },
+                    {
+                        "title": "LESSON 3: BIOLOGICAL MACROMOLECULES",
+                        "objectives": [
+                            "Identify carbohydrates, lipids, proteins, and nucleic acids.",
+                            "Match each macromolecule with its building blocks and main functions.",
+                            "Describe the roles of enzymes in chemical reactions.",
+                            "Distinguish dehydration synthesis from hydrolysis.",
+                            "Apply macromolecule concepts to nutrition, cell structure, and genetic information."
+                        ],
+                        "estimated_minutes": 7
+                    },
+                    {
+                        "title": "LESSON 4: GENETICS AND HEREDITY",
+                        "objectives": [
+                            "Identify key differences between DNA and RNA.",
+                            "Explain replication, transcription, and translation.",
+                            "Define gene, chromosome, allele, genotype, and phenotype.",
+                            "Apply dominant and recessive inheritance in Punnett squares.",
+                            "Recognize codominance, incomplete dominance, and sex-linked inheritance."
+                        ],
+                        "estimated_minutes": 9
+                    },
+                    {
+                        "title": "LESSON 5: MICROORGANISMS AND INFECTIOUS DISEASES",
+                        "objectives": [
+                            "Distinguish bacteria, viruses, fungi, protozoa, parasites, and prions.",
+                            "Compare bacterial and viral structure and reproduction.",
+                            "Explain how pathogens cause infection and spread between hosts.",
+                            "Describe the chain of infection and ways to interrupt it.",
+                            "Distinguish cleaning, disinfection, sterilization, antisepsis, and basic antimicrobial treatments."
+                        ],
+                        "estimated_minutes": 8
+                    }
+                ]
+            },
+            {
+                "name": "Human Anatomy and Physiology",
+                "summary": "This course introduces nursing students to the structure and functions of the human body.",
+                "lessons": [
+                    {
+                        "title": "Introduction to Human Anatomy and Physiology",
+                        "objectives": [
+                            "Define anatomy, physiology, and homeostasis.",
+                            "Identify levels of body organization and four tissue types.",
+                            "Use anatomical position, directional terms, and body planes.",
+                            "Identify major body cavities and explain feedback mechanisms."
+                        ],
+                        "estimated_minutes": 5
+                    },
+                    {
+                        "title": "Respiratory System",
+                        "objectives": [
+                            "Identify the major anatomical structures of the respiratory system.",
+                            "Differentiate between the upper and lower respiratory tracts.",
+                            "Describe the pathway of air through the respiratory system.",
+                            "Explain the primary functions of the respiratory system.",
+                            "Describe the mechanisms of breathing and gas exchange."
+                        ],
+                        "estimated_minutes": 12
+                    },
+                    {
+                        "title": "CARDIOVASCULAR SYSTEM",
+                        "objectives": [
+                            "Identify the major structures of the cardiovascular system.",
+                            "Describe the anatomy of the heart and the functions of its chambers and valves.",
+                            "Differentiate between arteries, veins, and capillaries.",
+                            "Explain the pathway of blood through pulmonary and systemic circulation.",
+                            "Describe the cardiac cycle, electrical conduction system, and the role of the cardiovascular system in maintaining homeostasis."
+                        ],
+                        "estimated_minutes": 14
+                    },
+                    {
+                        "title": "DIGESTIVE SYSTEM",
+                        "objectives": [
+                            "Identify the major digestive organs and their functions.",
+                            "Explain how food is broken down, moved, and absorbed.",
+                            "Describe the roles of digestive enzymes, hormones, and protective structures."
+                        ],
+                        "estimated_minutes": 12
+                    },
+                    {
+                        "title": "NERVOUS SYSTEM",
+                        "objectives": [
+                            "Identify the main divisions of the nervous system and explain their functions.",
+                            "Describe the structure of neurons and how nerve impulses travel.",
+                            "Identify the major parts of the brain and spinal cord.",
+                            "Explain how reflexes and neurotransmitters help the body respond to stimuli.",
+                            "Compare the sympathetic and parasympathetic nervous systems.",
+                            "Describe how the brain and spinal cord are protected."
+                        ],
+                        "estimated_minutes": 13
+                    },
+                    {
+                        "title": "MUSCULAR SYSTEM",
+                        "objectives": [
+                            "Identify the three types of muscle tissue and explain their functions.",
+                            "Describe how skeletal muscles are organized and how they produce movement.",
+                            "Explain how calcium, ATP, and acetylcholine work together during muscle contraction.",
+                            "Identify major skeletal muscles and describe their movements.",
+                            "Explain how muscles produce energy, maintain posture, and generate heat."
+                        ],
+                        "estimated_minutes": 10
+                    },
+                    {
+                        "title": "MALE AND FEMALE REPRODUCTIVE SYSTEM",
+                        "objectives": [
+                            "Identify the major male and female reproductive organs and explain their functions.",
+                            "Describe how sperm and egg cells are produced.",
+                            "Explain the roles of reproductive hormones.",
+                            "Describe ovulation and the menstrual cycle.",
+                            "Explain where fertilization and implantation occur."
+                        ],
+                        "estimated_minutes": 7
+                    }
+                ]
+            }
+        ],
+        "sample": {
+            "title": "1.1 Atomic Structure and Chemical Bonds",
+            "unit": "Chemistry",
+            "blocks": [
+                {
+                    "type": "heading",
+                    "html": "Lesson Summary"
+                },
+                {
+                    "type": "paragraph",
+                    "html": "<p>Understand atomic particles, element identity, periodic-table patterns, chemical bonds, and the differences between molecules and compounds.</p>"
+                },
+                {
+                    "type": "heading",
+                    "html": "Overview"
+                },
+                {
+                    "type": "paragraph",
+                    "html": "<p>This course introduces students to the fundamental principles of chemistry needed for the ATI TEAS 7 examination. It covers the properties of matter, atomic structure, chemical bonding, chemical reactions, and the behavior of different substances.</p><p>The course focuses on understanding how matter interacts and changes, including the formation of compounds, chemical reactions, solutions, acids, and bases. It also provides essential knowledge for understanding chemical processes in the human body and their importance in healthcare.</p>"
+                },
+                {
+                    "type": "paragraph",
+                    "html": "<p><strong>Introduction</strong></p><p>Chemistry is the study of matter, its properties, and how substances interact and change. It helps us understand everyday processes, such as how food is digested, how medications work, and how the body maintains a healthy balance.</p><p>In the ATI TEAS 7 examination, chemistry questions test your understanding of basic chemical principles, including atoms, elements, chemical bonds, reactions, solutions, acids, and bases.</p><p>This study guide breaks down these concepts into simple explanations, practical examples, and practice questions to help you understand the material, strengthen your problem-solving skills, and prepare confidently for the examination.</p><p><strong>Course Content</strong></p><ol><li><p>Atomic Structure and Chemical Bonds</p></li><li><p>Physical Properties and Changes of Matter</p></li><li><p>Chemical Reactions</p></li><li><p>Solutions, Concentrations, and pH</p></li></ol>"
+                }
+            ],
+            "image": null,
+            "takeaway": "Protons are positive, neutrons are neutral, and electrons are negative. A neutral atom has equal numbers of protons and electrons."
+        }
+    }
+}

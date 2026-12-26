@@ -5,7 +5,9 @@ import {
   fetchAllCategorySlugs,
   fetchAllAuthorSlugs,
 } from '@/modules/blog/lib/api-client';
+import { fetchLiveCatalog } from '@/modules/catalog/lib/api-client';
 import { getServiceAvailability } from '@/modules/catalog/lib/service-availability';
+import { subjectPagePaths } from '@/modules/design/lib/exams';
 
 const STATIC_PATHS = [
   '/',
@@ -41,11 +43,12 @@ const COURSE_PATHS = [
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, categorySlugs, authorSlugs, availability] = await Promise.all([
+  const [posts, categorySlugs, authorSlugs, availability, catalog] = await Promise.all([
     fetchAllPosts(),
     fetchAllCategorySlugs(),
     fetchAllAuthorSlugs(),
     getServiceAvailability(),
+    fetchLiveCatalog(),
   ]);
   const now = new Date();
 
@@ -63,6 +66,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: 'weekly' as const,
       priority: 0.9,
+    })),
+    ...subjectPagePaths(catalog).map((path) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
     })),
     // Real per-post dates instead of build time — an honest freshness signal.
     ...posts.map((post) => ({

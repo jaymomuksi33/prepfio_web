@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import type { LiveProgram } from '@/modules/catalog/types';
 import { appUrls } from '@/modules/core/lib/routes';
 import type { PracticeProgram } from '@/modules/practice/types';
-import { subjectPath, type ExamPage } from '../../lib/exams';
+import { linkedSubjectPath, type ExamPage } from '../../lib/exams';
 import { cardPrice, inWords } from '../../lib/format';
 import type { MarketingProof } from '../../lib/proof';
 import { FaqList } from '../faq';
@@ -57,7 +57,7 @@ function Subjects({ page, program }: { page: ExamPage; program: LiveProgram }) {
         panelClassName="subject-panel"
         tabs={program.subjects.map((subject) => {
           const copy = page.subjects.find((entry) => entry.match.test(subject.name));
-          const path = subject.topics.length > 0 ? subjectPath(page, subject) : null;
+          const path = linkedSubjectPath(page, subject);
 
           return {
             key: subject.slug,
