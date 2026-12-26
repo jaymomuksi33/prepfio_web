@@ -29,8 +29,7 @@ async function buildFeed(): Promise<string> {
   const feed = {
     version: 'https://jsonfeed.org/version/1.1',
     title: `${SITE_NAME} — Blog`,
-    description:
-      'NCLEX, TEAS 7, and HESI A2 prep, written by practicing US nurses — study plans, score guides, and exam strategy.',
+    description: 'Study plans, score guides, and exam strategy for nursing students.',
     home_page_url: `${SITE}/blog`,
     feed_url: `${SITE}/feed.json`,
     language: 'en-US',

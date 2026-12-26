@@ -9,6 +9,14 @@ export const SITE = SITE_URL;
 
 export const SITE_NAME = 'PrepFio';
 
+/**
+ * What the site says about itself wherever no page says more. It names no exam: which exams are sold is the app's to
+ * say, and each exam page describes its own.
+ */
+export const SITE_TITLE = 'PrepFio: Nursing Exam Preparation Academy';
+export const SITE_DESCRIPTION =
+  'Structured lessons, realistic practice, and clear explanations for nursing entrance exams, built around the FIO reasoning method.';
+
 /** Open Graph locale (`og:locale` uses the underscore form). Single-language site for now. */
 export const SITE_LOCALE = 'en_US';
 

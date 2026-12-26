@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { SITE_NAME } from '@/modules/seo/lib/site';
+import { SITE_NAME, SITE_TITLE } from '@/modules/seo/lib/site';
 import { OG_BRAND, OG_FIELD, OG_TAGLINE } from '@/modules/seo/lib/og-brand';
 
 /**
@@ -24,8 +24,6 @@ import { OG_BRAND, OG_FIELD, OG_TAGLINE } from '@/modules/seo/lib/og-brand';
 
 const SIZE = { width: 1200, height: 630 } as const;
 
-const DEFAULT_TITLE = 'Pass the NCLEX. Built by nurses who passed.';
-
 /** Clamp untrusted text to keep the fixed-size card from overflowing. */
 function clamp(value: string | null, max: number): string {
   const trimmed = (value ?? '').trim();
@@ -44,7 +42,7 @@ function titleFontSize(length: number): number {
 
 export function GET(request: Request): ImageResponse {
   const params = new URL(request.url).searchParams;
-  const title = clamp(params.get('title'), 100) || DEFAULT_TITLE;
+  const title = clamp(params.get('title'), 100) || SITE_TITLE;
   const eyebrow = clamp(params.get('eyebrow'), 40);
 
   return new ImageResponse(

@@ -5,17 +5,16 @@ import { fetchMarketingProof } from '@/modules/design/lib/proof-client';
 import { fetchSeoGlobals, fetchSiteGlobals } from '@/modules/globals/lib/api-client';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/modules/seo/components/json-ld';
 import { buildMetadata } from '@/modules/seo/lib/metadata';
-
-const TITLE = 'PrepFio: Nursing Exam Preparation Academy';
+import { SITE_DESCRIPTION, SITE_TITLE } from '@/modules/seo/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
   const base = await buildMetadata({
-    title: TITLE,
-    description: 'Structured lessons, realistic practice, and clear explanations for nursing entrance exams, built around the FIO reasoning method.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     path: '/',
   });
   // The home page keeps its whole title, with no site suffix after it.
-  return { ...base, title: { absolute: TITLE } };
+  return { ...base, title: { absolute: SITE_TITLE } };
 }
 
 export default async function HomePage() {
