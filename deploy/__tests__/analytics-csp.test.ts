@@ -20,6 +20,7 @@ let policy = '';
 beforeAll(async () => {
   vi.stubEnv('NODE_ENV', 'production');
   vi.stubEnv('STATAMIC_BASE', 'https://cms.example.test');
+  vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://study.example.test/');
   const config = (await import('../../next.config')).default;
   const rules = (await config.headers?.()) ?? [];
   policy = rules.flatMap((rule) => rule.headers).find((header) => header.key === 'Content-Security-Policy')?.value ?? '';
@@ -61,5 +62,15 @@ describe('the production security policy lets Google Analytics report', () => {
   it('never allows eval', () => {
     expect(policy).toContain("script-src 'self'");
     expect(policy).not.toContain('unsafe-eval');
+  });
+});
+
+describe('the production security policy and the study app', () => {
+  it('shows the lesson images the app serves', () => {
+    expect(allows(policy, 'img-src', 'https://study.example.test/storage/12/diagram.png')).toBe(true);
+  });
+
+  it('loads nothing else from the app', () => {
+    expect(allows(policy, 'script-src', 'https://study.example.test/anything.js')).toBe(false);
   });
 });
