@@ -89,8 +89,8 @@
 .pfd-teas .browserbar span{font-size:.72rem;color:var(--muted);margin-left:10px}
 .pfd-teas .product-preview img{width:100%;aspect-ratio:1.5;object-fit:contain;object-position:center}
 .pfd-teas .fio-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
-.pfd-teas .eyebrow{font-size:.81rem;font-weight:700;letter-spacing:.08em;margin-bottom:15px}
-.pfd-teas .eyebrow:before{content:"";display:inline-block;background:var(--yellow);width:25px;height:3px;vertical-align:middle;margin-right:9px}
+.pfd-teas .kicker{font-size:.81rem;font-weight:700;letter-spacing:.08em;margin-bottom:15px}
+.pfd-teas .kicker:before{content:"";display:inline-block;background:var(--yellow);width:25px;height:3px;vertical-align:middle;margin-right:9px}
 .pfd-teas .fio-copy>p{margin:20px 0 25px}
 .pfd-teas .fio-steps{display:grid;gap:18px}
 .pfd-teas .fio-steps>div{display:flex;gap:15px;align-items:flex-start}

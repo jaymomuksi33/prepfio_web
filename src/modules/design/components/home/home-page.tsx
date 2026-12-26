@@ -111,7 +111,7 @@ export function HomePageView({ catalog, proof }: { catalog: LiveCatalog | null; 
       <section className="hero" id="top">
         <div className="shell hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Nursing exam preparation academy</p>
+            <p className="kicker">Nursing exam preparation academy</p>
             <h1>A smarter way to prepare for <em>nursing exams.</em></h1>
             <p>
               Structured lessons, realistic practice, and clear explanations for the {listed(names)}, built
@@ -194,7 +194,7 @@ export function HomePageView({ catalog, proof }: { catalog: LiveCatalog | null; 
         <div className="experience-grid">
           <ProductDemo />
           <div className="experience-copy">
-            <p className="eyebrow">The learning experience</p>
+            <p className="kicker">The learning experience</p>
             <h2>Everything you need to succeed.</h2>
             <p>A guided, structured learning experience that builds understanding, sharpens reasoning, and prepares you for exam day.</p>
             <div className="features">
@@ -219,7 +219,7 @@ export function HomePageView({ catalog, proof }: { catalog: LiveCatalog | null; 
             count={reviews.length}
             intro={
               <>
-                <p className="eyebrow">Student stories</p>
+                <p className="kicker">Student stories</p>
                 <h2><span className="under">Real students. Real progress.</span></h2>
                 <p>See how PrepFio is helping nursing students prepare with confidence.</p>
               </>
@@ -236,7 +236,7 @@ export function HomePageView({ catalog, proof }: { catalog: LiveCatalog | null; 
         <section className="section shell" id="pricing">
           <div className="pricing-layout">
             <div className="pricing-intro">
-              <p className="eyebrow">Pricing</p>
+              <p className="kicker">Pricing</p>
               <h2>Choose a plan that fits your goals.</h2>
               <p>Get full access to our lessons, practice, and mock exams.</p>
             </div>
@@ -252,7 +252,7 @@ export function HomePageView({ catalog, proof }: { catalog: LiveCatalog | null; 
       <section className="shell" id="faq">
         <div className="faq-box">
           <div className="faq-intro">
-            <p className="eyebrow">FAQ</p>
+            <p className="kicker">FAQ</p>
             <h2><span className="under">Frequently asked questions.</span></h2>
             <p>Quick answers to help you get started with PrepFio.</p>
           </div>

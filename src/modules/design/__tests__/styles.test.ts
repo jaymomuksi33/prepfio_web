@@ -37,4 +37,13 @@ describe('the design stylesheets', () => {
     expect(statSync(path.join(STYLES, '../fonts/manrope-bold.woff2')).size).toBeLessThan(40_000);
     for (const head of selectors(css)) expect(head).toBe('.pfd, .pfd-teas, .pfd-exam');
   });
+
+  it('use no class name the site styles too, which would leak into the design', () => {
+    const site = readFileSync(path.join(__dirname, '../../../app/globals.css'), 'utf8');
+    const classes = (css: string) => new Set(selectors(css).flatMap((head) => head.match(/\.[a-z][\w-]*/gi) ?? []));
+    const ours = new Set(readdirSync(STYLES).flatMap((file) => [...classes(readFileSync(path.join(STYLES, file), 'utf8'))]));
+
+    // `.section` only sets the space and position each design sheet sets for itself.
+    expect([...classes(site)].filter((name) => ours.has(name) && name !== '.section')).toEqual([]);
+  });
 });
