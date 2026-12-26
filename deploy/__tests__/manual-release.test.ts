@@ -113,6 +113,8 @@ function setupRepo(): void {
   writeFileSync(path.join(box.work, 'cache-handlers', 'handler.cjs'), 'module.exports = {};');
   writeFileSync(path.join(box.work, 'package.json'), '{}');
   writeFileSync(path.join(box.work, 'next.config.ts'), 'export default {};');
+  mkdirSync(path.join(box.work, 'src', 'modules', 'core', 'lib'), { recursive: true });
+  writeFileSync(path.join(box.work, 'src', 'modules', 'core', 'lib', 'hidden-pages.ts'), 'export {};');
   writeFileSync(path.join(box.work, 'tsconfig.json'), '{}');
   git(box.work, 'add', '-A');
   git(box.work, 'commit', '-q', '-m', 'feat: first release');
@@ -250,7 +252,7 @@ describe('manual-release.sh dry run', () => {
     );
     const entries = artifactEntries('v0.1.0-rc.1');
     expect(entries).toEqual(
-      expect.arrayContaining(['.next/BUILD_ID', 'node_modules/next/package.json', 'public/logo.txt', 'next.config.ts', 'version.json']),
+      expect.arrayContaining(['.next/BUILD_ID', 'node_modules/next/package.json', 'public/logo.txt', 'next.config.ts', 'src/modules/core/lib/hidden-pages.ts', 'version.json']),
     );
     expect(entries.some((entry) => entry.startsWith('.next/cache'))).toBe(false);
     expect(entries.some((entry) => entry.includes('vitest@1'))).toBe(false);
