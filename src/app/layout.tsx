@@ -1,3 +1,4 @@
+import { rootMetadata } from '@/modules/seo/lib/root-metadata';
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
 import { Inter, JetBrains_Mono, Manrope } from 'next/font/google';
@@ -8,7 +9,6 @@ import { SiteFooter } from '@/modules/core/components/layout/site-footer';
 import { MobileStickyCTA } from '@/modules/core/components/layout/mobile-sticky-cta';
 import { TrackingScripts } from '@/modules/core/components/layout/tracking-scripts';
 import { ScrollDepth } from '@/modules/core/components/tracking/scroll-depth';
-import { SITE_URL } from '@/modules/core/lib/env';
 import './globals.css';
 
 const sans = Inter({
@@ -37,40 +37,16 @@ const mono = JetBrains_Mono({
   preload: false,
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL || 'http://localhost:4062'),
-  title: {
-    default: 'PrepFio — Pass the NCLEX. Built by nurses who passed.',
-    template: '%s · PrepFio',
-  },
-  description:
-    'Adaptive NCLEX, TEAS 7, and HESI A2 prep, written by practicing US nurses. Real-exam fidelity, video rationales, and an honest pass prediction.',
-  alternates: {
-    canonical: '/',
-    types: {
-      'application/feed+json': '/feed.json',
-    },
-  },
-  openGraph: {
-    type: 'website',
-    siteName: 'PrepFio',
-  },
-  twitter: {
-    card: 'summary_large_image',
-  },
-  // No `icons` block here — Next.js auto-generates <link rel="icon"> and
-  // <link rel="apple-touch-icon"> from the file conventions in src/app/:
-  //   icon.png         → /icon (512×512 PF tile, primary favicon)
-  //   apple-icon.png   → /apple-icon (180×180, iOS home screen)
-  //   favicon.ico      → /favicon.ico (legacy fallback)
-  //   manifest.ts      → /manifest.webmanifest (PWA + Android icons)
-};
+/**
+ * Site-wide metadata. Next adds the icon links from the files in `src/app/` (icon.png, apple-icon.png, favicon.ico)
+ * and the manifest from manifest.ts.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  return rootMetadata();
+}
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
-    { media: '(prefers-color-scheme: dark)', color: '#071E33' },
-  ],
+  themeColor: '#F8FAFC',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -97,7 +73,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
-          enableSystem
+          // The approved design is light only and carries no theme switch, so no visitor can be left in dark.
+          forcedTheme="light"
           disableTransitionOnChange
         >
           <a href="#main" className="skip-to-content">

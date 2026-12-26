@@ -1,0 +1,30 @@
+{
+    "data": {
+        "globalSet": {
+            "students_served": "Fixture students",
+            "student_rating": "Fixture rating",
+            "pass_rate": "Fixture rate",
+            "pass_guarantee": "Fixture guarantee terms.",
+            "reviews": [
+                {
+                    "name": "Fixture Reviewer",
+                    "exam": {
+                        "value": "teas-7",
+                        "label": "ATI TEAS 7"
+                    },
+                    "stars": 4,
+                    "quote": "Fixture review of the TEAS course."
+                },
+                {
+                    "name": "Second Reviewer",
+                    "exam": {
+                        "value": "hesi-a2",
+                        "label": "HESI A2"
+                    },
+                    "stars": null,
+                    "quote": "Fixture review without stars."
+                }
+            ]
+        }
+    }
+}

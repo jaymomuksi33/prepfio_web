@@ -22,9 +22,23 @@ const ProgramSchema = z.object({
       slug: z.string().min(1),
       name: z.string().min(1),
       topics_count: z.number().int().nonnegative(),
+      topics: z.array(z.object({ slug: z.string().min(1), name: z.string().min(1) })).default([]),
       lessons_count: z.number().int().nonnegative(),
     }),
   ),
+  /** The plans on sale, in the order the app lists them; none until an administrator adds one. */
+  plans: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        description: z.string().nullable(),
+        features: z.array(z.string()),
+        price: z.string().min(1),
+        interval: z.string().min(1),
+        checkout_url: z.url(),
+      }),
+    )
+    .default([]),
   /** Most studied first; only topics students have used, so it can be shorter than five or empty. */
   top_topics: z.array(
     z.object({
@@ -58,3 +72,4 @@ export const CatalogResponseSchema = z.object({
 
 export type LiveCatalog = z.infer<typeof CatalogResponseSchema>['data'];
 export type LiveProgram = LiveCatalog['programs'][number];
+export type LivePlan = LiveProgram['plans'][number];

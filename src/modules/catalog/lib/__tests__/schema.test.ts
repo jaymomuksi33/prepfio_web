@@ -17,6 +17,25 @@ describe('CatalogResponseSchema', () => {
     expect(parsed.data?.data.programs[0]).toMatchObject({ slug: 'ati-teas-7', exam_short_name: 'TEAS' });
   });
 
+  it('reads the plans on sale and the topics of each subject', () => {
+    const teas = CatalogResponseSchema.parse(response).data.programs[0];
+
+    expect(teas?.plans.map((plan) => [plan.name, plan.price, plan.interval])).toEqual([
+      ['1 month', '$39.00', '1 month'],
+      ['3 months', '$79.00', '3 months'],
+      ['6 months', '$119.00', '6 months'],
+    ]);
+    expect(teas?.subjects[0]?.topics.length).toBeGreaterThan(0);
+  });
+
+  it('still reads an app that does not send plans or topics yet', () => {
+    const older = withProgram({ plans: undefined, subjects: program?.subjects.map((subject) => ({ ...subject, topics: undefined })) });
+    const parsed = CatalogResponseSchema.parse(older).data.programs[0];
+
+    expect(parsed?.plans).toEqual([]);
+    expect(parsed?.subjects[0]?.topics).toEqual([]);
+  });
+
   it('accepts a program with no short name and a lesson with no estimated time', () => {
     const edited = withProgram({
       exam_short_name: null,

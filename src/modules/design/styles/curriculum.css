@@ -1,0 +1,122 @@
+/* Generated from the approved design (assets/curriculum.css), scoped to .pfd.pfd-curriculum so the site around it is untouched. */
+.pfd.pfd-curriculum .crumb{display:flex;gap:10px;flex-wrap:wrap;font-size:.86rem;font-weight:650;color:var(--muted);margin-bottom:24px}
+.pfd.pfd-curriculum .crumb a{color:var(--blue)}
+.pfd.pfd-curriculum .curriculum-hero{background:var(--wash);padding:32px 0 46px}
+.pfd.pfd-curriculum .hero-layout{display:grid;grid-template-columns:1.55fr .85fr;gap:55px;align-items:center}
+.pfd.pfd-curriculum .hero-layout h1{font-size:clamp(2.5rem,4.1vw,4rem);line-height:1.09}
+.pfd.pfd-curriculum .hero-layout h1 span{color:var(--blue)}
+.pfd.pfd-curriculum .hero-layout p{max-width:650px;font-size:1.08rem;margin-top:18px}
+.pfd.pfd-curriculum .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.pfd.pfd-curriculum .hero-summary{border-left:1px solid #c6dbef;display:grid;grid-template-columns:1fr 1fr;padding-left:36px;gap:20px}
+.pfd.pfd-curriculum .hero-summary strong{display:block;color:var(--blue);font:800 3rem/1.05 var(--next-font-display),Manrope,var(--next-font-sans),Inter,sans-serif;letter-spacing:-.04em}
+.pfd.pfd-curriculum .hero-summary span{display:block;margin-top:7px;font-weight:650;font-size:.95rem}
+.pfd.pfd-curriculum .summary-bottom{grid-column:1/-1;font-size:.95rem;color:var(--muted);padding-top:17px;border-top:1px solid #c6dbef;max-width:390px}
+.pfd.pfd-curriculum .curriculum-section{padding-block:52px 64px}
+.pfd.pfd-curriculum .curriculum-grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(250px,1fr);align-items:start;gap:35px}
+.pfd.pfd-curriculum .section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px}
+.pfd.pfd-curriculum .section-head p{margin-top:8px}
+.pfd.pfd-curriculum .text-button{border:0;background:none;color:var(--blue);font-weight:700;white-space:nowrap;padding:9px}
+.pfd.pfd-curriculum .unit-list{display:grid;gap:14px}
+.pfd.pfd-curriculum .unit{border:1px solid #d9e3ee;border-radius:12px;overflow:hidden;background:#fff}
+.pfd.pfd-curriculum .unit>summary,.pfd.pfd-curriculum .lesson>summary{display:flex;list-style:none;align-items:center;gap:14px;cursor:pointer}
+.pfd.pfd-curriculum .unit>summary::-webkit-details-marker,.pfd.pfd-curriculum .lesson>summary::-webkit-details-marker{display:none}
+.pfd.pfd-curriculum .unit>summary{padding:19px 20px;background:#f8fafc}
+.pfd.pfd-curriculum .unit[open]>summary{background:#eef6fd;border-bottom:1px solid #dce6f0}
+.pfd.pfd-curriculum .unit-symbol{width:52px;min-width:52px;height:49px;background:#dceafd;border-radius:8px;display:grid;place-items:center;color:var(--blue);font-size:.75rem;font-weight:800}
+.pfd.pfd-curriculum .unit-name{flex:1}
+.pfd.pfd-curriculum .unit-name strong{display:block;font:800 1.16rem/1.3 var(--next-font-display),Manrope,var(--next-font-sans),Inter,sans-serif}
+.pfd.pfd-curriculum .unit-name small{display:block;color:var(--muted);font-size:.86rem;font-weight:400;margin-top:4px}
+.pfd.pfd-curriculum .unit-count{font-size:.83rem;font-weight:700;white-space:nowrap;color:var(--muted)}
+.pfd.pfd-curriculum .chev{display:block;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin:0 4px 5px 3px}
+.pfd.pfd-curriculum .unit[open]>summary .chev,.pfd.pfd-curriculum .lesson[open]>summary .chev{transform:rotate(225deg);margin-bottom:0}
+.pfd.pfd-curriculum .lessons{padding:0 20px}
+.pfd.pfd-curriculum .lesson+.lesson{border-top:1px solid #ecf0f4}
+.pfd.pfd-curriculum .lesson>summary{padding:13px 2px;min-height:53px;gap:12px}
+.pfd.pfd-curriculum .lesson>summary:hover .lesson-title{color:var(--blue)}
+.pfd.pfd-curriculum .lesson-symbol{color:var(--blue);font-size:1.15rem}
+.pfd.pfd-curriculum .lesson-title{font-size:.94rem;font-weight:600;flex:1}
+.pfd.pfd-curriculum .lesson-duration,.pfd.pfd-curriculum .lesson-access{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.pfd.pfd-curriculum .lesson-access{font-size:.75rem}
+.pfd.pfd-curriculum .free-label{background:#e6f6ed;color:#076b43;white-space:nowrap;display:inline-flex;align-items:center;border-radius:5px;padding:4px 8px;font-size:.75rem;font-weight:700}
+.pfd.pfd-curriculum .lesson-details{padding:4px 0 20px 29px}
+.pfd.pfd-curriculum .lesson-details h4{font-size:.93rem;margin:3px 0}
+.pfd.pfd-curriculum .lesson-details ul{font-size:.92rem;margin:8px 0 16px;padding-left:19px;color:var(--muted)}
+.pfd.pfd-curriculum .lesson-details li+li{margin-top:5px}
+.pfd.pfd-curriculum .lesson-details .button{min-height:39px;padding:8px 13px;font-size:.83rem}
+.pfd.pfd-curriculum .course-aside{display:grid;gap:18px;padding-top:8px}
+.pfd.pfd-curriculum .aside-panel,.pfd.pfd-curriculum .side-practice{border:1px solid #dce6f0;border-radius:12px;padding:24px}
+.pfd.pfd-curriculum .aside-panel h3,.pfd.pfd-curriculum .side-practice h3{font-size:1.26rem}
+.pfd.pfd-curriculum .aside-panel p,.pfd.pfd-curriculum .side-practice p{margin-top:10px;font-size:.95rem}
+.pfd.pfd-curriculum .aside-panel .checklist{grid-template-columns:1fr;margin:20px 0;gap:12px}
+.pfd.pfd-curriculum .aside-panel .button{width:100%}
+.pfd.pfd-curriculum .side-practice{background:#f0f7ff}
+.pfd.pfd-curriculum .text-link{display:inline-block;color:var(--blue);font-weight:700;margin-top:12px;text-decoration:underline;text-underline-offset:3px}
+.pfd.pfd-curriculum .sample-section{background:#f8fafc;padding-block:60px}
+.pfd.pfd-curriculum .sample-intro{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
+.pfd.pfd-curriculum .sample-intro p{margin-top:10px}
+.pfd.pfd-curriculum .sample-card{border:1px solid #dde5ee;border-radius:14px;padding:32px;background:white;display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:start}
+.pfd.pfd-curriculum .sample-copy h3{font-size:1.7rem}
+.pfd.pfd-curriculum .sample-copy p:not(.kicker){margin-top:14px}
+.pfd.pfd-curriculum .sample-copy h4{margin:20px 0 0;font-size:1.04rem}
+.pfd.pfd-curriculum .sample-card figure{margin:0;border:1px solid #e3eaf1;padding:18px;border-radius:10px;align-self:center}
+.pfd.pfd-curriculum .sample-card figure img{margin:auto;max-width:100%;height:auto}
+.pfd.pfd-curriculum .sample-card figcaption{font-size:.8rem;color:var(--muted);margin-top:12px;text-align:center}
+.pfd.pfd-curriculum .takeaway{margin-top:20px;background:#fff7de;border-left:3px solid var(--yellow);padding:14px;font-size:.92rem}
+.pfd.pfd-curriculum .takeaway p{margin-top:5px}
+.pfd.pfd-curriculum .sample-more{margin-top:19px}
+.pfd.pfd-curriculum .sample-more summary{color:var(--blue);cursor:pointer;font-weight:700}
+.pfd.pfd-curriculum .sample-more dl{display:grid;grid-template-columns:100px 1fr;gap:8px;margin:14px 0}
+.pfd.pfd-curriculum .sample-more dt{font-weight:700}
+.pfd.pfd-curriculum .sample-more dd{margin:0;color:var(--muted)}
+.pfd.pfd-curriculum .practice-banner{background:var(--wash);border:1px solid #d5e5f6;border-radius:14px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.pfd.pfd-curriculum .practice-banner h2{font-size:clamp(1.65rem,2.5vw,2.2rem)}
+.pfd.pfd-curriculum .practice-banner p{margin-top:10px}
+.pfd.pfd-curriculum .practice-banner .button{flex:none}
+.pfd.pfd-curriculum .seo-section{padding-block:0 45px}
+.pfd.pfd-curriculum .text-grid,.pfd.pfd-curriculum .faq-layout{display:grid;grid-template-columns:1.65fr 1fr;gap:48px}
+.pfd.pfd-curriculum .text-grid p,.pfd.pfd-curriculum .faq-layout p{margin-top:12px}
+.pfd.pfd-curriculum .faq-layout{grid-template-columns:1fr 1.65fr}
+.pfd.pfd-curriculum .faq-list details p{margin:0}
+.pfd.pfd-curriculum .section:has(.faq-layout){padding-block:40px 25px}
+.pfd.pfd-curriculum dialog{border:1px solid var(--line);border-radius:12px;max-width:520px;padding:28px;color:var(--navy)}
+.pfd.pfd-curriculum dialog::backdrop{background:#0b2d4a77}
+.pfd.pfd-curriculum dialog p{margin:15px 0}
+.pfd.pfd-curriculum .dialog-close{float:right;border:0;background:transparent;font-size:24px}
+.pfd.pfd-curriculum .skip{position:absolute;left:10px;top:-100px;background:white;padding:8px;z-index:100}
+.pfd.pfd-curriculum .skip:focus{top:10px}
+@media(max-width:900px){
+.pfd.pfd-curriculum .hero-layout,.pfd.pfd-curriculum .curriculum-grid,.pfd.pfd-curriculum .sample-card,.pfd.pfd-curriculum .text-grid,.pfd.pfd-curriculum .faq-layout{grid-template-columns:1fr;gap:26px}
+.pfd.pfd-curriculum .hero-summary{border-left:0;border-top:1px solid #c6dbef;padding:22px 0 0;max-width:550px}
+.pfd.pfd-curriculum .course-aside{grid-template-columns:1fr 1fr}
+.pfd.pfd-curriculum .practice-banner{align-items:start;flex-direction:column}
+.pfd.pfd-curriculum .lesson-access{display:none}
+.pfd.pfd-curriculum .curriculum-hero{padding:25px 0 34px}
+.pfd.pfd-curriculum .sample-card{padding:24px}
+}
+@media(max-width:600px){
+.pfd.pfd-curriculum .course-aside{grid-template-columns:1fr}
+.pfd.pfd-curriculum .unit-symbol{display:none}
+.pfd.pfd-curriculum .unit>summary{padding:15px 12px;gap:10px}
+.pfd.pfd-curriculum .unit-name strong{font-size:1rem}
+.pfd.pfd-curriculum .unit-name small{font-size:.8rem}
+.pfd.pfd-curriculum .unit-count{font-size:.73rem}
+.pfd.pfd-curriculum .lessons{padding:0 12px}
+.pfd.pfd-curriculum .lesson>summary{gap:9px}
+.pfd.pfd-curriculum .lesson-title{font-size:.88rem}
+.pfd.pfd-curriculum .lesson-duration{font-size:.73rem}
+.pfd.pfd-curriculum .free-label{font-size:.7rem}
+.pfd.pfd-curriculum .section-head{align-items:flex-start}
+.pfd.pfd-curriculum .sample-intro{align-items:flex-start;flex-direction:column}
+.pfd.pfd-curriculum .sample-card{padding:18px}
+.pfd.pfd-curriculum .sample-card figure{padding:10px}
+.pfd.pfd-curriculum .curriculum-section{padding-block:35px}
+.pfd.pfd-curriculum .sample-section{padding-block:36px}
+.pfd.pfd-curriculum .practice-banner{padding:22px}
+.pfd.pfd-curriculum .hero-summary strong{font-size:2.3rem}
+}
+.pfd.pfd-curriculum .text-example h3{font-size:1.3rem;margin-bottom:14px}
+.pfd.pfd-curriculum .text-example p{margin:10px 0}
+.pfd.pfd-curriculum .text-example .example-result{font-weight:700;color:var(--navy);padding:10px;background:var(--wash);border-radius:6px}
+.pfd.pfd-curriculum .text-example dl{display:grid;grid-template-columns:90px 1fr;gap:8px;margin:16px 0}
+.pfd.pfd-curriculum .text-example dt{font-weight:700}
+.pfd.pfd-curriculum .text-example dd{margin:0;color:var(--muted)}

@@ -1,0 +1,11 @@
+{
+    "data": {
+        "globalSet": {
+            "students_served": null,
+            "student_rating": null,
+            "pass_rate": null,
+            "pass_guarantee": null,
+            "reviews": []
+        }
+    }
+}
