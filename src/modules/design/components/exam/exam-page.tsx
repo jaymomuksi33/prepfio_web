@@ -220,7 +220,7 @@ export function ExamPageView({ page, program, practice, proof, afterQuiz = null 
               ) : null}
             </div>
             <div className="hero-visual">
-              <Image className="hero-photo" src="/images/design/student-cutout.webp" alt="Smiling nursing student in blue scrubs holding a tablet" width={640} height={780} priority sizes="(max-width: 850px) 80vw, 480px" />
+              <Image className="hero-photo" src="/images/design/student-cutout.webp" alt="Smiling nursing student in blue scrubs holding a tablet" width={640} height={780} loading="eager" fetchPriority="high" sizes="(max-width: 850px) 80vw, 480px" />
               <div className="hero-note">
                 <span className="note-icon">✓</span>
                 <div>

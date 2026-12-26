@@ -131,3 +131,18 @@ describe('page structure', () => {
     expect(read('src/modules/core/components/layout/site-footer.tsx')).not.toMatch(/<h[3-6]/);
   });
 });
+
+describe('the picture each redesigned page opens with', () => {
+  it.each([
+    'src/modules/design/components/home/home-page.tsx',
+    'src/modules/design/components/about/about-page.tsx',
+    'src/modules/design/components/exam/exam-page.tsx',
+  ])('is fetched first and not lazily: %s', (path) => {
+    const hero = read(path)
+      .split('\n')
+      .find((line) => /<Image[^>]*(student-cutout|hero-student)/.test(line));
+
+    expect(hero).toContain('fetchPriority="high"');
+    expect(hero).toContain('loading="eager"');
+  });
+});
