@@ -27,3 +27,9 @@
 
 /* The design draws a chevron and a plus on the same spot of a question; the chevron stays, as on its other pages. */
 .pfd.pfd-practice .faq-section .faq-list summary:after,.pfd.pfd-practice .faq-section .faq-list details[open] summary:after{content:''}
+
+/* The design's breadcrumb is too faint on its blue wash, and tells its link apart by colour alone. */
+.pfd-exam nav.crumb{color:var(--muted)}
+.pfd-exam nav.crumb a{text-decoration:underline}
+.pfd-teas nav.crumb{color:var(--muted)}
+.pfd-teas nav.crumb a{text-decoration:underline}

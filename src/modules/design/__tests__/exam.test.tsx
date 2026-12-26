@@ -135,6 +135,16 @@ describe('an exam page', () => {
     expect(render('hesi', { program: BARE_HESI, proven: true })).toContain('Second Reviewer');
   });
 
+  it('describes each illustration as one image and keeps its inner headings out of the page outline', () => {
+    for (const exam of ['hesi', 'nclex'] as const) {
+      const page = render(exam);
+
+      expect(page).toContain('role="img" aria-label="Illustrative');
+      expect(page).toContain('class="dash-rail" aria-hidden="true"');
+      expect(page).toContain('class="dash-work" aria-hidden="true"');
+    }
+  });
+
   it('keeps the other exams to their own design and wording', () => {
     const nclex = render('nclex', { program: catalogWithPrograms('nclex-rn').programs[0] ?? null });
 
