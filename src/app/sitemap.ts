@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/modules/core/lib/env';
+import { isHiddenPage } from '@/modules/core/lib/hidden-pages';
 import {
   fetchAllPosts,
   fetchAllCategorySlugs,
@@ -56,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   return [
-    ...STATIC_PATHS.map((path) => ({
+    ...STATIC_PATHS.filter((path) => !isHiddenPage(path)).map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,
@@ -64,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     // Services the app does not run are excluded so we don't advertise
     // unbuyable routes to crawlers — see service-availability.ts.
-    ...COURSE_PATHS.filter((path) => !availability.isHiddenServicePath(path)).map((path) => ({
+    ...COURSE_PATHS.filter((path) => !isHiddenPage(path) && !availability.isHiddenServicePath(path)).map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,
