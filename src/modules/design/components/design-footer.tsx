@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { FooterColumn } from '../lib/footer-links';
 import '../styles/base.css';
+import '../styles/fonts.css';
 
 export function DesignFooter({ columns, year }: { columns: readonly FooterColumn[]; year: string }) {
   return (

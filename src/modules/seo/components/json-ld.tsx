@@ -257,3 +257,17 @@ export function BreadcrumbJsonLd({
   };
   return <JsonLdScript schema={schema} />;
 }
+
+/** The questions a page answers, for the answer boxes of search engines. */
+export function FaqJsonLd({ questions }: { questions: readonly { question: string; answer: string }[] }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: questions.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+  return <JsonLdScript schema={schema} />;
+}

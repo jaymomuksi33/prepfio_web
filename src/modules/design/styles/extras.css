@@ -1,0 +1,6 @@
+/* What the generated sheets cannot say: the design assumes all four trust items, and here unproven ones are left out. */
+@media (min-width: 851px) {
+  .pfd .trust-grid[data-count="2"] { grid-template-columns: repeat(2, 1fr); }
+  .pfd .trust-grid[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
+}
+.pfd .trust-grid[data-count="2"] .trust-item:nth-child(2) { border: 0; }
