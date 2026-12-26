@@ -1,3 +1,6 @@
+import type { LiveCatalog, LiveProgram } from '@/modules/catalog/types';
+import { programForService } from '@/modules/courses/lib/service-availability';
+
 /** The wording of the three exam pages of the design. Subjects, topics, counts and prices come from the app. */
 export type ExamKey = 'teas' | 'hesi' | 'nclex';
 
@@ -293,4 +296,19 @@ export function teasSlug(name: string): 'science' | 'math' | 'reading' | 'englis
   if (/reading/i.test(name)) return 'reading';
 
   return /english|language/i.test(name) ? 'english' : null;
+}
+
+/** The address of a subject's own page, or null while the app has nothing to put on it. */
+export function linkedSubjectPath(page: ExamPage, subject: LiveProgram['subjects'][number]): string | null {
+  // A TEAS curriculum page lists lessons; the subject pages of the other exams list topics.
+  const filled = page.key === 'teas' ? subject.lessons_count > 0 : subject.topics.length > 0;
+
+  return filled ? subjectPath(page, subject) : null;
+}
+
+/** Every subject page the published programs give the website. */
+export function subjectPagePaths(catalog: LiveCatalog | null): string[] {
+  return Object.values(EXAM_PAGES).flatMap((page) =>
+    (programForService(catalog, page.service)?.subjects ?? []).flatMap((subject) => linkedSubjectPath(page, subject) ?? []),
+  );
 }

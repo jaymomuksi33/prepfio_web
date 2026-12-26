@@ -17,3 +17,6 @@
   .pfd-exam.pfd-about .proof-grid[data-count="2"] { grid-template-columns: 1fr 1fr; }
 }
 .pfd-exam.pfd-about .proof-grid[data-count="1"] > div { border: 0; }
+
+/* A sample lesson without a diagram: the takeaway has no picture to stand off from. */
+.pfd.pfd-curriculum .sample-card figure .takeaway:first-child{margin-top:0}
