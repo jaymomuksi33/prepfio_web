@@ -8,3 +8,12 @@
 /* The exam pages' four facts likewise: fewer are centred rather than left in the first columns. */
 .pfd-teas .factgrid[data-count="1"], .pfd-exam .factgrid[data-count="1"] { grid-template-columns: 1fr; justify-items: center; }
 .pfd-teas .factgrid[data-count="1"] > div, .pfd-exam .factgrid[data-count="1"] > div { border: 0; }
+
+/* Fewer published exams than the three the design draws: the cards keep a third of the row and sit in the middle. */
+@media (min-width: 851px) {
+  .pfd-exam .journey-grid[data-count="1"], .pfd-exam .exam-links[data-count="1"] { grid-template-columns: minmax(0, 420px); justify-content: center; }
+  .pfd-exam .journey-grid[data-count="2"], .pfd-exam .exam-links[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; }
+  .pfd-exam.pfd-about .proof-grid[data-count="1"] { grid-template-columns: 1fr; text-align: center; }
+  .pfd-exam.pfd-about .proof-grid[data-count="2"] { grid-template-columns: 1fr 1fr; }
+}
+.pfd-exam.pfd-about .proof-grid[data-count="1"] > div { border: 0; }
