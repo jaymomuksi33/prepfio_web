@@ -54,4 +54,8 @@ describe('the footer', () => {
     expect(markup).not.toContain('Private design prototype');
     expect(markup).toContain('class="pfd"');
   });
+
+  it('heads its columns one level under the page title, so a page with no section of its own skips none', () => {
+    expect(markup.match(/<h[1-6]/g)).toEqual(Array(footerColumns({ catalog: REAL_CATALOG, practice: [], contactEmail: '' }).length).fill('<h2'));
+  });
 });
