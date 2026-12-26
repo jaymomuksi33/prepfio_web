@@ -54,6 +54,11 @@ describe('the practice session', () => {
     expect(page.match(/type="radio"/g)).toHaveLength(FIRST.options.length);
   });
 
+  it('names the progress bar in a way screen readers announce', () => {
+    expect(quiz()).toContain(`role="img" aria-label="0 of ${SET.questions.length} questions answered"`);
+    expect(quiz({ answers: { [FIRST.id]: label(true) } })).toContain(`aria-label="1 of ${SET.questions.length} questions answered"`);
+  });
+
   it('explains an answer in tutor mode, with the FIO steps where there are any', () => {
     const wrong = quiz({ answers: { [FIRST.id]: label(false) }, pending: label(false) });
     expect(wrong).toContain('Incorrect');

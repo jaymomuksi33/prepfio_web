@@ -3,6 +3,7 @@ import type { LiveProgram } from '@/modules/catalog/types';
 import { appUrls } from '@/modules/core/lib/routes';
 import type { ExamPage } from '../../lib/exams';
 import '../../styles/exam.css';
+import '../../styles/extras.css';
 import '../../styles/fonts.css';
 
 interface SubjectPageProps {

@@ -168,7 +168,7 @@ export function QuizView({ title }: { title: string }) {
               <strong>Question Progress</strong>
               <span>{state.index + 1} of {total}</span>
             </div>
-            <div className="segments" aria-label="Question progress">
+            <div className="segments" role="img" aria-label={`${Object.keys(state.answers).length} of ${total} questions answered`}>
               {set.questions.map((item, index) => {
                 const given = state.answers[item.id];
                 let mark = '';

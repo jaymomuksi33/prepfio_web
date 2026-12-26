@@ -264,7 +264,7 @@ export function DrawnDashboard({ exam, course, tool }: { exam: 'hesi' | 'nclex';
 
   return (
     <div className="hesi-dashboard" role="img" aria-label={`Illustrative ${course} ${view.nav} interface`}>
-      <div className="dash-rail">
+      <div className="dash-rail" aria-hidden="true">
         <div className="dash-logo">
           Prep<span>Fio</span>
         </div>
@@ -279,7 +279,7 @@ export function DrawnDashboard({ exam, course, tool }: { exam: 'hesi' | 'nclex';
           </div>
         ))}
       </div>
-      <div className="dash-work">
+      <div className="dash-work" aria-hidden="true">
         <div className="dash-header">
           <span>Search lessons, topics, or questions…</span>
           <b>Student</b>
